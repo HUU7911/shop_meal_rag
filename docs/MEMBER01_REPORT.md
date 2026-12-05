@@ -1,6 +1,6 @@
 # Báo cáo Member 01 – đánh giá và hoàn thiện
 
-Phạm vi theo `project/task-1.md`: `api/`, `core/`, `schemas/`, `services/`, `db/`, `migrations/`, `integrations/`,
+Phạm vi theo `../mb-01-api/mb-01.md`: `api/`, `core/`, `schemas/`, `services/`, `db/`, `migrations/`, `integrations/`,
 Docker/compose, CI, rate limit, JWT, `MockRAGEngine`.
 
 ## 1. Đánh giá hiện trạng (trước khi làm)
