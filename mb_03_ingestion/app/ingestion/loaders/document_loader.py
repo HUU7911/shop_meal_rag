@@ -4,7 +4,7 @@ và trả về bản ghi thô (dict). Không chunk hay embed ở đây.
 import logging
 from pathlib import Path
 
-from app.ingestion.loaders.policy_loader import parse_front_matter
+from mb_03_ingestion.app.ingestion.loaders.policy_loader import parse_front_matter
 
 log = logging.getLogger("app.ingestion.loaders.document")
 

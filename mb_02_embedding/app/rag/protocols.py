@@ -3,7 +3,7 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Protocol
 
-from app.rag.types import Hit
+from mb_02_embedding.app.rag.types import Hit
 
 
 @dataclass

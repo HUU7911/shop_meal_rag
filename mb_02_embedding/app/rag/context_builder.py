@@ -8,9 +8,9 @@ Quy tắc:
 """
 from dataclasses import dataclass, field
 
-from app.rag.types import Hit, ToolResult
-from app.rag.utils import estimate_tokens, snippet, truncate_to_tokens
-from app.schemas.chat_schema import SourceItem, SourceType
+from mb_02_embedding.app.rag.types import Hit, ToolResult
+from mb_02_embedding.app.rag.utils import estimate_tokens, snippet, truncate_to_tokens
+from mb_01_api.app.schemas.chat_schema import SourceItem, SourceType
 
 _CONTENT_TYPE_TO_SOURCE = {"FAQ": SourceType.FAQ, "POLICY": SourceType.POLICY,
                            "PRODUCT": SourceType.PRODUCT, "DOCUMENT": SourceType.DOCUMENT}

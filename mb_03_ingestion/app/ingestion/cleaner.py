@@ -5,7 +5,7 @@ import logging
 import re
 import unicodedata
 
-from app.embedding.text_normalizer import normalize_text
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
 
 log = logging.getLogger("app.ingestion.cleaner")
 

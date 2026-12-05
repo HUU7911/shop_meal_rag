@@ -1,12 +1,11 @@
 """Bản giả để test RAGEngine mà không cần Qdrant/LLM/Product/Order Service."""
 from types import SimpleNamespace
 
-from app.core.errors import GenerationError
-from app.integrations.order_client import OrderInfo
-from app.integrations.product_client import ProductInfo
-from app.rag.protocols import LLMChunk
-from app.rag.types import Hit
-
+from mb_01_api.app.core.errors import GenerationError
+from mb_01_api.app.integrations.order_client import OrderInfo
+from mb_01_api.app.integrations.product_client import ProductInfo
+from mb_02_embedding.app.rag.protocols import LLMChunk
+from mb_02_embedding.app.rag.types import Hit
 
 def make_settings(**over):
     base = dict(retrieval_top_k=8, rerank_top_n=4, retrieval_score_threshold=0.35, context_max_tokens=1800,

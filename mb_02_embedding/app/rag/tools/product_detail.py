@@ -1,9 +1,9 @@
 """Tool chi tiết 1 sản phẩm (giá, còn hàng) qua ProductClient.get – luôn LIVE."""
 import logging
 
-from app.rag.tools.common import UNAVAILABLE_NOTE, product_data, render_product
-from app.rag.types import ToolResult
-from app.schemas.chat_schema import SourceType
+from mb_02_embedding.app.rag.tools.common import UNAVAILABLE_NOTE, product_data, render_product
+from mb_02_embedding.app.rag.types import ToolResult
+from mb_01_api.app.schemas.chat_schema import SourceType
 
 log = logging.getLogger("app.rag.tools")
 

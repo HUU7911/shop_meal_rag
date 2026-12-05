@@ -5,11 +5,11 @@ import asyncio
 import logging
 from datetime import timedelta
 
-from app.core.config import get_settings
-from app.core.logging import setup_logging
-from app.db.session import create_engine_and_sessionmaker
-from app.db.types import utcnow
-from app.db.unit_of_work import make_uow_factory
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.logging import setup_logging
+from mb_01_api.app.db.session import create_engine_and_sessionmaker
+from mb_01_api.app.db.types import utcnow
+from mb_01_api.app.db.unit_of_work import make_uow_factory
 
 SOFT_DELETE_GRACE_DAYS = 7
 log = logging.getLogger("scripts.purge_history")

@@ -15,10 +15,10 @@ import logging
 import re
 from dataclasses import dataclass, field
 
-from app.embedding.text_normalizer import normalize_text
-from app.rag.types import HistoryTurn
-from app.rag.intent_router import GREETING, OFF_TOPIC
-from app.rag.utils import extract_order_id, has_phrase, strip_accents
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
+from mb_02_embedding.app.rag.types import HistoryTurn
+from mb_02_embedding.app.rag.intent_router import GREETING, OFF_TOPIC
+from mb_02_embedding.app.rag.utils import extract_order_id, has_phrase, strip_accents
 
 log = logging.getLogger("app.rag.query")
 

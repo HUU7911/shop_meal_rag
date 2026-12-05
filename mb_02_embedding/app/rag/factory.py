@@ -8,17 +8,17 @@ from collections.abc import Awaitable, Callable
 
 from qdrant_client import AsyncQdrantClient
 
-from app.core.errors import ConfigurationError
-from app.embedding.embedding_service import EmbeddingService
-from app.rag.context_builder import ContextBuilder
-from app.rag.guardrails import Guardrails
-from app.rag.intent_router import IntentRouter
-from app.rag.llm_service import LLMService
-from app.rag.prompt_builder import PromptBuilder
-from app.rag.query_processor import QueryProcessor
-from app.rag.rag_engine import DefaultRAGEngine
-from app.rag.reranker import Reranker
-from app.rag.retriever import Retriever
+from mb_01_api.app.core.errors import ConfigurationError
+from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
+from mb_02_embedding.app.rag.context_builder import ContextBuilder
+from mb_02_embedding.app.rag.guardrails import Guardrails
+from mb_02_embedding.app.rag.intent_router import IntentRouter
+from mb_02_embedding.app.rag.llm_service import LLMService
+from mb_02_embedding.app.rag.prompt_builder import PromptBuilder
+from mb_02_embedding.app.rag.query_processor import QueryProcessor
+from mb_02_embedding.app.rag.rag_engine import DefaultRAGEngine
+from mb_02_embedding.app.rag.reranker import Reranker
+from mb_02_embedding.app.rag.retriever import Retriever
 
 log = logging.getLogger("app.rag.factory")
 

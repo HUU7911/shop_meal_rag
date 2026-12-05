@@ -15,8 +15,8 @@ from collections.abc import AsyncIterator
 import httpx
 from tenacity import AsyncRetrying, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from app.core.errors import ConfigurationError, GenerationError
-from app.rag.protocols import LLMChunk
+from mb_01_api.app.core.errors import ConfigurationError, GenerationError
+from mb_02_embedding.app.rag.protocols import LLMChunk
 
 log = logging.getLogger("app.rag.llm")
 DEFAULT_BASE_URL = "https://api.openai.com/v1"

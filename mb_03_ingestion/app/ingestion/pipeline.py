@@ -4,14 +4,14 @@ Idempotent: chạy lại nhiều lần không tạo dữ liệu trùng. Một t�
 import logging
 from typing import Any
 
-from app.core.config import get_settings
-from app.ingestion.chunking import chunk_faq, chunk_policy, chunk_product
-from app.ingestion.cleaner import clean_record
-from app.ingestion.indexing import Indexer
-from app.ingestion.loaders.faq_loader import FAQLoader
-from app.ingestion.loaders.policy_loader import PolicyLoader
-from app.ingestion.loaders.product_loader import ProductLoader
-from app.ingestion.payload import ChunkPayload
+from mb_01_api.app.core.config import get_settings
+from chunking import chunk_faq, chunk_policy, chunk_product
+from cleaner import clean_record
+from indexing import Indexer
+from loaders.faq_loader import FAQLoader
+from loaders.policy_loader import PolicyLoader
+from loaders.product_loader import ProductLoader
+from payload import ChunkPayload
 
 log = logging.getLogger("app.ingestion.pipeline")
 

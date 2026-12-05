@@ -16,18 +16,18 @@ import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
-from app.core.errors import EmbeddingError, GenerationError, GuardrailBlocked, RetrievalError, VectorDatabaseError
-from app.rag import messages as msg
-from app.rag.answer_generator import TemplateAnswerGenerator, asks_ingredients
-from app.rag.context_builder import BuiltContext
-from app.rag.tools.order_status import order_status
-from app.rag.tools.product_detail import product_detail
-from app.rag.tools.product_search import product_search
-from app.rag.types import (Hit, RAGEvent, RAGRequest, RAGResult, RAGTrace, RetrievedChunk, TokenUsage,
+from mb_01_api.app.core.errors import EmbeddingError, GenerationError, GuardrailBlocked, RetrievalError, VectorDatabaseError
+from mb_02_embedding.app.rag import messages as msg
+from mb_02_embedding.app.rag.answer_generator import TemplateAnswerGenerator, asks_ingredients
+from mb_02_embedding.app.rag.context_builder import BuiltContext
+from mb_02_embedding.app.rag.tools.order_status import order_status
+from mb_02_embedding.app.rag.tools.product_detail import product_detail
+from mb_02_embedding.app.rag.tools.product_search import product_search
+from mb_02_embedding.app.rag.types import (Hit, RAGEvent, RAGRequest, RAGResult, RAGTrace, RetrievedChunk, TokenUsage,
                            ToolResult)
-from app.rag.utils import apply_score_threshold, timed
-from app.schemas.chat_schema import Intent, SourceItem
-from app.rag.query_processor import semantic_query
+from mb_02_embedding.app.rag.utils import apply_score_threshold, timed
+from mb_01_api.app.schemas.chat_schema import Intent, SourceItem
+from mb_02_embedding.app.rag.query_processor import semantic_query
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)

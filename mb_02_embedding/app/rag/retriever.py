@@ -11,10 +11,10 @@ from datetime import datetime, timezone
 
 from qdrant_client import AsyncQdrantClient, models
 
-from app.core.errors import ConfigurationError, EmbeddingError, RetrievalError, VectorDatabaseError
-from app.embedding.embedding_service import EmbeddingService
-from app.ingestion.payload import point_id
-from app.rag.types import Hit
+from mb_01_api.app.core.errors import ConfigurationError, EmbeddingError, RetrievalError, VectorDatabaseError
+from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
+from mb_03_ingestion.app.ingestion.payload import point_id
+from mb_02_embedding.app.rag.types import Hit
 
 log = logging.getLogger("app.rag.retriever")
 

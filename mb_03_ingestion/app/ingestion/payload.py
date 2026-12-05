@@ -7,13 +7,11 @@ from enum import StrEnum
 
 NAMESPACE = uuid.UUID("6f1d2c5e-8a4b-4f0e-9a52-0c7d3b1e5a11")
 
-
 class ContentType(StrEnum):
     FAQ = "FAQ"
     POLICY = "POLICY"
     PRODUCT = "PRODUCT"
     DOCUMENT = "DOCUMENT"
-
 
 # Các trường cần tạo payload index trong Qdrant
 INDEXED_FIELDS = {

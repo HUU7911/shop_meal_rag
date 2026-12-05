@@ -9,14 +9,14 @@ import asyncio
 import getpass
 import sys
 
-from app.core.config import get_settings
-from app.core.ids import new_id
-from app.core.passwords import PasswordHasher, validate_password
-from app.db.models.auth import User
-from app.db.session import create_engine_and_sessionmaker
-from app.db.types import utcnow
-from app.db.unit_of_work import make_uow_factory
-from app.schemas.auth_schema import normalize_email
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.ids import new_id
+from mb_01_api.app.core.passwords import PasswordHasher, validate_password
+from mb_01_api.app.db.models.auth import User
+from mb_01_api.app.db.session import create_engine_and_sessionmaker
+from mb_01_api.app.db.types import utcnow
+from mb_01_api.app.db.unit_of_work import make_uow_factory
+from mb_01_api.app.schemas.auth_schema import normalize_email
 
 
 async def run(email: str, name: str | None, promote_only: bool) -> int:

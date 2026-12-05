@@ -15,10 +15,10 @@ from pathlib import Path
 
 from qdrant_client import AsyncQdrantClient, models
 
-from app.core.config import get_settings
-from app.embedding.embedding_service import EmbeddingService
-from app.embedding.text_normalizer import normalize_text
-from app.ingestion.payload import (INDEXED_FIELDS, ChunkPayload, ContentType, content_hash, now_iso, point_id)
+from mb_01_api.app.core.config import get_settings
+from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
+from mb_03_ingestion.app.ingestion.payload import (INDEXED_FIELDS, ChunkPayload, ContentType, content_hash, now_iso, point_id)
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 KB_VERSION = "v1"

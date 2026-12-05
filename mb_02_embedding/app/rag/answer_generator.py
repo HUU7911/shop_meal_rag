@@ -12,12 +12,12 @@
 import re
 import unicodedata
 
-from app.rag import messages
-from app.rag.guardrails import _ALLERGENS, _ALLERGY_TOPIC
-from app.rag.tools.common import format_price
-from app.rag.types import Hit, ToolResult
-from app.rag.utils import has_phrase, strip_accents
-from app.schemas.chat_schema import Intent
+import messages
+from mb_02_embedding.app.rag.guardrails import _ALLERGENS, _ALLERGY_TOPIC
+from mb_02_embedding.app.rag.tools.common import format_price
+from mb_02_embedding.app.rag.types import Hit, ToolResult
+from mb_02_embedding.app.rag.utils import has_phrase, strip_accents
+from mb_01_api.app.schemas.chat_schema import Intent
 
 _FAQ_ANSWER = re.compile(r"Trả lời:\s*(.*)", re.S)
 _INGREDIENT_TOPIC = _ALLERGY_TOPIC + ["co chua", "khong chua", "nguyen lieu", "lam tu gi"]

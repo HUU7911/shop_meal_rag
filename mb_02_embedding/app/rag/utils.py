@@ -4,8 +4,7 @@ import time
 import unicodedata
 from contextlib import contextmanager
 
-from app.rag.types import Hit, RAGTrace
-
+from mb_02_embedding.app.rag.types import Hit, RAGTrace
 
 def strip_accents(text: str) -> str:
     """Chữ thường, bỏ dấu tiếng Việt (đ -> d). Dùng để SO KHỚP luật, không dùng để embed."""

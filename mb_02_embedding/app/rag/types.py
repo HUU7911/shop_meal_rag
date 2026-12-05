@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
-from app.schemas.chat_schema import Intent, SourceItem, SourceType
+from mb_01_api.app.schemas.chat_schema import Intent, SourceItem, SourceType
 
 # Giá trị hợp lệ của RAGResult.fallback_reason
 FALLBACK_REASONS = (

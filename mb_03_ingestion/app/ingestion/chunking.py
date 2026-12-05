@@ -8,8 +8,7 @@ DOCUMENT: cắt theo heading/đoạn như POLICY.
 """
 import re
 
-from app.ingestion.payload import ChunkPayload, ContentType, content_hash, now_iso, point_id
-
+from payload import ChunkPayload, ContentType, content_hash, now_iso, point_id
 
 def chunk_faq(item: dict) -> list[ChunkPayload]:
     """1 Q&A = 1 chunk, không cắt. Text embed = câu hỏi + keywords."""

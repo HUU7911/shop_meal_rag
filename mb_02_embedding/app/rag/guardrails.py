@@ -9,9 +9,9 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from app.core.errors import GuardrailBlocked
-from app.rag import messages
-from app.rag.utils import has_phrase, strip_accents
+from mb_01_api.app.core.errors import GuardrailBlocked
+import messages
+from mb_02_embedding.app.rag.utils import has_phrase, strip_accents
 
 _INJECTION = [
     r"bo qua (?:moi |tat ca |cac )?(?:huong dan|chi dan|quy tac|chi thi)",

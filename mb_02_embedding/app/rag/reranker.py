@@ -5,9 +5,9 @@ trên vài câu đúng/sai trước khi đặt ngưỡng; nếu model trả logi
 """
 import logging
 
-from app.core.errors import ConfigurationError
-from app.rag.types import Hit
-from app.rag.utils import lacks_diacritics, strip_accents
+from mb_01_api.app.core.errors import ConfigurationError
+from mb_02_embedding.app.rag.types import Hit
+from mb_02_embedding.app.rag.utils import lacks_diacritics, strip_accents
 
 log = logging.getLogger("app.rag.reranker")
 

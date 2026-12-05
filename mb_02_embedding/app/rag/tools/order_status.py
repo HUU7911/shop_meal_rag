@@ -5,9 +5,9 @@ Bảo mật: chỉ dùng token của user (Order Service là nơi kiểm tra s�
 """
 import logging
 
-from app.rag.tools.common import UNAVAILABLE_NOTE, format_price, order_data, status_label
-from app.rag.types import ToolResult
-from app.schemas.chat_schema import SourceType
+from common import UNAVAILABLE_NOTE, format_price, order_data, status_label
+from mb_02_embedding.app.rag.types import ToolResult
+from mb_01_api.app.schemas.chat_schema import SourceType
 
 log = logging.getLogger("app.rag.tools")
 

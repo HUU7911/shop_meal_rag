@@ -13,8 +13,8 @@ from pathlib import Path
 
 from qdrant_client import AsyncQdrantClient
 
-from app.core.config import get_settings
-from eval.kb_audit import audit_payloads, build_golden_rows
+from mb_01_api.app.core.config import get_settings
+from mb_02_embedding.eval.kb_audit import audit_payloads, build_golden_rows
 
 
 async def scroll_all(client, collection: str) -> list[tuple]:

@@ -11,10 +11,10 @@ import logging
 
 from qdrant_client import AsyncQdrantClient, models
 
-from app.core.config import Settings, get_settings
-from app.core.errors import VectorDatabaseError
-from app.embedding.embedding_service import EmbeddingService
-from app.ingestion.payload import INDEXED_FIELDS, ChunkPayload, now_iso, point_id
+from mb_01_api.app.core.config import Settings, get_settings
+from mb_01_api.app.core.errors import VectorDatabaseError
+from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
+from mb_03_ingestion.app.ingestion.payload import INDEXED_FIELDS, ChunkPayload, now_iso, point_id
 
 log = logging.getLogger("app.ingestion.indexer")
 

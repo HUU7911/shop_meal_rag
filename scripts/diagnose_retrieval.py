@@ -11,8 +11,8 @@ Ba tầng: dense-only (cosine) -> hybrid (RRF) -> sau rerank (điểm so với R
 import argparse
 import asyncio
 
-from app.core.config import get_settings
-from app.rag.factory import build_retrieval_stack
+from mb_01_api.app.core.config import get_settings
+from mb_02_embedding.app.rag.factory import build_retrieval_stack
 
 
 def rank_of(hits, doc_id: str | None):

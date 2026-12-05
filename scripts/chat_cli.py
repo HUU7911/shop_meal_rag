@@ -15,9 +15,9 @@ import sys
 import uuid
 from pathlib import Path
 
-from app.core.config import get_settings
-from app.rag.factory import build_rag_engine
-from app.rag.types import HistoryTurn, RAGRequest, RAGResult, RAGUser
+from mb_01_api.app.core.config import get_settings
+from mb_02_embedding.app.rag.factory import build_rag_engine
+from mb_02_embedding.app.rag.types import HistoryTurn, RAGRequest, RAGResult, RAGUser
 
 HELP = "Lệnh: /reset  /debug  /quit"
 

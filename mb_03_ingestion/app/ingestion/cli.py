@@ -5,9 +5,7 @@
 """
 import asyncio
 import sys
-
-from app.ingestion import pipeline
-
+import pipeline
 
 def main(argv: list[str]) -> int:
     mode = argv[1] if len(argv) > 1 else "incremental"

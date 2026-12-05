@@ -11,8 +11,8 @@ Thứ tự ưu tiên (dừng ở luật đầu tiên khớp):
 
 Chỉ nghĩ tới classifier/LLM khi `make eval` (intent accuracy) cho thấy luật không đủ.
 """
-from app.rag.utils import extract_order_id, has_phrase, strip_accents
-from app.schemas.chat_schema import Intent
+from mb_02_embedding.app.rag.utils import extract_order_id, has_phrase, strip_accents
+from mb_01_api.app.schemas.chat_schema import Intent
 
 ORDER_WORDS = ["don", "don hang", "ma don"]
 PERSONAL = ["cua toi", "cua minh", "toi da dat", "toi vua dat", "minh da dat", "minh vua dat", "don toi"]

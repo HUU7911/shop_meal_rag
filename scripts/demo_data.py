@@ -3,8 +3,8 @@
 Dùng bởi `scripts/seed_faq.py --with-demo-products` (đưa mô tả món vào Qdrant) và `scripts/chat_cli.py`
 (giá/trạng thái/đơn hàng LIVE giả). Mô tả món cố ý KHÔNG chứa thông tin dị ứng để thử guardrail.
 """
-from app.integrations.order_client import OrderInfo
-from app.integrations.product_client import ProductInfo
+from mb_01_api.app.integrations.order_client import OrderInfo
+from mb_01_api.app.integrations.product_client import ProductInfo
 
 DEMO_PRODUCTS = [
     ProductInfo("product-001", "Cơm gà xối mỡ", "Cơm gà giòn da, ăn kèm dưa leo và nước mắm gừng.",

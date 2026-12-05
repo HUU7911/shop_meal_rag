@@ -5,7 +5,7 @@ trùng câu hỏi...) TRƯỚC khi đổ lỗi cho retriever/reranker.
 """
 from collections import Counter
 
-from app.rag.utils import lacks_diacritics, strip_accents
+from mb_02_embedding.app.rag.utils import lacks_diacritics, strip_accents
 
 # Trường bắt buộc theo docs/CONTRACTS.md §3 (Retriever sẽ lỗi nếu thiếu document_id)
 REQUIRED_FIELDS = ("chunk_id", "document_id", "content_type", "title", "text", "chunk_index", "content_hash",

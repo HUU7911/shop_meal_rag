@@ -11,8 +11,8 @@ Lưu ý: API của FlagEmbedding thay đổi giữa các version; nếu khởi t
 import logging
 from dataclasses import dataclass, field
 
-from app.core.errors import ConfigurationError, EmbeddingError
-from app.embedding.text_normalizer import normalize_text
+from mb_01_api.app.core.errors import ConfigurationError, EmbeddingError
+from text_normalizer import normalize_text
 
 log = logging.getLogger("app.embedding")
 

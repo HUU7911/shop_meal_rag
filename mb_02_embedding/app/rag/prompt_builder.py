@@ -3,8 +3,8 @@ Bọc context trong <context>...</context> và nhắc LLM coi đó là dữ li�
 import re
 from pathlib import Path
 
-from app.rag.types import HistoryTurn
-from app.schemas.chat_schema import Intent
+from mb_02_embedding.app.rag.types import HistoryTurn
+from mb_01_api.app.schemas.chat_schema import Intent
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 _VERSION_RE = re.compile(r"<!--\s*PROMPT_VERSION:\s*([\w.\-]+)\s*-->")

@@ -4,8 +4,8 @@
 import logging
 from typing import Any
 
-from app.integrations.product_client import ProductClient, ProductInfo
-from app.integrations.product_source import create_product_client
+from mb_01_api.app.integrations.product_client import ProductClient, ProductInfo
+from mb_01_api.app.integrations.product_source import create_product_client
 log = logging.getLogger("app.ingestion.loaders.product")
 
 

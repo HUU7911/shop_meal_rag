@@ -19,15 +19,15 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from app.core.config import get_settings
-from app.core.errors import GuardrailBlocked
-from app.rag.guardrails import Guardrails
-from app.rag.intent_router import IntentRouter
-from app.rag.query_processor import QueryProcessor, semantic_query
-from app.rag.types import HistoryTurn, RAGRequest, RAGUser
-from app.rag.utils import apply_score_threshold
-from app.schemas.chat_schema import Intent
-from eval.metrics import best_rerank_scores, threshold_sweep, top_rerank_scores
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.errors import GuardrailBlocked
+from mb_02_embedding.app.rag.guardrails import Guardrails
+from mb_02_embedding.app.rag.intent_router import IntentRouter
+from mb_02_embedding.app.rag.query_processor import QueryProcessor, semantic_query
+from mb_02_embedding.app.rag.types import HistoryTurn, RAGRequest, RAGUser
+from mb_02_embedding.app.rag.utils import apply_score_threshold
+from mb_01_api.app.schemas.chat_schema import Intent
+from mb_02_embedding.eval.metrics import best_rerank_scores, threshold_sweep, top_rerank_scores
 
 ROOT = Path(__file__).resolve().parent
 RETRIEVAL_TYPES = {"FAQ_POLICY": ["FAQ", "POLICY", "DOCUMENT"], "PRODUCT_SEARCH": ["PRODUCT"], "PRODUCT_DETAIL": ["PRODUCT"]}
@@ -110,7 +110,7 @@ async def eval_retrieval(rows: list[dict], settings, k: int) -> dict:
     `threshold_sweep` cho biết 3 loại kết quả (đúng / sai / không trả lời) và false-accept theo từng ngưỡng để CHỌN ngưỡng.
     Giả định router đúng (dùng expected_intent chọn loại nội dung); độ chính xác router đo riêng ở --mode intent.
     """
-    from app.rag.factory import build_retrieval_stack
+    from mb_02_embedding.app.rag.factory import build_retrieval_stack
     client, _embedder, retriever, reranker = await build_retrieval_stack(settings)
     try:
         await retriever.verify()        # dừng sớm nếu collection không khớp model/kích thước đang chạy
@@ -212,9 +212,9 @@ async def judge(llm, answer: str, points: list[str]) -> float | None:
 
 
 async def eval_full(rows: list[dict], settings, k: int, use_judge: bool) -> dict:
-    from app.integrations.order_client import OrderClient
-    from app.integrations.product_client import ProductClient
-    from app.rag.factory import build_rag_engine
+    from mb_01_api.app.integrations.order_client import OrderClient
+    from mb_01_api.app.integrations.product_client import ProductClient
+    from mb_02_embedding.app.rag.factory import build_rag_engine
     engine, close = await build_rag_engine(settings, ProductClient(), OrderClient())
     if use_judge and engine.llm is None:
         print("(--judge cần LLM_ENABLED=true; đang ở chế độ không LLM nên bỏ qua chấm điểm bằng LLM)")

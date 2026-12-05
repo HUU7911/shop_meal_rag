@@ -1,5 +1,5 @@
 """Thông điệp chuẩn khi không gọi LLM (fallback/canned). Giọng: lịch sự, ngắn gọn, tiếng Việt."""
-from app.rag.utils import strip_accents
+from mb_02_embedding.app.rag.utils import strip_accents
 
 
 def no_info(contact: str) -> str:

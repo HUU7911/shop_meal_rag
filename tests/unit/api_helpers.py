@@ -7,18 +7,18 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 
-from app.core.config import get_settings
-from app.core.passwords import PasswordHasher
-from app.core.rate_limit import RateLimiter
-from app.services.auth_service import AuthService
-from app.services.chat_service import ChatService
-from app.services.container import Services
-from app.services.conversation_service import ConversationService
-from app.services.feedback_service import FeedbackService
-from app.services.health_service import HealthService
-from app.services.history_service import HistoryService
-from app.services.ingestion_service import IngestionService
-from app.services.mock_rag_engine import MockRAGEngine
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.passwords import PasswordHasher
+from mb_01_api.app.core.rate_limit import RateLimiter
+from mb_01_api.app.services.auth_service import AuthService
+from mb_01_api.app.services.chat_service import ChatService
+from mb_01_api.app.services.container import Services
+from mb_01_api.app.services.conversation_service import ConversationService
+from mb_01_api.app.services.feedback_service import FeedbackService
+from mb_01_api.app.services.health_service import HealthService
+from mb_01_api.app.services.history_service import HistoryService
+from mb_01_api.app.services.ingestion_service import IngestionService
+from mb_01_api.app.services.mock_rag_engine import MockRAGEngine
 from tests.unit.fakes_db import MemoryStore, make_fake_uow_factory
 from tests.unit.fakes_redis import FakeRedis
 
