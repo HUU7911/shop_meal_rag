@@ -9,10 +9,10 @@
 | **Member 03** | `ingestion`, `data` | **Golden set** (cùng nghiệp vụ), chất lượng dữ liệu, registry, chiến lược chunk |
 
 ## Hợp đồng (làm TRƯỚC khi code – Mốc 0)
-- [ ] Duyệt `docs/CONTRACTS.md` (API, `RAGResult`, payload Qdrant, `EmbeddingService`, integrations).
+- [ ] Duyệt `CONTRACTS.md` (API, `RAGResult`, payload Qdrant, `EmbeddingService`, integrations).
 - [ ] Member 01 dựng **MockRAGEngine** (trả `RAGResult` giả) để không bị chặn bởi Member 02.
 - [ ] Member 02 + 03 thống nhất model embedding tạm thời và `EMBEDDING_DIM`.
-- [ ] Chốt bộ biến `.env.example` (không tự thêm biến mới ngoài tài liệu).
+- [ ] Chốt bộ biến `../.env.example` (không tự thêm biến mới ngoài tài liệu).
 
 ## Mốc (đơn vị: tuần, điều chỉnh theo thực tế)
 
@@ -27,8 +27,8 @@
 ## Checklist "xong" cho mỗi PR
 - Đổi chunking/embedding/prompt/retrieval ⇒ đính kèm kết quả `make eval` trước/sau.
 - `make lint` và `make test` pass.
-- Thay đổi hợp đồng ⇒ cập nhật `docs/CONTRACTS.md` và báo cả nhóm.
-- Không commit `.env`, dữ liệu thật, khóa bí mật.
+- Thay đổi hợp đồng ⇒ cập nhật `CONTRACTS.md` và báo cả nhóm.
+- Không commit `../.env`, dữ liệu thật, khóa bí mật.
 
 ## Rủi ro cần theo dõi
 - Chất lượng tiếng Việt của embedding/rerank (giảm rủi ro bằng eval sớm ở M1).

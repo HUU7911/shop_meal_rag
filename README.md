@@ -61,4 +61,4 @@ Phát triển cục bộ: `make install && make dev` (cần Qdrant/Redis/MySQL c
 2. [`docs/CONTRACTS.md`](docs/CONTRACTS.md) – **hợp đồng giữa 3 thành viên** (đọc trước khi code).
 3. [`docs/DECISIONS.md`](docs/DECISIONS.md) – các quyết định thiết kế và lý do.
 4. [`docs/SECURITY.md`](docs/SECURITY.md) – bảo mật và guardrails.
-5. [`project/manager.md`](project/manager.md) – phân công và mốc tiến độ.
+5. [`docs/manager.md`](docs/manager.md) – phân công và mốc tiến độ.

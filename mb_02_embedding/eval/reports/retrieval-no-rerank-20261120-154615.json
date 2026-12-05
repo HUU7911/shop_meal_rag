@@ -1,0 +1,591 @@
+{
+  "timestamp": "2026-11-20T15:46:15",
+  "mode": "retrieval",
+  "tag": "no-rerank",
+  "golden": "golden_products.jsonl",
+  "n_rows": 28,
+  "config": {
+    "embedding_model": "BAAI/bge-m3",
+    "hybrid": true,
+    "rerank": false,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "top_k": 12,
+    "rerank_top_n": 4,
+    "threshold": 0.05,
+    "llm_model": "",
+    "collection": "shop_meal_knowledge"
+  },
+  "metrics": {
+    "k": 4,
+    "n_scored": 28,
+    "n_refusal_cases": 0,
+    "hit@4_pct": 100.0,
+    "mrr": 1.0,
+    "answerable_pct": 0.0,
+    "top1_correct_pct": 0.0,
+    "false_accept_pct": 0.0,
+    "threshold": 0.05,
+    "latency_ms_p50": 329,
+    "latency_ms_p95": 344,
+    "devices": {
+      "embedding_requested": "cpu",
+      "rerank_actual": "disabled"
+    },
+    "latency_breakdown_ms": {
+      "retrieve_p50": 329,
+      "rerank_p50": 0,
+      "rerank_p95": 0
+    },
+    "rerank_max_length": 512,
+    "rerank_candidates": 0,
+    "misses_not_in_topk": [],
+    "found_but_below_threshold": [
+      {
+        "id": "pr001",
+        "question": "Có bánh bèo nào dưới 40 nghìn không?",
+        "expected": [
+          "SM-0372",
+          "SM-0437"
+        ],
+        "got": [
+          "SM-0372(s=0.833)",
+          "SM-0437(s=0.833)",
+          "SM-0414(s=0.417)",
+          "SM-0479(s=0.343)"
+        ],
+        "got_titles": [
+          "Bánh bèo cay vừa",
+          "Bánh bèo phần lớn",
+          "Bánh xèo phần lớn",
+          "Bánh xèo phần nhỏ"
+        ]
+      },
+      {
+        "id": "pr002",
+        "question": "Bánh bèo cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0372"
+        ],
+        "got": [
+          "SM-0372(s=1.000)",
+          "SM-0349(s=0.533)",
+          "SM-0437(s=0.424)",
+          "SM-0371(s=0.417)"
+        ],
+        "got_titles": [
+          "Bánh bèo cay vừa",
+          "Bánh xèo cay vừa",
+          "Bánh bèo phần lớn",
+          "Bánh canh giò heo cay vừa"
+        ]
+      },
+      {
+        "id": "pr003",
+        "question": "Có bánh cuốn nào dưới 55 nghìn không?",
+        "expected": [
+          "SM-0348",
+          "SM-0413"
+        ],
+        "got": [
+          "SM-0413(s=1.000)",
+          "SM-0478(s=0.583)",
+          "SM-0348(s=0.583)",
+          "SM-0350(s=0.343)"
+        ],
+        "got_titles": [
+          "Bánh cuốn phần lớn",
+          "Bánh cuốn phần nhỏ",
+          "Bánh cuốn cay vừa",
+          "Gỏi cuốn tôm thịt cay vừa"
+        ]
+      },
+      {
+        "id": "pr004",
+        "question": "Bánh cuốn cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0348"
+        ],
+        "got": [
+          "SM-0348(s=1.000)",
+          "SM-0350(s=0.583)",
+          "SM-0351(s=0.533)",
+          "SM-0374(s=0.393)"
+        ],
+        "got_titles": [
+          "Bánh cuốn cay vừa",
+          "Gỏi cuốn tôm thịt cay vừa",
+          "Nem rán cay vừa",
+          "Bánh khọt cay vừa"
+        ]
+      },
+      {
+        "id": "pr005",
+        "question": "Có bún cá nào dưới 70 nghìn không?",
+        "expected": [
+          "SM-0332",
+          "SM-0397"
+        ],
+        "got": [
+          "SM-0397(s=0.750)",
+          "SM-0332(s=0.750)",
+          "SM-0462(s=0.667)",
+          "SM-0331(s=0.271)"
+        ],
+        "got_titles": [
+          "Bún cá phần lớn",
+          "Bún cá cay vừa",
+          "Bún cá phần nhỏ",
+          "Bún thịt nướng cay vừa"
+        ]
+      },
+      {
+        "id": "pr006",
+        "question": "Bún cá cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0332"
+        ],
+        "got": [
+          "SM-0332(s=1.000)",
+          "SM-0331(s=0.500)",
+          "SM-0330(s=0.500)",
+          "SM-0328(s=0.417)"
+        ],
+        "got_titles": [
+          "Bún cá cay vừa",
+          "Bún thịt nướng cay vừa",
+          "Bún chả Hà Nội cay vừa",
+          "Bún bò Huế cay vừa"
+        ]
+      },
+      {
+        "id": "pr007",
+        "question": "Có canh bí đỏ thịt bằm nào dưới 45 nghìn không?",
+        "expected": [
+          "SM-0381",
+          "SM-0446"
+        ],
+        "got": [
+          "SM-0381(s=1.000)",
+          "SM-0446(s=0.667)",
+          "SM-0362(s=0.450)",
+          "SM-0427(s=0.450)"
+        ],
+        "got_titles": [
+          "Canh bí đỏ thịt bằm cay vừa",
+          "Canh bí đỏ thịt bằm phần lớn",
+          "Mì Ý sốt bò bằm cay vừa",
+          "Mì Ý sốt bò bằm phần lớn"
+        ]
+      },
+      {
+        "id": "pr008",
+        "question": "Canh bí đỏ thịt bằm cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0381"
+        ],
+        "got": [
+          "SM-0381(s=1.000)",
+          "SM-0446(s=0.667)",
+          "SM-0362(s=0.500)",
+          "SM-0380(s=0.238)"
+        ],
+        "got_titles": [
+          "Canh bí đỏ thịt bằm cay vừa",
+          "Canh bí đỏ thịt bằm phần lớn",
+          "Mì Ý sốt bò bằm cay vừa",
+          "Canh chua cá cay vừa"
+        ]
+      },
+      {
+        "id": "pr009",
+        "question": "Có chè khúc bạch nào dưới 35 nghìn không?",
+        "expected": [
+          "SM-0383",
+          "SM-0448"
+        ],
+        "got": [
+          "SM-0383(s=1.000)",
+          "SM-0448(s=0.667)",
+          "SM-0382(s=0.250)",
+          "SM-0416(s=0.250)"
+        ],
+        "got_titles": [
+          "Chè khúc bạch cay vừa",
+          "Chè khúc bạch phần lớn",
+          "Chè đậu xanh cay vừa",
+          "Nem rán phần lớn"
+        ]
+      },
+      {
+        "id": "pr010",
+        "question": "Chè khúc bạch cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0383"
+        ],
+        "got": [
+          "SM-0383(s=1.000)",
+          "SM-0382(s=0.583)",
+          "SM-0448(s=0.583)",
+          "SM-0349(s=0.277)"
+        ],
+        "got_titles": [
+          "Chè khúc bạch cay vừa",
+          "Chè đậu xanh cay vừa",
+          "Chè khúc bạch phần lớn",
+          "Bánh xèo cay vừa"
+        ]
+      },
+      {
+        "id": "pr011",
+        "question": "Có cơm chiên hải sản nào dưới 90 nghìn không?",
+        "expected": [
+          "SM-0340",
+          "SM-0405"
+        ],
+        "got": [
+          "SM-0405(s=1.000)",
+          "SM-0470(s=0.583)",
+          "SM-0340(s=0.583)",
+          "SM-0417(s=0.367)"
+        ],
+        "got_titles": [
+          "Cơm chiên hải sản phần lớn",
+          "Cơm chiên hải sản phần nhỏ",
+          "Cơm chiên hải sản cay vừa",
+          "Chả giò hải sản phần lớn"
+        ]
+      },
+      {
+        "id": "pr012",
+        "question": "Cơm chiên hải sản cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0340"
+        ],
+        "got": [
+          "SM-0340(s=1.000)",
+          "SM-0405(s=0.500)",
+          "SM-0352(s=0.458)",
+          "SM-0470(s=0.433)"
+        ],
+        "got_titles": [
+          "Cơm chiên hải sản cay vừa",
+          "Cơm chiên hải sản phần lớn",
+          "Chả giò hải sản cay vừa",
+          "Cơm chiên hải sản phần nhỏ"
+        ]
+      },
+      {
+        "id": "pr013",
+        "question": "Có cơm tấm sườn nào dưới 90 nghìn không?",
+        "expected": [
+          "SM-0338",
+          "SM-0403"
+        ],
+        "got": [
+          "SM-0403(s=0.750)",
+          "SM-0343(s=0.643)",
+          "SM-0408(s=0.500)",
+          "SM-0468(s=0.476)"
+        ],
+        "got_titles": [
+          "Cơm tấm sườn phần lớn",
+          "Cơm sườn non rim cay vừa",
+          "Cơm sườn non rim phần lớn",
+          "Cơm tấm sườn phần nhỏ"
+        ]
+      },
+      {
+        "id": "pr014",
+        "question": "Cơm tấm sườn cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0338"
+        ],
+        "got": [
+          "SM-0338(s=1.000)",
+          "SM-0468(s=0.533)",
+          "SM-0343(s=0.533)",
+          "SM-0403(s=0.500)"
+        ],
+        "got_titles": [
+          "Cơm tấm sườn cay vừa",
+          "Cơm tấm sườn phần nhỏ",
+          "Cơm sườn non rim cay vừa",
+          "Cơm tấm sườn phần lớn"
+        ]
+      },
+      {
+        "id": "pr015",
+        "question": "Có hủ tiếu nam vang nào dưới 60 nghìn không?",
+        "expected": [
+          "SM-0336",
+          "SM-0401"
+        ],
+        "got": [
+          "SM-0336(s=1.000)",
+          "SM-0401(s=0.667)",
+          "SM-0466(s=0.500)",
+          "SM-0416(s=0.200)"
+        ],
+        "got_titles": [
+          "Hủ tiếu Nam Vang cay vừa",
+          "Hủ tiếu Nam Vang phần lớn",
+          "Hủ tiếu Nam Vang phần nhỏ",
+          "Nem rán phần lớn"
+        ]
+      },
+      {
+        "id": "pr016",
+        "question": "Hủ tiếu Nam Vang cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0336"
+        ],
+        "got": [
+          "SM-0336(s=1.000)",
+          "SM-0401(s=0.583)",
+          "SM-0466(s=0.583)",
+          "SM-0351(s=0.400)"
+        ],
+        "got_titles": [
+          "Hủ tiếu Nam Vang cay vừa",
+          "Hủ tiếu Nam Vang phần lớn",
+          "Hủ tiếu Nam Vang phần nhỏ",
+          "Nem rán cay vừa"
+        ]
+      },
+      {
+        "id": "pr017",
+        "question": "Có mì ý sốt bò bằm nào dưới 115 nghìn không?",
+        "expected": [
+          "SM-0362",
+          "SM-0427"
+        ],
+        "got": [
+          "SM-0362(s=1.000)",
+          "SM-0427(s=0.667)",
+          "SM-0364(s=0.417)",
+          "SM-0429(s=0.311)"
+        ],
+        "got_titles": [
+          "Mì Ý sốt bò bằm cay vừa",
+          "Mì Ý sốt bò bằm phần lớn",
+          "Hamburger bò cay vừa",
+          "Hamburger bò phần lớn"
+        ]
+      },
+      {
+        "id": "pr018",
+        "question": "Mì Ý sốt bò bằm cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0362"
+        ],
+        "got": [
+          "SM-0362(s=1.000)",
+          "SM-0427(s=0.667)",
+          "SM-0361(s=0.450)",
+          "SM-0364(s=0.367)"
+        ],
+        "got_titles": [
+          "Mì Ý sốt bò bằm cay vừa",
+          "Mì Ý sốt bò bằm phần lớn",
+          "Mì xào bò cay vừa",
+          "Hamburger bò cay vừa"
+        ]
+      },
+      {
+        "id": "pr019",
+        "question": "Có nấm xào thập cẩm nào dưới 70 nghìn không?",
+        "expected": [
+          "SM-0360",
+          "SM-0425"
+        ],
+        "got": [
+          "SM-0425(s=0.833)",
+          "SM-0360(s=0.833)",
+          "SM-0426(s=0.333)",
+          "SM-0414(s=0.333)"
+        ],
+        "got_titles": [
+          "Nấm xào thập cẩm phần lớn",
+          "Nấm xào thập cẩm cay vừa",
+          "Mì xào bò phần lớn",
+          "Bánh xèo phần lớn"
+        ]
+      },
+      {
+        "id": "pr020",
+        "question": "Nấm xào thập cẩm cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0360"
+        ],
+        "got": [
+          "SM-0360(s=1.000)",
+          "SM-0425(s=0.533)",
+          "SM-0361(s=0.396)",
+          "SM-0349(s=0.333)"
+        ],
+        "got_titles": [
+          "Nấm xào thập cẩm cay vừa",
+          "Nấm xào thập cẩm phần lớn",
+          "Mì xào bò cay vừa",
+          "Bánh xèo cay vừa"
+        ]
+      },
+      {
+        "id": "pr021",
+        "question": "Có súp cua nào dưới 65 nghìn không?",
+        "expected": [
+          "SM-0369",
+          "SM-0434"
+        ],
+        "got": [
+          "SM-0369(s=1.000)",
+          "SM-0434(s=0.667)",
+          "SM-0329(s=0.500)",
+          "SM-0459(s=0.367)"
+        ],
+        "got_titles": [
+          "Súp cua cay vừa",
+          "Súp cua phần lớn",
+          "Bún riêu cua cay vừa",
+          "Bún riêu cua phần nhỏ"
+        ]
+      },
+      {
+        "id": "pr022",
+        "question": "Súp cua cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0369"
+        ],
+        "got": [
+          "SM-0369(s=1.000)",
+          "SM-0329(s=0.667)",
+          "SM-0370(s=0.500)",
+          "SM-0434(s=0.400)"
+        ],
+        "got_titles": [
+          "Súp cua cay vừa",
+          "Bún riêu cua cay vừa",
+          "Bánh canh cua cay vừa",
+          "Súp cua phần lớn"
+        ]
+      },
+      {
+        "id": "pr023",
+        "question": "Có trứng cuộn nào dưới 45 nghìn không?",
+        "expected": [
+          "SM-0378",
+          "SM-0443"
+        ],
+        "got": [
+          "SM-0443(s=0.700)",
+          "SM-0369(s=0.643)",
+          "SM-0378(s=0.583)",
+          "SM-0434(s=0.533)"
+        ],
+        "got_titles": [
+          "Trứng cuộn phần lớn",
+          "Súp cua cay vừa",
+          "Trứng cuộn cay vừa",
+          "Súp cua phần lớn"
+        ]
+      },
+      {
+        "id": "pr024",
+        "question": "Trứng cuộn cay vừa giá bao nhiêu?",
+        "expected": [
+          "SM-0378"
+        ],
+        "got": [
+          "SM-0378(s=1.000)",
+          "SM-0443(s=0.667)",
+          "SM-0369(s=0.333)",
+          "SM-0341(s=0.250)"
+        ],
+        "got_titles": [
+          "Trứng cuộn cay vừa",
+          "Trứng cuộn phần lớn",
+          "Súp cua cay vừa",
+          "Cơm bò lúc lắc cay vừa"
+        ]
+      },
+      {
+        "id": "pr025",
+        "question": "bánh bèo phần lớn còn hàng không",
+        "expected": [
+          "SM-0437"
+        ],
+        "got": [
+          "SM-0437(s=1.000)",
+          "SM-0372(s=0.533)",
+          "SM-0392(s=0.396)",
+          "SM-0414(s=0.343)"
+        ],
+        "got_titles": [
+          "Bánh bèo phần lớn",
+          "Bánh bèo cay vừa",
+          "Phở gà phần lớn",
+          "Bánh xèo phần lớn"
+        ]
+      },
+      {
+        "id": "pr026",
+        "question": "bánh cuốn phần lớn còn hàng không",
+        "expected": [
+          "SM-0413"
+        ],
+        "got": [
+          "SM-0413(s=1.000)",
+          "SM-0416(s=0.583)",
+          "SM-0478(s=0.500)",
+          "SM-0428(s=0.341)"
+        ],
+        "got_titles": [
+          "Bánh cuốn phần lớn",
+          "Nem rán phần lớn",
+          "Bánh cuốn phần nhỏ",
+          "Pizza phô mai phần lớn"
+        ]
+      },
+      {
+        "id": "pr027",
+        "question": "bún cá phần lớn còn hàng không",
+        "expected": [
+          "SM-0397"
+        ],
+        "got": [
+          "SM-0397(s=1.000)",
+          "SM-0462(s=0.667)",
+          "SM-0445(s=0.450)",
+          "SM-0396(s=0.417)"
+        ],
+        "got_titles": [
+          "Bún cá phần lớn",
+          "Bún cá phần nhỏ",
+          "Canh chua cá phần lớn",
+          "Bún thịt nướng phần lớn"
+        ]
+      },
+      {
+        "id": "pr028",
+        "question": "canh bí đỏ thịt bằm phần lớn còn hàng không",
+        "expected": [
+          "SM-0446"
+        ],
+        "got": [
+          "SM-0446(s=1.000)",
+          "SM-0381(s=0.667)",
+          "SM-0427(s=0.500)",
+          "SM-0436(s=0.254)"
+        ],
+        "got_titles": [
+          "Canh bí đỏ thịt bằm phần lớn",
+          "Canh bí đỏ thịt bằm cay vừa",
+          "Mì Ý sốt bò bằm phần lớn",
+          "Bánh canh giò heo phần lớn"
+        ]
+      }
+    ],
+    "wrong_chunk_first": [],
+    "false_accepts": []
+  }
+}

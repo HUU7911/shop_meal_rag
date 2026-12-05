@@ -5,17 +5,17 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 
-from app.api.v1 import api_router
-from app.core.config import get_settings, validate_production_settings
-from app.core.exceptions import register_exception_handlers
-from app.core.logging import setup_logging
-from app.core.middleware import RequestIdMiddleware
-from app.db.session import create_engine_and_sessionmaker
-from app.integrations.order_client import OrderClient
-from app.integrations.product_source import create_product_client
-from app.services.container import build_services
-from app.services.mock_rag_engine import MockRAGEngine
-from app.core import tokens
+from mb_01_api.app.api.v1 import api_router
+from mb_01_api.app.core.config import get_settings, validate_production_settings
+from mb_01_api.app.core.exceptions import register_exception_handlers
+from mb_01_api.app.core.logging import setup_logging
+from mb_01_api.app.core.middleware import RequestIdMiddleware
+from mb_01_api.app.db.session import create_engine_and_sessionmaker
+from mb_01_api.app.integrations.order_client import OrderClient
+from mb_01_api.app.integrations.product_source import create_product_client
+from mb_01_api.app.services.container import build_services
+from mb_01_api.app.services.mock_rag_engine import MockRAGEngine
+from mb_01_api.app.core import tokens
 
 log = logging.getLogger("app.main")
 
@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
             log.warning("Không đọc được file sản phẩm %s", settings.product_data_file, exc_info=True)
     try:
         if settings.rag_enabled:
-            from app.rag.factory import build_rag_engine
+            from mb_02_embedding.app.rag.factory import build_rag_engine
 
             rag_engine, close_rag = await build_rag_engine(settings, product_client, order_client)
         else:
