@@ -6,10 +6,15 @@ Hành vi tất định, đủ để thử các nhánh của API: chào hỏi, FA
 """
 from collections.abc import AsyncIterator
 
-from app.rag import messages as msg
-from app.rag.types import RAGEvent, RAGRequest, RAGResult, RAGTrace, RetrievedChunk
-from app.rag.utils import strip_accents
 from app.schemas.chat_schema import Intent, SourceItem, SourceType
+try:
+    from mb_02_embedding.app.rag import messages as msg
+    from mb_02_embedding.app.rag.types import RAGEvent, RAGRequest, RAGResult, RAGTrace, RetrievedChunk
+    from mb_02_embedding.app.rag.utils import strip_accents
+except ImportError:
+    from app.rag import messages as msg
+    from app.rag.types import RAGEvent, RAGRequest, RAGResult, RAGTrace, RetrievedChunk
+    from app.rag.utils import strip_accents
 
 MODEL = "mock-rag"
 PROMPT_VERSION = "mock-v0"

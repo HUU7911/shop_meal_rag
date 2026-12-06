@@ -12,7 +12,7 @@
 import re
 import unicodedata
 
-import messages
+from mb_02_embedding.app.rag import messages
 from mb_02_embedding.app.rag.guardrails import _ALLERGENS, _ALLERGY_TOPIC
 from mb_02_embedding.app.rag.tools.common import format_price
 from mb_02_embedding.app.rag.types import Hit, ToolResult

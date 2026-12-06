@@ -22,10 +22,14 @@ from app.core.errors import AppError
 from app.core.logging import request_id_ctx
 from app.core.security import CurrentUser
 from app.db.types import utcnow
-from app.rag import messages as rag_messages
-from app.rag.types import HistoryTurn, RAGRequest, RAGResult, RAGUser
 from app.schemas.chat_schema import ChatRequest, ChatResponse, Intent
 from app.services.chat_mapper import to_chat_response
+try:
+    from mb_02_embedding.app.rag import messages as rag_messages
+    from mb_02_embedding.app.rag.types import HistoryTurn, RAGRequest, RAGResult, RAGUser
+except ImportError:
+    from app.rag import messages as rag_messages
+    from app.rag.types import HistoryTurn, RAGRequest, RAGResult, RAGUser
 
 log = logging.getLogger("app.services.chat")
 

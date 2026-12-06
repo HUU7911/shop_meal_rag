@@ -15,12 +15,15 @@ from app.core.ids import new_id
 from app.db.models.chat import ChatMessage
 from app.db.types import utcnow
 from app.db.unit_of_work import UnitOfWorkFactory
-from app.rag.utils import estimate_tokens
 from app.schemas.chat_schema import Intent, SourceItem
 from app.schemas.history_schema import ConversationHistoryResponse, MessageItem, Role
 from app.services.chat_mapper import trace_to_dict
 from app.services.conversation_service import get_owned_conversation
 from app.services.history_trim import trim_history
+try:
+    from mb_02_embedding.app.rag.utils import estimate_tokens
+except ImportError:
+    from app.rag.utils import estimate_tokens
 
 log = logging.getLogger("app.services.history")
 

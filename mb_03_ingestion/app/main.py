@@ -1,21 +1,39 @@
-import logging
 from contextlib import asynccontextmanager
+import logging
+from pathlib import Path
+import sys
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 
-from mb_01_api.app.api.v1 import api_router
-from mb_01_api.app.core.config import get_settings, validate_production_settings
-from mb_01_api.app.core.exceptions import register_exception_handlers
-from mb_01_api.app.core.logging import setup_logging
-from mb_01_api.app.core.middleware import RequestIdMiddleware
-from mb_01_api.app.db.session import create_engine_and_sessionmaker
-from mb_01_api.app.integrations.order_client import OrderClient
-from mb_01_api.app.integrations.product_source import create_product_client
-from mb_01_api.app.services.container import build_services
-from mb_01_api.app.services.mock_rag_engine import MockRAGEngine
-from mb_01_api.app.core import tokens
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_MB01_DIR = _REPO_ROOT / "mb_01_api"
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
+    sys.path.append(str(_MB01_DIR))
+
+# Đồng bộ module lỗi và schema giữa `app.*` (mb_01_api) và `mb_01_api.app.*` (mb_02_embedding)
+import mb_01_api.app.core
+import mb_01_api.app.schemas
+from app.core import errors as _app_errors
+from app.schemas import chat_schema as _app_chat_schema
+
+sys.modules.setdefault("mb_01_api.app.core.errors", _app_errors)
+sys.modules.setdefault("mb_01_api.app.schemas.chat_schema", _app_chat_schema)
+
+from app.api.v1 import api_router
+from app.core import tokens
+from app.core.config import get_settings, validate_production_settings
+from app.core.exceptions import register_exception_handlers
+from app.core.logging import setup_logging
+from app.core.middleware import RequestIdMiddleware
+from app.db.session import create_engine_and_sessionmaker
+from app.integrations.order_client import OrderClient
+from app.integrations.product_source import create_product_client
+from app.services.container import build_services
+from app.services.mock_rag_engine import MockRAGEngine
 
 log = logging.getLogger("app.main")
 

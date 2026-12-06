@@ -2,8 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    HF_HOME=/models \
-    PYTHONPATH=/app:/app/mb_01_api
+    HF_HOME=/models
 
 WORKDIR /app
 
@@ -13,6 +12,8 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 RUN pip install --no-cache-dir -r requirements.txt
 
 RUN useradd --create-home --uid 10001 appuser && mkdir -p /models && chown appuser /models
+
+ENV PYTHONPATH=/app:/app/mb_01_api
 
 COPY alembic.ini .
 COPY migrations ./migrations
