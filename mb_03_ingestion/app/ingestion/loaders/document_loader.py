@@ -4,7 +4,7 @@ và trả về bản ghi thô (dict). Không chunk hay embed ở đây.
 import logging
 from pathlib import Path
 
-from mb_03_ingestion.app.ingestion.loaders.policy_loader import parse_front_matter
+from .policy_loader import parse_front_matter
 
 log = logging.getLogger("app.ingestion.loaders.document")
 
@@ -32,6 +32,7 @@ class DocumentLoader:
                     "document_id": doc_id,
                     "title": title,
                     "version": str(meta.get("version", "1.0")),
+                    "effective_date": str(meta.get("effective_date", "")),
                     "enabled": meta.get("enabled", True),
                     "category": str(meta.get("category", "DOCUMENT")).upper(),
                     "content": body,

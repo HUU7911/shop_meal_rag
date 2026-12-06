@@ -111,12 +111,13 @@ services:
       dockerfile: Dockerfile
     env_file: [.env]
     environment: *app-env
-    command: ["python", "-m", "app.ingestion.cli", "full"]
+    command: ["python", "-m", "mb_03_ingestion.app.ingestion.cli", "full"]
     volumes:
       - model_cache:/models
       - ./data:/app/data
-      - ./app:/app/app
-      - ./eval:/app/eval
+      - ./mb_01_api:/app/mb_01_api
+      - ./mb_02_embedding:/app/mb_02_embedding
+      - ./mb_03_ingestion:/app/mb_03_ingestion
     depends_on:
       qdrant: { condition: service_healthy }
       mysql: { condition: service_healthy }

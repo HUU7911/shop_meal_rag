@@ -6,15 +6,35 @@
 - Full reindex: build collection mới -> kiểm tra số lượng -> đổi alias `QDRANT_COLLECTION` -> giữ bản cũ để rollback.
 - Xóa: theo filter (content_type, document_id) khi nguồn bị xóa/disable.
 """
+from __future__ import annotations
+
 import asyncio
 import logging
+import re
+import sys
+from pathlib import Path
+from typing import TYPE_CHECKING
 
 from qdrant_client import AsyncQdrantClient, models
 
-from mb_01_api.app.core.config import Settings, get_settings
-from mb_01_api.app.core.errors import VectorDatabaseError
-from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
-from mb_03_ingestion.app.ingestion.payload import INDEXED_FIELDS, ChunkPayload, now_iso, point_id
+try:
+    from app.core.config import Settings, get_settings
+    from app.core.errors import VectorDatabaseError
+except ImportError:
+    _MB01_DIR = Path(__file__).resolve().parents[3] / "mb_01_api"
+    if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
+        sys.path.append(str(_MB01_DIR))
+    try:
+        from app.core.config import Settings, get_settings
+        from app.core.errors import VectorDatabaseError
+    except ImportError:
+        from mb_01_api.app.core.config import Settings, get_settings
+        from mb_01_api.app.core.errors import VectorDatabaseError
+
+from .payload import INDEXED_FIELDS, ChunkPayload, now_iso, point_id
+
+if TYPE_CHECKING:
+    from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
 
 log = logging.getLogger("app.ingestion.indexer")
 
@@ -35,8 +55,72 @@ class Indexer:
 
     def _get_embedder(self) -> EmbeddingService:
         if self.embedder is None:
+            try:
+                from mb_02_embedding.app.embedding.embedding_service import EmbeddingService
+            except ImportError:
+                from app.embedding.embedding_service import EmbeddingService
             self.embedder = EmbeddingService(self.s.embedding_model, self.s.embedding_dim, self.s.embedding_device)
         return self.embedder
+
+    @staticmethod
+    def extract_version(collection_name: str | None) -> str | None:
+        if not collection_name:
+            return None
+        match = re.search(r"_v(\d+)$", collection_name)
+        return f"v{match.group(1)}" if match else None
+
+    async def get_alias_target(self, alias: str | None = None) -> str | None:
+        """Trả về tên collection thật mà alias đang trỏ tới (hoặc None nếu chưa có)."""
+        target_alias = alias or self.s.qdrant_collection
+        aliases = {a.alias_name: a.collection_name for a in (await self.client.get_aliases()).aliases}
+        return aliases.get(target_alias)
+
+    async def next_version(self) -> str:
+        """Tính version tiếp theo (v1, v2, ...) dựa trên các collection hiện có."""
+        pattern = re.compile(rf"^{re.escape(self.s.qdrant_collection)}_v(\d+)$")
+        versions: list[int] = []
+        collections = await self.client.get_collections()
+        for col in getattr(collections, "collections", []):
+            if m := pattern.match(col.name):
+                versions.append(int(m.group(1)))
+        if alias_target := await self.get_alias_target():
+            if m := pattern.match(alias_target):
+                versions.append(int(m.group(1)))
+        return f"v{max(versions) + 1}" if versions else "v1"
+
+    def _meta_point(self, kb_version: str) -> models.PointStruct:
+        meta_vec = [1.0] + [0.0] * (self.s.embedding_dim - 1)
+        return models.PointStruct(
+            id=point_id("META", "kb", 0),
+            vector={"dense": meta_vec},
+            payload={
+                "enabled": False,
+                "content_type": "META",
+                "document_id": "META",
+                "embedding_model": self.s.embedding_model,
+                "embedding_dim": self.s.embedding_dim,
+                "kb_version": kb_version,
+                "built_at": now_iso(),
+            },
+        )
+
+    async def upsert_meta(self, collection: str, kb_version: str | None = None) -> None:
+        """Ghi điểm META của collection (dùng khi collection mới chưa có chunk)."""
+        ver = kb_version or self.extract_version(collection) or "v1"
+        await self.client.upsert(collection_name=collection, points=[self._meta_point(ver)], wait=True)
+
+    async def get_meta(self, collection: str) -> dict | None:
+        """Đọc metadata từ điểm META của collection (nếu tồn tại)."""
+        try:
+            pts = await self.client.retrieve(
+                collection_name=collection,
+                ids=[point_id("META", "kb", 0)],
+                with_payload=True,
+                with_vectors=False,
+            )
+        except Exception:
+            return None
+        return dict(pts[0].payload or {}) if pts else None
 
     async def ensure_collection(self, version: str = "v1") -> str:
         """Đảm bảo collection tồn tại, có đủ named vectors và payload index."""
@@ -62,7 +146,16 @@ class Indexer:
             log.error("Lỗi ensure_collection '%s': %s", collection_name, exc, exc_info=True)
             raise VectorDatabaseError(f"Không thể khởi tạo collection '{collection_name}': {exc}") from exc
 
-    async def upsert(self, collection: str, chunks: list[ChunkPayload], batch_size: int = 64) -> int:
+    async def upsert(
+        self,
+        collection: str,
+        chunks: list[ChunkPayload],
+        batch_size: int = 64,
+        *,
+        kb_version: str | None = None,
+        write_meta: bool = True,
+        delete_before_upsert: list[tuple[str, str]] | None = None,
+    ) -> int:
         """Embed và upsert danh sách chunks vào Qdrant."""
         if not chunks:
             return 0
@@ -74,26 +167,20 @@ class Indexer:
         encoded_list = await asyncio.to_thread(embedder.embed_documents, texts_to_embed)
 
         points = []
-        for chunk, enc in zip(chunks, encoded_list):
+        for chunk, enc in zip(chunks, encoded_list, strict=True):
             vector: dict = {"dense": enc.dense}
             if enc.has_sparse:
                 vector["sparse"] = models.SparseVector(indices=enc.sparse_indices, values=enc.sparse_values)
             points.append(models.PointStruct(id=chunk.chunk_id, vector=vector, payload=chunk.to_dict()))
 
-        # Điểm META của collection (enabled=false để không bao giờ bị retrieve)
-        meta_vec = [1.0] + [0.0] * (self.s.embedding_dim - 1)
-        points.append(models.PointStruct(
-            id=point_id("META", "kb", 0),
-            vector={"dense": meta_vec},
-            payload={
-                "enabled": False,
-                "content_type": "META",
-                "document_id": "META",
-                "embedding_model": self.s.embedding_model,
-                "embedding_dim": self.s.embedding_dim,
-                "built_at": now_iso(),
-            },
-        ))
+        if write_meta:
+            # Điểm META của collection (enabled=false để không bao giờ bị retrieve)
+            ver = kb_version or self.extract_version(collection) or "v1"
+            points.append(self._meta_point(ver))
+
+        # Xóa các chunk cũ của tài liệu được cập nhật sau khi embedding đã thành công
+        for content_type, doc_id in delete_before_upsert or ():
+            await self.delete_document(collection, content_type, doc_id)
 
         # Đẩy theo batch
         total_upserted = 0

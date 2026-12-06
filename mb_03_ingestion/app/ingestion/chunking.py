@@ -8,7 +8,8 @@ DOCUMENT: cắt theo heading/đoạn như POLICY.
 """
 import re
 
-from payload import ChunkPayload, ContentType, content_hash, now_iso, point_id
+from .payload import ChunkPayload, ContentType, content_hash, now_iso, point_id
+
 
 def chunk_faq(item: dict) -> list[ChunkPayload]:
     """1 Q&A = 1 chunk, không cắt. Text embed = câu hỏi + keywords."""
@@ -36,18 +37,48 @@ def chunk_faq(item: dict) -> list[ChunkPayload]:
     return [payload]
 
 
-def chunk_policy(markdown: str, meta: dict) -> list[ChunkPayload]:
-    """Cắt policy theo heading và gán đường dẫn heading vào đầu chunk."""
-    policy_id = str(meta.get("policy_id", "policy"))
-    title = str(meta.get("title", policy_id))
+def _split_long_text(text: str, *, max_words: int = 350, overlap_words: int = 35) -> list[str]:
+    """Chia nhỏ đoạn văn quá dài theo đoạn/từ (~400-550 token) kèm ~10% overlap."""
+    text = text.strip()
+    if not text:
+        return []
+    words = text.split()
+    if len(words) <= max_words:
+        return [text]
+
+    step = max(max_words - overlap_words, 1)
+    parts: list[str] = []
+    for start in range(0, len(words), step):
+        part = " ".join(words[start:start + max_words]).strip()
+        if part:
+            parts.append(part)
+        if start + max_words >= len(words):
+            break
+    return parts
+
+
+def _chunk_markdown(
+    markdown: str,
+    meta: dict,
+    *,
+    content_type: ContentType,
+    id_key: str,
+    default_id: str,
+    include_category: bool = False,
+) -> list[ChunkPayload]:
+    """Cắt markdown theo heading ## và gắn đường dẫn heading vào đầu mỗi chunk."""
+    doc_id = str(meta.get(id_key, default_id))
+    title = str(meta.get("title", doc_id))
     version = str(meta.get("version", "1.0"))
-    effective_date = meta.get("effective_date")
+    effective_date = meta.get("effective_date") or None
     if effective_date and "T" not in str(effective_date):
         effective_date = f"{effective_date}T00:00:00Z"
 
     enabled = meta.get("enabled", True)
     if isinstance(enabled, str):
         enabled = enabled.lower() == "true"
+
+    category = str(meta.get("category") or "").strip().upper() or None if include_category else None
 
     # Tách theo heading ##
     sections = [s.strip() for s in re.split(r"(?m)^##\s+", markdown) if s.strip()]
@@ -56,29 +87,51 @@ def chunk_policy(markdown: str, meta: dict) -> list[ChunkPayload]:
     # Bỏ qua phần mở đầu nếu là tiêu đề # chính
     subsections = sections[1:] if len(sections) > 1 and sections[0].startswith("#") else sections
 
-    for i, sec in enumerate(subsections):
+    chunk_idx = 0
+    for sec in subsections:
         heading, _, content = sec.partition("\n")
         heading = heading.strip()
         content = content.strip()
-        text = f"{title} > {heading}\n{content}"
+        sub_parts = _split_long_text(content) if content else [""]
 
-        payload = ChunkPayload(
-            chunk_id=point_id(ContentType.POLICY, policy_id, i),
-            document_id=policy_id,
-            content_type="POLICY",
-            title=title,
-            text=text,
-            chunk_index=i,
-            content_hash=content_hash(text),
-            updated_at=now_iso(),
-            enabled=enabled,
-            version=version,
-            effective_date=effective_date,
-            embed_text=text,
-        )
-        chunks.append(payload)
+        for part in sub_parts:
+            text = f"{title} > {heading}\n{part}".strip() if part else f"{title} > {heading}"
+            payload = ChunkPayload(
+                chunk_id=point_id(content_type, doc_id, chunk_idx),
+                document_id=doc_id,
+                content_type=content_type.value,
+                title=title,
+                text=text,
+                chunk_index=chunk_idx,
+                content_hash=content_hash(text),
+                updated_at=now_iso(),
+                enabled=enabled,
+                category=category,
+                version=version,
+                effective_date=effective_date,
+                embed_text=text,
+            )
+            chunks.append(payload)
+            chunk_idx += 1
 
     return chunks
+
+
+def chunk_policy(markdown: str, meta: dict) -> list[ChunkPayload]:
+    """Cắt policy theo heading và gán đường dẫn heading vào đầu chunk."""
+    return _chunk_markdown(markdown, meta, content_type=ContentType.POLICY, id_key="policy_id", default_id="policy")
+
+
+def chunk_document(markdown: str, meta: dict) -> list[ChunkPayload]:
+    """Cắt document bổ sung theo heading/đoạn giống policy."""
+    return _chunk_markdown(
+        markdown,
+        meta,
+        content_type=ContentType.DOCUMENT,
+        id_key="document_id",
+        default_id="document",
+        include_category=True,
+    )
 
 
 def chunk_product(product: dict) -> list[ChunkPayload]:

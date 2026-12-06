@@ -2,7 +2,7 @@
 import hashlib
 import uuid
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import StrEnum
 
 NAMESPACE = uuid.UUID("6f1d2c5e-8a4b-4f0e-9a52-0c7d3b1e5a11")
@@ -61,4 +61,4 @@ class ChunkPayload:
 
 
 def now_iso() -> str:
-    return datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    return datetime.now(UTC).replace(tzinfo=None).isoformat(timespec="seconds") + "Z"
