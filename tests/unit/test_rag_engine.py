@@ -136,6 +136,7 @@ async def test_product_search_falls_back_to_listing_when_no_semantic_hits():
     engine, _ = build(FakeRetriever([]), FakeLLM("Có 1 món."), products=products)
     res = await engine.invoke(req("Shop Meal có những món nào dưới 50k?"))
     assert res.fallback_reason is None and products.search_calls and products.search_calls[0]["max_price"] == 49_999
+    assert products.search_calls[0]["keyword"] == "Meal món"
 
 
 async def test_product_service_down_never_guesses_price():

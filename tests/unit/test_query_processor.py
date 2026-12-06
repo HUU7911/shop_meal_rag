@@ -20,6 +20,9 @@ def test_price_filters():
     assert extract_filters("tối thiểu 30k") == {"min_price": 30_000}       # "tối thiểu" gồm mốc
     assert extract_filters("từ 30k đến 50k") == {"min_price": 30_000, "max_price": 50_000}
     assert extract_filters("từ 30 đến 50k") == {"min_price": 30_000, "max_price": 50_000}   # đơn vị lan sang số đầu
+    assert extract_filters("tôi có 60k và muốn ăn thịt với cơm có những món gi") == {"max_price": 60_000}
+    assert extract_filters("ngân sách 75.000") == {"max_price": 75_000}
+    assert extract_filters("có 2 món cơm") == {}
     assert extract_filters("cơm gà còn hàng không") == {}
 
 
@@ -106,6 +109,7 @@ def test_semantic_query_drops_price_and_filler_but_keeps_dish_words():
         "cho mình xem món ăn vặt từ 30k đến 50k": "món ăn vặt",
         "Món cay tối đa 40.000đ": "Món cay",
         "Có món gì không": "món",
+        "tôi có 60k và muốn ăn thịt với cơm có những món gi": "ăn thịt cơm món",
     }
     for question, expected in cases.items():
         assert semantic_query(question) == expected, question

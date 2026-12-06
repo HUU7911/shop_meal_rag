@@ -8,7 +8,7 @@ Sản phẩm hết hàng/ẩn vẫn được trả (kèm trạng thái) để LL
 import asyncio
 import logging
 
-from common import UNAVAILABLE_NOTE, product_data, render_product
+from mb_02_embedding.app.rag.tools.common import UNAVAILABLE_NOTE, product_data, render_product
 from mb_02_embedding.app.rag.types import ToolResult
 from mb_01_api.app.schemas.chat_schema import SourceType
 
@@ -28,7 +28,14 @@ def _to_result(info) -> ToolResult:
                       render_product(info), url=info.url, data=product_data(info))
 
 
-async def product_search(client, *, product_ids: list[str], filters: dict, size: int = 5) -> list[ToolResult]:
+async def product_search(
+    client,
+    *,
+    product_ids: list[str],
+    filters: dict,
+    keyword: str | None = None,
+    size: int = 5,
+) -> list[ToolResult]:
     results: list[ToolResult] = []
     failed = False
     if product_ids:
@@ -41,9 +48,23 @@ async def product_search(client, *, product_ids: list[str], filters: dict, size:
                 results.append(_to_result(info))
     if not results:
         try:
-            items, _total = await client.search(category=filters.get("category"),
-                                                max_price=filters.get("max_price"), page=1, size=size)
-            results = [_to_result(i) for i in items if _in_price_range(i, filters)]
+            if keyword:
+                items, _total = await client.search(
+                    keyword=keyword,
+                    category=filters.get("category"),
+                    max_price=filters.get("max_price"),
+                    page=1,
+                    size=size,
+                )
+                results = [_to_result(i) for i in items if _in_price_range(i, filters)]
+            if not results:
+                items, _total = await client.search(
+                    category=filters.get("category"),
+                    max_price=filters.get("max_price"),
+                    page=1,
+                    size=size,
+                )
+                results = [_to_result(i) for i in items if _in_price_range(i, filters)]
         except Exception:  # noqa: BLE001
             log.warning("product_search: search lỗi", exc_info=True)
             failed = True
