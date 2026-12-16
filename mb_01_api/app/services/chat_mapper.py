@@ -7,8 +7,11 @@ Quy ước (docs/CONTRACTS.md §2):
 """
 import dataclasses
 
-from app.rag.types import RAGResult, RAGTrace
 from app.schemas.chat_schema import ChatMetadata, ChatResponse
+try:
+    from mb_02_embedding.app.rag.types import RAGResult, RAGTrace
+except ImportError:
+    from app.rag.types import RAGResult, RAGTrace
 
 
 def to_chat_response(result: RAGResult, *, conversation_id: str, message_id: str) -> ChatResponse:

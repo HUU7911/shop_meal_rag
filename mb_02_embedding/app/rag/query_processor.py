@@ -31,6 +31,11 @@ _MIN = re.compile(rf"(?<!\w)(tren|toi thieu|lon hon|it nhat|>=|>)\s*{_NUM}")
 # "dưới/rẻ hơn/trên/lớn hơn" là so sánh CHẶT (loại mốc); "tối đa/tối thiểu/không quá/ít nhất" thì gồm mốc.
 _STRICT = {"duoi", "nho hon", "re hon", "it hon", "<", "tren", "lon hon", ">"}
 _RANGE = re.compile(rf"(?<!\w)tu\s*{_NUM}\s*(?:den|toi|-)\s*{_NUM}")
+_BUDGET_UNIT = r"(?:k|nghin|ngan|tr|trieu|d|vnd|dong)"
+_BUDGET = re.compile(
+    rf"(?<!\w)(?:co|ngan sach|trong tam|tam gia|tam)\s*"
+    rf"(?:(\d{{1,3}}(?:\.\d{{3}})+)\s*({_BUDGET_UNIT})?|(\d+(?:[.,]\d+)?)\s*({_BUDGET_UNIT}))(?=\W|$)"
+)
 
 _FOLLOWUP_START = ("con", "vay", "the", "thi", "va", "nhung", "roi", "ma")
 _FOLLOWUP_WORDS = ["do", "nay", "kia", "ay", "no", "tren", "vua roi"]
@@ -78,6 +83,10 @@ def extract_filters(question: str) -> dict:
         if (m := _MIN.search(q)):
             kw, number, unit = m.groups()
             filters["min_price"] = to_vnd(number, unit) + (1 if kw in _STRICT else 0)
+    if "max_price" not in filters and "min_price" not in filters:
+        if (m := _BUDGET.search(q)):
+            n1, u1, n2, u2 = m.groups()
+            filters["max_price"] = to_vnd(n1 or n2, u1 or u2)
     if (order_id := extract_order_id(question)):
         filters["order_id"] = order_id
     for phrase, code in CATEGORY_KEYWORDS.items():
@@ -94,7 +103,7 @@ _NUMBER_TOKEN = re.compile(r"^\d[\d.,]*(?:k|tr|d|vnd|nghin|ngan|trieu)?$")
 # không/"không cay", còn/het) KHÔNG nằm ở đây mà chỉ bị bỏ khi VỊ TRÍ cho thấy là từ đệm (xem _is_filler):
 # bỏ nhầm một chữ của tên món làm hỏng truy xuất, còn giữ lại một từ đệm chỉ làm điểm rerank giảm nhẹ.
 _FILLER = {"co", "nao", "gi", "cho", "minh", "xem", "muon", "shop", "giup", "nhe", "oi", "duoc", "hang", "tien",
-           "voi"}
+           "voi", "va", "nhung", "cac"}
 
 
 def _is_filler(plain: list[str], i: int) -> bool:
@@ -102,6 +111,7 @@ def _is_filler(plain: list[str], i: int) -> bool:
     if token in _FILLER:
         return True
     return ((token == "khong" and nxt is None)                          # "...không?" cuối câu, khác "món không cay"
+            or (token == "toi" and nxt in {"co", "muon", "can", "thich"})   # "tôi có/muốn..." (giữ "cho tôi xem", "xào tỏi")
             or (token == "gia" and (nxt is None or nxt in {"bao", "nhieu", "tien", "nao"}      # khác "gia vị"
                                     or ("bao", "nhieu") in zip(plain, plain[1:])))             # "giá trà đào bao nhiêu"
             or (token == "bao" and nxt == "nhieu")                      # khác "bánh bao"

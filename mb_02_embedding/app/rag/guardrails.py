@@ -10,7 +10,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from mb_01_api.app.core.errors import GuardrailBlocked
-import messages
+from mb_02_embedding.app.rag import messages
 from mb_02_embedding.app.rag.utils import has_phrase, strip_accents
 
 _INJECTION = [

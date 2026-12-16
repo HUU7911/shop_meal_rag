@@ -150,7 +150,7 @@ class DefaultRAGEngine:
             hits, retrieval_failed = await self._retrieve(pq, KNOWLEDGE_TYPES, trace)
         elif intent in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL):
             hits, retrieval_failed = await self._retrieve(pq, ["PRODUCT"], trace)
-            tool_results = await self._product_tools(intent, hits, pq.filters, trace)
+            tool_results = await self._product_tools(intent, hits, pq.filters, trace, keyword=semantic_query(pq.standalone))
             live_ids = {t.ref_id for t in tool_results if t.ok and t.found}
             hits = [h for h in hits if h.product_id in live_ids]     # mô tả chỉ cho sản phẩm còn xác minh được
         elif intent is Intent.ORDER_STATUS:
@@ -213,8 +213,8 @@ class DefaultRAGEngine:
         """Ngưỡng PHẢI được hiệu chỉnh bằng `make eval` (RETRIEVAL_SCORE_THRESHOLD). Chi tiết: utils.apply_score_threshold."""
         return apply_score_threshold(hits, self.s.retrieval_score_threshold, drop_unscored_rrf=self.llm is None)
 
-    async def _product_tools(self, intent: Intent, hits: list[Hit], filters: dict, trace: RAGTrace
-                             ) -> list[ToolResult]:
+    async def _product_tools(self, intent: Intent, hits: list[Hit], filters: dict, trace: RAGTrace,
+                             *, keyword: str | None = None) -> list[ToolResult]:
         ids = list(dict.fromkeys(h.product_id for h in hits))
         with timed(trace, "tools"):
             if intent is Intent.PRODUCT_DETAIL:
@@ -223,7 +223,9 @@ class DefaultRAGEngine:
                 trace.tools_called.append("product_detail")
                 return [await product_detail(self.product_client, ids[0])]
             trace.tools_called.append("product_search")
-            return await product_search(self.product_client, product_ids=ids, filters=filters, size=5)
+            return await product_search(
+                self.product_client, product_ids=ids, filters=filters, keyword=keyword, size=5
+            )
 
     # ================= kết quả =================
     def _done(self, prep: _Prepared, answer: str, fallback: str | None) -> RAGResult:

@@ -4,12 +4,26 @@ loại bản ghi rỗng/trùng, kiểm tra trường bắt buộc. Bản ghi l�
 import logging
 import re
 import unicodedata
+from typing import Any
 
-from mb_02_embedding.app.embedding.text_normalizer import normalize_text
+try:
+    from mb_02_embedding.app.embedding.text_normalizer import normalize_text
+except ImportError:
+    from app.embedding.text_normalizer import normalize_text
 
 log = logging.getLogger("app.ingestion.cleaner")
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _parse_bool(value: Any, default: bool = True) -> bool:
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() not in {"false", "0", "no", "off", ""}
+    return bool(value)
 
 
 def strip_html(text: str) -> str:
@@ -55,7 +69,7 @@ def clean_record(record: dict) -> dict | None:
         cleaned["question"] = q
         cleaned["answer"] = a
         cleaned["category"] = str(cleaned.get("category") or "GENERAL").strip().upper()
-        cleaned["enabled"] = bool(cleaned.get("enabled", True))
+        cleaned["enabled"] = _parse_bool(cleaned.get("enabled"), True)
 
         raw_keywords = cleaned.get("keywords") or []
         if isinstance(raw_keywords, list):
@@ -78,10 +92,27 @@ def clean_record(record: dict) -> dict | None:
         cleaned["policy_id"] = pid
         cleaned["title"] = title
         cleaned["content"] = body
-        cleaned["enabled"] = bool(cleaned.get("enabled", True))
+        cleaned["enabled"] = _parse_bool(cleaned.get("enabled"), True)
         return cleaned
 
-    # Trường hợp 3: Product record
+    # Trường hợp 3: Document record
+    if "document_id" in cleaned and "content" in cleaned:
+        doc_id = str(cleaned.get("document_id", "")).strip()
+        body = clean_markdown(cleaned.get("content"))
+        title = clean_text(cleaned.get("title")) or doc_id
+
+        if not doc_id or not body:
+            log.warning("Document thiếu trường bắt buộc (document_id, content): %s", cleaned)
+            return None
+
+        cleaned["document_id"] = doc_id
+        cleaned["title"] = title
+        cleaned["content"] = body
+        cleaned["category"] = str(cleaned.get("category") or "DOCUMENT").strip().upper()
+        cleaned["enabled"] = _parse_bool(cleaned.get("enabled"), True)
+        return cleaned
+
+    # Trường hợp 4: Product record
     if "product_id" in cleaned and "name" in cleaned:
         pid = str(cleaned.get("product_id", "")).strip()
         name = clean_text(cleaned.get("name"))
@@ -95,6 +126,7 @@ def clean_record(record: dict) -> dict | None:
         cleaned["name"] = name
         cleaned["description"] = desc
         cleaned["category"] = str(cleaned.get("category") or "").strip().upper()
+        cleaned["enabled"] = _parse_bool(cleaned.get("enabled"), True)
         return cleaned
 
     log.warning("Không nhận diện được loại bản ghi, bỏ qua: %s", list(cleaned.keys()))

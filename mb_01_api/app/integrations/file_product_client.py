@@ -22,7 +22,8 @@ from app.integrations.product_client import ProductInfo, parse_product
 
 log = logging.getLogger("app.integrations.file_products")
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_HERE = Path(__file__).resolve()
+REPO_ROOT = _HERE.parents[3] if _HERE.parents[2].name == "mb_01_api" else _HERE.parents[2]
 _SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 _TOKEN = re.compile(r"\w+")
 

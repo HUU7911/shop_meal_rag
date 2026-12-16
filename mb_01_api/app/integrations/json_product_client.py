@@ -16,7 +16,10 @@ from pathlib import Path
 
 from app.core.errors import ConfigurationError
 from app.integrations.product_client import ProductInfo
-from app.rag.utils import strip_accents
+try:
+    from mb_02_embedding.app.rag.utils import strip_accents
+except ImportError:
+    from app.rag.utils import strip_accents
 
 log = logging.getLogger("app.integrations.json_product")
 

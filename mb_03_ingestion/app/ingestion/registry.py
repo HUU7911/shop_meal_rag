@@ -8,19 +8,36 @@ So sánh content_hash nguồn với registry:
   - DELETE : tài liệu có trong registry nhưng không còn tồn tại ở nguồn hoặc enabled=false
 """
 import logging
-from datetime import datetime, timezone
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 try:
-    from sqlalchemy import select, update
+    from sqlalchemy import func, select, update
     from sqlalchemy.ext.asyncio import AsyncSession
-    from app.db.models.ingestion import IngestionDocument, IngestionRun
+
+    try:
+        from app.db.models.ingestion import IngestionDocument, IngestionRun
+    except ImportError:
+        _MB01_DIR = Path(__file__).resolve().parents[3] / "mb_01_api"
+        if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
+            sys.path.append(str(_MB01_DIR))
+        try:
+            from app.db.models.ingestion import IngestionDocument, IngestionRun
+        except ImportError:
+            from mb_01_api.app.db.models.ingestion import IngestionDocument, IngestionRun
 except ImportError:
-    select = update = None
+    func = select = update = None
     AsyncSession = Any
     IngestionDocument = IngestionRun = None
 
 log = logging.getLogger("app.ingestion.registry")
+
+
+def _utcnow() -> datetime:
+    """UTC naive datetime khớp với cột DateTime (không múi giờ) của MySQL."""
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 class IngestionRegistry:
@@ -38,6 +55,8 @@ class IngestionRegistry:
                 "delete": [],
                 "skip": [],
             }
+        if IngestionDocument is None or select is None:
+            raise RuntimeError("Thiếu SQLAlchemy hoặc model IngestionDocument để dùng registry DB.")
 
         stmt = select(IngestionDocument).where(
             IngestionDocument.content_type == content_type,
@@ -71,8 +90,33 @@ class IngestionRegistry:
                  content_type, len(to_add), len(to_update), len(to_delete), len(to_skip))
         return plan_summary
 
-    async def save_document(self, content_type: str, source_id: str, content_hash: str,
-                            chunk_count: int, version: str | None = None, kb_version: str = "v1") -> None:
+    async def commit(self) -> None:
+        if self.session is not None:
+            await self.session.commit()
+
+    async def count_active(self) -> dict[str, int] | None:
+        """Đếm số tài liệu đang ACTIVE theo content_type trong registry."""
+        if self.session is None or IngestionDocument is None or func is None:
+            return None
+        stmt = (
+            select(IngestionDocument.content_type, func.count(IngestionDocument.id))
+            .where(IngestionDocument.status == "ACTIVE")
+            .group_by(IngestionDocument.content_type)
+        )
+        rows = (await self.session.execute(stmt)).all()
+        return {str(ct): int(cnt) for ct, cnt in rows}
+
+    async def save_document(
+        self,
+        content_type: str,
+        source_id: str,
+        content_hash: str,
+        chunk_count: int,
+        version: str | None = None,
+        kb_version: str = "v1",
+        *,
+        commit: bool = True,
+    ) -> None:
         """Ghi nhận hoặc cập nhật tài liệu trong registry."""
         if self.session is None:
             return
@@ -83,6 +127,9 @@ class IngestionRegistry:
         )
         result = await self.session.execute(stmt)
         doc = result.scalar_one_or_none()
+        now = _utcnow()
+        norm_version = str(version)[:32] if version is not None else None
+        norm_kb_version = str(kb_version)[:32]
 
         if doc is None:
             doc = IngestionDocument(
@@ -90,22 +137,24 @@ class IngestionRegistry:
                 source_id=source_id,
                 content_hash=content_hash,
                 chunk_count=chunk_count,
-                version=version,
+                version=norm_version,
                 status="ACTIVE",
-                kb_version=kb_version,
+                kb_version=norm_kb_version,
+                updated_at=now,
             )
             self.session.add(doc)
         else:
             doc.content_hash = content_hash
             doc.chunk_count = chunk_count
-            doc.version = version
+            doc.version = norm_version
             doc.status = "ACTIVE"
-            doc.kb_version = kb_version
-            doc.updated_at = datetime.now(timezone.utc)
+            doc.kb_version = norm_kb_version
+            doc.updated_at = now
 
-        await self.session.commit()
+        if commit:
+            await self.session.commit()
 
-    async def mark_deleted(self, content_type: str, source_id: str) -> None:
+    async def mark_deleted(self, content_type: str, source_id: str, *, commit: bool = True) -> None:
         """Đánh dấu tài liệu đã bị xóa khỏi Knowledge Base."""
         if self.session is None:
             return
@@ -116,17 +165,26 @@ class IngestionRegistry:
                 IngestionDocument.content_type == content_type,
                 IngestionDocument.source_id == source_id,
             )
-            .values(status="DELETED", updated_at=datetime.now(timezone.utc))
+            .values(status="DELETED", updated_at=_utcnow())
         )
         await self.session.execute(stmt)
-        await self.session.commit()
+        if commit:
+            await self.session.commit()
 
     async def start_run(self, mode: str) -> int | None:
         """Bắt đầu một lượt chạy ingestion, trả về run_id."""
         if self.session is None:
             return None
 
-        run = IngestionRun(mode=mode, status="RUNNING")
+        run = IngestionRun(
+            mode=mode,
+            status="RUNNING",
+            started_at=_utcnow(),
+            added=0,
+            updated=0,
+            deleted=0,
+            skipped=0,
+        )
         self.session.add(run)
         await self.session.commit()
         await self.session.refresh(run)
@@ -141,13 +199,13 @@ class IngestionRegistry:
             update(IngestionRun)
             .where(IngestionRun.id == run_id)
             .values(
-                finished_at=datetime.now(timezone.utc),
+                finished_at=_utcnow(),
                 status="FAILED" if error else "COMPLETED",
                 added=stats.get("added", 0),
                 updated=stats.get("updated", 0),
                 deleted=stats.get("deleted", 0),
                 skipped=stats.get("skipped", 0),
-                error=error,
+                error=error[:1000] if error else None,
             )
         )
         await self.session.execute(stmt)

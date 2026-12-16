@@ -6,7 +6,9 @@ tiến trình con nạp model embedding. Chỉ cho phép MỘT lượt chạy t�
 """
 import ast
 import asyncio
+import importlib.util
 import logging
+import os
 import sys
 from collections.abc import Awaitable, Callable
 
@@ -23,9 +25,16 @@ STAT_KEYS = ("added", "updated", "deleted", "skipped")
 
 async def subprocess_runner(mode: str) -> dict:
     """Chạy CLI ingestion, trả dict kết quả (dòng cuối stdout) hoặc {} nếu không đọc được."""
+    cli_module = (
+        "mb_03_ingestion.app.ingestion.cli"
+        if importlib.util.find_spec("mb_03_ingestion.app.ingestion.cli")
+        else "app.ingestion.cli"
+    )
+    env = {**os.environ, "INGESTION_MANAGED_RUN": "1"}
     proc = await asyncio.create_subprocess_exec(
-        sys.executable, "-m", "app.ingestion.cli", mode,
+        sys.executable, "-m", cli_module, mode,
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        env=env,
     )
     try:
         out, _ = await asyncio.wait_for(proc.communicate(), timeout=RUN_TIMEOUT_SECONDS)
