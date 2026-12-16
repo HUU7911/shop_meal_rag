@@ -1,0 +1,53 @@
+[
+  {
+	"name": "ADMIN",
+	"description": "Administrator with full system access",
+	"permissions": [
+	  {
+		"name": "USER_READ"
+	  },
+	  {
+		"name": "USER_CREATE"
+	  },
+	  {
+		"name": "USER_UPDATE"
+	  },
+	  {
+		"name": "USER_DELETE"
+	  },
+	  {
+		"name": "ROLE_READ"
+	  },
+	  {
+		"name": "ROLE_CREATE"
+	  },
+	  {
+		"name": "ROLE_UPDATE"
+	  },
+	  {
+		"name": "ROLE_DELETE"
+	  },
+	  {
+		"name": "CHAT_ACCESS"
+	  },
+	  {
+		"name": "CONVERSATION_READ"
+	  },
+	  {
+		"name": "CONVERSATION_DELETE"
+	  }
+	]
+  },
+  {
+	"name": "USER",
+	"description": "Normal user with basic system access",
+	"permissions": [
+	  {
+		"name": "CHAT_ACCESS"
+	  },
+	  {
+		"name": "CONVERSATION_READ"
+	  }
+	]
+  }
+]

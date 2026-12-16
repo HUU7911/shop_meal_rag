@@ -28,7 +28,7 @@ import java.util.List;
 public class ApplicationConfigInit {
 
     @NonFinal
-    private static final String FILE_PATH = "data-source/user/";
+    private static final String FILE_PATH = "data/user/";
 
     UserRepository userRepository;
     RoleRepository roleRepository;
@@ -44,7 +44,7 @@ public class ApplicationConfigInit {
             }else if (roleRepository.count() == 0) {
                 createRole();
                 log.info("created role");
-            } else if (userRepository.existsByUsername("admin")) {
+            } else if (!userRepository.existsByUsername("admin")) {
                 createAdmin();
                 log.info("created role has name: {}", RoleDefine.ADMIN.name());
             }
@@ -76,7 +76,7 @@ public class ApplicationConfigInit {
     }
 
     private void createRole() {
-        File file = new File(FILE_PATH + "/roles.json");
+        File file = new File(FILE_PATH + "roles.json");
 
         Role[] roles = objectMapper.readValue(file, Role[].class);
 

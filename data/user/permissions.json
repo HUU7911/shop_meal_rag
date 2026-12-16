@@ -1,0 +1,46 @@
+[
+  {
+	"name": "USER_READ",
+	"description": "Allow reading user information"
+  },
+  {
+	"name": "USER_CREATE",
+	"description": "Allow creating new users"
+  },
+  {
+	"name": "USER_UPDATE",
+	"description": "Allow updating user information"
+  },
+  {
+	"name": "USER_DELETE",
+	"description": "Allow deleting users"
+  },
+  {
+	"name": "ROLE_READ",
+	"description": "Allow reading role information"
+  },
+  {
+	"name": "ROLE_CREATE",
+	"description": "Allow creating new roles"
+  },
+  {
+	"name": "ROLE_UPDATE",
+	"description": "Allow updating role information"
+  },
+  {
+	"name": "ROLE_DELETE",
+	"description": "Allow deleting roles"
+  },
+  {
+	"name": "CHAT_ACCESS",
+	"description": "Allow accessing the chatbot"
+  },
+  {
+	"name": "CONVERSATION_READ",
+	"description": "Allow reading conversations"
+  },
+  {
+	"name": "CONVERSATION_DELETE",
+	"description": "Allow deleting conversations"
+  }
+]

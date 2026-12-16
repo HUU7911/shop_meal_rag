@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     app_name: str = "shop-meal-rag"
     app_env: str = "development"
     app_port: int = 8000
-    api_prefix: str = "/ai"
+    api_prefix: str = "/api/v1/chatbot"
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:3000"
 

@@ -7,9 +7,12 @@ spring:
     password: ${MYSQL_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
+    open-in-view: false
     hibernate:
-       ddl-auto: update
-    format-sql: false
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
 
 server:
   port: 8888
@@ -28,6 +31,8 @@ app:
     redirect-url: ${REDIRECT_URL}
 
 chatbot:
-  base-url: http://localhost:8000/ai     # trong Docker: http://shop-meal-rag-chatbot:8000/api/v1/chatbot
+  base-url: ${CHATBOT_BASE_URL}
+  internal-key: ${CHATBOT_INTERNAL_KEY}
   connect-timeout: 3s
-  read-timeout: 60s          # LLM có thể trả lời chậm
+  read-timeout: 60s
+  history-max-turns: 6

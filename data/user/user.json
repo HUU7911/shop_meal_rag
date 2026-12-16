@@ -1,0 +1,32 @@
+[
+  {
+	"id": "550e8400-e29b-41d4-a716-446655440000",
+	"username": "admin",
+	"password": "$2a$10$exampleEncodedPassword",
+	"firstName": "System",
+	"lastName": "Administrator",
+	"email": "admin@example.com",
+	"birthday": "2000-01-01",
+	"roles": [
+	  {
+		"name": "ADMIN"
+	  }
+	],
+	"createdAt": "2026-12-16"
+  },
+  {
+	"id": "550e8400-e29b-41d4-a716-446655440001",
+	"username": "user",
+	"password": "$2a$10$exampleEncodedPassword",
+	"firstName": "Normal",
+	"lastName": "User",
+	"email": "user@example.com",
+	"birthday": "2002-05-15",
+	"roles": [
+	  {
+		"name": "USER"
+	  }
+	],
+	"createdAt": "2026-12-16"
+  }
+]

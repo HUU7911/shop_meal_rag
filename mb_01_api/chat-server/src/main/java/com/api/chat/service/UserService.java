@@ -85,6 +85,7 @@ public class UserService {
         return userMapper.toUserResponse(user);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteUserById(String id){
         userRepository.deleteById(id);
     }

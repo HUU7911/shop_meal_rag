@@ -51,6 +51,16 @@ class _Turn:
     rag_request: RAGRequest
 
 
+def enforce_guest_policy(is_guest: bool, result: RAGResult) -> RAGResult:
+    """Phòng thủ nhiều lớp: khách KHÔNG BAO GIỜ nhận dữ liệu đơn hàng, kể cả khi RAG có lỗi."""
+    if (is_guest and result.intent == Intent.ORDER_STATUS   # == (không phải `is`): StrEnum, an toàn nếu enum được nạp qua hai đường import
+            and result.fallback_reason != "LOGIN_REQUIRED"):
+        log.error("RAG trả dữ liệu ORDER_STATUS cho khách; đã thay bằng yêu cầu đăng nhập")
+        return RAGResult(answer=rag_messages.LOGIN_REQUIRED, intent=result.intent, sources=[],
+                         trace=result.trace, fallback_reason="LOGIN_REQUIRED")
+    return result
+
+
 class ChatService:
     def __init__(self, *, conversations, history, rag_engine):
         self.conversations = conversations
@@ -83,13 +93,7 @@ class ChatService:
         return _Turn(conversation.id, request.message, user, request_id, received_at, rag_request)
 
     def _enforce_guest_policy(self, turn: _Turn, result: RAGResult) -> RAGResult:
-        """Phòng thủ nhiều lớp: khách KHÔNG BAO GIỜ nhận dữ liệu đơn hàng, kể cả khi RAG có lỗi."""
-        if (turn.user.is_guest and result.intent is Intent.ORDER_STATUS
-                and result.fallback_reason != "LOGIN_REQUIRED"):
-            log.error("RAG trả dữ liệu ORDER_STATUS cho khách; đã thay bằng yêu cầu đăng nhập")
-            return RAGResult(answer=rag_messages.LOGIN_REQUIRED, intent=result.intent, sources=[],
-                             trace=result.trace, fallback_reason="LOGIN_REQUIRED")
-        return result
+        return enforce_guest_policy(turn.user.is_guest, result)
 
     async def _complete(self, turn: _Turn, result: RAGResult) -> ChatResponse:
         result = self._enforce_guest_policy(turn, result)
