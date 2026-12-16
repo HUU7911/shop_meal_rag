@@ -9,11 +9,10 @@ import com.api.chat.exception.ErrorCode;
 import com.api.chat.mapper.ConversationMapper;
 import com.api.chat.repository.ChatMessageRepository;
 import com.api.chat.repository.ConversationRepository;
+import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -25,40 +24,33 @@ import java.time.Instant;
 
 @Service
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ConversationService {
 
-    @NonFinal
-    static String DEFAULT_TITLE = "New conversation";
+    static final String DEFAULT_TITLE = "New conversation";
+    static final String MODEL_LABEL = "shop-meal-rag";   // mô hình thật nằm trong metadata của từng câu trả lời
 
-    final ConversationMapper conversationMapper;
-    final ConversationRepository conversationRepository;
-    final ChatMessageRepository chatMessageRepository;
-
-    @Value("${spring.ai.google.genai.chat.model:gemini-flash-lite-latest}")
-    private String model;
+    ConversationMapper conversationMapper;
+    ConversationRepository conversationRepository;
+    ChatMessageRepository chatMessageRepository;
 
     public ConversationResponse create(ConversationRequest request) {
-
         Conversation conversation = Conversation.builder()
                 .userId(getCurrentUserId())
-                .title(StringUtils.hasText(request.getTitle())
-                        ? request.getTitle().trim()
-                        : DEFAULT_TITLE)
-                .model(model)
+                .title(StringUtils.hasText(request.getTitle()) ? request.getTitle().trim() : DEFAULT_TITLE)
+                .model(MODEL_LABEL)
                 .createdDate(Instant.now())
                 .modifiedDate(Instant.now())
                 .build();
 
-        conversation = conversationRepository.save(conversation);
-
-        return conversationMapper.toConversationResponse(conversation);
+        return conversationMapper.toConversationResponse(conversationRepository.save(conversation));
     }
 
-    public PageResponse<ConversationResponse> getMyConversations(int page, int size) {validatePage(page, size);
+    /** page tính từ 0 (cùng quy ước với /messages). */
+    public PageResponse<ConversationResponse> getMyConversations(int page, int size) {
+        validatePage(page, size);
 
-        Sort sort = Sort.by("modifiedDate").descending();
-        Pageable pageable = PageRequest.of(page-1, size, sort);
+        Pageable pageable = PageRequest.of(page, size, Sort.by("modifiedDate").descending());
         var conversations = conversationRepository.findAllByUserId(getCurrentUserId(), pageable);
 
         PageResponse<ConversationResponse> response = new PageResponse<>();
@@ -67,7 +59,6 @@ public class ConversationService {
         response.setTotalPage(conversations.getTotalPages());
         response.setTotalElements(conversations.getTotalElements());
         response.setData(conversationMapper.toConversationResponseList(conversations.getContent()));
-
         return response;
     }
 
@@ -79,7 +70,7 @@ public class ConversationService {
         Conversation conversation = getOwnedConversation(id);
 
         if (!StringUtils.hasText(request.getTitle())) {
-            throw new IllegalArgumentException("Conversation title must not be blank");
+            throw new AppException(ErrorCode.INVALID_KEY);
         }
 
         conversation.setTitle(request.getTitle().trim());
@@ -88,6 +79,9 @@ public class ConversationService {
         return conversationMapper.toConversationResponse(conversationRepository.save(conversation));
     }
 
+    // @Transactional bắt buộc: deleteAllBy... (derived delete) không tự mở transaction,
+    // và hai lệnh xóa phải cùng thành công hoặc cùng thất bại.
+    @Transactional
     public void delete(String id) {
         Conversation conversation = getOwnedConversation(id);
 
@@ -95,29 +89,28 @@ public class ConversationService {
         conversationRepository.delete(conversation);
     }
 
+    /** Chỉ trả về hội thoại của người đang đăng nhập (không lộ hội thoại của người khác: 404 như không tồn tại). */
     public Conversation getOwnedConversation(String id) {
         return conversationRepository.findByIdAndUserId(id, getCurrentUserId()).orElseThrow(
                 () -> new AppException(ErrorCode.CONVERSATION_NOT_FOUND));
     }
 
+    public void saveConversation(Conversation conversation) {
+        conversationRepository.save(conversation);
+    }
+
     private String getCurrentUserId() {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication == null || !authentication.isAuthenticated()
-                || authentication.getName() == null) {
+        if (authentication == null || !authentication.isAuthenticated() || authentication.getName() == null) {
             throw new AppException(ErrorCode.UNAUTHENTICATED);
         }
-
         return authentication.getName();
     }
 
     private void validatePage(int page, int size) {
         if (page < 0 || size < 1 || size > 100) {
-            throw new IllegalArgumentException("Invalid pagination parameters");
+            throw new AppException(ErrorCode.INVALID_PAGINATION);
         }
-    }
-
-    public void saveConversation(Conversation conversation) {
-        conversationRepository.save(conversation);
     }
 }

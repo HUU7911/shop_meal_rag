@@ -3,21 +3,19 @@ package com.api.chat.exception;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 
 @Getter
 @AllArgsConstructor
-@NoArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum ErrorCode {
 
     UNCATEGORIZED(1001, "Uncategorized", HttpStatus.BAD_REQUEST),
     USER_NOT_FOUND(1002, "User not found", HttpStatus.NOT_FOUND),
     USER_NOT_EXIST(1003, "User not exist", HttpStatus.BAD_REQUEST),
-    USER_EXIST(1004, "User not exist", HttpStatus.BAD_REQUEST),
+    USER_EXIST(1004, "User already exists", HttpStatus.CONFLICT),
     UNAUTHORIZED(1005, "Unauthorized", HttpStatus.UNAUTHORIZED),
     UNAUTHENTICATED(1006, "Unauthenticated", HttpStatus.UNAUTHORIZED),
     ACCESS_DENIED(1007, "Access denied", HttpStatus.FORBIDDEN),
@@ -26,9 +24,11 @@ public enum ErrorCode {
     OTP_EXPIRED(10010, "OTP expired", HttpStatus.BAD_REQUEST),
     INVALID_OTP(10011, "Invalid OTP", HttpStatus.BAD_REQUEST),
     INVALID_RESET_TOKEN(10012, "Invalid reset token", HttpStatus.BAD_REQUEST),
-    TOO_MANY_ATTEMPTS(429, "Too many attempts", HttpStatus.BAD_GATEWAY),
-    USER_NOT_EXISTS(1011, "user not exited", HttpStatus.CREATED),
-    CONVERSATION_NOT_FOUND(1012, "conversation not found", HttpStatus.NOT_FOUND)
+    TOO_MANY_ATTEMPTS(429, "Too many attempts", HttpStatus.TOO_MANY_REQUESTS),
+    USER_NOT_EXISTS(1011, "User not exists", HttpStatus.NOT_FOUND),          // trước đây trả 201 CREATED
+    CONVERSATION_NOT_FOUND(1012, "Conversation not found", HttpStatus.NOT_FOUND),
+    AI_SERVICE_UNAVAILABLE(1013, "AI service unavailable", HttpStatus.SERVICE_UNAVAILABLE),
+    INVALID_PAGINATION(1014, "Invalid pagination parameters", HttpStatus.BAD_REQUEST),
     ;
 
     int code;

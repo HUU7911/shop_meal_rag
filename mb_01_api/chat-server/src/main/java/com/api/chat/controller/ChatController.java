@@ -3,7 +3,7 @@ package com.api.chat.controller;
 import com.api.chat.dto.ApiResponse;
 import com.api.chat.dto.request.ChatMessageRequest;
 import com.api.chat.dto.response.ChatTurnResponse;
-import com.api.chat.service.ChatbotClient;
+import com.api.chat.service.ChatService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ChatController {
 
-    ChatbotClient chatService;
+    ChatService chatService;
 
     @PostMapping
     public ApiResponse<ChatTurnResponse> chat(@Valid @RequestBody ChatMessageRequest request) {

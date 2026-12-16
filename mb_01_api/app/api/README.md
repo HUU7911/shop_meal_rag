@@ -1,6 +1,6 @@
 # api/
 
-Chỉ làm: nhận request, xác thực (`get_current_user`), validate, gọi **`ChatbotClient`**, trả response.
+Chỉ làm: nhận request, xác thực (`get_current_user`), validate, gọi **`ChatService`**, trả response.
 Không: gọi RAG/LLM/Qdrant trực tiếp, chứa nghiệp vụ, viết SQL.
 
 | File | Endpoint |
