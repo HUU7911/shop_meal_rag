@@ -9,6 +9,6 @@ import org.springframework.stereotype.Component;
 public class ApplicationConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(20);
+        return new BCryptPasswordEncoder(15);
     }
 }

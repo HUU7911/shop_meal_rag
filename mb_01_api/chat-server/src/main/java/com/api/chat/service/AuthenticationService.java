@@ -19,6 +19,7 @@ import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jose.crypto.MACVerifier;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
+import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -109,6 +110,7 @@ public class AuthenticationService {
                 .build();
     }
 
+    @Transactional
     public AuthenticationResponse outboundAuthenticate(String code) {
         var response = outboundIdentityClient.token(ExchangeTokenRequest.builder()
                 .code(code)
@@ -120,20 +122,24 @@ public class AuthenticationService {
 
         var userInfo = outboundUserClient.getUserInfo("json", response.getAccessToken());
 
-        var user = userRepository.findByEmail(userInfo.getEmail()).orElse(null);
+        String email = userInfo.getEmail().trim().toLowerCase(Locale.ROOT);
 
-        if (Objects.isNull(user)) {
+        var user = userRepository.findByEmail(email).orElseGet(() -> {
+            Role role = roleRepository.findById(RoleDefine.USER.name())
+                    .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_EXISTED));
+
             Set<Role> roles = new HashSet<>();
-            roleRepository.findById(RoleDefine.USER.name()).ifPresent(roles::add);
-            user = userRepository.save(User.builder()
+            roles.add(role);
+
+            return userRepository.save(User.builder()
                     .username(userInfo.getName())
-                    .password(passwordEncoder.encode(userInfo.getFamilyName()))
-                    .firstName(userInfo.getFamilyName())
-                    .lastName(userInfo.getGivenName())
-                    .email(userInfo.getEmail())
+                    .password(passwordEncoder.encode(UUID.randomUUID().toString()))
+                    .firstName(userInfo.getGivenName())
+                    .lastName(userInfo.getFamilyName())
+                    .email(email)
                     .roles(roles)
                     .build());
-        }
+        });
 
         String token = generateToken(user);
 
@@ -142,6 +148,7 @@ public class AuthenticationService {
                 .authenticated(true)
                 .build();
     }
+
 
     private SignedJWT verifyToken(String token, boolean isRefresh)
             throws JOSEException, ParseException {
