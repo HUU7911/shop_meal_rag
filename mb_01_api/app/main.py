@@ -15,8 +15,6 @@ if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
     sys.path.append(str(_MB01_DIR))
 
 # Đồng bộ module lỗi và schema giữa `app.*` (mb_01_api) và `mb_01_api.app.*` (mb_02_embedding)
-import mb_01_api.app.core
-import mb_01_api.app.schemas
 from app.core import errors as _app_errors
 from app.schemas import chat_schema as _app_chat_schema
 

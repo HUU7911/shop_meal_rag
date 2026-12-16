@@ -23,9 +23,10 @@ def _do_run(connection) -> None:
     with context.begin_transaction():
         context.run_migrations()
 
-
 async def run_migrations_online() -> None:
-    engine = create_async_engine(get_settings().mysql_url)
+    settings = get_settings()
+    connect_args = {} if settings.app_env.lower() == "production" else {"allow_public_key_retrieval": True}
+    engine = create_async_engine(settings.mysql_url, connect_args=connect_args)
     async with engine.connect() as conn:
         await conn.run_sync(_do_run)
     await engine.dispose()
