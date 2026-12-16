@@ -8,7 +8,7 @@
 | Tên biến `.env` lệch `core/README` | Một bộ biến duy nhất, `config.py` khớp `.env.example` |
 | Ingestion: 3 file vs 6 file, tên file FAQ/policy mỗi nơi một kiểu | Một cấu trúc (`ingestion/` ở README mới) |
 | `data/products`, `documents`, `processed` chỉ có trong mô tả | Tạo sẵn thư mục |
-| API gọi ConversationService vs ChatService | Chỉ `ChatService` |
+| API gọi ConversationService vs ChatService | Chỉ `ChatbotClient` |
 | `ChatResponse` thiếu `messageId` | Có `messageId` |
 | Task có Conversation API nhưng `api/` không có | Thêm `conversations.py` |
 | `REAME.md` ×3 | `README.md` |

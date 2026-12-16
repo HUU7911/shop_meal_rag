@@ -2,7 +2,7 @@
 
 | # | Quyết định | Lý do |
 |---|---|---|
-| 1 | Router chỉ gọi `ChatService` | Một điểm điều phối duy nhất; tránh mâu thuẫn "API → ConversationService → RAG" của v1 |
+| 1 | Router chỉ gọi `ChatbotClient` | Một điểm điều phối duy nhất; tránh mâu thuẫn "API → ConversationService → RAG" của v1 |
 | 2 | Thêm **Intent Router** và **tools** (product/order) | Giá, tồn kho, đơn hàng cá nhân không thể trả lời đúng bằng vector search; câu hỏi liệt kê ("có những món nào") cần search có phân trang |
 | 3 | **Giá/trạng thái luôn lấy live** | Dữ liệu đã index sẽ cũ; chỉ giữ snapshot để lọc thô |
 | 4 | Hybrid (dense + sparse) + reranker nằm trong **MVP** | Tên món/từ khóa tiếng Việt cần khớp từ khóa; đề xuất tăng độ chính xác rõ rệt |

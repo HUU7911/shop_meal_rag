@@ -2,7 +2,7 @@
 
 | Package | Trách nhiệm | Chủ sở hữu |
 |---|---|---|
-| `api/v1` | Router HTTP, validate, gọi `ChatService` | Member 01 |
+| `api/v1` | Router HTTP, validate, gọi `ChatbotClient` | Member 01 |
 | `core` | config, security, logging, exceptions, middleware, dependencies | Member 01 |
 | `schemas` | Hợp đồng request/response (camelCase ngoài, snake_case trong) | Member 01 |
 | `services` | ChatService (điều phối), Conversation, History, Feedback, Health | Member 01 |

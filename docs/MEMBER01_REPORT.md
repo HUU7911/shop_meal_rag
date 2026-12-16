@@ -33,7 +33,7 @@ Lỗi/rủi ro tìm thấy trong code có sẵn (đã sửa):
 * **core**: handler lỗi chuẩn, middleware request-id, rate limit Redis (fail-open, `Retry-After`), DI qua `app.state.services`,
   kiểm tra cấu hình production, ẩn `/docs` ở production, CORS an toàn.
 * **db**: Unit of Work, repository đầy đủ, migration `0001_init`, job purge theo retention (`make purge`).
-* **services**: `ChatService` (JSON + SSE, không giữ transaction trong lúc gọi LLM, chặn khách xem đơn hàng ở lớp thứ hai),
+* **services**: `ChatbotClient` (JSON + SSE, không giữ transaction trong lúc gọi LLM, chặn khách xem đơn hàng ở lớp thứ hai),
   `ConversationService`, `HistoryService` (cache Redis + cắt theo token budget), `FeedbackService`, `HealthService`
   (ping thật), `IngestionService` (nền, 409 nếu đang chạy, tiến trình con), `MockRAGEngine`.
 * **api**: toàn bộ endpoint theo `docs/CONTRACTS.md`, thêm `GET /admin/ingestion/runs/{id}`.

@@ -27,7 +27,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ChatService {
+public class ChatbotClient {
 
     @NonFinal
     static String SYSTEM_PROMPT = """

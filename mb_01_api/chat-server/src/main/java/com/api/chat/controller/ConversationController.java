@@ -5,7 +5,7 @@ import com.api.chat.dto.PageResponse;
 import com.api.chat.dto.request.ConversationRequest;
 import com.api.chat.dto.response.ChatMessageResponse;
 import com.api.chat.dto.response.ConversationResponse;
-import com.api.chat.service.ChatService;
+import com.api.chat.service.ChatbotClient;
 import com.api.chat.service.ConversationService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 public class ConversationController {
 
     ConversationService conversationService;
-    ChatService chatService;
+    ChatbotClient chatService;
 
     @PostMapping
     public ApiResponse<ConversationResponse> create(

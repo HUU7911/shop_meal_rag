@@ -4,7 +4,6 @@ from typing import Literal
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
@@ -12,7 +11,7 @@ class Settings(BaseSettings):
     app_name: str = "shop-meal-rag"
     app_env: str = "development"
     app_port: int = 8000
-    api_prefix: str = "/api/v1/chatbot"
+    api_prefix: str = "/ai"
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:3000"
 

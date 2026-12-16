@@ -53,7 +53,7 @@ api ─► services ─► rag ─► (embedding, integrations, Qdrant)
 ingestion ─► (embedding, integrations, Qdrant, db.registry)
 ```
 
-- `api` chỉ nhận request, gọi **`ChatService`** (không gọi trực tiếp ConversationService/RAG/LLM).
+- `api` chỉ nhận request, gọi **`ChatbotClient`** (không gọi trực tiếp ConversationService/RAG/LLM).
 - `services` không chứa logic embedding/chunking/truy vấn Qdrant.
 - `rag` **không** biết gì về HTTP hay MySQL; nhận input thuần và trả `RAGResult`.
 - `embedding` là package duy nhất tạo vector: `rag` (query) và `ingestion` (document) dùng chung
