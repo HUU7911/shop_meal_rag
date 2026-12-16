@@ -15,3 +15,14 @@ server:
   port: 8888
   servlet:
     context-path: /api/v1/chat
+
+jwt:
+  signerKey: ${SIGNER_KEY}
+  valid-duration: ${VALID}
+  refreshable-duration: ${REFRESHABLE}
+
+app:
+  config:
+    client-id: ${CLIENT_ID}
+    client-secret: ${CLIENT_SECRET}
+    redirect-url: ${REDIRECT_URL}

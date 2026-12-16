@@ -27,7 +27,8 @@ public enum ErrorCode {
     INVALID_OTP(10011, "Invalid OTP", HttpStatus.BAD_REQUEST),
     INVALID_RESET_TOKEN(10012, "Invalid reset token", HttpStatus.BAD_REQUEST),
     TOO_MANY_ATTEMPTS(429, "Too many attempts", HttpStatus.BAD_GATEWAY),
-    USER_NOT_EXISTS(1011, "user not exited", HttpStatus.CREATED)
+    USER_NOT_EXISTS(1011, "user not exited", HttpStatus.CREATED),
+    CONVERSATION_NOT_FOUND(1012, "conversation not found", HttpStatus.NOT_FOUND)
     ;
 
     int code;
