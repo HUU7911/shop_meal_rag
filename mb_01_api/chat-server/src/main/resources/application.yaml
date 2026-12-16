@@ -1,3 +1,17 @@
 spring:
   application:
     name: chat-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/shop_meal_chatbot?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: "Huumod7911#"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+       ddl-auto: update
+    format-sql: false
+
+server:
+  port: 8888
+  servlet:
+    context-path: /api/v1/chat
