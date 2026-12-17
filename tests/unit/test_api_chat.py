@@ -3,7 +3,8 @@ import json
 from app.rag.types import RAGEvent, RAGResult, RAGTrace
 from app.schemas.chat_schema import Intent, SourceItem, SourceType
 from app.services.mock_rag_engine import MockRAGEngine
-from tests.unit.api_helpers import auth, build, forged_token
+from app.db.models.chat import Conversation
+from tests.unit.api_helpers import build
 
 
 class SpyRAG(MockRAGEngine):
@@ -78,38 +79,20 @@ def test_guest_never_receives_order_data_even_if_rag_leaks_it(monkeypatch):
     assert body["metadata"]["fallback"] == "LOGIN_REQUIRED"
 
 
-def test_logged_in_user_token_is_forwarded_to_rag_and_guest_token_is_not(monkeypatch):
+def test_public_chat_is_always_anonymous_and_never_forwards_a_token(monkeypatch):
     spy = SpyRAG()
     ctx = build(monkeypatch, rag_engine=spy)
-    headers = auth("user-1")
-    ctx.client.post(ctx.url("/chat"), json={"message": "Đơn hàng #123 đâu?"}, headers=headers)
     ctx.client.post(ctx.url("/chat"), json={"message": "Đơn hàng #123 đâu?"})
-    logged_in, guest = spy.requests
-    assert logged_in.user.user_id == "user-1" and logged_in.user.token == headers["Authorization"][7:]
-    assert guest.user.is_guest and guest.user.token is None
+    ctx.client.post(ctx.url("/chat"), json={"message": "Đơn hàng #123 đâu?"},
+                    headers={"Authorization": "Bearer eyJhbGciOi.payload.sig", "X-User-Id": "admin"})
+    assert all(r.user.is_guest and r.user.token is None and r.user.roles == () for r in spy.requests)
 
 
-def test_invalid_or_forged_token_is_rejected_even_when_guests_are_allowed(monkeypatch):
+def test_authorization_header_is_ignored_not_rejected(monkeypatch):
     ctx = build(monkeypatch)
-    r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"},
-                        headers={"Authorization": f"Bearer {forged_token()}"})
-    assert r.status_code == 401 and r.json()["error"]["code"] == "AUTHENTICATION_ERROR"
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"},
-                           headers={"Authorization": "Bearer not-a-jwt"}).status_code == 401
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"},
-                           headers={"Authorization": "Basic abc"}).status_code == 401
-
-
-def test_expired_token_is_rejected(monkeypatch):
-    ctx = build(monkeypatch)
-    r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth(expires_in=-10))
-    assert r.status_code == 401
-
-
-def test_guests_blocked_when_not_allowed(monkeypatch):
-    ctx = build(monkeypatch, allow_guest=False)
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"}).status_code == 401
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth()).status_code == 200
+    for header in ("Bearer not-a-jwt", "Basic abc", "garbage"):
+        r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers={"Authorization": header})
+        assert r.status_code == 200
 
 
 def test_message_length_and_blank_are_validated_with_standard_error_body(monkeypatch):
@@ -137,13 +120,6 @@ def test_rate_limit_returns_429_with_retry_after(monkeypatch):
     assert codes == [200, 200, 429]
     r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"})
     assert r.json()["error"]["code"] == "RATE_LIMITED" and int(r.headers["Retry-After"]) > 0
-
-
-def test_rate_limit_is_per_user(monkeypatch):
-    ctx = build(monkeypatch, rate_limit=1)
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth("a")).status_code == 200
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth("b")).status_code == 200
-    assert ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth("a")).status_code == 429
 
 
 def test_unknown_route_uses_standard_error_body(monkeypatch):
@@ -183,9 +159,8 @@ def test_stream_failure_midway_emits_error_and_saves_nothing(monkeypatch):
 
 def test_stream_pre_flight_errors_are_real_http_statuses(monkeypatch):
     ctx = build(monkeypatch)
-    mine = ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers=auth("owner")).json()
-    r = ctx.client.post(ctx.url("/chat/stream"),
-                        json={"conversationId": mine["conversationId"], "message": "hi"}, headers=auth("intruder"))
-    assert r.status_code == 403
+    ctx.store.conversations["c_owned"] = Conversation(id="c_owned", user_id="someone", title=None)
+    r = ctx.client.post(ctx.url("/chat/stream"), json={"conversationId": "c_owned", "message": "hi"})
+    assert r.status_code == 403                                  # conversation đã gắn với user thì khách không dùng được
     r = ctx.client.post(ctx.url("/chat/stream"), json={"conversationId": "c_missing", "message": "hi"})
     assert r.status_code == 404

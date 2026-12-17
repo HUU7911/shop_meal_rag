@@ -2,7 +2,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, status
 
-from app.core.dependencies import CurrentUserDep, IngestionServiceDep
+from app.core.dependencies import IngestionServiceDep
 from app.core.errors import PermissionDenied
 from app.core.security import is_valid_internal_key
 from app.schemas.ingestion_schema import IngestionRunResponse
@@ -12,9 +12,9 @@ router = APIRouter()
 InternalKey = Annotated[str | None, Header(alias="X-Internal-Key")]
 
 
-async def require_admin(user: CurrentUserDep, x_internal_key: InternalKey = None) -> None:
-    """Cho phép ADMIN (JWT) hoặc request có X-Internal-Key hợp lệ."""
-    if not (user.is_admin or is_valid_internal_key(x_internal_key)):
+async def require_admin(x_internal_key: InternalKey = None) -> None:
+    """Chỉ cho phép request có X-Internal-Key hợp lệ."""
+    if not is_valid_internal_key(x_internal_key):
         raise PermissionDenied("Chỉ dành cho quản trị.")
 
 
@@ -26,8 +26,8 @@ async def require_admin(user: CurrentUserDep, x_internal_key: InternalKey = None
     status_code=status.HTTP_202_ACCEPTED,
 )
 async def run_ingestion(
-    service: IngestionServiceDep,
-    mode: Literal["full", "incremental"] = "incremental",
+        service: IngestionServiceDep,
+        mode: Literal["full", "incremental"] = "incremental",
 ) -> IngestionRunResponse:
     """Kích hoạt ingestion chạy nền, trả ngay run_id (409 nếu đang có lượt khác chạy)."""
     return await service.start(mode)

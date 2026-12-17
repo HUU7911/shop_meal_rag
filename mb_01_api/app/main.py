@@ -22,7 +22,6 @@ sys.modules.setdefault("mb_01_api.app.core.errors", _app_errors)
 sys.modules.setdefault("mb_01_api.app.schemas.chat_schema", _app_chat_schema)
 
 from app.api.v1 import api_router
-from app.core import tokens
 from app.core.config import get_settings, validate_production_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
@@ -41,8 +40,6 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     setup_logging(settings.log_level)
     validate_production_settings(settings)
-    if not tokens.can_issue(settings):
-        log.warning("Chưa cấu hình khóa ký JWT (JWT_SECRET hoặc JWT_PRIVATE_KEY): /auth/register và /auth/login sẽ lỗi")
 
     db_engine, db_sessionmaker = create_engine_and_sessionmaker()
     redis = Redis.from_url(settings.redis_url, decode_responses=True)   # kết nối lười
@@ -109,7 +106,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=origins,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Internal-Key"],
+        allow_headers=["Content-Type", "X-Request-ID", "X-Internal-Key"],
         expose_headers=["X-Request-ID", "Retry-After"],
         allow_credentials="*" not in origins,       # '*' kèm credentials là cấu hình không an toàn
     )

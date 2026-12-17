@@ -20,7 +20,6 @@ from datetime import datetime
 
 from app.core.errors import AppError
 from app.core.logging import request_id_ctx
-from app.core.security import CurrentUser
 from app.db.types import utcnow
 from app.schemas.chat_schema import ChatRequest, ChatResponse, Intent
 from app.services.chat_mapper import to_chat_response
@@ -45,7 +44,6 @@ class ChatStreamEvent:
 class _Turn:
     conversation_id: str
     question: str
-    user: CurrentUser
     request_id: str
     received_at: datetime
     rag_request: RAGRequest
@@ -68,32 +66,34 @@ class ChatService:
         self.rag = rag_engine
 
     # ---------------- public ----------------
-    async def handle(self, user: CurrentUser, request: ChatRequest) -> ChatResponse:
-        turn = await self._prepare(user, request)
+    async def handle(self, request: ChatRequest) -> ChatResponse:
+        turn = await self._prepare(request)
         result = await self.rag.invoke(turn.rag_request)
         return await self._complete(turn, result)
 
-    async def stream(self, user: CurrentUser, request: ChatRequest) -> AsyncIterator[ChatStreamEvent]:
+    async def stream(self, request: ChatRequest) -> AsyncIterator[ChatStreamEvent]:
         """Chuẩn bị (có thể raise AppError) rồi trả async iterator các sự kiện SSE."""
-        turn = await self._prepare(user, request)
+        turn = await self._prepare(request)
         return self._stream(turn)
 
     # ---------------- internals ----------------
-    async def _prepare(self, user: CurrentUser, request: ChatRequest) -> _Turn:
+    async def _prepare(self, request: ChatRequest) -> _Turn:
+        # Endpoint công khai không xác thực người dùng: mọi lượt chat là khách (user_id=None).
+        # Người dùng đã đăng nhập đi qua Spring chat-server -> /internal/rag/*.
         received_at = utcnow()
-        conversation = await self.conversations.get_or_create(user.user_id, request.conversation_id)
+        conversation = await self.conversations.get_or_create(None, request.conversation_id)
         history = await self.history.recent(conversation.id)
         request_id = request_id_ctx.get()
         rag_request = RAGRequest(
             question=request.message,
             history=[HistoryTurn(role=h["role"], content=h["content"]) for h in history],
-            user=RAGUser(user_id=user.user_id, roles=user.roles, token=user.token),
+            user=RAGUser(user_id=None),
             request_id=request_id,
         )
-        return _Turn(conversation.id, request.message, user, request_id, received_at, rag_request)
+        return _Turn(conversation.id, request.message, request_id, received_at, rag_request)
 
     def _enforce_guest_policy(self, turn: _Turn, result: RAGResult) -> RAGResult:
-        return enforce_guest_policy(turn.user.is_guest, result)
+        return enforce_guest_policy(True, result)
 
     async def _complete(self, turn: _Turn, result: RAGResult) -> ChatResponse:
         result = self._enforce_guest_policy(turn, result)
@@ -111,7 +111,7 @@ class ChatService:
                     if event.type == "token":
                         yield ChatStreamEvent("token", {"text": event.data})
                     elif event.type == "sources":
-                        if not (turn.user.is_guest and any(s.type.value == "ORDER" for s in event.data)):
+                        if not any(s.type.value == "ORDER" for s in event.data):
                             yield ChatStreamEvent("sources", {"sources": [
                                 s.model_dump(by_alias=True, mode="json") for s in event.data]})
                     elif event.type == "done":
