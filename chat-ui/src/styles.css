@@ -30,6 +30,12 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
   }
+
+  /* Ẩn nút hiện mật khẩu mặc định của trình duyệt (Edge/IE) để tránh trùng với nút toggle HeroUI */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }
 
 /* Markdown prose styling for assistant responses */
