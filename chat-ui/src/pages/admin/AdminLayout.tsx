@@ -22,7 +22,7 @@ export function AdminLayout() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                HUUMODAI CONTROL CENTER
+                SHOP MEAL CONTROL CENTER
               </p>
               <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Quản trị hệ thống</h1>
               <p className="mt-1 text-sm text-[var(--muted)]">

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Alert, Button, Card, Chip, Spinner } from '@heroui/react'
-import { ChevronUp, RotateCcw, Sparkles, UtensilsCrossed } from 'lucide-react'
+import { Alert, Button, Card, Spinner } from '@heroui/react'
+import { ChevronUp, RotateCcw, UtensilsCrossed } from 'lucide-react'
 import { chatApi, conversationApi } from '../api'
 import { Composer } from '../components/Composer'
 import { MessageView } from '../components/MessageView'
@@ -207,16 +207,7 @@ export function ChatPage() {
           <h1 className="truncate text-sm font-semibold sm:text-base">
             {conversationId ? titleOf(current) : 'Cuộc trò chuyện mới'}
           </h1>
-          {current?.model && (
-            <Chip size="sm" variant="soft" color="accent">
-              <Chip.Label>{current.model}</Chip.Label>
-            </Chip>
-          )}
         </div>
-        <Chip size="sm" variant="secondary" color="default" className="hidden sm:inline-flex">
-          <Sparkles className="h-3 w-3 text-[var(--accent)]" />
-          <Chip.Label>Shop Meal RAG</Chip.Label>
-        </Chip>
       </header>
 
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6" ref={scrollRef}>

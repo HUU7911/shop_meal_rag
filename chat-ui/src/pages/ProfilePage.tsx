@@ -43,7 +43,7 @@ export function ProfilePage() {
     <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">HUUMODAI / PROFILE</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">SHOP MEAL / PROFILE</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Hồ sơ cá nhân</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">Cập nhật thông tin tài khoản và mật khẩu đăng nhập.</p>
         </div>

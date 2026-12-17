@@ -67,9 +67,9 @@ export function RegisterPage() {
       <div className="relative z-10 w-full max-w-lg space-y-6">
         <div className="flex flex-col items-center text-center">
           <Link to="/chat" className="mb-3 flex items-center gap-2.5 text-xl font-bold tracking-tight no-underline">
-            <img src="/chatboticon.png" alt="huumodAI Logo" className="h-10 w-10 object-contain" />
+            <img src="/chatboticon.png" alt="Shop Meal Assistant Logo" className="h-10 w-10 object-contain" />
             <span>
-              huumod<span className="text-[var(--accent)]">AI</span>
+              Shop Meal <span className="text-[var(--accent)]">Assistant</span>
             </span>
           </Link>
           <h1 className="text-2xl font-semibold tracking-tight">Tạo tài khoản mới</h1>

@@ -58,9 +58,9 @@ function Shell() {
               <Menu className="h-5 w-5" />
             </Button>
             <Link to="/chat" className="flex items-center gap-2 font-semibold tracking-tight no-underline">
-              <img src="/chatboticon.png" alt="huumodAI Logo" className="h-7 w-7 object-contain" />
+              <img src="/chatboticon.png" alt="Shop Meal Assistant Logo" className="h-7 w-7 object-contain" />
               <span>
-                huumod<span className="text-[var(--accent)]">AI</span>
+                Shop Meal <span className="text-[var(--accent)]">Assistant</span>
               </span>
             </Link>
           </div>
@@ -110,13 +110,10 @@ function SidebarContent() {
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
           <Link to="/chat" className="flex items-center gap-2.5 text-base font-semibold tracking-tight no-underline">
-            <img src="/chatboticon.png" alt="huumodAI Logo" className="h-8 w-8 object-contain" />
-            <div className="flex flex-col">
-              <span className="leading-tight">
-                huumod<span className="text-[var(--accent)]">AI</span>
-              </span>
-              <span className="text-[11px] font-normal text-[var(--muted)]">Shop Meal Assistant</span>
-            </div>
+            <img src="/chatboticon.png" alt="Shop Meal Assistant Logo" className="h-8 w-8 object-contain" />
+            <span className="leading-tight">
+              Shop Meal <span className="text-[var(--accent)]">Assistant</span>
+            </span>
           </Link>
           <Button
             isIconOnly

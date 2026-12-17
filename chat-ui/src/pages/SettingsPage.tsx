@@ -20,7 +20,7 @@ export function SettingsPage() {
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">HUUMODAI / PREFERENCES</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">SHOP MEAL / PREFERENCES</p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight">Cài đặt</h1>
             <p className="mt-1 text-sm text-[var(--muted)]">Tùy chỉnh giao diện hiển thị và quản lý phiên đăng nhập.</p>
           </div>
