@@ -25,7 +25,9 @@ public class RoleService {
     public RoleResponse createRole(RoleRequest request) {
         var role = roleMapper.toRole(request);
 
-        var permission = permissionRepository.findAllById(request.getPermissions());
+        var permission = request.getPermissions() == null
+                ? List.<com.api.chat.entity.Permission>of()
+                : permissionRepository.findAllById(request.getPermissions());
         role.setPermissions(new HashSet<>(permission));
 
         return roleMapper.toRoleResponse(roleRepository.save(role));

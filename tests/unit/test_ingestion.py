@@ -146,6 +146,19 @@ Hoàn tiền về thẻ trong 3 ngày.
     assert chunks[1].chunk_index == 1
 
 
+def test_chunk_policy_preserves_intro_paragraph_under_h1():
+    markdown = """# Chính sách giao hàng
+Áp dụng cho toàn bộ đơn hàng đặt qua ứng dụng Shop Meal.
+
+## 1. Phạm vi
+Giao trong nội thành.
+"""
+    chunks = chunk_policy(markdown, {"policy_id": "pol_intro", "title": "Chính sách giao hàng"})
+    assert len(chunks) == 2
+    assert "Áp dụng cho toàn bộ đơn hàng" in chunks[0].text
+    assert "Giao trong nội thành" in chunks[1].text
+
+
 def test_chunk_product_no_price_in_embed_text():
     product = {
         "product_id": "prod-001",

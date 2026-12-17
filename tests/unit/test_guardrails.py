@@ -56,3 +56,5 @@ def test_negative_claim_has_no_false_positive_on_cua_or_no_info_phrases():
     assert g.check_output("Mình không có thông tin của món này.", context_text="").fallback_reason is None
     assert g.check_output("Hiện không có thông tin về tôm ở món này.", context_text="").fallback_reason is None
     assert g.check_output("Món này không chứa cua.", context_text="gà, gạo").fallback_reason == "UNSAFE_OUTPUT"
+    # Context khẳng định CÓ đậu phộng thì KHÔNG được phép cho qua phát ngôn "không chứa đậu phộng"
+    assert g.check_output("Món này không chứa đậu phộng.", context_text="Thành phần: gà, đậu phộng.").fallback_reason == "UNSAFE_OUTPUT"

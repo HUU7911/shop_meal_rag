@@ -15,11 +15,13 @@ import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 
@@ -35,11 +37,14 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(UserCreationRequest request){
-        if (userRepository.existsByEmail(request.getEmail()))
-            throw new AppException(ErrorCode.USER_NOT_EXISTS);
+        if (userRepository.existsByUsername(request.getUsername())
+                || userRepository.existsByEmail(request.getEmail())) {
+            throw new AppException(ErrorCode.USER_EXIST);
+        }
 
         User user = userMapper.toUser(request);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setCreatedAt(LocalDate.now());
 
         HashSet<Role> roles = new HashSet<>();
         roleRepository.findById(RoleDefine.USER.name()).ifPresent(roles::add);
@@ -47,9 +52,9 @@ public class UserService {
         user.setRoles(roles);
 
         try {
-            user =  userRepository.save(user);
-        }catch (AppException e){
-            throw new AppException(ErrorCode.USER_NOT_EXISTS);
+            user = userRepository.save(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new AppException(ErrorCode.USER_EXIST);
         }
 
         return userMapper.toUserResponse(user);
@@ -58,7 +63,7 @@ public class UserService {
     @PreAuthorize("hasRole('ADMIN')")
     public UserResponse getUserById(String id){
         User user = userRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("User with id " + id + " not found")
+                () -> new AppException(ErrorCode.USER_NOT_FOUND)
         );
 
         return userMapper.toUserResponse(user);
@@ -72,6 +77,7 @@ public class UserService {
                 .toList();
     }
 
+    @Transactional
     public UserResponse updateUser(UserUpdateRequest request){
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
 
@@ -80,9 +86,11 @@ public class UserService {
         );
 
         userMapper.updateUser(user, request);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
 
-        return userMapper.toUserResponse(user);
+        return userMapper.toUserResponse(userRepository.save(user));
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -94,7 +102,7 @@ public class UserService {
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
 
         return userMapper.toUserResponse(userRepository.findById(userId).orElseThrow(
-                () -> new AppException(ErrorCode.USER_NOT_EXISTS)
+                () -> new AppException(ErrorCode.USER_NOT_FOUND)
         ));
     }
 }

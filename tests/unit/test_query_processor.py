@@ -93,6 +93,26 @@ def test_followup_cue_ignores_time_words_like_hom_nay():
     assert has_followup_cue("Đơn đó giao chưa") and has_followup_cue("Còn món nào rẻ hơn?")
 
 
+async def test_numbered_selection_resolves_without_llm_call():
+    llm = FakeLLM(answer="unused")
+    hist = [
+        HistoryTurn("user", "Gợi ý món ăn ngon"),
+        HistoryTurn(
+            "assistant",
+            "1. **Bún bò Huế cay vừa** - Giá: 69.000đ - Tình trạng: Còn hàng.\n"
+            "2. **Mì Quảng phần lớn** - Giá: 67.000đ - Tình trạng: Còn hàng.",
+        ),
+    ]
+    pq = await QueryProcessor(llm).process("chọn 1", hist)
+    assert pq.rewritten is True
+    assert pq.standalone == "Bún bò Huế cay vừa có mô tả gì, giá bao nhiêu và còn hàng không?"
+    assert llm.calls == 0
+
+    pq_no_llm = await QueryProcessor(None).process("số 2", hist)
+    assert pq_no_llm.rewritten is True
+    assert "Mì Quảng phần lớn" in pq_no_llm.standalone
+
+
 async def test_offtopic_question_is_never_glued_to_previous_context():
     hist = [HistoryTurn("user", "Đơn #123 của tôi đang ở đâu?"), HistoryTurn("assistant", "Đơn đang được giao.")]
     for question in ("Giá bitcoin hôm nay", "Viết giúp mình đoạn code python này", "hello nay"):

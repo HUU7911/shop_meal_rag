@@ -49,8 +49,8 @@ def render(result: RAGResult, *, debug: bool, show_answer: bool = True) -> str:
 async def run(args) -> int:
     settings = get_settings()
     if args.real_clients:
-        from app.integrations.order_client import OrderClient
-        from app.integrations.product_client import ProductClient
+        from mb_01_api.app.integrations.order_client import OrderClient
+        from mb_01_api.app.integrations.product_client import ProductClient
         products, orders = ProductClient(), OrderClient()
     else:
         from scripts.demo_data import DemoOrderClient, DemoProductClient
@@ -59,7 +59,7 @@ async def run(args) -> int:
             products = DemoProductClient()
             print("(Đang dùng 4 sản phẩm GIẢ từ scripts/demo_data.py; đơn hàng cũng là dữ liệu giả)")
         else:
-            from app.integrations.json_product_client import JsonProductClient
+            from mb_01_api.app.integrations.json_product_client import JsonProductClient
             products = JsonProductClient(args.products_file)
             print(f"(Sản phẩm đọc từ {args.products_file}; đơn hàng là dữ liệu GIẢ từ scripts/demo_data.py)")
 

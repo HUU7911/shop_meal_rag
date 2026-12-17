@@ -172,6 +172,46 @@ def has_followup_cue(question: str) -> bool:
     return False
 
 
+_SELECTION_RE = re.compile(
+    r"^(?:chon|lay|dat|xem|mua|them|so|mon|cai|muc|lua\s+chon)?\s*(?:mon|cai|so|thu)?\s*#?(\d{1,2})\s*[.!?]*$"
+)
+_NUMBERED_ITEM_RE = re.compile(r"^\s*(\d{1,2})[.)]\s*(.+?)\s*$")
+
+
+def _extract_numbered_items(history: list[HistoryTurn]) -> dict[int, str]:
+    """Trích danh sách đánh số (1., 2., ...) từ câu trả lời gần nhất của trợ lý."""
+    last_assistant = next((t.content for t in reversed(history) if t.role == "assistant"), "")
+    if not last_assistant:
+        return {}
+    items: dict[int, str] = {}
+    for line in last_assistant.splitlines():
+        m = _NUMBERED_ITEM_RE.match(line)
+        if not m:
+            continue
+        idx = int(m.group(1))
+        raw = m.group(2).strip()
+        # Cắt phần giá/trạng thái phía sau dấu '-', '—', ':' hoặc '**' nếu có
+        name = re.split(r"\s+[—\-–]\s+|:\s+", raw, maxsplit=1)[0].strip(" *•`")
+        if name and idx not in items:
+            items[idx] = name
+    return items
+
+
+def _resolve_selection(question: str, history: list[HistoryTurn]) -> str | None:
+    """Chuyển câu chọn theo số ('chọn 1', 'số 2', 'món 1'...) thành câu hỏi chi tiết món."""
+    if not history:
+        return None
+    m = _SELECTION_RE.match(strip_accents(question))
+    if not m:
+        return None
+    idx = int(m.group(1))
+    items = _extract_numbered_items(history)
+    item_name = items.get(idx)
+    if not item_name:
+        return None
+    return f"{item_name} có mô tả gì, giá bao nhiêu và còn hàng không?"
+
+
 class QueryProcessor:
     def __init__(self, llm=None):
         self.llm = llm          # LLMLike; None => không rewrite (chỉ chuẩn hóa + trích bộ lọc)
@@ -179,7 +219,10 @@ class QueryProcessor:
     async def process(self, question: str, history: list[HistoryTurn]) -> ProcessedQuery:
         original = normalize_text(question)
         standalone, rewritten, carried_over = original, False, None
-        if self.llm is not None and history and looks_like_followup(original):
+        selected = _resolve_selection(original, history)
+        if selected:
+            standalone, rewritten = selected, True
+        elif self.llm is not None and history and looks_like_followup(original):
             candidate = await self._rewrite(original, history)
             if candidate and candidate != original:
                 standalone, rewritten = candidate, True

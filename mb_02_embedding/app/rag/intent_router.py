@@ -39,6 +39,7 @@ LISTING_MARKERS = ["san pham nao", "nhung mon nao", "co mon nao", "mon nao", "da
 
 GREETING = ["xin chao", "chao", "hello", "hi", "hey", "alo", "cam on", "thanks", "thank you",
             "tam biet", "bye", "hen gap lai"]
+SUGGEST_FOOD_PHRASES = ["an gi", "nen an gi", "doi qua", "co gi an", "an gi ngon", "mon gi ngon", "goi y mon"]
 OFF_TOPIC = ["thoi tiet", "bong da", "ty so", "chung khoan", "bitcoin", "lap trinh", "viet code", "python",
              "dich sang", "giai toan", "phuong trinh", "chinh tri", "bau cu", "xo so", "tu vi", "cuoc song"]
 
@@ -62,7 +63,7 @@ class IntentRouter:
         has_filters = any(k in filters for k in ("max_price", "min_price", "category"))
         weak_product = has_phrase(q, WEAK_PRODUCT_WORDS) and (has_phrase(q, DETAIL_MARKERS) or has_phrase(q, LISTING_MARKERS))
         if (has_filters or weak_product or has_phrase(q, PRODUCT_WORDS) or has_phrase(q, PRICE_WORDS)
-                or has_phrase(q, STOCK_WORDS)):
+                or has_phrase(q, STOCK_WORDS) or has_phrase(q, SUGGEST_FOOD_PHRASES)):
             if has_phrase(q, DETAIL_MARKERS) and not has_phrase(q, LISTING_MARKERS) and not has_filters:
                 return Intent.PRODUCT_DETAIL
             return Intent.PRODUCT_SEARCH

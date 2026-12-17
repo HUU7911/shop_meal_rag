@@ -65,7 +65,7 @@ class AuthService:
                      family_id: str | None = None) -> tuple[TokenPair, str]:
         now = self._now()
         access, expires_in = tokens.create_access_token(
-            self.s, user_id=user.id, roles=user.roles or ["USER"], email=user.email
+            self.s, user_id=user.id, roles=user.roles or ["USER"], email=user.email, now=now
         )
         raw = tokens.new_refresh_token()
         row = RefreshToken(

@@ -45,6 +45,7 @@ class Retriever:
                  hybrid_enabled: bool = True, top_k: int = 8):
         self.client, self.embedder, self.collection = client, embedder, collection
         self.hybrid_enabled, self.top_k = hybrid_enabled, top_k
+        self._collection_has_sparse = True
 
     async def verify(self) -> None:
         """Gọi lúc khởi động: kiểm tra collection khớp EmbeddingService (kích thước vector, sparse)."""
@@ -65,7 +66,8 @@ class Retriever:
             raise ConfigurationError(
                 f"Lệch kích thước vector: collection={dense.size}, EMBEDDING_DIM={self.embedder.dim}. "
                 "Cần index lại bằng collection mới (xem docs/CONTRACTS.md §3).")
-        if self.hybrid_enabled and not (info.config.params.sparse_vectors or {}).get("sparse"):
+        self._collection_has_sparse = bool((info.config.params.sparse_vectors or {}).get("sparse"))
+        if self.hybrid_enabled and not self._collection_has_sparse:
             log.warning("Collection chưa có vector 'sparse' -> hybrid sẽ không dùng được, chạy dense-only")
         # Điểm META (tuỳ chọn, do ingestion ghi): xác nhận đúng tên model.
         try:
@@ -89,7 +91,7 @@ class Retriever:
         except EmbeddingError:
             raise
         flt = build_filter(content_types, (filters or {}).get("category"))
-        use_hybrid = self.hybrid_enabled and encoded.has_sparse
+        use_hybrid = self.hybrid_enabled and self._collection_has_sparse and encoded.has_sparse
         try:
             if use_hybrid:
                 response = await self.client.query_points(

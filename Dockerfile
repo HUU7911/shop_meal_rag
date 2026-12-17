@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 RUN useradd --create-home --uid 10001 appuser && mkdir -p /models && chown appuser /models
 
-ENV PYTHONPATH=/app:/app/mb_01_api
+ENV PYTHONPATH=/app:/app/mb_01_api:/app/mb_02_embedding:/app/mb_03_ingestion
 
 COPY alembic.ini .
 COPY migrations ./migrations
@@ -29,4 +29,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/chatbot/health').status==200 else 1)"
 
-CMD ["uvicorn", "mb_03_ingestion.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "mb_01_api.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

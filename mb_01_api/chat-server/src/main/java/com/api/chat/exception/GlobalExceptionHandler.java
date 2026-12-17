@@ -8,7 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import java.nio.file.AccessDeniedException;
+import org.springframework.security.access.AccessDeniedException;
 import java.util.Map;
 import java.util.Objects;
 
@@ -43,15 +43,15 @@ public class GlobalExceptionHandler {
         apiResponse.setCode(errorCode.getCode());
 
         return ResponseEntity
-                .status(errorCode.getCode())
+                .status(errorCode.getHttpStatusCode())
                 .body(apiResponse);
     }
 
     @ExceptionHandler(value = AccessDeniedException.class)
     ResponseEntity<ApiResponse> handleException(AccessDeniedException e) {
-        ErrorCode errorCode = ErrorCode.UNCATEGORIZED;
+        ErrorCode errorCode = ErrorCode.ACCESS_DENIED;
 
-        return ResponseEntity.status(errorCode.getCode())
+        return ResponseEntity.status(errorCode.getHttpStatusCode())
                 .body(ApiResponse.builder()
                         .code(errorCode.getCode())
                         .message(errorCode.getMessage())
@@ -60,22 +60,25 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = MethodArgumentNotValidException.class)
     ResponseEntity<ApiResponse> handlingValidation(MethodArgumentNotValidException exception) {
-        String enumKey = exception.getFieldError().getDefaultMessage();
+        var fieldError = exception.getFieldError();
+        String enumKey = fieldError != null ? fieldError.getDefaultMessage() : null;
 
         ErrorCode errorCode = ErrorCode.INVALID_KEY;
         Map<String, Object> attributes = null;
-        try {
-            errorCode = ErrorCode.valueOf(enumKey);
+        if (enumKey != null) {
+            try {
+                errorCode = ErrorCode.valueOf(enumKey);
 
-            var constraintViolation =
-                    exception.getBindingResult().getAllErrors().getFirst().unwrap(ConstraintViolation.class);
+                var constraintViolation =
+                        exception.getBindingResult().getAllErrors().getFirst().unwrap(ConstraintViolation.class);
 
-            attributes = constraintViolation.getConstraintDescriptor().getAttributes();
+                attributes = constraintViolation.getConstraintDescriptor().getAttributes();
 
-            log.info(attributes.toString());
+                log.info(attributes.toString());
 
-        } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException e) {
 
+            }
         }
 
         ApiResponse apiResponse = new ApiResponse();

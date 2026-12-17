@@ -129,18 +129,21 @@ class ProductClient:
         return parse_product(data) if isinstance(data, dict) else None
 
     async def search(self, *, keyword: str | None = None, category: str | None = None,
-                     max_price: float | None = None, page: int = 1, size: int = 10
+                     min_price: float | None = None, max_price: float | None = None,
+                     page: int = 1, size: int = 10
                      ) -> tuple[list[ProductInfo], int]:
         """Trả (items, total). `page` bắt đầu từ 1."""
         data = await self._http.get_json(
             self.products_path,
-            params={"keyword": keyword, "category": category, "maxPrice": max_price,
-                    "page": max(page, 1) - 1, "size": size},
+            params={"keyword": keyword, "category": category, "minPrice": min_price,
+                    "maxPrice": max_price, "page": max(page, 1) - 1, "size": size},
         )
         if data is None:
             return [], 0
         raw_items, total = _unwrap_page(data)
         items = [p for p in (parse_product(r) for r in raw_items if isinstance(r, dict)) if p]
+        if min_price is not None:
+            items = [p for p in items if p.price >= min_price]
         return items, total
 
     async def iter_all(self, page_size: int = 100) -> AsyncIterator[ProductInfo]:

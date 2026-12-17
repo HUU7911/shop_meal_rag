@@ -108,7 +108,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Internal-Key"],
         expose_headers=["X-Request-ID", "Retry-After"],
         allow_credentials="*" not in origins,       # '*' kèm credentials là cấu hình không an toàn

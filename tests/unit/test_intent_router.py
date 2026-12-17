@@ -6,7 +6,7 @@ from app.rag.intent_router import IntentRouter
 from app.rag.query_processor import extract_filters
 from app.schemas.chat_schema import Intent
 
-GOLDEN = Path(__file__).resolve().parents[2] / "eval" / "golden_set.jsonl"
+GOLDEN = Path(__file__).resolve().parents[2] / "mb_02_embedding" / "eval" / "golden_set.jsonl"
 router = IntentRouter()
 
 
@@ -31,6 +31,7 @@ def test_product_intents():
     assert route("com ga xoi mo con hang khong") is Intent.PRODUCT_DETAIL
     assert route("Món này có chứa đậu phộng không?") is Intent.PRODUCT_DETAIL
     assert route("gợi ý món ăn nào ngon") is Intent.PRODUCT_SEARCH
+    assert route("tôi đói quá, không biết ăn gì") is Intent.PRODUCT_SEARCH
 
 
 def test_policy_words_not_confused_with_product():

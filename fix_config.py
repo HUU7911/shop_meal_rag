@@ -1,6 +1,6 @@
 """Thêm các trường cấu hình rerank còn thiếu vào app/core/config.py. An toàn chạy nhiều lần (idempotent)."""
 import pathlib
-p = pathlib.Path("app/core/config.py")
+p = pathlib.Path("mb_01_api/app/core/config.py")
 s = p.read_text()
 fields = {
     "rerank_device": '    rerank_device: str = ""                   # "" = dùng EMBEDDING_DEVICE\n',

@@ -84,8 +84,15 @@ def _chunk_markdown(
     sections = [s.strip() for s in re.split(r"(?m)^##\s+", markdown) if s.strip()]
     chunks: list[ChunkPayload] = []
 
-    # Bỏ qua phần mở đầu nếu là tiêu đề # chính
-    subsections = sections[1:] if len(sections) > 1 and sections[0].startswith("#") else sections
+    # Bỏ qua phần đầu chỉ khi đó là tiêu đề # không có nội dung giới thiệu kèm theo
+    if len(sections) > 1 and sections[0].startswith("#"):
+        intro_heading, _, intro_body = sections[0].partition("\n")
+        if intro_body.strip():
+            subsections = [f"{intro_heading.lstrip('#').strip()}\n{intro_body}", *sections[1:]]
+        else:
+            subsections = sections[1:]
+    else:
+        subsections = sections
 
     chunk_idx = 0
     for sec in subsections:

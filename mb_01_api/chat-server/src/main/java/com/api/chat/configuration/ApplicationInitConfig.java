@@ -35,21 +35,22 @@ public class ApplicationInitConfig{
     @Bean
     ApplicationRunner applicationRunner(UserRepository userRepository, RoleRepository roleRepository) {
         return args -> {
-            if (userRepository.findByUsername(ADMIN_USERNAME).isEmpty()
-                    || roleRepository.findById(RoleDefine.ADMIN.name()).isEmpty()
-            ) {
+            if (roleRepository.findById(RoleDefine.USER.name()).isEmpty()) {
                 roleRepository.save(Role.builder()
                         .name(RoleDefine.USER.name())
                         .description("has role user")
                         .build()
                 );
+            }
 
-                var roleAdmin = roleRepository.save(Role.builder()
-                        .name(RoleDefine.ADMIN.name())
-                        .description("has role admin")
-                        .build()
-                );
+            var roleAdmin = roleRepository.findById(RoleDefine.ADMIN.name())
+                    .orElseGet(() -> roleRepository.save(Role.builder()
+                            .name(RoleDefine.ADMIN.name())
+                            .description("has role admin")
+                            .build()
+                    ));
 
+            if (userRepository.findByUsername(ADMIN_USERNAME).isEmpty()) {
                 var roles = new HashSet<Role>();
                 roles.add(roleAdmin);
 
@@ -64,9 +65,8 @@ public class ApplicationInitConfig{
                         .build();
 
                 userRepository.save(user);
-                log.info("Role initial by name: {}", roleAdmin.getName());
+                log.info("Initialized default admin user with role: {}", roleAdmin.getName());
             }
-            log.info("Role has been created");
         };
     }
 }

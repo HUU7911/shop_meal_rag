@@ -8,8 +8,10 @@ Hai backend, chọn theo tên model:
 Hiệu năng: encode là CPU-bound -> code async PHẢI gọi qua asyncio.to_thread (Retriever đã làm).
 Lưu ý: API của FlagEmbedding thay đổi giữa các version; nếu khởi tạo lỗi hãy đối chiếu tài liệu version đã cài.
 """
+from collections import OrderedDict
 import logging
 from dataclasses import dataclass, field
+import threading
 
 from mb_01_api.app.core.errors import ConfigurationError, EmbeddingError
 from mb_02_embedding.app.embedding.text_normalizer import normalize_text
@@ -36,6 +38,8 @@ class EmbeddingService:
         lowered = model_name.lower()
         self._is_bge_m3 = "bge-m3" in lowered
         self._is_e5 = "e5" in lowered
+        self._cache_lock = threading.Lock()
+        self._query_cache: OrderedDict[str, EncodedText] = OrderedDict()
         self._model = self._load()
         self._check_dim()
 
@@ -70,7 +74,22 @@ class EmbeddingService:
 
     # ---------- API ----------
     def embed_query(self, text: str) -> EncodedText:
-        return self._encode([self._prefix(text, "query: ")])[0]
+        prefixed = self._prefix(text, "query: ")
+        cache = getattr(self, "_query_cache", None)
+        lock = getattr(self, "_cache_lock", None)
+        if cache is not None and lock is not None:
+            with lock:
+                hit = cache.get(prefixed)
+                if hit is not None:
+                    cache.move_to_end(prefixed)
+                    return hit
+        encoded = self._encode([prefixed])[0]
+        if cache is not None and lock is not None:
+            with lock:
+                cache[prefixed] = encoded
+                if len(cache) > 256:
+                    cache.popitem(last=False)
+        return encoded
 
     def embed_documents(self, texts: list[str]) -> list[EncodedText]:
         if not texts:

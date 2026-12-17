@@ -68,12 +68,19 @@ class Guardrails:
         context_lower = unicodedata.normalize("NFC", context_text).lower()
         answer_lower = unicodedata.normalize("NFC", answer).lower()
         for match in _NEGATIVE_CLAIM.finditer(answer_lower):
-            if not has_phrase(context_lower, [re.escape(match.group(1))]):
+            allergen = re.escape(match.group(1))
+            supported = re.search(
+                rf"(?:không\s+(?:chứa|có|dùng|sử dụng|bao gồm)|free\s+of|without)\s+(?:\w+\s+){{0,3}}?{allergen}(?!\w)",
+                context_lower,
+            )
+            if not supported:
                 return OutputCheck(messages.unsafe_output(self.support_contact), "UNSAFE_OUTPUT")
 
         mentions_allergen = has_phrase(answer_lower, [re.escape(a) for a in _ALLERGENS])
         topic = has_phrase(strip_accents(question) + " " + strip_accents(answer), _ALLERGY_TOPIC)
-        already_referred = "hỏi trực tiếp" in lowered      # câu từ chối thành phần đã dặn hỏi cửa hàng rồi
+        already_referred = (
+            "hỏi trực tiếp" in lowered or "kiểm tra lại với cửa hàng" in lowered
+        )      # câu đã dặn khách hỏi/kiểm tra lại với cửa hàng thì không lặp lại lần nữa
         if (topic or mentions_allergen) and messages.ALLERGY_NOTE not in answer and not already_referred:
             answer = f"{answer}\n\n{messages.ALLERGY_NOTE}"
         return OutputCheck(answer)
