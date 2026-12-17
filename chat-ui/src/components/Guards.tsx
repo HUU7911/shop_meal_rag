@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { Spinner } from '@heroui/react'
 import { useAuth } from '../context/AuthContext'
 import { AppShell } from './AppShell'
 
@@ -7,7 +8,14 @@ export function RequireAuth() {
   const { user, loading } = useAuth()
   const location = useLocation()
 
-  if (loading) return <div className="boot" role="status">Đang tải…</div>
+  if (loading) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--background)] text-[var(--muted)]" role="status">
+        <Spinner size="lg" color="accent" />
+        <span className="text-sm font-medium">Đang tải không gian làm việc…</span>
+      </div>
+    )
+  }
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   return <AppShell />
 }

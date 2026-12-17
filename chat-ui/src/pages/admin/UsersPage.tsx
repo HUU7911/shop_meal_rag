@@ -1,3 +1,5 @@
+import { Alert, Button, Card, Chip, Spinner, Table } from '@heroui/react'
+import { Trash2 } from 'lucide-react'
 import { userApi } from '../../api'
 import { useAuth } from '../../context/AuthContext'
 import { useUi } from '../../context/UiContext'
@@ -27,43 +29,70 @@ export function UsersPage() {
     }
   }
 
-  if (loading && !data) return <p className="muted">Đang tải…</p>
-  if (error) return <div className="notice notice-error">{error}</div>
+  if (loading && !data) {
+    return (
+      <div className="flex items-center gap-2 py-8 text-sm text-[var(--muted)]">
+        <Spinner size="sm" />
+        <span>Đang tải danh sách người dùng…</span>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <Alert status="danger">
+        <Alert.Indicator />
+        <Alert.Content>
+          <Alert.Title>{error}</Alert.Title>
+        </Alert.Content>
+      </Alert>
+    )
+  }
 
   return (
-    <div className="table-wrap">
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Tên đăng nhập</th>
-            <th>Họ tên</th>
-            <th>Email</th>
-            <th>Vai trò</th>
-            <th aria-label="Thao tác" />
-          </tr>
-        </thead>
-        <tbody>
-          {data?.map((u) => (
-            <tr key={u.id}>
-              <td>@{u.username}</td>
-              <td>{displayName(u)}</td>
-              <td>{u.email}</td>
-              <td>
-                {u.roles.map((r) => (
-                  <span key={r.name} className="chip">
-                    {r.name}
-                  </span>
-                ))}
-              </td>
-              <td className="right">
-                <button className="btn btn-quiet" disabled={u.id === me?.id} onClick={() => void remove(u)}>
-                  Xóa
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Card className="border border-[var(--border)]">
+      <Table>
+        <Table.ScrollContainer>
+          <Table.Content aria-label="Danh sách người dùng">
+            <Table.Header>
+              <Table.Column isRowHeader>Tên đăng nhập</Table.Column>
+              <Table.Column>Họ tên</Table.Column>
+              <Table.Column>Email</Table.Column>
+              <Table.Column>Vai trò</Table.Column>
+              <Table.Column className="text-right">Thao tác</Table.Column>
+            </Table.Header>
+            <Table.Body>
+              {(data ?? []).map((u) => (
+                <Table.Row key={u.id} id={u.id}>
+                  <Table.Cell className="font-medium">@{u.username}</Table.Cell>
+                  <Table.Cell>{displayName(u)}</Table.Cell>
+                  <Table.Cell className="text-[var(--muted)]">{u.email || '—'}</Table.Cell>
+                  <Table.Cell>
+                    <div className="flex flex-wrap gap-1">
+                      {u.roles.map((r) => (
+                        <Chip key={r.name} size="sm" color="accent" variant="soft">
+                          <Chip.Label>{r.name}</Chip.Label>
+                        </Chip>
+                      ))}
+                    </div>
+                  </Table.Cell>
+                  <Table.Cell className="text-right">
+                    <Button
+                      size="sm"
+                      variant="danger-soft"
+                      isDisabled={u.id === me?.id}
+                      onPress={() => void remove(u)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Xóa
+                    </Button>
+                  </Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Content>
+        </Table.ScrollContainer>
+      </Table>
+    </Card>
   )
 }

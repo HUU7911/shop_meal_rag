@@ -1,7 +1,8 @@
 import { memo, useRef, useState, type ReactNode } from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { Icon } from './Icons'
+import { Button } from '@heroui/react'
+import { Check, Copy } from 'lucide-react'
 
 function CodeBlock({ children }: { children?: ReactNode }) {
   const ref = useRef<HTMLPreElement>(null)
@@ -13,15 +14,22 @@ function CodeBlock({ children }: { children?: ReactNode }) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1500)
     } catch {
-      // Trình duyệt chặn clipboard (ví dụ http không phải localhost) — bỏ qua.
+      /* Clipboard may be blocked in non-HTTPS contexts */
     }
   }
 
   return (
-    <div className="code">
-      <button className="icon-btn code-copy" onClick={copy} aria-label={copied ? 'Đã sao chép' : 'Sao chép mã'}>
-        <Icon name={copied ? 'check' : 'copy'} size={15} />
-      </button>
+    <div className="relative my-3 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]">
+      <Button
+        isIconOnly
+        size="sm"
+        variant="ghost"
+        aria-label={copied ? 'Đã sao chép' : 'Sao chép mã'}
+        className="absolute right-2 top-2 h-7 w-7 min-w-7"
+        onPress={() => void copy()}
+      >
+        {copied ? <Check className="h-3.5 w-3.5 text-[var(--success)]" /> : <Copy className="h-3.5 w-3.5" />}
+      </Button>
       <pre ref={ref}>{children}</pre>
     </div>
   )

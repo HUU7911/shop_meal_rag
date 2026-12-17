@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 .env
+node_modules/
+chat-ui/dist/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/

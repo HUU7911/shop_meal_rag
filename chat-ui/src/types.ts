@@ -58,7 +58,7 @@ export interface User {
   firstName: string | null
   lastName: string | null
   email: string | null
-  birthDate: string | null
+  birthday: string | null
   roles: Role[]
 }
 
@@ -73,13 +73,13 @@ export interface RegisterInput {
   firstName: string
   lastName: string
   email: string
-  birthDate?: string
+  birthday?: string
 }
 
 export interface ProfileInput {
   firstName?: string
   lastName?: string
   email?: string
-  birthDate?: string
+  birthday?: string
   password?: string
 }

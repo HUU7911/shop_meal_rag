@@ -1,11 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { AlertDialog, Button, Toast, toast as heroToast } from '@heroui/react'
 
 type ToastKind = 'info' | 'success' | 'error'
-interface Toast {
-  id: number
-  kind: ToastKind
-  message: string
-}
 
 export interface ConfirmOptions {
   title: string
@@ -28,14 +24,16 @@ export function useUi(): UiValue {
 }
 
 export function UiProvider({ children }: { children: ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([])
   const [pending, setPending] = useState<{ options: ConfirmOptions; resolve: (ok: boolean) => void } | null>(null)
-  const seq = useRef(0)
 
   const toast = useCallback((message: string, kind: ToastKind = 'info') => {
-    const id = ++seq.current
-    setToasts((prev) => [...prev, { id, kind, message }])
-    window.setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 5000)
+    if (kind === 'success') {
+      heroToast.success(message, { timeout: 4000 })
+    } else if (kind === 'error') {
+      heroToast.danger(message, { timeout: 5000 })
+    } else {
+      heroToast.info(message, { timeout: 4000 })
+    }
   }, [])
 
   const confirm = useCallback(
@@ -52,52 +50,44 @@ export function UiProvider({ children }: { children: ReactNode }) {
 
   return (
     <UiContext.Provider value={value}>
+      <Toast.Provider placement="bottom end" />
       {children}
-      <div className="toasts" role="status" aria-live="polite">
-        {toasts.map((t) => (
-          <div key={t.id} className={`toast toast-${t.kind}`}>
-            {t.message}
-          </div>
-        ))}
-      </div>
-      {pending && <ConfirmDialog options={pending.options} onClose={close} />}
+      <AlertDialog.Backdrop
+        isOpen={pending !== null}
+        isDismissable
+        onOpenChange={(open) => {
+          if (!open && pending) close(false)
+        }}
+      >
+        <AlertDialog.Container placement="center" size="sm">
+          <AlertDialog.Dialog>
+            {pending && (
+              <>
+                <AlertDialog.Header>
+                  <AlertDialog.Icon status={pending.options.danger ? 'danger' : 'accent'} />
+                  <AlertDialog.Heading>{pending.options.title}</AlertDialog.Heading>
+                </AlertDialog.Header>
+                {pending.options.message && (
+                  <AlertDialog.Body>
+                    <p className="text-sm text-[var(--muted)]">{pending.options.message}</p>
+                  </AlertDialog.Body>
+                )}
+                <AlertDialog.Footer>
+                  <Button variant="secondary" onPress={() => close(false)}>
+                    Hủy
+                  </Button>
+                  <Button
+                    variant={pending.options.danger ? 'danger' : 'primary'}
+                    onPress={() => close(true)}
+                  >
+                    {pending.options.confirmLabel ?? 'Xác nhận'}
+                  </Button>
+                </AlertDialog.Footer>
+              </>
+            )}
+          </AlertDialog.Dialog>
+        </AlertDialog.Container>
+      </AlertDialog.Backdrop>
     </UiContext.Provider>
-  )
-}
-
-function ConfirmDialog({ options, onClose }: { options: ConfirmOptions; onClose: (ok: boolean) => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = ref.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
-
-  return (
-    <dialog
-      ref={ref}
-      className="dialog"
-      aria-labelledby="dialog-title"
-      onCancel={(e) => {
-        e.preventDefault()
-        onClose(false)
-      }}
-      onClick={(e) => {
-        if (e.target === ref.current) onClose(false)
-      }}
-    >
-      <div className="dialog-body">
-        <h2 id="dialog-title">{options.title}</h2>
-        {options.message && <p>{options.message}</p>}
-        <div className="dialog-actions">
-          <button className="btn" autoFocus onClick={() => onClose(false)}>
-            Hủy
-          </button>
-          <button className={`btn ${options.danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => onClose(true)}>
-            {options.confirmLabel ?? 'Xác nhận'}
-          </button>
-        </div>
-      </div>
-    </dialog>
   )
 }

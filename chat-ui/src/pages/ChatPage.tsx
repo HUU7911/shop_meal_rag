@@ -1,30 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { Alert, Button, Card, Chip, Spinner } from '@heroui/react'
+import { ChevronUp, RotateCcw, Sparkles, UtensilsCrossed } from 'lucide-react'
 import { chatApi, conversationApi } from '../api'
 import { Composer } from '../components/Composer'
-import { Icon } from '../components/Icons'
 import { MessageView } from '../components/MessageView'
 import { useAuth } from '../context/AuthContext'
 import { useConversations } from '../context/ConversationsContext'
 import { useUi } from '../context/UiContext'
-import { errorMessage, titleOf } from '../lib/format'
+import { errorMessage, isTemp, titleOf } from '../lib/format'
 import type { ChatMessage } from '../types'
 
 const PAGE_SIZE = 30
 
 const STARTERS = [
-  'Giải thích sự khác nhau giữa REST và GraphQL',
-  'Viết email xin nghỉ phép một ngày thật lịch sự',
-  'Gợi ý lịch học tiếng Anh trong 30 ngày',
+  { title: 'Tìm món theo ngân sách', prompt: 'Có món cơm nào dưới 50k không?' },
+  { title: 'Gợi ý món ngon hôm nay', prompt: 'Gợi ý cho mình vài món ăn ngon ở Shop Meal' },
+  { title: 'Kiểm tra tình trạng món', prompt: 'Cơm gà xối mỡ còn hàng không?' },
+  { title: 'Chính sách & giao hàng', prompt: 'Chính sách hủy đơn và giao hàng của Shop Meal thế nào?' },
 ]
 
 let tempSeq = 0
 const tempId = () => `tmp-${Date.now()}-${tempSeq++}`
 
-/**
- * Backend trả tin nhắn theo thứ tự cũ → mới và phân trang từ trang 0.
- * Để mở hội thoại ở tin mới nhất, lấy trang cuối trước (và trang kề trước nếu trang cuối quá ngắn).
- */
 async function loadLatest(id: string): Promise<{ items: ChatMessage[]; oldestPage: number }> {
   const first = await conversationApi.messages(id, 0, PAGE_SIZE)
   if (first.totalPage <= 1) return { items: first.data, oldestPage: 0 }
@@ -47,20 +45,19 @@ export function ChatPage() {
   const { toast } = useUi()
 
   const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [oldestPage, setOldestPage] = useState(0)
   const [loading, setLoading] = useState(false)
+  const [loadingOlder, setLoadingOlder] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
-  const [oldestPage, setOldestPage] = useState(0)
-  const [loadingOlder, setLoadingOlder] = useState(false)
   const [reloadTick, setReloadTick] = useState(0)
 
-  const activeRef = useRef(conversationId)
-  activeRef.current = conversationId
-  // Hội thoại vừa được tạo ngay trước khi điều hướng: không tải lại, giữ tin nhắn tạm đang hiển thị.
-  const skipLoadRef = useRef<string | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const activeRef = useRef(conversationId)
+  const skipLoadRef = useRef<string | null>(null)
   const prependHeightRef = useRef<number | null>(null)
   const scrollTargetRef = useRef<ScrollTarget>('bottom')
+  activeRef.current = conversationId
 
   useEffect(() => {
     setLoadError(null)
@@ -95,7 +92,6 @@ export function ChatPage() {
     }
   }, [conversationId, reloadTick])
 
-  // Cuộn: giữ nguyên vị trí khi chèn tin cũ; mở đầu câu trả lời mới; còn lại cuộn xuống cuối.
   useLayoutEffect(() => {
     const el = scrollRef.current
     if (!el) return
@@ -170,8 +166,6 @@ export function ChatPage() {
         }
       } catch (e) {
         if (activeRef.current === id) {
-          // ChatService lưu USER + ASSISTANT(FAILED) trước khi trả 503 nếu RAG lỗi.
-          // Tải lại từ server để thay các message tạm bằng đúng dữ liệu đã persist.
           try {
             const latest = await loadLatest(id)
             if (activeRef.current === id) {
@@ -184,57 +178,112 @@ export function ChatPage() {
         }
         toast(errorMessage(e), 'error')
       }
-      void convs.touch(id) // cập nhật tiêu đề tự đặt và đưa lên đầu danh sách
+      void convs.touch(id)
     } catch (e) {
-      toast(errorMessage(e), 'error') // lỗi khi tạo hội thoại
+      toast(errorMessage(e), 'error')
     } finally {
       setSending(false)
     }
   }
 
   const retry = (index: number) => {
+    const failed = messages[index]
     const previous = messages[index - 1]
-    if (previous?.role === 'USER') void send(previous.content)
+    if (previous?.role === 'USER') {
+      if (failed && isTemp(failed.id)) {
+        setMessages((prev) => prev.filter((m) => m.id !== failed.id && m.id !== previous.id))
+      }
+      void send(previous.content)
+    }
   }
 
   const current = convs.items.find((c) => c.id === conversationId)
   const firstName = user?.firstName || user?.username
 
   return (
-    <section className="chat">
-      <header className="chat-head">
-        <h1 className="chat-title">{conversationId ? titleOf(current) : 'Cuộc trò chuyện mới'}</h1>
-        {current && <span className="model-tag">{current.model}</span>}
+    <section className="flex min-h-0 flex-1 flex-col">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--separator)] bg-[var(--surface)] px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <h1 className="truncate text-sm font-semibold sm:text-base">
+            {conversationId ? titleOf(current) : 'Cuộc trò chuyện mới'}
+          </h1>
+          {current?.model && (
+            <Chip size="sm" variant="soft" color="accent">
+              <Chip.Label>{current.model}</Chip.Label>
+            </Chip>
+          )}
+        </div>
+        <Chip size="sm" variant="secondary" color="default" className="hidden sm:inline-flex">
+          <Sparkles className="h-3 w-3 text-[var(--accent)]" />
+          <Chip.Label>Shop Meal RAG</Chip.Label>
+        </Chip>
       </header>
 
-      <div className="transcript" ref={scrollRef}>
-        <div className="transcript-inner">
-          {loading && <p className="muted center">Đang tải tin nhắn…</p>}
-
-          {loadError && (
-            <div className="notice notice-error">
-              <span>{loadError}</span>
-              <button className="btn" onClick={() => setReloadTick((n) => n + 1)}>
-                <Icon name="refresh" size={15} /> Tải lại
-              </button>
+      <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6" ref={scrollRef}>
+        <div className="mx-auto flex max-w-3xl flex-col gap-5">
+          {loading && (
+            <div className="flex items-center justify-center gap-2 py-12 text-sm text-[var(--muted)]">
+              <Spinner size="sm" />
+              <span>Đang tải tin nhắn…</span>
             </div>
           )}
 
+          {loadError && (
+            <Alert status="danger">
+              <Alert.Indicator />
+              <Alert.Content>
+                <Alert.Title>{loadError}</Alert.Title>
+                <div className="mt-2">
+                  <Button size="sm" variant="secondary" onPress={() => setReloadTick((n) => n + 1)}>
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Tải lại
+                  </Button>
+                </div>
+              </Alert.Content>
+            </Alert>
+          )}
+
           {oldestPage > 0 && !loading && (
-            <button className="btn btn-quiet load-older" onClick={() => void loadOlder()} disabled={loadingOlder}>
-              <Icon name="chevronUp" size={16} /> {loadingOlder ? 'Đang tải…' : 'Tải tin nhắn cũ hơn'}
-            </button>
+            <div className="flex justify-center">
+              <Button
+                size="sm"
+                variant="outline"
+                isDisabled={loadingOlder}
+                onPress={() => void loadOlder()}
+              >
+                <ChevronUp className="h-4 w-4" />
+                {loadingOlder ? 'Đang tải…' : 'Tải tin nhắn cũ hơn'}
+              </Button>
+            </div>
           )}
 
           {!loading && !loadError && messages.length === 0 && (
-            <div className="empty">
-              <h2>Xin chào, {firstName}.</h2>
-              <p>Bạn muốn hỏi hay nhờ trợ lý làm gì hôm nay?</p>
-              <div className="starters">
+            <div className="flex flex-col items-center py-8 text-center sm:py-14">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent)]/12 text-[var(--accent)]">
+                <UtensilsCrossed className="h-7 w-7" />
+              </div>
+              <h2 className="text-2xl font-semibold tracking-tight">Xin chào, {firstName}.</h2>
+              <p className="mt-1.5 max-w-md text-sm text-[var(--muted)]">
+                Hỏi mình về thực đơn, giá món ăn, tình trạng còn hàng hoặc chính sách giao nhận của Shop Meal.
+              </p>
+
+              <div className="mt-8 grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2">
                 {STARTERS.map((s) => (
-                  <button key={s} className="btn" disabled={sending} onClick={() => void send(s)}>
-                    {s}
-                  </button>
+                  <Card
+                    key={s.prompt}
+                    variant="secondary"
+                    className="cursor-pointer border border-[var(--border)] transition-all hover:border-[var(--accent)] hover:shadow-sm"
+                  >
+                    <button
+                      type="button"
+                      disabled={sending}
+                      onClick={() => void send(s.prompt)}
+                      className="w-full cursor-pointer p-3.5 text-left"
+                    >
+                      <div className="text-xs font-semibold text-[var(--accent)]">{s.title}</div>
+                      <div className="mt-1 text-sm text-[var(--foreground)]">{s.prompt}</div>
+                    </button>
+                  </Card>
                 ))}
               </div>
             </div>

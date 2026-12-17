@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { Icon } from './Icons'
+import { Button, Chip, TextArea } from '@heroui/react'
+import { ArrowUp } from 'lucide-react'
 
-const MAX_LENGTH = 10_000 // khớp @Size(max = 10000) ở ChatMessageRequest
+const MAX_LENGTH = 10_000
 
 interface Props {
   disabled: boolean
-  /** Đổi giá trị này (ví dụ id cuộc trò chuyện) để đưa con trỏ về ô nhập. */
   focusKey?: string
   onSend: (text: string) => void
 }
@@ -33,7 +33,6 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    // isComposing: tránh gửi nhầm khi đang gõ dấu tiếng Việt bằng Telex/VNI.
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
       submit()
@@ -41,26 +40,45 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
   }
 
   return (
-    <div className="composer-wrap">
-      <div className="composer">
-        <textarea
-          ref={ref}
-          rows={1}
-          value={text}
-          maxLength={MAX_LENGTH}
-          placeholder="Nhập tin nhắn…"
-          aria-label="Tin nhắn"
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={onKeyDown}
-        />
-        <button className="send" onClick={submit} disabled={disabled || !text.trim()} aria-label="Gửi tin nhắn">
-          <Icon name="up" size={18} />
-        </button>
+    <div className="shrink-0 border-t border-[var(--separator)] bg-[var(--background)] px-4 py-3 sm:px-6">
+      <div className="mx-auto max-w-3xl">
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-sm transition-colors focus-within:border-[var(--accent)]">
+          <TextArea
+            ref={ref}
+            rows={1}
+            fullWidth
+            variant="secondary"
+            value={text}
+            maxLength={MAX_LENGTH}
+            placeholder="Hỏi về thực đơn, giá món, đơn hàng hoặc chính sách Shop Meal…"
+            aria-label="Tin nhắn"
+            className="min-h-0 resize-none border-0 bg-transparent px-3 py-2 text-sm leading-5 shadow-none focus:ring-0"
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={onKeyDown}
+          />
+          <Button
+            isIconOnly
+            variant="primary"
+            size="md"
+            isDisabled={disabled || !text.trim()}
+            aria-label="Gửi tin nhắn"
+            className="shrink-0 self-end rounded-xl"
+            onPress={submit}
+          >
+            <ArrowUp className="h-4 w-4" />
+          </Button>
+        </div>
+
+        {text.length > MAX_LENGTH * 0.9 && (
+          <div className="mt-1.5 flex justify-end px-1">
+            <Chip size="sm" color="warning" variant="soft">
+              <Chip.Label>
+                {text.length}/{MAX_LENGTH}
+              </Chip.Label>
+            </Chip>
+          </div>
+        )}
       </div>
-      <p className="hint">
-        Nhấn Enter để gửi, Shift + Enter để xuống dòng.
-        {text.length > MAX_LENGTH * 0.9 && ` Đã dùng ${text.length}/${MAX_LENGTH} ký tự.`}
-      </p>
     </div>
   )
 }

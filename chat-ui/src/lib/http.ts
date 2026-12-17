@@ -1,10 +1,10 @@
 import type { ApiResponse, AuthResult } from '../types'
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080/api/v1'
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8888/api/v1/chat'
 const TOKEN_KEY = 'chatbot-ai.token'
 
 // Backend trả code 1006 (UNAUTHENTICATED) khi token thiếu/hết hạn.
-// Code 1002 (UNAUTHORIZED) cũng là HTTP 401 nhưng nghĩa là "không đủ quyền",
+// Code 1007 (ACCESS_DENIED) là HTTP 403 "không đủ quyền",
 // nên KHÔNG được coi là phiên hết hạn.
 const CODE_OK = 1000
 const CODE_UNAUTHENTICATED = 1006

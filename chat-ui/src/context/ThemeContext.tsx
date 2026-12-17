@@ -1,7 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 export type Theme = 'light' | 'dark'
-interface ThemeValue { theme: Theme; setTheme: (theme: Theme) => void; toggleTheme: () => void }
+interface ThemeValue {
+  theme: Theme
+  setTheme: (theme: Theme) => void
+  toggleTheme: () => void
+}
 const ThemeContext = createContext<ThemeValue | null>(null)
 const STORAGE_KEY = 'huumodai-theme'
 
@@ -16,12 +20,19 @@ function readTheme(): Theme {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readTheme)
   const setTheme = useCallback((next: Theme) => setThemeState(next), [])
-  const toggleTheme = useCallback(() => setThemeState((current) => current === 'light' ? 'dark' : 'light'), [])
+  const toggleTheme = useCallback(() => setThemeState((current) => (current === 'light' ? 'dark' : 'light')), [])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
-    try { localStorage.setItem(STORAGE_KEY, theme) } catch { /* Storage may be disabled. */ }
+    const root = document.documentElement
+    root.dataset.theme = theme
+    root.classList.toggle('dark', theme === 'dark')
+    root.classList.toggle('light', theme === 'light')
+    root.style.colorScheme = theme
+    try {
+      localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      /* Storage may be disabled. */
+    }
   }, [theme])
 
   const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme])

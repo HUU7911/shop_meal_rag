@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Alert, Button, Card, Spinner } from '@heroui/react'
 import { authApi } from '../api'
 import { useAuth } from '../context/AuthContext'
 import { errorMessage } from '../lib/format'
@@ -9,7 +10,7 @@ export function GoogleCallbackPage() {
   const navigate = useNavigate()
   const { loginWithToken } = useAuth()
   const [error, setError] = useState<string | null>(null)
-  const started = useRef(false) // mã code của Google chỉ dùng được một lần (StrictMode chạy effect hai lần)
+  const started = useRef(false)
 
   useEffect(() => {
     if (started.current) return
@@ -27,20 +28,32 @@ export function GoogleCallbackPage() {
   }, [params, loginWithToken, navigate])
 
   return (
-    <main className="auth">
-      <div className="auth-body">
-        {error ? (
-          <>
-            <h1>Đăng nhập Google thất bại</h1>
-            <div className="notice notice-error" role="alert">{error}</div>
-            <p className="auth-alt">
-              <Link to="/login">Quay lại đăng nhập</Link>
-            </p>
-          </>
-        ) : (
-          <p className="muted" role="status">Đang đăng nhập bằng Google…</p>
-        )}
-      </div>
+    <main className="flex min-h-dvh items-center justify-center bg-[var(--background)] px-4">
+      <Card className="w-full max-w-md border border-[var(--border)] shadow-md">
+        <Card.Content className="space-y-4 p-6 text-center">
+          {error ? (
+            <>
+              <h1 className="text-lg font-semibold">Đăng nhập Google thất bại</h1>
+              <Alert status="danger" className="text-left">
+                <Alert.Indicator />
+                <Alert.Content>
+                  <Alert.Title>{error}</Alert.Title>
+                </Alert.Content>
+              </Alert>
+              <Link to="/login" className="block">
+                <Button variant="primary" fullWidth>
+                  Quay lại đăng nhập
+                </Button>
+              </Link>
+            </>
+          ) : (
+            <div className="flex flex-col items-center gap-3 py-6" role="status">
+              <Spinner size="lg" color="accent" />
+              <p className="text-sm text-[var(--muted)]">Đang xác thực bằng tài khoản Google…</p>
+            </div>
+          )}
+        </Card.Content>
+      </Card>
     </main>
   )
 }

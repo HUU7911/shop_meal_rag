@@ -9,7 +9,7 @@ RUN npm ci
 
 # Biến VITE_* được "đóng gói" vào bundle lúc build,
 # nên phải truyền bằng build args (không đọc lúc runtime được).
-ARG VITE_API_URL=http://localhost:8080/api/v1
+ARG VITE_API_URL=http://localhost:8888/api/v1/chat
 ARG VITE_GOOGLE_CLIENT_ID=
 ARG VITE_GOOGLE_REDIRECT_URI=
 ENV VITE_API_URL=$VITE_API_URL \
