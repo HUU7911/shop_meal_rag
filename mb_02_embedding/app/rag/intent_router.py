@@ -39,9 +39,17 @@ LISTING_MARKERS = ["san pham nao", "nhung mon nao", "co mon nao", "mon nao", "da
 
 GREETING = ["xin chao", "chao", "hello", "hi", "hey", "alo", "cam on", "thanks", "thank you",
             "tam biet", "bye", "hen gap lai"]
+SMALLTALK_PHRASES = [
+    "ban la ai", "may la ai", "cau la ai", "bot la ai", "ban ten gi", "ten la gi",
+    "ban lam duoc gi", "giup duoc gi", "ho tro duoc gi", "ho tro gi", "co the lam gi",
+    "chuc nang gi", "tao la ai", "toi la ai", "minh la ai", "ban khoe khong", "khoe khong",
+    "co ai o day khong", "nguoi that hay bot",
+]
+ACK_PHRASES = ["ok", "oke", "okie", "duoc roi", "tuyet voi", "hay qua", "gioi qua", "tot lam"]
 SUGGEST_FOOD_PHRASES = ["an gi", "nen an gi", "doi qua", "co gi an", "an gi ngon", "mon gi ngon", "goi y mon"]
 OFF_TOPIC = ["thoi tiet", "bong da", "ty so", "chung khoan", "bitcoin", "lap trinh", "viet code", "python",
-             "dich sang", "giai toan", "phuong trinh", "chinh tri", "bau cu", "xo so", "tu vi", "cuoc song"]
+             "dich sang", "giai toan", "phuong trinh", "chinh tri", "bau cu", "xo so", "tu vi", "cuoc song",
+             "viet email", "xin nghi phep", "lich hoc", "tieng anh", "lam tho", "ke chuyen", "xem phim", "choi game"]
 
 
 class IntentRouter:
@@ -68,6 +76,7 @@ class IntentRouter:
                 return Intent.PRODUCT_DETAIL
             return Intent.PRODUCT_SEARCH
 
-        if has_phrase(q, GREETING) and len(q.split()) <= 6:
+        if (has_phrase(q, GREETING) and len(q.split()) <= 6) or has_phrase(q, SMALLTALK_PHRASES) or (
+                has_phrase(q, ACK_PHRASES) and len(q.split()) <= 4):
             return Intent.SMALLTALK
         return Intent.FAQ_POLICY

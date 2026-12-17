@@ -60,6 +60,9 @@ def test_promotions_are_policy_not_product_price():
 def test_smalltalk_and_out_of_scope():
     assert route("Xin chào") is Intent.SMALLTALK
     assert route("cảm ơn bạn nhé") is Intent.SMALLTALK
+    assert route("bạn là ai") is Intent.SMALLTALK
+    assert route("tao la ai") is Intent.SMALLTALK
+    assert route("Viết email xin nghỉ phép") is Intent.OUT_OF_SCOPE
     assert route("Hôm nay thời tiết thế nào?") is Intent.OUT_OF_SCOPE
     assert route("một câu hỏi lạ không rõ chủ đề") is Intent.FAQ_POLICY   # mặc định: để retrieval quyết định
 
