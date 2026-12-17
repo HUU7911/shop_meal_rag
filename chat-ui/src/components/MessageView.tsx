@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Alert, Avatar, Button, Card } from '@heroui/react'
-import { Bot, Check, Copy, RotateCcw } from 'lucide-react'
+import { Alert, Button, Card } from '@heroui/react'
+import { Check, Copy, RotateCcw } from 'lucide-react'
 import { isTemp } from '../lib/format'
 import type { ChatMessage } from '../types'
 import { Markdown } from './Markdown'
@@ -34,12 +34,7 @@ export function MessageView({ message, canRetry, onRetry }: Props) {
 
   if (waiting) {
     return (
-      <div className="flex items-start gap-3" data-mid={message.id}>
-        <Avatar size="sm" color="accent" variant="soft" className="mt-0.5 shrink-0">
-          <Avatar.Fallback>
-            <Bot className="h-4 w-4" />
-          </Avatar.Fallback>
-        </Avatar>
+      <div className="flex items-start" data-mid={message.id}>
         <Card variant="secondary" className="px-4 py-3">
           <div className="flex items-center gap-1.5" role="status" aria-label="Trợ lý đang soạn câu trả lời">
             <span className="typing-dot h-2 w-2 rounded-full bg-[var(--accent)]" />
@@ -53,12 +48,7 @@ export function MessageView({ message, canRetry, onRetry }: Props) {
 
   if (message.status !== 'COMPLETED') {
     return (
-      <div className="flex items-start gap-3" data-mid={message.id}>
-        <Avatar size="sm" color="danger" variant="soft" className="mt-0.5 shrink-0">
-          <Avatar.Fallback>
-            <Bot className="h-4 w-4" />
-          </Avatar.Fallback>
-        </Avatar>
+      <div className="flex items-start" data-mid={message.id}>
         <Alert status="danger" className="max-w-xl">
           <Alert.Indicator />
           <Alert.Content>
@@ -88,15 +78,9 @@ export function MessageView({ message, canRetry, onRetry }: Props) {
   }
 
   return (
-    <div className="group flex items-start gap-3" data-mid={message.id}>
-      <Avatar size="sm" color="accent" variant="soft" className="mt-0.5 shrink-0">
-        <Avatar.Fallback>
-          <Bot className="h-4 w-4" />
-        </Avatar.Fallback>
-      </Avatar>
-
-      <div className="min-w-0 flex-1 space-y-1.5">
-        <Card variant="secondary" className="px-4 py-3">
+    <div className="group flex items-start" data-mid={message.id}>
+      <div className="min-w-0 max-w-[82%] space-y-1.5">
+        <Card variant="secondary" className="w-fit max-w-full px-4 py-3">
           <Markdown text={message.content} />
         </Card>
 
