@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 
 from mb_01_api.app.core.errors import EmbeddingError, GenerationError, GuardrailBlocked, RetrievalError, VectorDatabaseError
 from mb_02_embedding.app.rag import messages as msg
+from mb_02_embedding.app.rag.allergy import allergy_answer
 from mb_02_embedding.app.rag.answer_generator import TemplateAnswerGenerator, asks_ingredients
 from mb_02_embedding.app.rag.context_builder import BuiltContext
 from mb_02_embedding.app.rag.tools.order_status import order_status
@@ -117,6 +118,12 @@ class DefaultRAGEngine:
             return prep
         prep.question = question
 
+        notice = allergy_answer(question, request.history, contact)
+        if notice:
+            prep.intent = Intent.PRODUCT_DETAIL
+            prep.result = self._done(prep, notice, None)
+            return prep
+
         with timed(trace, "rewrite"):
             pq = await self.qp.process(question, request.history)
         trace.standalone_question, trace.filters = pq.standalone, pq.filters
@@ -124,6 +131,12 @@ class DefaultRAGEngine:
         with timed(trace, "route"):
             intent = self.router.route(pq.standalone, pq.filters)
         prep.intent = intent
+
+        if intent in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL):
+            notice = allergy_answer(question, request.history, contact, product_turn=True)
+            if notice:
+                prep.result = self._done(prep, notice, None)
+                return prep
 
         if intent is Intent.SMALLTALK:
             prep.result = self._done(prep, msg.smalltalk(question), None)
