@@ -1,0 +1,36 @@
+{"id":"FAQ_POLICY0","question":"Khách mang bình cá nhân tới mua nước có được bớt tiền không","expected_intent":"FAQ_POLICY"}
+{"id":"FAQ_POLICY1","question":"Phải làm gì nếu shipper thu dư tiền lẻ","expected_intent":"FAQ_POLICY"}
+{"id":"FAQ_POLICY2","question":"Đổi người lấy đồ sau khi quán đóng gói được chứ","expected_intent":"FAQ_POLICY"}
+{"id":"FAQ_POLICY3","question":"Tôi cần bản sao phiếu thu điện tử xin ở đâu","expected_intent":"FAQ_POLICY"}
+{"id":"FAQ_POLICY4","question":"Điểm đổi món hết hạn vào cuối năm à","expected_intent":"FAQ_POLICY"}
+{"id":"FAQ_POLICY5","question":"Có thể đặt trước suất trưa cho cả tuần không","expected_intent":"FAQ_POLICY"}
+{"id":"ORDER_STATUS0","question":"Bếp đã cho phần ăn mình đặt lên xe chưa vậy","expected_intent":"ORDER_STATUS"}
+{"id":"ORDER_STATUS1","question":"Mình chờ ở cổng phụ có ai đang tới giao chưa","expected_intent":"ORDER_STATUS"}
+{"id":"ORDER_STATUS2","question":"Kiểm tra giùm đơn #82432 vì quá giờ dự kiến","expected_intent":"ORDER_STATUS"}
+{"id":"ORDER_STATUS3","question":"Đã mười phút kể từ khi xe rời quán anh ấy tới đâu rồi","expected_intent":"ORDER_STATUS"}
+{"id":"ORDER_STATUS4","question":"Đơn gần nhất của tui có bị giao thất bại không","expected_intent":"ORDER_STATUS"}
+{"id":"ORDER_STATUS5","question":"Quán đang làm đến món cuối trong đơn em chưa","expected_intent":"ORDER_STATUS"}
+{"id":"PRODUCT_DETAIL0","question":"Bánh cuốn nhân nấm có rắc hành phi sẵn không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_DETAIL1","question":"Phần bún đậu đặc biệt giá hiện giờ nhiêu","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_DETAIL2","question":"Trà nhài bên mình dùng mật ong hay siro","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_DETAIL3","question":"Bò né một phần được mấy lát bò","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_DETAIL4","question":"Cho hỏi món đậu hấp sốt cay còn bán hôm nay chứ","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_DETAIL5","question":"Vỏ bánh gối làm từ bột gì vậy","expected_intent":"PRODUCT_DETAIL"}
+{"id":"PRODUCT_SEARCH0","question":"Tụi nhỏ sợ cay thì nên gọi mấy phần nào","expected_intent":"PRODUCT_SEARCH"}
+{"id":"PRODUCT_SEARCH1","question":"Muốn đổi món khỏi ăn cơm trưa nay có gì hay","expected_intent":"PRODUCT_SEARCH"}
+{"id":"PRODUCT_SEARCH2","question":"Cho vài loại thức uống không caffeine","expected_intent":"PRODUCT_SEARCH"}
+{"id":"PRODUCT_SEARCH3","question":"Đồ gì ăn bằng tay cho tiện đi đường","expected_intent":"PRODUCT_SEARCH"}
+{"id":"PRODUCT_SEARCH4","question":"Có món nước nào không có hành phi không","expected_intent":"PRODUCT_SEARCH"}
+{"id":"PRODUCT_SEARCH5","question":"Mỗi bạn góp ba mươi nghìn thì năm đứa ăn gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"SMALLTALK0","question":"Chào bạn bên kia màn hình","expected_intent":"SMALLTALK"}
+{"id":"SMALLTALK1","question":"Để bữa khác hỏi thêm nha cám ơn","expected_intent":"SMALLTALK"}
+{"id":"SMALLTALK2","question":"Rất vui vì có bạn hỗ trợ hôm nay","expected_intent":"SMALLTALK"}
+{"id":"SMALLTALK3","question":"Bot ơi còn thức không đó","expected_intent":"SMALLTALK"}
+{"id":"SMALLTALK4","question":"Bạn có tên thân mật để mình gọi không","expected_intent":"SMALLTALK"}
+{"id":"SMALLTALK5","question":"Thôi mình đi làm đây gặp lại sau","expected_intent":"SMALLTALK"}
+{"id":"OUT_OF_SCOPE0","question":"Kiểm tra tiền phạt nguội xe của tôi ở đâu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"OUT_OF_SCOPE1","question":"Tìm giúp cái ghế xoay dưới một triệu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"OUT_OF_SCOPE2","question":"Tàu cao tốc ra đảo có bị hoãn sáng nay không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"OUT_OF_SCOPE3","question":"Mã vận đơn cái tủ lạnh tra cứu chỗ nào","expected_intent":"OUT_OF_SCOPE"}
+{"id":"OUT_OF_SCOPE4","question":"Lịch chiếu trận bán kết cầu lông tối nay","expected_intent":"OUT_OF_SCOPE"}
+{"id":"OUT_OF_SCOPE5","question":"Máy in bị kẹt giấy phải tháo chỗ nào","expected_intent":"OUT_OF_SCOPE"}

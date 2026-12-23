@@ -31,7 +31,13 @@ from mb_02_embedding.app.rag.allergy import allergy_answer
 from mb_02_embedding.app.rag.answer_generator import TemplateAnswerGenerator, asks_ingredients
 from mb_02_embedding.app.rag.context_builder import BuiltContext
 from mb_02_embedding.app.rag.faq_match import exact_faq
-from mb_02_embedding.app.rag.query_processor import semantic_query
+from mb_02_embedding.app.rag.query_processor import (
+    _extract_numbered_items,
+    menu_budget,
+    semantic_query,
+    to_vnd,
+    total_indices,
+)
 from mb_02_embedding.app.rag.tools.common import format_price
 from mb_02_embedding.app.rag.tools.order_status import order_status
 from mb_02_embedding.app.rag.tools.product_detail import (
@@ -50,7 +56,7 @@ from mb_02_embedding.app.rag.types import (
     TokenUsage,
     ToolResult,
 )
-from mb_02_embedding.app.rag.utils import apply_score_threshold, timed
+from mb_02_embedding.app.rag.utils import apply_score_threshold, strip_accents, timed
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)
@@ -185,6 +191,17 @@ class DefaultRAGEngine:
             prep.result = self._done(prep, notice, None)
             return prep
 
+        if indices := total_indices(question, request.history):
+            prep.intent = Intent.PRODUCT_DETAIL
+            notice = allergy_answer(question, request.history, contact, product_turn=True)
+            if notice:
+                prep.result = self._done(prep, notice, None)
+                return prep
+            trace.standalone_question = question
+            with timed(trace, "tools"):
+                prep.result = await self._menu_total(prep, request.history, indices)
+            return prep
+
         with timed(trace, "rewrite"):
             pq = await self.qp.process(question, request.history)
         trace.standalone_question, trace.filters = pq.standalone, pq.filters
@@ -199,7 +216,8 @@ class DefaultRAGEngine:
                 intent = Intent.PRODUCT_DETAIL
         if intent is None:
             prep.result = self._done(
-                prep, "Bạn muốn tìm món, hỏi chi tiết món, tra đơn hay hỏi chính sách của quán?",
+                prep,
+                "Bạn muốn tìm món, hỏi chi tiết món, tra đơn hay hỏi chính sách của quán?",
                 "CLARIFY",
             )
             return prep
@@ -345,6 +363,65 @@ class DefaultRAGEngine:
             intent=intent,
         )
         return prep
+
+    async def _menu_total(self, prep, history, indices: list[int]) -> RAGResult:
+        items = _extract_numbered_items(history)
+        if any(i not in items for i in indices) or len(set(indices)) != len(indices):
+            return self._done(
+                prep,
+                "Bạn gửi lại tên món hoặc chọn các số khác nhau trong danh sách vừa rồi nhé.",
+                "CLARIFY",
+            )
+        prep.trace.tools_called.append("product_detail")
+        results = []
+        for i in indices:
+            name = items[i]
+            try:
+                rows, _ = await self.product_client.search(keyword=name, size=20)
+            except UpstreamUnavailableError:
+                return self._done(prep, msg.upstream_down(self.s.support_contact), "UPSTREAM_DOWN")
+            matches = [p for p in rows if strip_accents(p.name) == strip_accents(name)]
+            if len(matches) != 1:
+                return self._done(
+                    prep,
+                    f"Mình chưa xác định được món số {i}. Bạn gửi tên đầy đủ nhé.",
+                    "CLARIFY",
+                )
+            item = await product_detail(self.product_client, matches[0].product_id)
+            if not item.ok:
+                return self._done(prep, msg.upstream_down(self.s.support_contact), "UPSTREAM_DOWN")
+            if (
+                not item.found
+                or item.data["status"] not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}
+                or not item.data["price"] > 0
+                or strip_accents(item.title) != strip_accents(name)
+            ):
+                return self._done(
+                    prep,
+                    f"Món số {i} hiện chưa thể tính tiền. Bạn chọn món khác nhé.",
+                    "CLARIFY",
+                )
+            results.append(item)
+        prep.built = self.context_builder.build([], results, self.s.context_max_tokens)
+        total = sum(item.data["price"] for item in results)
+        lines = [f"Mỗi món một phần, tổng tiền là **{format_price(total)}**.", ""]
+        for i, item in zip(indices, results, strict=True):
+            lines.append(f"- Món {i} · {item.title} — {format_price(item.data['price'])}")
+        if len(history) >= 2 and history[-2].role == "user" and history[-1].role == "assistant":
+            budget = menu_budget(history[-2].content)
+            if budget:
+                limit = to_vnd(budget["number"], budget["unit"])
+                if total > limit:
+                    lines.append(
+                        f"\nVượt ngân sách {format_price(limit)} "
+                        f"của bạn **{format_price(total - limit)}**."
+                    )
+                elif total < limit:
+                    lines.append(f"\nBạn còn lại {format_price(limit - total)}.")
+                else:
+                    lines.append("\nVừa đủ ngân sách của bạn.")
+        lines.append("\nTổng tiền chưa bao gồm phí giao hàng.")
+        return self._finalize(prep, "\n".join(lines), {})
 
     # ================= các bước con =================
     async def _retrieve(

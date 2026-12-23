@@ -7,6 +7,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
+    intent_ml_enabled: bool = True
+
     # App
     app_name: str = "shop-meal-rag"
     app_env: str = "development"

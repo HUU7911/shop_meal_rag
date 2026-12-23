@@ -51,7 +51,7 @@ async def build_rag_engine(settings, product_client, order_client
     llm = LLMService(settings) if use_llm else None
     engine = DefaultRAGEngine(
         settings=settings, retriever=retriever, reranker=reranker,
-        query_processor=QueryProcessor(llm), router=IntentRouter(),
+        query_processor=QueryProcessor(llm), router=await asyncio.to_thread(IntentRouter, enabled=settings.intent_ml_enabled),
         guardrails=Guardrails(max_length=settings.message_max_length, support_contact=settings.support_contact),
         context_builder=ContextBuilder(), prompt_builder=PromptBuilder() if use_llm else None, llm=llm,
         product_client=product_client, order_client=order_client)

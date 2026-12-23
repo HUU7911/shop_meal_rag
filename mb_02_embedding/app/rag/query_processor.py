@@ -305,6 +305,25 @@ def _extract_numbered_items(history: list[HistoryTurn]) -> dict[int, str]:
     return items
 
 
+_INDEX = r"(?:(?:mon|so|thu|cai|muc)\s*){0,2}#?\d{1,2}"
+_TOTAL = re.compile(
+    r"(?:(?:toi|minh|em|cho|hoi|giup|tinh|tong|tien|gia|mua|lay|chon|ca|gop|dat|va) )*"
+    rf"(?P<items>{_INDEX}(?:\s*(?:va|voi|cong|,|\+|&)\s*{_INDEX}){{1,9}})"
+    r"(?: (?:thi|het|tong|cong|gia|bao|nhieu|tien|may|bn|vay|nhi|a|la|tinh|giup|"
+    r"minh|voi|em|toi|nhe|lai|co|du|khong|shop|ha|tat|ca|dong))*"
+)
+
+
+def total_indices(question: str, history: list[HistoryTurn]) -> list[int]:
+    plain = " ".join(strip_accents(question).strip(" .!?").split())
+    match = _TOTAL.fullmatch(plain)
+    if not match or not re.search(r"\b(?:mua|lay|mon|chon|dat|gia|tien|het|tong)\b", plain):
+        return []
+    if not history and not re.search(r"\b(?:mua|lay|mon|chon|dat)\b", plain):
+        return []
+    return [int(n) for n in re.findall(r"\d+", match["items"])]
+
+
 def _resolve_selection(question: str, history: list[HistoryTurn]) -> str | None:
     """Chọn theo số hoặc phần tên duy nhất trong danh sách vừa đưa ra."""
     if not history:

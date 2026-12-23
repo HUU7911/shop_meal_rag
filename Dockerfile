@@ -19,6 +19,7 @@ COPY alembic.ini .
 COPY migrations ./migrations
 COPY mb_01_api ./mb_01_api
 COPY mb_02_embedding ./mb_02_embedding
+COPY training/intent/preprocessing.py ./training/intent/
 COPY mb_03_ingestion ./mb_03_ingestion
 COPY scripts ./scripts
 COPY data ./data
