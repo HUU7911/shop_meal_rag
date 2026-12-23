@@ -4,6 +4,7 @@ import { Check, Copy, RotateCcw } from 'lucide-react'
 import { isTemp } from '../lib/format'
 import type { ChatMessage } from '../types'
 import { Markdown } from './Markdown'
+import { MessageSources } from './MessageSources'
 
 const STALE_PENDING_MS = 90_000
 
@@ -82,6 +83,7 @@ export function MessageView({ message, canRetry, onRetry }: Props) {
       <div className="min-w-0 max-w-[82%] space-y-1.5">
         <Card variant="secondary" className="w-fit max-w-full px-4 py-3">
           <Markdown text={message.content} />
+          <MessageSources sources={message.sources} />
         </Card>
 
         <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
