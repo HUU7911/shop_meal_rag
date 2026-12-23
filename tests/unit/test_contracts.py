@@ -1,6 +1,7 @@
 """Kiểm tra các hợp đồng cốt lõi (chạy được ngay, không cần hạ tầng)."""
-from app.ingestion.payload import ChunkPayload, ContentType, content_hash, point_id
-from app.schemas.chat_schema import ChatResponse, Intent
+
+from mb_01_api.app.schemas.chat_schema import ChatResponse, Intent
+from mb_03_ingestion.app.ingestion.payload import ChunkPayload, ContentType, content_hash, point_id
 
 
 def test_point_id_is_stable_and_unique():
@@ -11,8 +12,16 @@ def test_point_id_is_stable_and_unique():
 
 
 def test_payload_omits_none_fields():
-    p = ChunkPayload(chunk_id="c", document_id="d", content_type="FAQ", title="t", text="x",
-                     chunk_index=0, content_hash=content_hash("x"), updated_at="2026-01-01T00:00:00Z")
+    p = ChunkPayload(
+        chunk_id="c",
+        document_id="d",
+        content_type="FAQ",
+        title="t",
+        text="x",
+        chunk_index=0,
+        content_hash=content_hash("x"),
+        updated_at="2026-01-01T00:00:00Z",
+    )
     d = p.to_dict()
     assert "price_snapshot" not in d and d["enabled"] is True
 

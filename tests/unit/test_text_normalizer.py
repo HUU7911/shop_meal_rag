@@ -1,6 +1,7 @@
 import pytest
 
-from app.embedding.text_normalizer import normalize_text
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
+
 
 def test_nfc_and_whitespace():
     decomposed = "Co\u031b\u0300m   ga\u0300"

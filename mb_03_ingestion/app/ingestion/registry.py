@@ -7,30 +7,14 @@ So sánh content_hash nguồn với registry:
   - SKIP   : tài liệu có content_hash hoàn toàn trùng khớp
   - DELETE : tài liệu có trong registry nhưng không còn tồn tại ở nguồn hoặc enabled=false
 """
+
 import logging
-import sys
 from datetime import UTC, datetime
-from pathlib import Path
-from typing import Any
 
-try:
-    from sqlalchemy import func, select, update
-    from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import func, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
 
-    try:
-        from app.db.models.ingestion import IngestionDocument, IngestionRun
-    except ImportError:
-        _MB01_DIR = Path(__file__).resolve().parents[3] / "mb_01_api"
-        if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
-            sys.path.append(str(_MB01_DIR))
-        try:
-            from app.db.models.ingestion import IngestionDocument, IngestionRun
-        except ImportError:
-            from mb_01_api.app.db.models.ingestion import IngestionDocument, IngestionRun
-except ImportError:
-    func = select = update = None
-    AsyncSession = Any
-    IngestionDocument = IngestionRun = None
+from mb_01_api.app.db.models.ingestion import IngestionDocument, IngestionRun
 
 log = logging.getLogger("app.ingestion.registry")
 
@@ -55,8 +39,6 @@ class IngestionRegistry:
                 "delete": [],
                 "skip": [],
             }
-        if IngestionDocument is None or select is None:
-            raise RuntimeError("Thiếu SQLAlchemy hoặc model IngestionDocument để dùng registry DB.")
 
         stmt = select(IngestionDocument).where(
             IngestionDocument.content_type == content_type,
@@ -86,8 +68,14 @@ class IngestionRegistry:
             "delete": to_delete,
             "skip": to_skip,
         }
-        log.info("Plan cho %s: %d add, %d update, %d delete, %d skip",
-                 content_type, len(to_add), len(to_update), len(to_delete), len(to_skip))
+        log.info(
+            "Plan cho %s: %d add, %d update, %d delete, %d skip",
+            content_type,
+            len(to_add),
+            len(to_update),
+            len(to_delete),
+            len(to_skip),
+        )
         return plan_summary
 
     async def commit(self) -> None:
@@ -96,7 +84,7 @@ class IngestionRegistry:
 
     async def count_active(self) -> dict[str, int] | None:
         """Đếm số tài liệu đang ACTIVE theo content_type trong registry."""
-        if self.session is None or IngestionDocument is None or func is None:
+        if self.session is None:
             return None
         stmt = (
             select(IngestionDocument.content_type, func.count(IngestionDocument.id))
@@ -190,7 +178,9 @@ class IngestionRegistry:
         await self.session.refresh(run)
         return run.id
 
-    async def finish_run(self, run_id: int | None, stats: dict[str, int], error: str | None = None) -> None:
+    async def finish_run(
+        self, run_id: int | None, stats: dict[str, int], error: str | None = None
+    ) -> None:
         """Kết thúc lượt chạy và ghi nhận thống kê."""
         if self.session is None or run_id is None:
             return

@@ -1,24 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Alert, Button, Card, Input, InputGroup, Label, Separator, TextField } from '@heroui/react'
+import { Alert, Button, Card, InputGroup, Label, Separator, TextField } from '@heroui/react'
 import { ArrowUpRight, Eye, EyeOff, Lock, User as UserIcon } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { errorMessage } from '../lib/format'
+import { googleConfig, googleLoginUrl } from '../lib/google'
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID
-const GOOGLE_REDIRECT_URI = import.meta.env.VITE_GOOGLE_REDIRECT_URI
-
-function startGoogleLogin() {
-  const params = new URLSearchParams({
-    client_id: GOOGLE_CLIENT_ID ?? '',
-    redirect_uri: GOOGLE_REDIRECT_URI ?? '',
-    response_type: 'code',
-    scope: 'openid email profile',
-    prompt: 'select_account',
-  })
-
-  window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params}`
-}
+const google = googleConfig(
+  import.meta.env.VITE_GOOGLE_CLIENT_ID,
+  import.meta.env.VITE_GOOGLE_REDIRECT_URI,
+  window.location.origin,
+)
 
 interface LocationState {
   from?: string
@@ -103,9 +95,9 @@ export function LoginPage() {
               </Alert>
             )}
 
-            {GOOGLE_CLIENT_ID && GOOGLE_REDIRECT_URI && (
+            {google && (
               <>
-                <Button variant="outline" fullWidth onPress={startGoogleLogin}>
+                <Button variant="outline" fullWidth onPress={() => window.location.assign(googleLoginUrl(google, sessionStorage))}>
                   <svg className="h-4 w-4" viewBox="0 0 48 48" aria-hidden="true">
                     <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.5 13.3l7.8 6.1C12.2 13.6 17.6 9.5 24 9.5Z" />
                     <path fill="#4285F4" d="M46 24.5c0-1.6-.2-3.2-.5-4.7H24v9h12.4c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8C43.4 37.8 46 31.7 46 24.5Z" />

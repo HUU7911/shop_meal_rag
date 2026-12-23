@@ -1,25 +1,13 @@
 """Loader `product_loader`: duyệt sản phẩm qua app.integrations.product_client
 (không tự gọi HTTP trực tiếp). Trả về danh sách bản ghi thô (dict).
 """
+
 import logging
-import sys
 from dataclasses import is_dataclass
-from pathlib import Path
 from typing import Any
 
-try:
-    from app.integrations.product_client import ProductClient, ProductInfo
-    from app.integrations.product_source import create_product_client
-except ImportError:
-    _MB01_DIR = Path(__file__).resolve().parents[4] / "mb_01_api"
-    if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
-        sys.path.append(str(_MB01_DIR))
-    try:
-        from app.integrations.product_client import ProductClient, ProductInfo
-        from app.integrations.product_source import create_product_client
-    except ImportError:
-        from mb_01_api.app.integrations.product_client import ProductClient, ProductInfo
-        from mb_01_api.app.integrations.product_source import create_product_client
+from mb_01_api.app.integrations.product_client import ProductClient, ProductInfo
+from mb_01_api.app.integrations.product_source import create_product_client
 
 log = logging.getLogger("app.ingestion.loaders.product")
 
@@ -40,9 +28,13 @@ class ProductLoader:
             elif hasattr(items_iterator, "__iter__"):
                 for item in items_iterator:
                     records.append(self._to_dict(item))
+            else:
+                raise TypeError("ProductClient.iter_all không trả về danh sách sản phẩm")
         except NotImplementedError as exc:
             self.last_error = exc
-            log.warning("ProductClient.iter_all chưa được implement bởi Member 01. Bỏ qua nạp sản phẩm.")
+            log.warning(
+                "ProductClient.iter_all chưa được implement bởi Member 01. Bỏ qua nạp sản phẩm."
+            )
         except Exception as exc:
             self.last_error = exc
             log.error("Lỗi khi nạp sản phẩm từ ProductClient: %s", exc, exc_info=True)

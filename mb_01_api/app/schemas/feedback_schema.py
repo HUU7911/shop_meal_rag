@@ -2,7 +2,7 @@ from enum import StrEnum
 
 from pydantic import Field
 
-from app.schemas.common_schema import CamelModel
+from mb_01_api.app.schemas.common_schema import CamelModel
 
 
 class Rating(StrEnum):

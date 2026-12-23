@@ -1,6 +1,6 @@
 # ingestion/
 
-Nạp tri thức vào Qdrant. Chạy bằng CLI (`python -m app.ingestion.cli full|incremental|verify`) hoặc cron;
+Nạp tri thức vào Qdrant. Chạy bằng CLI (`python -m mb_03_ingestion.app.ingestion.cli full|incremental|verify`) hoặc cron;
 Kafka (`events.py`) để giai đoạn sau.
 
 | File | Việc |
@@ -13,5 +13,12 @@ Kafka (`events.py`) để giai đoạn sau.
 | `registry.py` | Incremental: ADD/UPDATE/SKIP/DELETE dựa trên hash |
 | `pipeline.py` | load → clean → plan → chunk → embed → upsert → run log |
 
-Nguyên tắc: idempotent; một tài liệu lỗi không làm hỏng cả job; không đưa giá/trạng thái vào text embed;
-không chứa logic retrieval/generation; dữ liệu nguồn đã `enabled=false` hoặc hết hiệu lực thì xóa/ẩn khỏi KB.
+Nếu nguồn không đọc được hoặc bản ghi không hợp lệ, đợt nạp dừng trước khi thay đổi
+kho tri thức. Bản ghi hợp lệ có enabled=false hoặc ID đã xóa khỏi nguồn sẽ bị loại
+ở lần nạp thành công tiếp theo.
+
+Khi có thay đổi, incremental tạo collection mới, sao chép các vector không đổi
+và chỉ nhúng các tài liệu mới hoặc sửa. Sau khi kiểm tra số điểm gồm cả META,
+pipeline chuyển alias sang collection mới. Nếu không có thay đổi thì giữ nguyên
+phiên bản. Các phiên bản cũ và collection dở dang được giữ lại. Khi cần thu hồi
+dung lượng, kiểm tra alias đang dùng và giữ bản dự phòng trước khi dọn thủ công.

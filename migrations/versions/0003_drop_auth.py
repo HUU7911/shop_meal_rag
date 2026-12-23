@@ -1,11 +1,13 @@
 """Bỏ đăng ký/đăng nhập JWT khỏi service Python: xóa bảng refresh_tokens và users.
 
-Xác thực người dùng do Spring chat-server đảm nhiệm. CẢNH BÁO: migration này xóa dữ liệu tài khoản đã có trong
-bảng `users`/`refresh_tokens` của service Python. Downgrade chỉ tạo lại cấu trúc bảng, KHÔNG khôi phục dữ liệu.
+Spring chat-server đảm nhiệm xác thực người dùng.
+CẢNH BÁO: migration này xóa dữ liệu bảng `users` và `refresh_tokens` của service Python.
+Downgrade chỉ tạo lại cấu trúc bảng, KHÔNG khôi phục dữ liệu.
 
 Revision ID: 0003_drop_auth
 Revises: 0002_auth
 """
+
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import mysql
@@ -21,10 +23,8 @@ def _dt6() -> sa.types.TypeEngine:
 
 
 def upgrade() -> None:
-    op.drop_index("ix_refresh_family", table_name="refresh_tokens")
-    op.drop_index("ix_refresh_user", table_name="refresh_tokens")
+    # MySQL keeps ix_refresh_user for the FK until refresh_tokens is dropped.
     op.drop_table("refresh_tokens")
-    op.drop_index("ix_users_email", table_name="users")
     op.drop_table("users")
 
 

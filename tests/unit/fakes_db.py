@@ -1,12 +1,13 @@
 """UnitOfWork giả (in-memory) để test services/API mà không cần MySQL. Dùng chung model ORM thật
 (khởi tạo đối tượng ORM không cần kết nối DB)."""
+
 from datetime import datetime
 
-from app.core.errors import ConflictError
-from app.db.models.auth import RefreshToken, User
-from app.db.models.chat import ChatMessage, Conversation, Feedback
-from app.db.models.ingestion import IngestionRun
-from app.db.types import utcnow
+from mb_01_api.app.core.errors import ConflictError
+from mb_01_api.app.db.models.auth import RefreshToken, User
+from mb_01_api.app.db.models.chat import ChatMessage, Conversation, Feedback
+from mb_01_api.app.db.models.ingestion import IngestionRun
+from mb_01_api.app.db.types import utcnow
 
 
 class MemoryStore:
@@ -37,10 +38,15 @@ class FakeConversationRepository:
 
     async def list_by_user(self, user_id: str, offset: int = 0, limit: int = 20):
         rows = sorted(
-            (c for c in self.s.conversations.values() if c.user_id == user_id and c.deleted_at is None),
-            key=lambda c: c.updated_at, reverse=True,
+            (
+                c
+                for c in self.s.conversations.values()
+                if c.user_id == user_id and c.deleted_at is None
+            ),
+            key=lambda c: c.updated_at,
+            reverse=True,
         )
-        return rows[offset: offset + limit], len(rows)
+        return rows[offset : offset + limit], len(rows)
 
     async def touch(self, conversation_id: str, *, title: str | None = None) -> None:
         c = self.s.conversations[conversation_id]
@@ -57,8 +63,10 @@ class FakeConversationRepository:
 
     async def purge(self, *, soft_deleted_before: datetime, inactive_before: datetime) -> int:
         doomed = [
-            c.id for c in self.s.conversations.values()
-            if (c.deleted_at and c.deleted_at < soft_deleted_before) or c.updated_at < inactive_before
+            c.id
+            for c in self.s.conversations.values()
+            if (c.deleted_at and c.deleted_at < soft_deleted_before)
+            or c.updated_at < inactive_before
         ]
         for cid in doomed:
             self.s.messages = [m for m in self.s.messages if m.conversation_id != cid]
@@ -85,9 +93,13 @@ class FakeMessageRepository:
     async def list_recent(self, conversation_id: str, limit: int):
         return self._ordered(conversation_id)[-limit:]
 
+    async def latest_id(self, conversation_id: str) -> str | None:
+        rows = self._ordered(conversation_id)
+        return rows[-1].id if rows else None
+
     async def list_page(self, conversation_id: str, offset: int, limit: int):
         rows = self._ordered(conversation_id)
-        return rows[offset: offset + limit], len(rows)
+        return rows[offset : offset + limit], len(rows)
 
 
 class FakeFeedbackRepository:
@@ -95,7 +107,10 @@ class FakeFeedbackRepository:
         self.s = store
 
     async def get_by_message_and_user(self, message_id: str, user_id: str | None):
-        return next((f for f in self.s.feedback if f.message_id == message_id and f.user_id == user_id), None)
+        return next(
+            (f for f in self.s.feedback if f.message_id == message_id and f.user_id == user_id),
+            None,
+        )
 
     async def add(self, feedback: Feedback) -> Feedback:
         self.s.feedback.append(feedback)
@@ -107,8 +122,16 @@ class FakeIngestionRepository:
         self.s = store
 
     async def create_run(self, mode: str) -> IngestionRun:
-        run = IngestionRun(id=len(self.s.runs) + 1, mode=mode, status="RUNNING", started_at=utcnow(),
-                           added=0, updated=0, deleted=0, skipped=0)
+        run = IngestionRun(
+            id=len(self.s.runs) + 1,
+            mode=mode,
+            status="RUNNING",
+            started_at=utcnow(),
+            added=0,
+            updated=0,
+            deleted=0,
+            skipped=0,
+        )
         self.s.runs[run.id] = run
         return run
 
@@ -149,7 +172,7 @@ class FakeUserRepository:
 
     async def list_page(self, offset: int, limit: int):
         rows = sorted(self.s.users.values(), key=lambda u: (u.created_at, u.id), reverse=True)
-        return rows[offset: offset + limit], len(rows)
+        return rows[offset : offset + limit], len(rows)
 
     async def count_active_admins(self) -> int:
         return sum(1 for u in self.s.users.values() if u.is_active and "ADMIN" in (u.roles or []))
@@ -167,7 +190,9 @@ class FakeRefreshTokenRepository:
         return next((t for t in self.s.refresh_tokens if t.token_hash == token_hash), None)
 
     async def revoke_family(self, family_id: str, now) -> int:
-        hit = [t for t in self.s.refresh_tokens if t.family_id == family_id and t.revoked_at is None]
+        hit = [
+            t for t in self.s.refresh_tokens if t.family_id == family_id and t.revoked_at is None
+        ]
         for t in hit:
             t.revoked_at = now
         return len(hit)
@@ -186,8 +211,10 @@ class FakeRefreshTokenRepository:
 
 
 class FakeUoW:
-    """Mô phỏng cả ROLLBACK: nếu khối `async with` kết thúc bằng ngoại lệ, mọi thay đổi trên users/refresh_tokens
-    được hoàn tác. Nhờ vậy test phát hiện được code "ghi DB rồi mới raise" (sẽ mất dữ liệu ở MySQL thật)."""
+    """Hoàn tác thay đổi users/refresh_tokens khi khối `async with` kết thúc bằng ngoại lệ.
+
+    Nhờ vậy test phát hiện được code ghi DB rồi mới raise.
+    """
 
     def __init__(self, store: MemoryStore):
         self.store = store
@@ -201,8 +228,10 @@ class FakeUoW:
     async def __aenter__(self):
         st = self.store
         self._snap = (
-            dict(st.users), [(u, dict(u.__dict__)) for u in st.users.values()],
-            list(st.refresh_tokens), [(t, dict(t.__dict__)) for t in st.refresh_tokens],
+            dict(st.users),
+            [(u, dict(u.__dict__)) for u in st.users.values()],
+            list(st.refresh_tokens),
+            [(t, dict(t.__dict__)) for t in st.refresh_tokens],
         )
         return self
 

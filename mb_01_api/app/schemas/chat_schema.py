@@ -2,7 +2,7 @@ from enum import StrEnum
 
 from pydantic import Field, field_validator
 
-from app.schemas.common_schema import CamelModel
+from mb_01_api.app.schemas.common_schema import CamelModel
 
 
 class Intent(StrEnum):
@@ -61,7 +61,7 @@ class ChatMetadata(CamelModel):
 
 class ChatResponse(CamelModel):
     conversation_id: str
-    message_id: str                      # bắt buộc: Feedback tham chiếu theo message_id
+    message_id: str  # bắt buộc: Feedback tham chiếu theo message_id
     answer: str
     intent: Intent
     sources: list[SourceItem] = []

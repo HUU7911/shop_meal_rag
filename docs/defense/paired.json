@@ -1,0 +1,246 @@
+{
+  "False": {
+    "accuracy_pct": 100.0,
+    "n": 60,
+    "by_expected_intent": {
+      "FAQ_POLICY": "33/33",
+      "ORDER_STATUS": "4/4",
+      "OUT_OF_SCOPE": "6/6",
+      "PRODUCT_DETAIL": "7/7",
+      "PRODUCT_SEARCH": "6/6",
+      "SMALLTALK": "4/4"
+    },
+    "errors": []
+  },
+  "True": {
+    "accuracy_pct": 98.3,
+    "n": 60,
+    "by_expected_intent": {
+      "FAQ_POLICY": "32/33",
+      "ORDER_STATUS": "4/4",
+      "OUT_OF_SCOPE": "6/6",
+      "PRODUCT_DETAIL": "7/7",
+      "PRODUCT_SEARCH": "6/6",
+      "SMALLTALK": "4/4"
+    },
+    "errors": [
+      {
+        "id": "q051",
+        "question": "Ai là tổng thống Mỹ",
+        "expected": "FAQ_POLICY",
+        "predicted": "OUT_OF_SCOPE",
+        "ok": false
+      }
+    ]
+  },
+  "base": [
+    {
+      "id": "q001",
+      "answer": "Chào bạn, để đặt món trực tuyến tại Shop Meal, bạn vui lòng thực hiện các bước sau:\n\n1. Truy cập trang web chính thức của Shop Meal.\n2. Xem thực đơn và chọn món bạn muốn.\n3. Thêm món vào giỏ hàng và chuyển đến phần thanh toán.\n4. Nhập địa chỉ giao hàng và chọn phương thức thanh toán.\n5. Kiểm tra lại thông tin và nhấn \"Xác nhận đặt hàng\" để hoàn tất.\n\nSau khi hoàn tất, bạn sẽ nhận được thông báo xác nhận và thời gian giao hàng dự kiến. Nếu cần hỗ trợ thêm, bạn có thể liên hệ bộ phận hỗ trợ khách hàng nhé!",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "faq-order-001",
+        "faq-service-001"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 4,
+        "retrieve": 1756,
+        "rerank": 25652,
+        "llm": 8013,
+        "total": 35439
+      }
+    },
+    {
+      "id": "q008",
+      "answer": "Chào bạn, tại Shop Meal hiện có 5 món cơm dưới 50.000đ đang sẵn sàng phục vụ bạn:\n\n1. **Cơm bò lúc lắc (cay vừa)**: 35.000đ - Còn hàng.\n2. **Cơm tấm sườn (phần lớn)**: 44.000đ - Còn hàng.\n3. **Cơm gà xối mỡ (cay vừa)**: 45.000đ - Còn hàng.\n4. **Cơm rang dưa bò (cay vừa)**: 45.000đ - Còn hàng.\n5. **Cơm cá kho tộ (cay vừa)**: 47.000đ - Còn hàng.\n\nNếu bạn muốn đặt món, vui lòng thực hiện trực tiếp trên ứng dụng hoặc website của Shop Meal nhé. Nếu cần thêm thông tin về thành phần, bạn nhớ kiểm tra kỹ lại với cửa hàng trước khi dùng nha!\n\nLưu ý: thông tin về thành phần/dị ứng/dinh dưỡng chỉ mang tính tham khảo, bạn vui lòng kiểm tra lại với cửa hàng trước khi đặt.",
+      "intent": "PRODUCT_SEARCH",
+      "fallback": null,
+      "docs": [],
+      "times": {
+        "rewrite": 1,
+        "route": 7,
+        "retrieve": 2638,
+        "rerank": 7433,
+        "tools": 711,
+        "llm": 1657,
+        "total": 12469
+      }
+    },
+    {
+      "id": "q016",
+      "answer": "Xin lỗi, mình chưa có thông tin chính xác về nội dung này trong dữ liệu của Shop Meal. Bạn thử hỏi cụ thể hơn về món ăn, mức giá, chính sách giao/hủy đơn, hoặc liên hệ bộ phận chăm sóc khách hàng của Shop Meal để được hỗ trợ nhé.",
+      "intent": "FAQ_POLICY",
+      "fallback": "NO_CONTEXT",
+      "docs": [],
+      "times": {
+        "rewrite": 0,
+        "route": 0,
+        "retrieve": 353,
+        "rerank": 24830,
+        "total": 25184
+      }
+    },
+    {
+      "id": "q024",
+      "answer": "Chào bạn, nếu đơn hàng thanh toán online của bạn bị hủy hợp lệ hoặc do lỗi từ phía Shop Meal, tiền sẽ được hoàn tự động về đúng phương thức thanh toán ban đầu của bạn.\n\nThời gian hoàn tiền cụ thể như sau:\n- **Ví điện tử:** Trong vòng 24 giờ làm việc.\n- **Thẻ ATM nội địa:** Từ 1 đến 3 ngày làm việc.\n- **Thẻ tín dụng/ghi nợ quốc tế:** Từ 3 đến 7 ngày làm việc.\n\nNếu cần hỗ trợ thêm về đơn hàng cụ thể, bạn vui lòng liên hệ bộ phận hỗ trợ khách hàng nhé!",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "cancellation"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 74,
+        "retrieve": 181,
+        "rerank": 18302,
+        "llm": 1277,
+        "total": 19836
+      }
+    },
+    {
+      "id": "q028",
+      "answer": "Chào bạn, rất tiếc món Cơm gà xối mỡ phần lớn hiện tại đã hết hàng rồi ạ.\n\nBạn có thể tham khảo các món cơm khác trên ứng dụng hoặc website của Shop Meal nhé. Nếu cần hỗ trợ thêm thông tin về món ăn hoặc tra cứu đơn hàng, bạn cứ nhắn mình nha!",
+      "intent": "PRODUCT_DETAIL",
+      "fallback": null,
+      "docs": [
+        "SM-0404",
+        "SM-0469",
+        "SM-0339"
+      ],
+      "times": {
+        "rewrite": 561,
+        "route": 11,
+        "retrieve": 1736,
+        "rerank": 8352,
+        "tools": 15,
+        "llm": 1331,
+        "total": 12011
+      }
+    },
+    {
+      "id": "q052",
+      "answer": "Chào bạn, phí giao hàng tại Shop Meal được tính theo khoảng cách như sau:\n\n*   **Dưới 3km:** 15.000 VNĐ.\n*   **Từ 3km đến 5km:** 25.000 VNĐ.\n*   **Từ 5km đến 10km:** Tính thêm 5.000 VNĐ cho mỗi km tiếp theo.\n*   **Phạm vi phục vụ:** Tối đa 10km tính từ chi nhánh gần nhất.\n*   **Ưu đãi:** Bạn có thể được miễn phí giao hàng nếu đơn hàng đạt giá trị tối thiểu theo các chương trình khuyến mãi hiện hành (thường từ 80.000 VNĐ).\n\nBạn cần hỗ trợ thêm thông tin gì khác không ạ?",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "delivery",
+        "faq-edge-011"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 9,
+        "retrieve": 362,
+        "rerank": 20420,
+        "llm": 1247,
+        "total": 22041
+      }
+    }
+  ],
+  "tuned": [
+    {
+      "id": "q001",
+      "answer": "Chào bạn, để đặt món trực tuyến tại Shop Meal, bạn vui lòng thực hiện các bước sau:\n\n1. Truy cập trang web chính thức của Shop Meal.\n2. Xem thực đơn, chọn món và thêm vào giỏ hàng.\n3. Chuyển đến phần thanh toán (checkout).\n4. Nhập địa chỉ giao hàng và chọn phương thức thanh toán.\n5. Kiểm tra lại thông tin và nhấn \"Xác nhận đặt hàng\" để hoàn tất.\n\nSau khi đặt thành công, bạn sẽ nhận được thông báo xác nhận và thời gian giao hàng dự kiến. Nếu cần hỗ trợ thêm, bạn hãy liên hệ bộ phận hỗ trợ nhé!",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "faq-order-001",
+        "faq-service-001"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 4,
+        "retrieve": 266,
+        "rerank": 16843,
+        "llm": 959,
+        "total": 18075
+      }
+    },
+    {
+      "id": "q008",
+      "answer": "Chào bạn, Shop Meal hiện có 5 món cơm dưới 50.000đ đang sẵn sàng phục vụ bạn đây:\n\n1. **Cơm bò lúc lắc cay vừa**: 35.000đ (Còn hàng)\n2. **Cơm tấm sườn phần lớn**: 44.000đ (Còn hàng)\n3. **Cơm gà xối mỡ cay vừa**: 45.000đ (Còn hàng)\n4. **Cơm rang dưa bò cay vừa**: 45.000đ (Còn hàng)\n5. **Cơm cá kho tộ cay vừa**: 47.000đ (Còn hàng)\n\nNếu bạn muốn đặt món, vui lòng thực hiện trực tiếp trên ứng dụng hoặc website của Shop Meal nhé. Bạn cần hỗ trợ thêm thông tin gì không ạ?",
+      "intent": "PRODUCT_SEARCH",
+      "fallback": null,
+      "docs": [],
+      "times": {
+        "rewrite": 0,
+        "route": 4,
+        "retrieve": 117,
+        "rerank": 3756,
+        "tools": 25,
+        "llm": 1074,
+        "total": 4979
+      }
+    },
+    {
+      "id": "q016",
+      "answer": "Xin lỗi, mình chưa có thông tin chính xác về nội dung này trong dữ liệu của Shop Meal. Bạn thử hỏi cụ thể hơn về món ăn, mức giá, chính sách giao/hủy đơn, hoặc liên hệ bộ phận chăm sóc khách hàng của Shop Meal để được hỗ trợ nhé.",
+      "intent": "FAQ_POLICY",
+      "fallback": "NO_CONTEXT",
+      "docs": [],
+      "times": {
+        "rewrite": 0,
+        "route": 0,
+        "retrieve": 163,
+        "rerank": 19933,
+        "total": 20096
+      }
+    },
+    {
+      "id": "q024",
+      "answer": "Chào bạn, cảm ơn bạn đã liên hệ Shop Meal! Về việc hoàn tiền khi hủy đơn thanh toán online, mình xin thông tin như sau:\n\n1. Tiền sẽ được hoàn tự động về đúng phương thức thanh toán ban đầu của bạn.\n2. Qua ví điện tử: Hoàn tất trong vòng 24 giờ làm việc.\n3. Qua thẻ ATM nội địa: Từ 1 đến 3 ngày làm việc.\n4. Qua thẻ tín dụng/ghi nợ quốc tế: Từ 3 đến 7 ngày làm việc.\n5. Thời gian cụ thể còn tùy thuộc vào quy định của ngân hàng phát hành thẻ của bạn.\n\nNếu cần hỗ trợ thêm về đơn hàng cụ thể, bạn vui lòng cung cấp mã đơn nhé!",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "cancellation"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 2,
+        "retrieve": 873,
+        "rerank": 18000,
+        "llm": 1244,
+        "total": 20122
+      }
+    },
+    {
+      "id": "q028",
+      "answer": "Chào bạn, rất tiếc món Cơm gà xối mỡ phần lớn hiện tại đã hết hàng rồi ạ.\n\nBạn có thể tham khảo các món cơm khác trên ứng dụng hoặc website của Shop Meal nhé. Nếu cần hỗ trợ thêm thông tin về món ăn hoặc đơn hàng, bạn cứ nhắn mình nha!",
+      "intent": "PRODUCT_DETAIL",
+      "fallback": null,
+      "docs": [
+        "SM-0404",
+        "SM-0469",
+        "SM-0339"
+      ],
+      "times": {
+        "rewrite": 1747,
+        "route": 7,
+        "retrieve": 454,
+        "rerank": 5281,
+        "tools": 2,
+        "llm": 933,
+        "total": 8427
+      }
+    },
+    {
+      "id": "q052",
+      "answer": "Chào bạn, phí giao hàng tại Shop Meal được tính theo khoảng cách như sau:\n\n*   **Dưới 3km:** Phí tiêu chuẩn 15.000 VNĐ.\n*   **Từ 3km đến 5km:** Phí 25.000 VNĐ.\n*   **Từ 5km đến 10km:** Phí 25.000 VNĐ cộng thêm 5.000 VNĐ cho mỗi km tiếp theo.\n*   **Miễn phí giao hàng:** Áp dụng khi đơn hàng đạt giá trị tối thiểu theo các chương trình khuyến mãi hiện hành (thường từ 80.000 VNĐ).\n*   **Lưu ý:** Shop Meal không giới hạn giá trị đơn hàng tối thiểu cho các đơn thông thường, bạn có thể đặt bất kỳ món nào.\n\nNếu cần hỗ trợ thêm về khu vực cụ thể, bạn vui lòng cho mình biết nhé!",
+      "intent": "FAQ_POLICY",
+      "fallback": null,
+      "docs": [
+        "delivery",
+        "faq-edge-011"
+      ],
+      "times": {
+        "rewrite": 0,
+        "route": 4,
+        "retrieve": 558,
+        "rerank": 18782,
+        "llm": 2006,
+        "total": 21353
+      }
+    }
+  ]
+}

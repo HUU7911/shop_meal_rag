@@ -3,9 +3,10 @@
 Revision ID: 0001_init
 Revises:
 
-Viết tay để khớp app/db/models/*. Sau khi đổi model, kiểm tra không còn lệch bằng `make migrate-check`
+Sau khi đổi model trong app/db/models/, kiểm tra schema bằng `make migrate-check`
 (`alembic check`) rồi tạo migration mới bằng `alembic revision --autogenerate -m "..."`.
 """
+
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import mysql
@@ -94,13 +95,9 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # DROP TABLE removes indexes too, including those still required by foreign keys.
     op.drop_table("ingestion_runs")
-    op.drop_index("ix_ing_status", table_name="ingestion_documents")
     op.drop_table("ingestion_documents")
-    op.drop_index("ix_feedback_message_id", table_name="feedback")
     op.drop_table("feedback")
-    op.drop_index("ix_msg_conv_created", table_name="chat_messages")
     op.drop_table("chat_messages")
-    op.drop_index("ix_conv_deleted_at", table_name="conversations")
-    op.drop_index("ix_conv_user_updated", table_name="conversations")
     op.drop_table("conversations")

@@ -1,7 +1,8 @@
-"""Chọn nguồn dữ liệu sản phẩm theo PRODUCT_SOURCE: `file` (mặc định) hoặc `service` (Product Service)."""
-from app.core.config import get_settings
-from app.integrations.file_product_client import FileProductClient
-from app.integrations.product_client import ProductClient
+"""Nguồn sản phẩm theo PRODUCT_SOURCE là `file` (mặc định) hoặc `service` (Product Service)."""
+
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.integrations.file_product_client import FileProductClient
+from mb_01_api.app.integrations.product_client import ProductClient
 
 
 def create_product_client(settings=None):

@@ -1,33 +1,30 @@
-# Huumod AI Chatbot UI
+# Shop Meal Assistant
 
-Frontend React + TypeScript cho `chat-server` Spring Boot được cung cấp.
+Giao diện cho Spring Boot chat-server, dùng React 19, TypeScript, Vite, HeroUI, Tailwind CSS, React Router 7, Fetch API và React Markdown.
 
-## Công nghệ
-- React 19, TypeScript, Vite
-- MUI 7 (light theme), React Router 7
-- Axios (JWT interceptor + refresh queue), TanStack Query
-- React Hook Form + Zod, React Markdown + GFM
+## Chạy cục bộ
 
-## Yêu cầu
-- Node.js 20.19+ hoặc 22.12+
-- Backend chạy tại `http://localhost:8888/api/v1/chat`
+Dùng Node.js 22.13 trở lên, khuyến nghị Node.js 24. Khởi động Spring Boot tại `http://localhost:8888/api/v1/chat`. Trong thư mục `chat-ui`, chạy các lệnh sau bằng PowerShell.
 
-## Cài đặt
-```bash
-cp .env.example .env
-npm install
+```powershell
+Copy-Item .env.example .env
+npm ci
 npm run dev
 ```
-Mở `http://localhost:5173`.
 
-## Cấu hình Google OAuth
-1. Tạo OAuth 2.0 Client ID dạng Web application trong Google Cloud Console.
-2. Authorized JavaScript origin: `http://localhost:5173`.
-3. Authorized redirect URI: `http://localhost:5173/auth/google/callback`.
-4. Điền `VITE_GOOGLE_CLIENT_ID` và `VITE_GOOGLE_REDIRECT_URI` trong `.env`.
-5. Backend phải cấu hình đúng `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URL` (redirect URL phải trùng chính xác).
+Mở `http://localhost:5173`. Vite dừng nếu cổng 5173 đang bận để tránh sai origin.
 
-Frontend dùng Authorization Code Flow: redirect Google lấy `code`, kiểm tra `state`, gửi code tới `POST /auth/outbound/identity?code=...`. Client secret chỉ nằm ở backend.
+## Google OAuth (tùy chọn)
+
+1. Tạo OAuth Client loại Web application trong Google Cloud Console. Thêm origin `http://localhost:5173` và redirect URI `http://localhost:5173/authenticate`.
+2. Trong `chat-ui/.env`, đặt `VITE_GOOGLE_CLIENT_ID` theo ID ứng dụng Google và `VITE_GOOGLE_REDIRECT_URI=http://localhost:5173/authenticate`. Khởi động lại Vite. Nút Google chỉ hiện khi ID đúng định dạng và callback khớp origin hiện tại.
+3. Cấu hình cùng ID trong `CLIENT_ID` của Spring Boot, thêm `CLIENT_SECRET` và đặt `REDIRECT_URL` trùng tuyệt đối với redirect URI. Chỉ lưu secret ở backend.
+
+Trình duyệt lưu giá trị `state` một lần trong `sessionStorage` của tab hiện tại và kiểm tra nó trước khi gửi mã xác thực cho Spring Boot.
+
+## Docker
+
+Build từ thư mục `chat-ui`. Nginx phục vụ SPA trên cổng 80 trong container, ánh xạ sang cổng 5173 của máy chủ. Trình duyệt gọi Spring Boot qua `VITE_API_URL`, mặc định là `http://localhost:8888/api/v1/chat`. Đổi giá trị này nếu người dùng truy cập từ máy khác. Truyền `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID` và `VITE_GOOGLE_REDIRECT_URI` qua build args khi cần rồi build lại image sau mỗi lần thay đổi. Biến `VITE_*` xuất hiện trong bundle công khai.
 
 ## API mapping theo chat-server
 | Chức năng | Method | Endpoint |
@@ -36,7 +33,6 @@ Frontend dùng Authorization Code Flow: redirect Google lấy `code`, kiểm tra
 | Register | POST | `/users/create` |
 | Logout | POST | `/auth/logout` |
 | Refresh | POST | `/auth/refresh` |
-| Introspect | POST | `/auth/introspect` |
 | Google exchange | POST | `/auth/outbound/identity?code=` |
 | Current user | GET | `/users/myInfor` |
 | Create conversation | POST | `/conversations` |
@@ -46,42 +42,18 @@ Frontend dùng Authorization Code Flow: redirect Google lấy `code`, kiểm tra
 | Rename conversation | PATCH | `/conversations/{id}` |
 | Delete conversation | DELETE | `/conversations/{id}` |
 
-## Authentication flow
-- JWT được lưu trong `sessionStorage`, tự xóa khi đóng session/tab trình duyệt.
-- Khi khởi động app: gọi `/auth/introspect`; nếu access token hết hạn nhưng còn trong refresh window, gọi `/auth/refresh`, sau đó lấy profile `/users/myInfor`.
-- Mỗi request API có JWT Bearer.
-- Khi API trả 401: một request thực hiện refresh; các request 401 khác xếp hàng và dùng token mới sau khi refresh thành công.
-- Refresh gửi `{ token }` tới `/auth/refresh`, lưu JWT mới và retry request ban đầu.
-- Refresh thất bại: xóa token, phát sự kiện hết phiên và chuyển người dùng về đăng nhập.
-- Logout gửi `{ token }` tới backend để đưa JWT vào danh sách invalidated, sau đó xóa token phía client.
+## Phiên đăng nhập
 
-**Lưu ý bảo mật backend:** backend hiện cấp cùng một JWT cho access/refresh; thời hạn refresh được tính từ `issueTime + refreshable-duration`. Đây là hành vi đã được frontend triển khai theo. Nếu cần refresh-token rotation độc lập, nên sửa backend để trả access token và refresh token riêng, refresh token lưu HttpOnly Secure SameSite cookie.
+- JWT nằm trong `localStorage` với khóa `chatbot-ai.token` và được giữ khi đóng tab. Đăng xuất để xóa token trên máy dùng chung.
+- Khi khởi động, giao diện gọi `/users/myInfor` nếu có JWT. Khi token hết hạn, các request cần xác thực dùng chung một lần gọi `/auth/refresh` rồi thử lại với token mới.
+- Khi đăng xuất, giao diện gửi token cho backend qua `/auth/logout` và xóa token cục bộ kể cả khi máy chủ không phản hồi.
 
-## Architecture
-```text
-src/
-├── app/                 # App composition và route guards
-├── components/          # Layout và component dùng chung
-├── features/
-│   ├── auth/             # Login, register, Google OAuth, auth state
-│   └── chat/             # Conversation, messages, chat API
-├── lib/                  # Axios client, token storage, error handling
-├── theme/                # MUI theme
-├── types/                # API contracts dùng chung
-├── main.tsx
-└── styles.css
-```
+## Kiểm tra
 
-## Build
 ```bash
-npm run build
 npm run lint
+npm test
+npm run build
 ```
 
-## Backend notes
-- Backend CORS hiện cho phép `http://localhost:5173`, phù hợp dev server.
-- Backend context path là `/api/v1/chat`, port `8888`.
-- `/auth/refresh` và `/auth/logout` nhận `token` trong JSON body.
-- Register đang gọi `/users/create` với `username`, `password`, `firstName`, `lastName`, `email`, `roles`.
-- Google OAuth callback URI cần khớp tuyệt đối ở frontend, Google Console và biến `REDIRECT_URL` backend.
-- Backend chat hiện trả kết quả hoàn chỉnh qua REST; frontend chưa giả định SSE/streaming vì controller được cung cấp dùng `POST /chat` trả `ChatTurnResponse`.
+ESLint kiểm tra mã TypeScript, bộ test kiểm tra cấu hình OAuth và giá trị state, lệnh build chạy TypeScript và Vite.

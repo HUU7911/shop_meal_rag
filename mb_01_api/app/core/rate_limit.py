@@ -1,13 +1,15 @@
 """Rate limit theo cửa sổ cố định 1 phút, lưu ở Redis.
 
-Redis lỗi -> fail-open có cảnh báo (docs/ARCHITECTURE.md §5): không để sự cố Redis làm chatbot ngừng.
+Redis lỗi -> fail-open có cảnh báo (docs/ARCHITECTURE.md §5): không để sự cố Redis làm chatbot
+ngừng.
 Lớp này không phụ thuộc FastAPI để test được bằng Redis giả.
 """
+
 import logging
 import time
 from collections.abc import Callable
 
-from app.core.errors import RateLimited
+from mb_01_api.app.core.errors import RateLimited
 
 log = logging.getLogger("app.rate_limit")
 
@@ -34,7 +36,9 @@ class RateLimiter:
         try:
             pipe = self.redis.pipeline(transaction=True)
             pipe.incr(key)
-            pipe.expire(key, WINDOW_SECONDS * 2)       # TTL luôn đặt cùng INCR: không bao giờ để key vĩnh viễn
+            pipe.expire(
+                key, WINDOW_SECONDS * 2
+            )  # TTL luôn đặt cùng INCR: không bao giờ để key vĩnh viễn
             count, _ = await pipe.execute()
         except Exception:  # noqa: BLE001 - fail-open
             log.warning("Rate limit bỏ qua do Redis lỗi", exc_info=True)

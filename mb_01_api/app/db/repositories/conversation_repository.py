@@ -1,10 +1,11 @@
 from datetime import datetime
+from typing import cast
 
-from sqlalchemy import delete, func, or_, select, update
+from sqlalchemy import CursorResult, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models.chat import ChatMessage, Conversation, Feedback
-from app.db.types import utcnow
+from mb_01_api.app.db.models.chat import ChatMessage, Conversation, Feedback
+from mb_01_api.app.db.types import utcnow
 
 
 class ConversationRepository:
@@ -75,7 +76,7 @@ class ConversationRepository:
             .values(deleted_at=utcnow())
         )
         result = await self.session.execute(stmt)
-        return result.rowcount > 0
+        return cast(CursorResult, result).rowcount > 0
 
     async def purge(self, *, soft_deleted_before: datetime, inactive_before: datetime) -> int:
         """Xóa VĨNH VIỄN (kèm message, feedback) conversation đã soft delete hoặc không hoạt động

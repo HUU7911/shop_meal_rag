@@ -1,13 +1,15 @@
 """Tiện ích bảo mật còn lại của service Python.
 
-Service này KHÔNG xác thực/phân quyền người dùng bằng JWT: việc đó do Spring `chat-server` (hoặc Gateway) đảm nhiệm.
+Service này KHÔNG xác thực/phân quyền người dùng bằng JWT: việc đó do Spring `chat-server` (hoặc
+Gateway) đảm nhiệm.
 Python chỉ bảo vệ endpoint nội bộ bằng `X-Internal-Key` và tính rate limit theo IP.
 """
+
 import hmac
 
 from fastapi import Request
 
-from app.core.config import get_settings
+from mb_01_api.app.core.config import get_settings
 
 
 def is_valid_internal_key(provided: str | None) -> bool:

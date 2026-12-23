@@ -1,3 +1,4 @@
+import { consumeGoogleState } from '../lib/google'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Alert, Button, Card, Spinner } from '@heroui/react'
@@ -15,6 +16,10 @@ export function GoogleCallbackPage() {
   useEffect(() => {
     if (started.current) return
     started.current = true
+    if (!consumeGoogleState(params.get('state'), sessionStorage)) {
+      setError('Phiên đăng nhập Google không hợp lệ. Vui lòng đăng nhập lại.')
+      return
+    }
     const code = params.get('code')
     if (!code) {
       setError('Google không trả về mã xác thực.')

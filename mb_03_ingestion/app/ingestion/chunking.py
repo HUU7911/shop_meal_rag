@@ -2,10 +2,11 @@
 
 FAQ     : 1 Q&A = 1 chunk, KHÔNG cắt. Text embed = câu hỏi + keywords (+ câu trả lời ngắn).
 POLICY  : cắt theo heading (MarkdownHeaderTextSplitter), gắn đường dẫn heading vào đầu chunk
-          ("Chính sách hủy đơn > Điều kiện hủy: ..."); chunk dài mới cắt tiếp (~400-600 token, overlap ~10%).
-PRODUCT : 1 sản phẩm = 1 chunk: tên + danh mục + mô tả + thành phần. KHÔNG đưa giá/trạng thái vào text.
+          Chia tiếp các đoạn dài, giữ phần chồng lặp khoảng 10%.
+PRODUCT : Gộp tên, danh mục và mô tả. Không nhúng giá và trạng thái.
 DOCUMENT: cắt theo heading/đoạn như POLICY.
 """
+
 import re
 
 from .payload import ChunkPayload, ContentType, content_hash, now_iso, point_id
@@ -49,7 +50,7 @@ def _split_long_text(text: str, *, max_words: int = 350, overlap_words: int = 35
     step = max(max_words - overlap_words, 1)
     parts: list[str] = []
     for start in range(0, len(words), step):
-        part = " ".join(words[start:start + max_words]).strip()
+        part = " ".join(words[start : start + max_words]).strip()
         if part:
             parts.append(part)
         if start + max_words >= len(words):
@@ -126,7 +127,9 @@ def _chunk_markdown(
 
 def chunk_policy(markdown: str, meta: dict) -> list[ChunkPayload]:
     """Cắt policy theo heading và gán đường dẫn heading vào đầu chunk."""
-    return _chunk_markdown(markdown, meta, content_type=ContentType.POLICY, id_key="policy_id", default_id="policy")
+    return _chunk_markdown(
+        markdown, meta, content_type=ContentType.POLICY, id_key="policy_id", default_id="policy"
+    )
 
 
 def chunk_document(markdown: str, meta: dict) -> list[ChunkPayload]:

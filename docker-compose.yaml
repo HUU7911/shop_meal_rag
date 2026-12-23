@@ -5,7 +5,13 @@ name: shop-meal-rag
 # Chạy ingestion 1 lần:    docker compose --profile ingest run --rm ingestion
 
 x-app-env: &app-env
-  APP_ENV: docker
+  APP_ENV: ${COMPOSE_APP_ENV:-docker}
+  INTERNAL_API_KEY: ${INTERNAL_API_KEY:?INTERNAL_API_KEY is required}
+  QDRANT_API_KEY: ${QDRANT_API_KEY:?QDRANT_API_KEY is required}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+  MYSQL_DATABASE: ${MYSQL_DATABASE:-shop_meal_chatbot}
+  MYSQL_USER: ${MYSQL_USER:-rag_user}
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
   QDRANT_URL: http://qdrant:6333
   REDIS_HOST: redis
   REDIS_PORT: 6379
@@ -15,7 +21,6 @@ x-app-env: &app-env
 services:
   qdrant:
     image: qdrant/qdrant:v1.12.4          # ghim version, không dùng :latest
-    container_name: shop-meal-rag-qdrant
     restart: unless-stopped
     environment:
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?QDRANT_API_KEY is required}
@@ -32,7 +37,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: shop-meal-rag-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD is required}"]
     ports:
@@ -41,7 +45,7 @@ services:
       - redis_data:/data
     networks: [shop-meal-rag-network]
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep PONG"]
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep PONG"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -50,7 +54,6 @@ services:
 
   mysql:
     image: mysql:8.4
-    container_name: shop-meal-rag-mysql
     restart: unless-stopped
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
@@ -64,39 +67,119 @@ services:
       - mysql_data:/var/lib/mysql
     networks: [shop-meal-rag-network]
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
       interval: 10s
       timeout: 5s
       retries: 10
+
+  # Spring sở hữu schema riêng. Cổng MySQL thứ hai chỉ mở trên máy dev.
+  chat-db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: shop_meal_chat_server
+      MYSQL_USER: chat_user
+      MYSQL_PASSWORD: ${CHAT_MYSQL_PASSWORD:?Run python scripts/init_env.py first}
+      MYSQL_ROOT_PASSWORD: ${CHAT_MYSQL_ROOT_PASSWORD:?CHAT_MYSQL_ROOT_PASSWORD is required}
+    ports:
+      - "127.0.0.1:3308:3306"
+    networks: [shop-meal-rag-network]
+    volumes:
+      - chat_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u chat_user shop_meal_chat_server -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  chat-server:
+    build: ./mb_01_api/chat-server
+    restart: unless-stopped
+    networks: [shop-meal-rag-network]
+    ports:
+      - "127.0.0.1:8888:8888"
+    environment:
+      MYSQL_URL: jdbc:mysql://chat-db:3306/shop_meal_chat_server?sslMode=REQUIRED
+      CHAT_MYSQL_USER: chat_user
+      CHAT_MYSQL_PASSWORD: ${CHAT_MYSQL_PASSWORD}
+      SIGNER_KEY: ${SIGNER_KEY:?SIGNER_KEY is required}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CHATBOT_BASE_URL: http://chatbot:8000/api/v1/chatbot
+      CHATBOT_INTERNAL_KEY: ${INTERNAL_API_KEY}
+      CLIENT_ID: ${CLIENT_ID:-}
+      CLIENT_SECRET: ${CLIENT_SECRET:-}
+      REDIRECT_URL: ${REDIRECT_URL:-http://localhost:5173/authenticate}
+    depends_on:
+      chat-db: { condition: service_healthy }
+      chatbot: { condition: service_healthy }
+
+  chat-ui:
+    build:
+      context: ./chat-ui
+      args:
+        VITE_API_URL: http://localhost:8888/api/v1/chat
+        VITE_GOOGLE_CLIENT_ID: ${CLIENT_ID:-}
+        VITE_GOOGLE_REDIRECT_URI: ${REDIRECT_URL:-http://localhost:5173/authenticate}
+    restart: unless-stopped
+    networks: [shop-meal-rag-network]
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      chat-server: { condition: service_healthy }
 
   # Chạy migration một lần rồi thoát; chatbot chỉ khởi động sau khi migration thành công.
   migrate:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: shop-meal-rag-migrate
+      args:
+        INSTALL_MODELS: "false"
     restart: "no"
     env_file: [.env]
-    environment: *app-env
+    environment:
+      <<: *app-env
+      SIGNER_KEY: ""
+      ADMIN_PASSWORD: ""
+      CLIENT_SECRET: ""
+      CHAT_MYSQL_PASSWORD: ""
+      CHAT_MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ROOT_PASSWORD: ""
     command: ["alembic", "upgrade", "head"]
     depends_on:
       mysql: { condition: service_healthy }
     networks: [shop-meal-rag-network]
 
   chatbot:
+    command:
+      - /bin/sh
+      - -ec
+      - python -m scripts.bootstrap_kb && exec uvicorn mb_01_api.app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      interval: 10s
+      start_period: 15m
+      retries: 5
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: shop-meal-rag-chatbot
+      args:
+        INSTALL_MODELS: ${RAG_ENABLED:-false}
+        EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
     restart: unless-stopped
     env_file: [.env]
-    environment: *app-env
+    environment:
+      <<: *app-env
+      SIGNER_KEY: ""
+      ADMIN_PASSWORD: ""
+      CLIENT_SECRET: ""
+      CHAT_MYSQL_PASSWORD: ""
+      CHAT_MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ROOT_PASSWORD: ""
     ports:
       # Chỉ bind localhost. Production: bỏ `ports`, để Gateway gọi qua mạng nội bộ (docs/SECURITY.md)
       - "127.0.0.1:8000:8000"
     volumes:
       - model_cache:/models
-      - ./data:/app/data
+      - ./data:/app/data:ro
     depends_on:
       migrate: { condition: service_completed_successfully }
       mysql: { condition: service_healthy }
@@ -110,16 +193,23 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
     env_file: [.env]
-    environment: *app-env
+    environment:
+      <<: *app-env
+      SIGNER_KEY: ""
+      ADMIN_PASSWORD: ""
+      CLIENT_SECRET: ""
+      CHAT_MYSQL_PASSWORD: ""
+      CHAT_MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ROOT_PASSWORD: ""
     command: ["python", "-m", "mb_03_ingestion.app.ingestion.cli", "full"]
     volumes:
       - model_cache:/models
-      - ./data:/app/data
-      - ./mb_01_api:/app/mb_01_api
-      - ./mb_02_embedding:/app/mb_02_embedding
-      - ./mb_03_ingestion:/app/mb_03_ingestion
+      - ./data:/app/data:ro
     depends_on:
+      migrate: { condition: service_completed_successfully }
       qdrant: { condition: service_healthy }
       mysql: { condition: service_healthy }
     networks: [shop-meal-rag-network]
@@ -128,6 +218,7 @@ volumes:
   qdrant_data:
   redis_data:
   mysql_data:
+  chat_mysql_data:
   model_cache:
 
 networks:

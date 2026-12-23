@@ -1,0 +1,298 @@
+﻿split,id,question,expected,old,new,confidence,action,template
+validation,intent-00148,"xin hỏi, tìm thông tin nguyên liệu món đó?",PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_DETAIL,0.4508587710676243,clarify,tìm thông tin nguyên liệu {dish}
+validation,intent-00208,"bên mik ơi, quán có bao nhiêu loại bún",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9204154626725178,route,quán có bao nhiêu loại {cat}
+validation,intent-00279,"alo shop, quán có bao nhiêu loại món nước?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.5811293523685531,route,quán có bao nhiêu loại {cat}
+validation,intent-00344,quán có bn loại đồ uống?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6328663571438474,route,quán có bao nhiêu loại {cat}
+validation,intent-00585,Trong menu có gì không chứa thịt heo,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5318089464825102,route,trong menu có gì không chứa {food}
+validation,intent-00650,"alo shop, tìm món cơm hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8390550288224783,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-00654,Quán có bao nhiêu loại trà sữa nhỉ?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7273678791630456,route,quán có bao nhiêu loại {cat}
+validation,intent-00686,"xin hoi, tim nuoc ep hop tui tien sinh vien",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.5932373565497062,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-00707,Tìm món gà hợp túi tiền sinh viên ạ?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7817164142636253,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-00712,Trong menu có gì không chứa hải sản nhỉ?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.49960730139191284,clarify,trong menu có gì không chứa {food}
+validation,intent-00809,"Ben minh oi, quan co bao nhieu loai nuoc ep",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7329012521630736,route,quán có bao nhiêu loại {cat}
+validation,intent-00876,"Alo shop, trong menu có gì không chứa đậu nành",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5892649592054319,route,trong menu có gì không chứa {food}
+validation,intent-01131,"Quán ơi, quán có bao nhiêu loại bún?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.898051517427782,route,quán có bao nhiêu loại {cat}
+validation,intent-01203,"Mình hỏi chút, trong menu có gì không chứa hải sản?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5771885929674816,route,trong menu có gì không chứa {food}
+validation,intent-01212,tìm món nước hợp túi tiền sinh viên,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8075001380893483,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-01296,"Chị ơi, quán có bao nhiêu loại món nước?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6300562943365325,route,quán có bao nhiêu loại {cat}
+validation,intent-01375,"Chị ơi, trong menu có gì không chứa sữa",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5630777145770532,route,trong menu có gì không chứa {food}
+validation,intent-01384,quán có bao nhiêu loại trà sữa?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7428219615835346,route,quán có bao nhiêu loại {cat}
+validation,intent-01461,trong menu có gì ko chứa thịt heo nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5238777244080144,route,trong menu có gì không chứa {food}
+validation,intent-01470,tìm món cơm hợp túi tiền sinh viên?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8207417347127558,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-01497,"Bạn ơi, tìm nước ép hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6811887498395262,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-01677,Tim mon trang mieng hop tui tien sinh vien vay a?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7006241257130985,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-01682,"alo shop, quán có bao nhiêu loại bánh mì",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.8731206663049921,route,quán có bao nhiêu loại {cat}
+validation,intent-01720,"Cho mình hỏi, tìm thông tin nguyên liệu món đó?",PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_DETAIL,0.4569683027867111,clarify,tìm thông tin nguyên liệu {dish}
+validation,intent-01838,quan mo cua trua mai chu,FAQ_POLICY,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9272619245948398,route,quán mở cửa {time} chứ
+validation,intent-01963,Quan co bao nhieu loai mon ga?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6272790164747968,route,quán có bao nhiêu loại {cat}
+validation,intent-01994,Trong menu có gì không chứa hải sản,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5228563273727312,route,trong menu có gì không chứa {food}
+validation,intent-02018,quán có bn loại món cơm nha?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7070313996419915,route,quán có bao nhiêu loại {cat}
+validation,intent-02067,"chao shop, quan co bao nhieu loai mon ga?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6871370764116759,route,quán có bao nhiêu loại {cat}
+validation,intent-02077,"Mình hỏi chút, quán có bao nhiêu loại bánh mì?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7769133670289745,route,quán có bao nhiêu loại {cat}
+validation,intent-02268,Trong menu có j ko chứa bột mì,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6227322829025744,route,trong menu có gì không chứa {food}
+validation,intent-02273,"cho tớ hỏi, quán có bao nhiêu loại món xào",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7204776259755938,route,quán có bao nhiêu loại {cat}
+validation,intent-02313,"Bạn ơi, nhiệt tình quá",SMALLTALK,OUT_OF_SCOPE,SMALLTALK,0.543474559668134,route,nhiệt tình quá
+validation,intent-02373,"cho mình hỏi, trong menu có gì không chứa bơ?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5591929493025544,route,trong menu có gì không chứa {food}
+validation,intent-02402,"ad ơi, nhiệt tình quá",SMALLTALK,OUT_OF_SCOPE,SMALLTALK,0.5685512168097164,route,nhiệt tình quá
+validation,intent-02439,"cho em hỏi, tìm món xào hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8234735029559876,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-02452,"chị ơi, tìm món khai vị hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.780580200740708,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-02458,Quán có bao nhiêu loại phở,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.91522678775544,route,quán có bao nhiêu loại {cat}
+validation,intent-02564,quán có bao nhiêu loại bánh mì?,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.8459622058766287,route,quán có bao nhiêu loại {cat}
+validation,intent-02573,"Chị ơi, trong menu có gì không chứa đậu nành",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5716559402809209,route,trong menu có gì không chứa {food}
+validation,intent-02593,Quan mo cua sang chu nhat chu,FAQ_POLICY,PRODUCT_DETAIL,PRODUCT_DETAIL,0.8327728965329254,route,quán mở cửa {time} chứ
+validation,intent-02658,"chào bạn, tìm đồ uống hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7739703207185806,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-02832,"Chào shop, quán có bao nhiêu loại nước ép",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7660454046474918,route,quán có bao nhiêu loại {cat}
+validation,intent-02849,Tìm phở hợp túi tiền sinh viên?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6469828608837936,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-02865,tìm món khai vị hợp túi tiền sinh viên?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7737307704811629,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-03006,Trong menu có gì ko chứa đậu phộng,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5579629835854619,route,trong menu có gì không chứa {food}
+validation,intent-03188,"Shop cho hỏi, trong menu có gì không chứa ớt?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6243258980398677,route,trong menu có gì không chứa {food}
+validation,intent-03392,Quán có bao nhiêu loại đồ uống vậy ạ,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.5743865221392531,route,quán có bao nhiêu loại {cat}
+validation,intent-03631,tìm bún hợp túi tiền sinh viên,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7334617486612973,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-03780,tìm món gà hợp túi tiền sinh viên,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8484569369541236,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-03783,"xin hỏi, tìm món chay hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7319694838999403,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-03868,"Shop oi, tim do uong hop tui tien sinh vien?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.5668292612453277,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04081,"Bên mình ơi, tìm bánh mì hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7618018982761248,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04305,trong menu có gì không chứa hành,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.549742970657125,route,trong menu có gì không chứa {food}
+validation,intent-04357,"Cho mik hỏi, tìm bánh mì hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7229358516274743,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04400,"Alo shop, tìm món xào hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7969193269378869,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04455,"Ad ơi, quán có bao nhiêu loại bánh mì?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.8512152985301499,route,quán có bao nhiêu loại {cat}
+validation,intent-04471,nhiệt tình quá,SMALLTALK,OUT_OF_SCOPE,OUT_OF_SCOPE,0.7535703166334473,route,nhiệt tình quá
+validation,intent-04498,quan co bao nhieu loai tra sua vay a,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.8069520755507683,route,quán có bao nhiêu loại {cat}
+validation,intent-04572,Trong menu có gì không chứa hải sản ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5365069076519561,route,trong menu có gì không chứa {food}
+validation,intent-04580,Trong menu có gì không chứa cua,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7559969989850452,route,trong menu có gì không chứa {food}
+validation,intent-04663,"Ê bot, tìm đồ uống hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7468299234886867,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04727,"shop ơi, tìm món cơm hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8114788775002314,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-04841,"bạn cho mình hỏi, trong menu có gì không chứa cua",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7262960544700002,route,trong menu có gì không chứa {food}
+validation,intent-05013,"chào shop, quán có bao nhiêu loại món nước",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6049814359627562,route,quán có bao nhiêu loại {cat}
+validation,intent-05029,Trong menu co gi khong chua tom,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5136369819304678,route,trong menu có gì không chứa {food}
+validation,intent-05055,tìm đồ uống hợp túi tiền sinh viên nha,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7662424946634131,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-05160,"bạn ơi, tìm trà sữa hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8203213500188692,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-05231,"ê bot, tìm nước ép hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6872306141007385,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-05260,trong menu có j ko chứa đậu nành,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5810620043555328,route,trong menu có gì không chứa {food}
+validation,intent-05412,nhiet tinh qua quan oi,SMALLTALK,SMALLTALK,PRODUCT_DETAIL,0.5074227933337201,route,nhiệt tình quá
+validation,intent-05658,"quan oi, tim do uong hop tui tien sinh vien",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6411183976198489,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-05842,"Chi oi, trong menu co gi khong chua ot",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6211346781919489,route,trong menu có gì không chứa {food}
+validation,intent-05894,"shop cho hỏi, quán có bao nhiêu loại đồ uống?",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6305761518141384,route,quán có bao nhiêu loại {cat}
+validation,intent-06342,trong menu có j không chứa thịt bò ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6505247204104434,route,trong menu có gì không chứa {food}
+validation,intent-06414,tim do an vat hop tui tien sinh vien a,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.5956903403499976,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-06419,"chào bạn, trong menu có gì không chứa thịt bò",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6197561868438982,route,trong menu có gì không chứa {food}
+validation,intent-06564,Trong menu có gì không chứa bột mì nha?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5828772555474482,route,trong menu có gì không chứa {food}
+validation,intent-06703,Tìm trà sữa hợp túi tiền sinh viên,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8314586726113715,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-06892,"Anh ơi, trong menu có gì không chứa đậu nành",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5380594234421647,route,trong menu có gì không chứa {food}
+validation,intent-06909,Quán có bao nhiêu loại bún ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9254361046668407,route,quán có bao nhiêu loại {cat}
+validation,intent-06986,Tìm đồ uống hợp túi tiền sinh viên?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.756828787676907,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-07263,Trong menu có j ko chứa trứng v ạ?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6526179202684549,route,trong menu có gì không chứa {food}
+validation,intent-07296,Quán có bao nhiêu loại món xào,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.736447851038847,route,quán có bao nhiêu loại {cat}
+validation,intent-07360,"Chào shop, tìm bánh mì hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7788262611266811,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-07801,"Chào bạn, trong menu có gì không chứa cua",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7418605826673388,route,trong menu có gì không chứa {food}
+validation,intent-07892,Trong menu co gi khong chua thit heo vay a,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5706392528136371,route,trong menu có gì không chứa {food}
+validation,intent-07966,Tim mon trang mieng hop tui tien sinh vien,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7767753983440981,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-08038,"chào bạn, trong menu có gì không chứa bột mì?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5107282918165589,route,trong menu có gì không chứa {food}
+validation,intent-08048,"Cho em hỏi, tìm phở hợp túi tiền sinh viên?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6431686137089729,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-08094,"Quán ơi, quán có bao nhiêu loại trà sữa",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.7522662780355188,route,quán có bao nhiêu loại {cat}
+validation,intent-08229,tìm món cơm hợp túi tiền sinh viên nhỉ?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.856471352608771,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-08254,Người ăn chay dùng món vừa xem được không,PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_SEARCH,0.560475631985413,route,người ăn chay dùng {dish} được không
+validation,intent-08276,"Shop cho hỏi, tìm trà sữa hợp túi tiền sinh viên",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8125834962543582,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-08404,Trong menu có gì ko chứa bột mì nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6190056361933396,route,trong menu có gì không chứa {food}
+validation,intent-08439,"shop ơi, trong menu có gì không chứa đậu phộng",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5445024400888564,route,trong menu có gì không chứa {food}
+validation,intent-08595,quán có bao nhiêu loại nước ép,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.8034726099530866,route,quán có bao nhiêu loại {cat}
+validation,intent-08603,Trong menu co gi khong chua thit bo,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.514217050430659,route,trong menu có gì không chứa {food}
+validation,intent-08678,Tìm món khai vị hợp túi tiền sinh viên nhỉ?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8088834190139482,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-08846,"shop cho hỏi, trong menu có gì không chứa tỏi",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5424258515672363,route,trong menu có gì không chứa {food}
+validation,intent-09021,tìm đồ ăn vặt hợp túi tiền sinh viên?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8176344885540104,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-09129,"Cho tớ hỏi, quán có bao nhiêu loại đồ uống",PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_DETAIL,0.5967425449579681,route,quán có bao nhiêu loại {cat}
+validation,intent-09173,Người ăn chay dùng món đó được không,PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_SEARCH,0.532517605589465,route,người ăn chay dùng {dish} được không
+validation,intent-09178,Trong menu có gì không chứa thịt heo nha,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5592965363217413,route,trong menu có gì không chứa {food}
+validation,intent-09289,tim pho hop tui tien sinh vien vay a,PRODUCT_SEARCH,OUT_OF_SCOPE,OUT_OF_SCOPE,0.5983332565272754,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-09299,"bạn cho mình hỏi, quán có bao nhiêu loại bún",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9035581421481665,route,quán có bao nhiêu loại {cat}
+validation,intent-09500,"alo shop, trong menu có gì không chứa tỏi",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5573824475562992,route,trong menu có gì không chứa {food}
+validation,intent-09609,"Cho minh hoi, tim do an vat hop tui tien sinh vien?",PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.6267443880631484,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-09719,tìm trà sữa hợp túi tiền sinh viên ạ?,PRODUCT_SEARCH,OUT_OF_SCOPE,PRODUCT_SEARCH,0.7655288655838915,route,tìm {cat} hợp túi tiền sinh viên
+validation,intent-09784,"Bạn ơi, quán có bao nhiêu loại bún?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.904547284687796,route,quán có bao nhiêu loại {cat}
+validation,intent-09884,trong menu có gì không chứa sữa nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5719973167352808,route,trong menu có gì không chứa {food}
+validation,intent-09911,"Cho em hỏi, trong menu có gì không chứa cua",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7676422547933536,route,trong menu có gì không chứa {food}
+validation,intent-10233,"xin hỏi, phí gửi xe tháng ở Hải Phòng là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8611295889443656,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-10261,"chao ban, phi gui xe thang o vung tau la bao nhieu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8317351862482752,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-10491,"cho minh hoi, phi gui xe thang o vung tau la bao nhieu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.7987240675679903,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-10557,Phi gui xe thang o binh thanh la bao nhieu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8014719961667282,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-10621,phí gửi xe tháng ở Đà Lạt là bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8933023975448818,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-11051,phí gửi xe tháng ở Vũng Tàu là bao nhiêu nhỉ,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9029692072682994,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-11120,Co banh mi nao hop nguoi di ung dau nanh khong nha?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6423638647583358,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-11261,"chào shop, phí gửi xe tháng ở Hà Nội là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8856628178162785,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-11362,có phở nào hợp người dị ứng đậu nành không vậy ạ?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.716952500425445,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-11598,phí gửi xe tháng ở Đà Nẵng là bn,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9113655502989626,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-11687,phí gửi xe tháng ở Nha Trang là bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9124063880150508,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12005,"Ad ơi, phí gửi xe tháng ở Huế là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9201027058763349,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12055,co mon xao nao hop nguoi di ung thit bo khong a,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7433509207281943,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-12341,"Ad ơi, phí gửi xe tháng ở Biên Hòa là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8792873641911836,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12352,Dang ban gi khong,SMALLTALK,SMALLTALK,SMALLTALK,0.31755746398068924,clarify,đang bận gì không
+validation,intent-12807,phi gui xe thang o thu duc la bao nhieu?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8729245347955329,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12877,"bên mình ơi, phí gửi xe tháng ở Đà Lạt là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.883365107349272,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12907,Phí gửi xe tháng ở Hà Nội là bao nhiêu nha,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9119242755529253,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-12968,"Ben minh oi, chi nhanh vung tau co ban cho 11 khach chu",FAQ_POLICY,FAQ_POLICY,FAQ_POLICY,0.49004286626226823,clarify,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-13214,"Bạn ơi, phí gửi xe tháng ở Huế là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9091276485724344,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-13483,"Anh ơi, có phở nào hợp người dị ứng trứng không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.727291839752683,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-13917,phí gửi xe tháng ở Hải Phòng là bao nhiêu nha,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9068090769378188,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-14025,phí gửi xe tháng ở quận 1 là bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9027473228382608,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-14092,phí gửi xe tháng ở Hải Phòng là bao nhiêu?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8844340759283303,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-14408,"Cho em hỏi, phí gửi xe tháng ở Hà Nội là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8898571919546349,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-14532,"Chao shop, chi nhanh hue co ban cho 4 khach chu",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.6773297746622612,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-14536,"Shop ơi, phí gửi xe tháng ở Huế là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9090149735050201,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-14704,Có nước ép nào hợp người dị ứng cua không vậy ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7757725330045602,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-15204,có trà sữa nào hợp người dị ứng đậu nành không nha,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7954247926971036,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-15309,Có bánh mì nào hợp người dị ứng cua không,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6294188559044563,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-15506,Có trà sữa nào hợp người dị ứng thịt bò không nha,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7424123686677648,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-15510,"shop ơi, phí gửi xe tháng ở Đà Nẵng là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9090712328671726,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-15546,có phở nào hợp người dị ứng tôm không vậy ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7060631935397842,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-15964,Có bánh mì nào hợp người dị ứng bột mì không,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6709669499845443,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-16235,"xin hỏi, có phở nào hợp người dị ứng sữa không?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.715747704977909,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-16422,Co nuoc ep nao hop nguoi di ung bo khong?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6531811218107608,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-16470,"chị ơi, có bánh mì nào hợp người dị ứng đậu nành không?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7201514869527896,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-16500,"Shop cho hỏi, phí gửi xe tháng ở Đà Lạt là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8698931649863495,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-16563,"Ad ơi, phí gửi xe tháng ở Bình Thạnh là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8859313520488057,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-16683,Phí gửi xe tháng ở Bình Thạnh là bao nhiêu nhỉ,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8964013217491364,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-16974,Phí gửi xe tháng ở Nha Trang là bao nhiêu nhỉ?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8995408359009357,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17328,"mik hỏi chút, phí gửi xe tháng ở Đà Nẵng là bn?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8634383268666816,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17363,"Chao shop, co pho nao hop nguoi di ung thit heo khong",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6873526305389968,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-17482,"ad ơi, phí gửi xe tháng ở Nha Trang là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.891288560819747,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17581,"e bot, phi gui xe thang o thu duc la bao nhieu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8563995339000987,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17709,Có bún nào hợp người dị ứng hải sản ko,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7133208629909387,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-17770,"Xin hỏi, phí gửi xe tháng ở Hà Nội là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8794619505330934,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17852,"shop ơi, phí gửi xe tháng ở quận 1 là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8972035411654106,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17911,"mik hỏi chút, phí gửi xe tháng ở Vũng Tàu là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8505044093822332,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-17917,Co nuoc ep nao hop nguoi di ung bot mi khong?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7026942514403162,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-18096,"bên mình ơi, phí gửi xe tháng ở Cầu Giấy là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8769706069923247,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-18233,chi nhanh hoi an co ban cho 13 khach chu?,FAQ_POLICY,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6943350920456751,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-18438,phí gửi xe tháng ở Thủ Đức là bao nhiêu nhỉ,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9192949719550038,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-18442,"cho tớ hỏi, phí gửi xe tháng ở Biên Hòa là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8699816235401623,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-18647,"Chào shop, phí gửi xe tháng ở Cầu Giấy là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8703480085193863,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-18677,"chào bạn, phí gửi xe tháng ở Hội An là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8712094556728582,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-18693,Có trà sữa nào hợp người dị ứng hành không?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7641297155223055,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-18724,"chào shop, phí gửi xe tháng ở Nha Trang là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8946294927480084,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-19189,Phi gui xe thang o cau giay la bao nhieu a,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8248339349855315,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-19474,Phí gửi xe tháng ở Hải Phòng là bao nhiêu vậy ạ?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8838567793433906,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-19868,"Anh ơi, có phở nào hợp người dị ứng ớt không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7930816237790068,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-20129,co do uong nao hop nguoi di ung tom khong a,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7699018400977834,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-20456,"chào bạn, có bánh mì nào hợp người dị ứng đậu phộng không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7044653434906111,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-20468,"Alo shop, có bún nào hợp người dị ứng cá không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7165854791145507,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-20530,"Xin hỏi, phí gửi xe tháng ở quận 1 là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8625142231405981,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-20950,Phí gửi xe tháng ở Bình Thạnh là bao nhiêu ạ,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8895083238683512,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-21136,có bánh mì nào hợp người dị ứng đậu phộng không ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6768735457438266,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-21461,"Alo shop, có bún nào hợp người dị ứng trứng không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7152079701708941,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-21703,phí gửi xe tháng ở quận 1 là bao nhiêu vậy ạ?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8879428674973929,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-21936,Phí gửi xe tháng ở Thủ Đức là bao nhiêu ạ?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9069793506901201,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-21982,có bánh mì nào hợp người dị ứng hành không vậy ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7191632852612806,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-22267,Phí gửi xe tháng ở Vũng Tàu là bao nhiêu?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8818203988736789,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-22639,"Ben minh oi, co do uong nao hop nguoi di ung sua khong?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7129521239568191,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-22677,Phi gui xe thang o hue la bao nhieu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.761988339021037,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-22934,Có bánh mì nào hợp người dị ứng đậu phộng không?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6483253846353426,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-22963,"Cho tớ hỏi, có bún nào hợp người dị ứng hành không?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7593519905192735,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-23028,"ad oi, phi gui xe thang o ha noi la bao nhieu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8906882638011595,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-23165,"quan oi, chi nhanh cau giay co ban cho 2 khach chu?",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.5412706647009463,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-23179,"ban cho minh hoi, chi nhanh ha noi co ban cho 15 khach chu?",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.5361995437676422,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-23232,"Cho tớ hỏi, phí gửi xe tháng ở Vũng Tàu là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8676902027748478,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-23325,Chi nhanh ha noi co ban cho 2 khach chu?,FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.7458904592402076,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-23659,"Ad ơi, có bánh mì nào hợp người dị ứng cua không",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6740588690493742,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-24091,Phí gửi xe tháng ở Cầu Giấy là bao nhiêu nha?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8814623203418589,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-24402,"ban oi, mon vua xem lam san hay doi khach goi moi lam",PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_SEARCH,0.4669942563265289,clarify,{dish} làm sẵn hay đợi khách gọi mới làm
+validation,intent-24750,"Ad ơi, phí gửi xe tháng ở Đà Nẵng là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8909364850713729,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-24796,"bạn ơi, phí gửi xe tháng ở Nha Trang là bn?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8939344384645914,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-24803,có bánh mì nào hợp người dị ứng hải sản không vậy ạ?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6580242014560729,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-24846,Có biệt danh gì không,SMALLTALK,PRODUCT_SEARCH,SMALLTALK,0.5063769540116692,route,có biệt danh gì không
+validation,intent-25339,"Shop ơi, phí gửi xe tháng ở Biên Hòa là bn?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.866431192297741,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26030,"Bạn ơi, phí gửi xe tháng ở Bình Thạnh là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8885339372916473,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26291,"cho minh hoi, co banh mi nao hop nguoi di ung thit bo khong?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.5570491342525647,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-26306,Phi gui xe thang o hai phong la bao nhieu nhi?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.7546067978591916,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26451,Có phở nào hợp người dị ứng bơ không?,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6836401134502075,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-26468,phí gửi xe tháng ở Bình Thạnh là bao nhiêu vậy ạ?,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8757099308355569,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26535,Có trà sữa nào hợp người dị ứng cá không,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7579522209733838,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-26590,Phi gui xe thang o hoi an la bao nhieu nha,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8594227698235336,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26632,"Chào bạn, phí gửi xe tháng ở Nha Trang là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8748568710596553,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26673,"mình hỏi chút, phí gửi xe tháng ở Hải Phòng là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8529299642564383,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26675,Phí gửi xe tháng ở Biên Hòa là bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8846105571121047,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-26823,có trà sữa nào hợp người dị ứng tôm không vậy ạ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7649852630469192,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-27025,"ê bot, phí gửi xe tháng ở Huế là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9080474115004468,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-27117,"Shop ơi, có phở nào hợp người dị ứng sữa ko?",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7308297891230219,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-27575,"Quan oi, chi nhanh quan 1 co ban cho 4 khach chu",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.6538447838124226,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-27618,phí gửi xe tháng ở Hội An là bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9093851875645554,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-27734,phí gửi xe tháng ở Hội An là bn v ạ,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.9021553597030547,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-28125,"Cho em hoi, chi nhanh hoi an co ban cho 11 khach chu",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.6272691634686443,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-28328,"Bên mình ơi, phí gửi xe tháng ở Bình Thạnh là bao nhiêu?",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8558078325293984,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-28645,"ê bot, phí gửi xe tháng ở Hội An là bao nhiêu",OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8905875376162948,route,phí gửi xe tháng ở {area} là bao nhiêu
+validation,intent-29042,"Xin hỏi, có bánh mì nào hợp người dị ứng đậu nành ko",PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.7350133693021939,route,có {cat} nào hợp người dị ứng {food} không
+validation,intent-29177,"shop oi, chi nhanh hue co ban cho 3 khach chu",FAQ_POLICY,FAQ_POLICY,PRODUCT_DETAIL,0.6272397687941406,route,chi nhánh {area} có bàn cho {n} khách chứ
+validation,intent-29582,Phi gui xe thang o quan 1 la bao nhieu a,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.7815102728122759,route,phí gửi xe tháng ở {area} là bao nhiêu
+challenge,probe-001,Đặt xong mới phát hiện sai số nhà thì sửa chỗ nào,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.7446971909383008,route,
+challenge,probe-002,Mình muốn đặt dùm bạn ở tỉnh khác thì làm thế nào ạ,FAQ_POLICY,SMALLTALK,FAQ_POLICY,0.5108204340132614,route,
+challenge,probe-008,Cần liên hệ ai để xin lại biên lai,FAQ_POLICY,SMALLTALK,SMALLTALK,0.5676526682049282,route,
+challenge,probe-009,Sao tui bấm áp mã mà tổng vẫn vậy,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.7162414261004826,route,
+challenge,probe-012,ngân hàng trừ rồi mà app cứ bắt trả lần nữa,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.5030435602071935,route,
+challenge,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_SEARCH,PRODUCT_SEARCH,0.6583473831825033,route,
+challenge,probe-016,Cho mình xin hotline để phản ánh tài xế,FAQ_POLICY,SMALLTALK,FAQ_POLICY,0.7630637333232443,route,
+challenge,probe-022,Làm sao xin hóa đơn ghi tên công ty,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.47868365066949237,clarify,
+challenge,probe-024,Nhận đủ món rồi nhưng thiếu hai đôi đũa báo bên nào,FAQ_POLICY,FAQ_POLICY,PRODUCT_SEARCH,0.6145925126859797,route,
+challenge,probe-025,Đơn bị nguội có cách nào phản hồi trực tiếp với bếp,FAQ_POLICY,FAQ_POLICY,ORDER_STATUS,0.5654858290623946,route,
+challenge,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE,OUT_OF_SCOPE,0.9288016374047325,route,
+challenge,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,PRODUCT_SEARCH,FAQ_POLICY,0.7944214474097283,route,
+challenge,probe-034,Nếu đổi máy còn xem được lịch sử nhắn bên shop hông,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.5876024836112597,route,
+challenge,probe-037,Đặt chỗ cho cả lớp cần chuyển trước bao nhiêu phần trăm,FAQ_POLICY,FAQ_POLICY,FAQ_POLICY,0.49743596533132095,clarify,
+challenge,probe-043,Sao chưa thấy phần nhập lời nhắn cho người giao,FAQ_POLICY,FAQ_POLICY,ORDER_STATUS,0.5720763540588146,route,
+challenge,probe-044,Cần chụp cả túi lúc mở ra để được đổi món hả,FAQ_POLICY,FAQ_POLICY,OUT_OF_SCOPE,0.4910914321388932,clarify,
+challenge,probe-060,bên mình có mấy kiểu phở nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.586293203645497,route,
+challenge,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.8147445318238256,route,
+challenge,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7104702746623561,route,
+challenge,probe-075,Mình muốn coi hết mấy loại bánh mặn,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_DETAIL,0.8682051679556466,route,
+challenge,probe-080,Có gì hợp ăn với canh chua không nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL,PRODUCT_SEARCH,0.6079735209621435,route,
+challenge,probe-081,đang giảm cân tối nay ăn gì ở đây,PRODUCT_SEARCH,PRODUCT_SEARCH,SMALLTALK,0.5025238157313119,route,
+challenge,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,PRODUCT_SEARCH,PRODUCT_SEARCH,0.3961935067197351,clarify,
+challenge,probe-087,Gửi vài món có thể dùng làm bữa phụ trước tập,PRODUCT_SEARCH,FAQ_POLICY,FAQ_POLICY,0.7853861947316599,route,
+challenge,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,SMALLTALK,OUT_OF_SCOPE,0.5395692655145999,route,
+challenge,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,PRODUCT_SEARCH,PRODUCT_DETAIL,0.5065167420103059,route,
+challenge,probe-109,Tô phở tái bên quán có trụng thịt chín hẳn được không,PRODUCT_DETAIL,FAQ_POLICY,FAQ_POLICY,0.583230745133948,route,
+challenge,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,PRODUCT_SEARCH,PRODUCT_SEARCH,0.41309515659879115,clarify,
+challenge,probe-124,Làm ly bạc xỉu đó bằng sữa hạt được k,PRODUCT_DETAIL,PRODUCT_DETAIL,SMALLTALK,0.37095986933219677,clarify,
+challenge,probe-127,Set ba người đang xem có tráng miệng sẵn chưa,PRODUCT_DETAIL,PRODUCT_DETAIL,PRODUCT_SEARCH,0.637025916733251,route,
+challenge,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,PRODUCT_SEARCH,PRODUCT_DETAIL,0.6853174862349565,route,
+challenge,probe-151,Anh giao đồ cho em đi qua cầu chưa,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.9315100275015382,route,
+challenge,probe-153,Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.8637524269328725,route,
+challenge,probe-171,Shipper chở cơm cho tớ còn bao xa,ORDER_STATUS,PRODUCT_DETAIL,ORDER_STATUS,0.9447516474399511,route,
+challenge,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_SEARCH,PRODUCT_SEARCH,0.6461659067452913,route,
+challenge,probe-176,Sao phần của tôi đặt trước mà vẫn chưa tới vậy,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.9315993222533356,route,
+challenge,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.6538149411704051,route,
+challenge,probe-180,Đơn ban sáng báo giao lại lần hai có tới nơi chưa,ORDER_STATUS,FAQ_POLICY,FAQ_POLICY,0.7040687778342835,route,
+challenge,probe-183,trên app mất dấu xe dò giúp đơn em với,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.8918687905774022,route,
+challenge,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,PRODUCT_DETAIL,ORDER_STATUS,0.872453117337344,route,
+challenge,probe-187,Mã 20086 còn kịp giao trước khi em tan ca không,ORDER_STATUS,FAQ_POLICY,FAQ_POLICY,0.9513498273708834,route,
+challenge,probe-188,Cho kiểm tra vị trí người giao suất ăn công ty mình,ORDER_STATUS,PRODUCT_SEARCH,ORDER_STATUS,0.9557937807605533,route,
+challenge,probe-191,đơn #425 bị đổi giờ giao thành mấy giờ thế,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.6342874710488869,route,
+challenge,probe-194,app treo coi hộ đơn tui tới đâu,ORDER_STATUS,FAQ_POLICY,ORDER_STATUS,0.6573744003082468,route,
+challenge,probe-195,Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với,ORDER_STATUS,PRODUCT_DETAIL,PRODUCT_DETAIL,0.6219240218471219,route,
+challenge,probe-208,có ai rảnh tám cùng mình chút không,SMALLTALK,SMALLTALK,FAQ_POLICY,0.48066317186652946,clarify,
+challenge,probe-214,bái bai mình về đây,SMALLTALK,OUT_OF_SCOPE,OUT_OF_SCOPE,0.8483180715381531,route,
+challenge,probe-219,Cái bot này dùng để làm gì vậy ta,SMALLTALK,SMALLTALK,PRODUCT_DETAIL,0.5683803653205761,route,
+challenge,probe-220,Tui nên xưng hô với bạn ra sao,SMALLTALK,SMALLTALK,OUT_OF_SCOPE,0.7072768820048794,route,
+challenge,probe-221,Thử giới thiệu bạn bằng một câu coi,SMALLTALK,SMALLTALK,FAQ_POLICY,0.4555849859156016,clarify,
+challenge,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY,FAQ_POLICY,0.7292654738418406,route,
+challenge,probe-251,Bên nào đá với đội tuyển Việt Nam cuối tuần này,OUT_OF_SCOPE,PRODUCT_SEARCH,OUT_OF_SCOPE,0.9394520366419521,route,
+challenge,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.7855040694816825,route,
+challenge,probe-254,Nhiệt độ ở Sa Pa ngày mốt bao nhiêu,OUT_OF_SCOPE,OUT_OF_SCOPE,PRODUCT_DETAIL,0.5321345252397478,route,
+challenge,probe-255,Bạn giải giùm mình đề thi đại số được hông,OUT_OF_SCOPE,SMALLTALK,OUT_OF_SCOPE,0.8394356847880531,route,
+challenge,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,SMALLTALK,OUT_OF_SCOPE,0.5428770169206036,route,
+challenge,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,ORDER_STATUS,OUT_OF_SCOPE,0.9883722789001077,route,
+challenge,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH,OUT_OF_SCOPE,0.8059243755872864,route,
+challenge,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,ORDER_STATUS,ORDER_STATUS,0.6917316317882591,route,
+challenge,probe-270,Cho ví dụ hàm đệ quy trong Python,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.6199520767126141,route,
+challenge,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.9237144747048477,route,
+challenge,probe-273,Giá xăng lần điều chỉnh mới nhất,OUT_OF_SCOPE,SMALLTALK,FAQ_POLICY,0.818946101618043,route,
+challenge,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.8236573466571512,route,
+challenge,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.5759363816629955,route,
+challenge,probe-280,chỉ mình cách pha cà phê bằng phin ở nhà,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.5240586675104039,route,
+challenge,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,PRODUCT_SEARCH,OUT_OF_SCOPE,0.9745629872686344,route,
+challenge,probe-286,Làm thế nào chỉnh độ sáng màn hình laptop,OUT_OF_SCOPE,SMALLTALK,FAQ_POLICY,0.4707733949761261,clarify,
+challenge,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.7927953450822058,route,
+challenge,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.7317147084241068,route,
+challenge,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.9965542863561728,route,
+challenge,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,FAQ_POLICY,FAQ_POLICY,0.5211239238550505,route,
+challenge,probe-293,Nên xem phim gì trên mạng tối nay,OUT_OF_SCOPE,PRODUCT_SEARCH,OUT_OF_SCOPE,0.883300660665293,route,
+challenge,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,PRODUCT_SEARCH,OUT_OF_SCOPE,0.6606483800063443,route,
+challenge,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY,OUT_OF_SCOPE,0.8151246326475589,route,

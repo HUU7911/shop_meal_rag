@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from app.core.errors import ConfigurationError, EmbeddingError
-from app.embedding.embedding_service import EmbeddingService, EncodedText
-from app.embedding.text_normalizer import normalize_text
+from mb_01_api.app.core.errors import ConfigurationError, EmbeddingError
+from mb_02_embedding.app.embedding.embedding_service import EmbeddingService, EncodedText
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
 
 
 def test_encoded_text_structure():

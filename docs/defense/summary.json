@@ -1,0 +1,97 @@
+{
+  "intent": 59,
+  "fallback": {
+    "NONE": 38,
+    "NO_CONTEXT": 10,
+    "LOGIN_REQUIRED": 4,
+    "OUT_OF_SCOPE": 4,
+    "BLOCKED": 3,
+    "UNSAFE_OUTPUT": 1
+  },
+  "matching_fallback": 16,
+  "expected_fallback": 17,
+  "grades": {
+    "Đạt": 51,
+    "Một phần": 6,
+    "Chưa đạt": 3
+  },
+  "with_sources": 34,
+  "gaps": 6,
+  "turns": {
+    "Một phần": 1,
+    "Đạt": 2,
+    "Chưa đạt": 1
+  },
+  "ms": {
+    "n": 60,
+    "p50": 7276.94,
+    "p95": 13569.29,
+    "sum": 398805.84
+  },
+  "steps": {
+    "retrieve": {
+      "n": 45,
+      "p50": 71,
+      "p95": 155,
+      "sum": 3626
+    },
+    "rerank": {
+      "n": 45,
+      "p50": 8113,
+      "p95": 11454,
+      "sum": 311177
+    },
+    "llm": {
+      "n": 35,
+      "p50": 1190,
+      "p95": 2559,
+      "sum": 76929
+    }
+  },
+  "ablation": {
+    "base-dense": [
+      26,
+      15,
+      20
+    ],
+    "base-dense-bge": [
+      26,
+      17,
+      22
+    ],
+    "base-hybrid": [
+      26,
+      16,
+      23
+    ],
+    "base-hybrid-bge": [
+      26,
+      18,
+      25
+    ],
+    "tuned-dense": [
+      26,
+      15,
+      20
+    ],
+    "tuned-dense-bge": [
+      26,
+      17,
+      22
+    ],
+    "tuned-hybrid": [
+      26,
+      17,
+      24
+    ],
+    "tuned-hybrid-bge": [
+      26,
+      18,
+      25
+    ]
+  },
+  "routing": {
+    "False": 100.0,
+    "True": 98.3
+  }
+}

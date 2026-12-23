@@ -2,10 +2,10 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, status
 
-from app.core.dependencies import IngestionServiceDep
-from app.core.errors import PermissionDenied
-from app.core.security import is_valid_internal_key
-from app.schemas.ingestion_schema import IngestionRunResponse
+from mb_01_api.app.core.dependencies import IngestionServiceDep
+from mb_01_api.app.core.errors import PermissionDenied
+from mb_01_api.app.core.security import is_valid_internal_key
+from mb_01_api.app.schemas.ingestion_schema import IngestionRunResponse
 
 router = APIRouter()
 
@@ -26,8 +26,8 @@ async def require_admin(x_internal_key: InternalKey = None) -> None:
     status_code=status.HTTP_202_ACCEPTED,
 )
 async def run_ingestion(
-        service: IngestionServiceDep,
-        mode: Literal["full", "incremental"] = "incremental",
+    service: IngestionServiceDep,
+    mode: Literal["full", "incremental"] = "incremental",
 ) -> IngestionRunResponse:
     """Kích hoạt ingestion chạy nền, trả ngay run_id (409 nếu đang có lượt khác chạy)."""
     return await service.start(mode)

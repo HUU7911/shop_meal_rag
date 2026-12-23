@@ -1,13 +1,15 @@
 """Xóa vĩnh viễn lịch sử quá hạn (HISTORY_RETENTION_DAYS): conversation không hoạt động quá hạn,
-hoặc đã soft delete quá 7 ngày. Chạy định kỳ bằng cron: `make purge` / `python -m scripts.purge_history`.
+hoặc đã soft delete quá 7 ngày.
+Chạy định kỳ bằng cron qua `make purge` hoặc `python -m scripts.purge_history`.
 """
+
 import asyncio
 import logging
 from datetime import timedelta
 
 from mb_01_api.app.core.config import get_settings
 from mb_01_api.app.core.logging import setup_logging
-from mb_01_api.app.db.session import create_engine_and_sessionmaker
+from mb_01_api.app.db.session import create_engine_and_sessionmaker, mysql_loop_factory
 from mb_01_api.app.db.types import utcnow
 from mb_01_api.app.db.unit_of_work import make_uow_factory
 
@@ -33,4 +35,4 @@ async def main() -> int:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(), loop_factory=mysql_loop_factory)

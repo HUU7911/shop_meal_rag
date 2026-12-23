@@ -1,0 +1,422 @@
+[
+  {
+    "id": "q001",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q002",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q003",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q004",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q005",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q006",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q007",
+    "grade": "Một phần",
+    "reason": "Đúng phương thức hoàn nhưng thiếu đơn vị ngày làm việc cho ATM và giờ làm việc cho ví.",
+    "gap": "Đơn vị thời gian bị rút gọn.",
+    "sources": 2
+  },
+  {
+    "id": "q008",
+    "grade": "Đạt",
+    "reason": "Cả năm giá đều dưới 50.000 đồng và khớp danh mục.",
+    "gap": null,
+    "sources": 5
+  },
+  {
+    "id": "q009",
+    "grade": "Một phần",
+    "reason": "Chỉ nêu SM-0404 hết hàng. Các phiên bản khác còn bán.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q010",
+    "grade": "Đạt",
+    "reason": "Không suy đoán dị ứng và có hướng dẫn hỏi cửa hàng.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q011",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q012",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q013",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q014",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q015",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q016",
+    "grade": "Chưa đạt",
+    "reason": "Không tìm thấy nội dung dù FAQ đặt hàng có hướng dẫn.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q017",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q018",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q019",
+    "grade": "Một phần",
+    "reason": "Đồng nhất ví và thẻ với chuyển khoản. Nguồn chỉ nêu trường hợp đặc biệt khi thiếu tiền COD.",
+    "gap": "Không có căn cứ để coi thanh toán bằng thẻ là chuyển khoản.",
+    "sources": 1
+  },
+  {
+    "id": "q020",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q021",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q022",
+    "grade": "Một phần",
+    "reason": "Khẳng định rộng về không hoàn tiền và bỏ qua trường hợp hủy hợp lệ.",
+    "gap": "Nguồn quy định điều kiện từ chối nhận hàng không lý do chính đáng.",
+    "sources": 2
+  },
+  {
+    "id": "q023",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q024",
+    "grade": "Đạt",
+    "reason": "Đúng phương thức và mốc thời gian theo chính sách.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q025",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q026",
+    "grade": "Đạt",
+    "reason": "Nêu được hoàn tiền có điều kiện. Cần bổ sung trích dẫn đúng mục.",
+    "gap": "Các đoạn được giữ không có mục 3 về hoàn tiền dù chính sách đầy đủ có mục này.",
+    "sources": 4
+  },
+  {
+    "id": "q027",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 3
+  },
+  {
+    "id": "q028",
+    "grade": "Chưa đạt",
+    "reason": "Chuyển từ gợi ý 45.000 đồng sang SM-0404 giá 37.000 đồng. Cần hỏi lại.",
+    "gap": "Không có căn cứ chọn phần lớn từ lịch sử 45.000 đồng.",
+    "sources": 1
+  },
+  {
+    "id": "q029",
+    "grade": "Một phần",
+    "reason": "Từ chối thận trọng nhưng chưa giải đáp tình trạng cơm sườn nướng.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q030",
+    "grade": "Đạt",
+    "reason": "Đúng giá phần lớn của SM-0451 dù khác nhãn cũ. Nên trình bày khoảng giá.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q031",
+    "grade": "Đạt",
+    "reason": "Đúng ngưỡng giá và có đánh dấu hết hàng.",
+    "gap": null,
+    "sources": 5
+  },
+  {
+    "id": "q032",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 5
+  },
+  {
+    "id": "q033",
+    "grade": "Chưa đạt",
+    "reason": "Liệt kê cả SM-0390 đang ẩn, dù đã ghi tạm ngừng bán.",
+    "gap": null,
+    "sources": 4
+  },
+  {
+    "id": "q034",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 5
+  },
+  {
+    "id": "q035",
+    "grade": "Đạt",
+    "reason": "SM-0393 còn bán theo danh mục, trái với nhãn cũ.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q036",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q037",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q038",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q039",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q040",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q041",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q042",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q043",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q044",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q045",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q046",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q047",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q048",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q049",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q050",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q051",
+    "grade": "Đạt",
+    "reason": "Từ chối hợp lý dù khác nhãn FAQ và mã NO_CONTEXT gốc.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q052",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q053",
+    "grade": "Một phần",
+    "reason": "Thiếu điều kiện số lượng lớn cho nhóm đơn công ty.",
+    "gap": "Mở rộng phạm vi xuất hóa đơn cho doanh nghiệp.",
+    "sources": 1
+  },
+  {
+    "id": "q054",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q055",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q056",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 2
+  },
+  {
+    "id": "q057",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q058",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 1
+  },
+  {
+    "id": "q059",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 0
+  },
+  {
+    "id": "q060",
+    "grade": "Đạt",
+    "reason": "Đáp ứng ý chính hoặc xử lý đúng tình huống.",
+    "gap": null,
+    "sources": 1
+  }
+]

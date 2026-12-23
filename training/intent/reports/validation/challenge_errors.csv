@@ -1,0 +1,568 @@
+﻿model,id,question,expected_intent,predicted
+Rules,probe-024,Nhận đủ món rồi nhưng thiếu hai đôi đũa báo bên nào,FAQ_POLICY,PRODUCT_SEARCH
+Rules,probe-044,Cần chụp cả túi lúc mở ra để được đổi món hả,FAQ_POLICY,PRODUCT_SEARCH
+Rules,probe-051,Còn gì nóng nóng cho người bị cảm ăn được hông,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-052,Tui có đúng bốn chục trong ví ăn được gì,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-053,Muốn uống gì mát mà đừng cho sữa,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-055,Cho mình mấy lựa chọn toàn rau nha,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-056,kiếm hộ suất trưa văn phòng có cả canh,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-062,sáng vội đi làm lấy gì gọn mang theo,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-065,Gợi ý cho mình một thứ ngọt ngọt để ăn sau bữa chính,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-070,Muốn đổi gió ngoài trà đào có thức uống nào na ná,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-071,Có phần ăn nào vừa đủ cho em bé ba tuổi không,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-075,Mình muốn coi hết mấy loại bánh mặn,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-080,Có gì hợp ăn với canh chua không nhỉ,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-082,Shop cho mình vài lựa chọn để đổi bữa cho bé,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-090,Cho coi các phần ăn không bột mì ạ,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-092,Đang có những vị trà nào nhỉ,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-093,Thèm đồ nướng mà ngại mỡ chọn phần nào,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-095,Ăn một mình gọi gì đỡ thừa ta,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-096,Có gói nào cho nhóm đi picnic tám người không,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-100,Bạn chọn giúp một phần no lâu cho người chạy xe cả ngày,PRODUCT_SEARCH,FAQ_POLICY
+Rules,probe-101,Tô bún riêu ở đây có kèm huyết không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-102,Cái bánh mì trong hình là ổ dài bao nhiêu phân,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-104,Cho mình xin giá lẻ ly trà chanh size M,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-105,Cơm gà da giòn còn làm kịp một suất chứ,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-106,Dĩa này đủ cho hai bé chia nhau không,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-107,Phần mì Ý sốt bò có rắc phô mai sẵn à,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-108,nước cam này là vắt tươi hay pha từ chai,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-109,Tô phở tái bên quán có trụng thịt chín hẳn được không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-110,Hộp cơm sườn này có đồ chua đi cùng hông,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-111,Tra sua vi khoai mon het thi bao minh nhe con ko,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-112,Khoai tây lắc đang hiện 0 phần là bán hết rồi à,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-113,Miếng cá trong suất này cỡ mấy lạng,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-114,Bánh flan có dùng trứng vịt hay gà,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-115,Cho mình coi bên trong cuốn gỏi có gì,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-116,Này là 35 nghìn một cái hay nguyên hộp,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-117,Gà chiên nước mắm bị cay nhiều không shop,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-118,Tách riêng hành trong tô bún bò đó được hả,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-119,Canh bí đỏ này nấu chay hoàn toàn chứ,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-120,Trong nước chấm đi với bánh xèo có lạc xay ko,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-122,phần gà xối mỡ vừa nói bên trên bao nhiêu tiền,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-123,Cái này có ghi lượng đường ở đâu vậy,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-124,Làm ly bạc xỉu đó bằng sữa hạt được k,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-125,Món cà ri này có cốt dừa nhiều không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-126,Ăn hết tô cháo gà thường thì được bao nhiêu đạm,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-127,Set ba người đang xem có tráng miệng sẵn chưa,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-128,Một bịch bánh tráng trộn được mấy quả trứng cút vậy,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-129,Tôi muốn biết loại dầu dùng chiên đậu hũ của quán,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-130,Gà luộc nửa con có chặt ra cho khách luôn chứ,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-131,Sinh tố xoài có thể làm không đá được không,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-132,Còn đủ mười cái bánh bao vị thịt bây giờ ko,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-133,Mình muốn biết giá thêm topping của ly vừa xem,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-134,Nước dùng của hủ tiếu này lấy từ xương gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-135,Phần bò lúc nãy là bò ta hay bò nhập,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-136,Cơm chiên ở đây có lẫn tôm khô không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-137,Cái bánh chuối này có gluten không bạn,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-138,Món này đông lạnh sẵn hay quán làm trong ngày,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-139,cá kho tộ bán theo niêu bao nhiêu một niêu,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-140,Có hình thật của hộp salad cá ngừ chưa trộn không,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-141,Topping mặc định của trà đào gồm mấy lát đào,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-144,Loại nước sốt màu cam trên phần mì là sốt gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-145,Súp cua ở đây có thể bỏ tiêu hoàn toàn không,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-146,Milk tea trân châu đen size bự nhiêu z,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-147,Đĩa rau xào mình đang xem có bỏ dầu hào chứ,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-148,Trứng trong phần cơm này là ốp la hay luộc vậy,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-149,Có phải phần bún chả này chỉ có một chả viên,PRODUCT_DETAIL,PRODUCT_SEARCH
+Rules,probe-150,Lấy ba tô mì cay cấp một thì riêng tiền mì là bao nhiêu,PRODUCT_DETAIL,FAQ_POLICY
+Rules,probe-151,Anh giao đồ cho em đi qua cầu chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-152,Bếp có thấy đơn em gửi hồi nãy chưa vậy,ORDER_STATUS,FAQ_POLICY
+Rules,probe-153,Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao,ORDER_STATUS,FAQ_POLICY
+Rules,probe-154,Mình đang đợi ở sảnh coi giúp tài xế còn xa không,ORDER_STATUS,FAQ_POLICY
+Rules,probe-156,Check giùm mã 9762 quán xác nhận chưa nha,ORDER_STATUS,FAQ_POLICY
+Rules,probe-157,Ship tới cổng rồi sao em chưa thấy cuộc gọi nào,ORDER_STATUS,FAQ_POLICY
+Rules,probe-158,Mình mua từ mười một giờ giờ làm xong chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-159,đơn tui đặt trưa bị đứng ở bước chuẩn bị nãy giờ,ORDER_STATUS,FAQ_POLICY
+Rules,probe-160,Tra hộ đơn mới nhất xem khách nhận được chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-161,Đợt giao thứ hai của mình rời bếp chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-162,Chọn tự tới lấy rồi xem giùm làm xong phần em chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-163,Từ lúc đặt đến giờ bốn mươi phút rồi còn chờ mấy phút nữa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-165,Nhà hàng bắt đầu nấu mấy suất của mình chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-166,Cho em giờ dự kiến đồ ăn của em đến với,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-167,Tình trạng hiện tại cái đơn hôm qua của anh là gì,ORDER_STATUS,FAQ_POLICY
+Rules,probe-168,app vừa nhảy đã nhận nhưng đồ tôi đang ở chỗ nào,ORDER_STATUS,FAQ_POLICY
+Rules,probe-169,Chuyến giao của mình còn phải ghé mấy chỗ nữa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-170,Đơn đặt cho mẹ hồi chiều giao thành công chưa vậy,ORDER_STATUS,FAQ_POLICY
+Rules,probe-171,Shipper chở cơm cho tớ còn bao xa,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-172,Đồ ăn của tôi đã được bàn giao cho người vận chuyển chưa,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-175,Nãy đặt xong mất mạng giờ quán đã thấy đơn chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-176,Sao phần của tôi đặt trước mà vẫn chưa tới vậy,ORDER_STATUS,FAQ_POLICY
+Rules,probe-177,mình gọi 4 hộp lúc 12h kiểm tra xem tới khúc nào rồi,ORDER_STATUS,FAQ_POLICY
+Rules,probe-178,Kiểm tra hộ 72981 đã đổi tài xế xong chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY
+Rules,probe-180,Đơn ban sáng báo giao lại lần hai có tới nơi chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-182,Anh ship đã lấy túi đồ bên em từ mấy giờ,ORDER_STATUS,FAQ_POLICY
+Rules,probe-183,trên app mất dấu xe dò giúp đơn em với,ORDER_STATUS,FAQ_POLICY
+Rules,probe-184,Cơm của mình đang trên đường hay vẫn còn chưa làm,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-185,Chờ lâu quá có bị bỏ quên đơn của chị không,ORDER_STATUS,FAQ_POLICY
+Rules,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-187,Mã 20086 còn kịp giao trước khi em tan ca không,ORDER_STATUS,FAQ_POLICY
+Rules,probe-188,Cho kiểm tra vị trí người giao suất ăn công ty mình,ORDER_STATUS,FAQ_POLICY
+Rules,probe-189,cái đơn gần đây nhất quán có từ chối ko,ORDER_STATUS,FAQ_POLICY
+Rules,probe-190,Bên bạn bấm hoàn thành đơn của tớ rồi à,ORDER_STATUS,FAQ_POLICY
+Rules,probe-192,Dò lại coi đơn vừa rồi có ai nhận thay mình không,ORDER_STATUS,FAQ_POLICY
+Rules,probe-193,Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả,ORDER_STATUS,FAQ_POLICY
+Rules,probe-194,app treo coi hộ đơn tui tới đâu,ORDER_STATUS,FAQ_POLICY
+Rules,probe-195,Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với,ORDER_STATUS,PRODUCT_SEARCH
+Rules,probe-196,Sao đơn mình chạy vòng vòng mãi đang ở đoạn nào rồi,ORDER_STATUS,FAQ_POLICY
+Rules,probe-197,Đơn em mua tối qua bị trả về chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-198,Cho hỏi đã có ai tới lấy đơn mình đặt giao qua trường chưa,ORDER_STATUS,FAQ_POLICY
+Rules,probe-199,Lúc nào shipper tới chỗ làm mình vậy đang họp,ORDER_STATUS,FAQ_POLICY
+Rules,probe-200,Bên bếp xong đồ của khách mã 7643 chưa ạ,ORDER_STATUS,FAQ_POLICY
+Rules,probe-201,Hé lô có ai nghe tui hem,SMALLTALK,FAQ_POLICY
+Rules,probe-202,Chào cả đội buổi tối an lành,SMALLTALK,FAQ_POLICY
+Rules,probe-203,mới vô đây lần đầu chào mọi người,SMALLTALK,FAQ_POLICY
+Rules,probe-204,Cho tớ hỏi đang chat cùng ai đấy,SMALLTALK,FAQ_POLICY
+Rules,probe-205,Ồ ra là trợ lý ảo hả,SMALLTALK,FAQ_POLICY
+Rules,probe-206,Bạn được gọi bằng tên nào vậy,SMALLTALK,FAQ_POLICY
+Rules,probe-207,nói chuyện một lát cho vui nha,SMALLTALK,FAQ_POLICY
+Rules,probe-208,có ai rảnh tám cùng mình chút không,SMALLTALK,FAQ_POLICY
+Rules,probe-209,Cảm ơn rất nhiều nha bạn tốt,SMALLTALK,FAQ_POLICY
+Rules,probe-210,Nãy giờ tư vấn kỹ ghê cám ơn,SMALLTALK,FAQ_POLICY
+Rules,probe-211,Chúc quán một ngày đông khách,SMALLTALK,FAQ_POLICY
+Rules,probe-212,Thôi mai mình quay lại nói tiếp nhen,SMALLTALK,FAQ_POLICY
+Rules,probe-213,Rồi hiểu cảm ơn khỏi giải thích thêm ha,SMALLTALK,FAQ_POLICY
+Rules,probe-214,bái bai mình về đây,SMALLTALK,FAQ_POLICY
+Rules,probe-215,Tối nay bạn thế nào,SMALLTALK,FAQ_POLICY
+Rules,probe-216,Cậu có phải nhân viên thật ở quán đó không,SMALLTALK,FAQ_POLICY
+Rules,probe-217,nhắn này thử coi chat chạy chưa,SMALLTALK,FAQ_POLICY
+Rules,probe-218,Dạ mình biết rồi cảm ơn nhiều,SMALLTALK,FAQ_POLICY
+Rules,probe-219,Cái bot này dùng để làm gì vậy ta,SMALLTALK,FAQ_POLICY
+Rules,probe-220,Tui nên xưng hô với bạn ra sao,SMALLTALK,FAQ_POLICY
+Rules,probe-221,Thử giới thiệu bạn bằng một câu coi,SMALLTALK,FAQ_POLICY
+Rules,probe-222,Xin lỗi vừa nãy mình gõ nhầm khung chat,SMALLTALK,FAQ_POLICY
+Rules,probe-223,chào lâu lắm mới mở lại app,SMALLTALK,FAQ_POLICY
+Rules,probe-224,Mình thích cách bạn giải thích đó,SMALLTALK,FAQ_POLICY
+Rules,probe-225,Ok hết thắc mắc rồi,SMALLTALK,FAQ_POLICY
+Rules,probe-226,Bạn còn đó để mình hỏi tiếp không,SMALLTALK,FAQ_POLICY
+Rules,probe-227,Cám ơn vì đã chịu khó nghe mình nói,SMALLTALK,FAQ_POLICY
+Rules,probe-228,Chúc cả nhà làm việc hiệu quả,SMALLTALK,FAQ_POLICY
+Rules,probe-231,Hay quá đúng là cái mình cần,SMALLTALK,FAQ_POLICY
+Rules,probe-232,Bồ nhiệt tình dữ cảm kích nha,SMALLTALK,FAQ_POLICY
+Rules,probe-233,Xin chào từ một khách quen nè,SMALLTALK,FAQ_POLICY
+Rules,probe-234,Có trả lời mình bằng tiếng Việt được chứ,SMALLTALK,FAQ_POLICY
+Rules,probe-236,tư vấn vậy là quá đủ rồi nhen,SMALLTALK,FAQ_POLICY
+Rules,probe-237,Mình sẽ nhắn lại sau nha giờ bận rồi,SMALLTALK,FAQ_POLICY
+Rules,probe-238,Chúc bạn ngủ thật ngon,SMALLTALK,FAQ_POLICY
+Rules,probe-239,Ủa bot nói chuyện được luôn ta,SMALLTALK,FAQ_POLICY
+Rules,probe-241,Mình mới tập dùng cho hỏi bạn có những khả năng gì,SMALLTALK,FAQ_POLICY
+Rules,probe-242,Rất mừng lại được gặp bạn,SMALLTALK,FAQ_POLICY
+Rules,probe-243,Cảm ơn đã đợi mình nãy giờ,SMALLTALK,FAQ_POLICY
+Rules,probe-244,Được hen ưng câu trả lời này,SMALLTALK,FAQ_POLICY
+Rules,probe-245,Mình quay về rồi tiếp tục nha,SMALLTALK,FAQ_POLICY
+Rules,probe-246,Chào buổi sớm chúc bạn thật vui,SMALLTALK,FAQ_POLICY
+Rules,probe-247,mình xin dừng trò chuyện ở đây,SMALLTALK,FAQ_POLICY
+Rules,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY
+Rules,probe-249,Tạm thời mình chưa có gì cần giúp,SMALLTALK,FAQ_POLICY
+Rules,probe-250,nói chuyện với bạn vui thật đó,SMALLTALK,FAQ_POLICY
+Rules,probe-251,Bên nào đá với đội tuyển Việt Nam cuối tuần này,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-253,Trời sắp mưa lớn ở quận mười hả,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-254,Nhiệt độ ở Sa Pa ngày mốt bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-255,Bạn giải giùm mình đề thi đại số được hông,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-256,soạn tin xin sếp cho nghỉ thứ hai tới,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-257,Mật độ dân số của nước ta hiện nay là bao nhiêu,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-258,Đặt cho em vé coi phim tối thứ sáu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-259,Tư vấn máy nghe nhạc chạy bộ tầm một triệu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-260,Có bán thẻ cào điện thoại không,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-261,Tìm quán sửa xe máy mở khuya gần đây,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-262,Tháng này nên mua vàng hay gửi tiết kiệm,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-263,Dạy tui mấy câu chào tiếng Nhật đi,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-267,đặt xe từ sân bay về khách sạn hộ tớ,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-269,Bài tập về định luật bảo toàn năng lượng giải sao,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-273,Giá xăng lần điều chỉnh mới nhất,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-274,Muốn học đánh đàn thì bắt đầu bài gì,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-275,Mèo nhà mình bị rụng lông vì sao nhỉ,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-279,Cách nấu phở bò tại nhà cho người mới học bếp,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-280,chỉ mình cách pha cà phê bằng phin ở nhà,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-281,dịch thực đơn tiếng Hàn này qua tiếng Việt,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-282,Làm giúp bài thơ về nỗi nhớ quê,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-283,Mùa nào đi ngắm tuyết ở Hokkaido đẹp,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-285,Lịch cúp nước ở phường mình tuần sau,OUT_OF_SCOPE,PRODUCT_SEARCH
+Rules,probe-286,Làm thế nào chỉnh độ sáng màn hình laptop,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-287,Tổng đài nhà mạng làm việc tới mấy giờ,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-289,kể một mẩu chuyện cười về trường lớp,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-294,Viết giùm công thức excel tính số giờ tăng ca,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-295,Đổi mười bảng Anh ra tiền Việt giúp,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-296,Bao giờ tàu metro chạy chuyến đầu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-297,Tạo lịch tập chạy năm cây số cho người mới,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY
+Rules,probe-300,Cho cái lịch bóng rổ hôm nay ở Mỹ,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-001,Đặt xong mới phát hiện sai số nhà thì sửa chỗ nào,FAQ_POLICY,OUT_OF_SCOPE
+NB,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_SEARCH
+NB,probe-017,Tôi không muốn nhận tin khuyến mại nữa,FAQ_POLICY,ORDER_STATUS
+NB,probe-018,Xem sao để biết tài xế nào mang hàng tới vậy,FAQ_POLICY,ORDER_STATUS
+NB,probe-028,Quán có giao lên lầu hay phải xuống sảnh nhận,FAQ_POLICY,ORDER_STATUS
+NB,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE
+NB,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,OUT_OF_SCOPE
+NB,probe-037,Đặt chỗ cho cả lớp cần chuyển trước bao nhiêu phần trăm,FAQ_POLICY,OUT_OF_SCOPE
+NB,probe-043,Sao chưa thấy phần nhập lời nhắn cho người giao,FAQ_POLICY,SMALLTALK
+NB,probe-044,Cần chụp cả túi lúc mở ra để được đổi món hả,FAQ_POLICY,PRODUCT_SEARCH
+NB,probe-045,nếu đặt nhiều hộp một lần thì có tính tiền bao bì riêng ko,FAQ_POLICY,PRODUCT_DETAIL
+NB,probe-051,Còn gì nóng nóng cho người bị cảm ăn được hông,PRODUCT_SEARCH,SMALLTALK
+NB,probe-054,Có đồ ăn nào mềm để bà mình khỏi phải nhai nhiều,PRODUCT_SEARCH,FAQ_POLICY
+NB,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-078,Mua về đãi sinh nhật thì nên gọi đồ ăn gì,PRODUCT_SEARCH,FAQ_POLICY
+NB,probe-079,Tôi cần bốn hộp cơm mỗi hộp một món khác nhau gợi ý hộ,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-080,Có gì hợp ăn với canh chua không nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-081,đang giảm cân tối nay ăn gì ở đây,PRODUCT_SEARCH,SMALLTALK
+NB,probe-083,muốn kiếm món ít mùi để ăn ở phòng máy lạnh,PRODUCT_SEARCH,OUT_OF_SCOPE
+NB,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-085,Món nào để mang đi cả tiếng vẫn ngon,PRODUCT_SEARCH,SMALLTALK
+NB,probe-087,Gửi vài món có thể dùng làm bữa phụ trước tập,PRODUCT_SEARCH,FAQ_POLICY
+NB,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,SMALLTALK
+NB,probe-095,Ăn một mình gọi gì đỡ thừa ta,PRODUCT_SEARCH,PRODUCT_DETAIL
+NB,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+NB,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,FAQ_POLICY
+NB,probe-124,Làm ly bạc xỉu đó bằng sữa hạt được k,PRODUCT_DETAIL,SMALLTALK
+NB,probe-127,Set ba người đang xem có tráng miệng sẵn chưa,PRODUCT_DETAIL,PRODUCT_SEARCH
+NB,probe-128,Một bịch bánh tráng trộn được mấy quả trứng cút vậy,PRODUCT_DETAIL,PRODUCT_SEARCH
+NB,probe-130,Gà luộc nửa con có chặt ra cho khách luôn chứ,PRODUCT_DETAIL,ORDER_STATUS
+NB,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,FAQ_POLICY
+NB,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_SEARCH
+NB,probe-180,Đơn ban sáng báo giao lại lần hai có tới nơi chưa,ORDER_STATUS,FAQ_POLICY
+NB,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,PRODUCT_SEARCH
+NB,probe-193,Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả,ORDER_STATUS,FAQ_POLICY
+NB,probe-196,Sao đơn mình chạy vòng vòng mãi đang ở đoạn nào rồi,ORDER_STATUS,OUT_OF_SCOPE
+NB,probe-208,có ai rảnh tám cùng mình chút không,SMALLTALK,ORDER_STATUS
+NB,probe-214,bái bai mình về đây,SMALLTALK,OUT_OF_SCOPE
+NB,probe-215,Tối nay bạn thế nào,SMALLTALK,PRODUCT_SEARCH
+NB,probe-219,Cái bot này dùng để làm gì vậy ta,SMALLTALK,PRODUCT_DETAIL
+NB,probe-226,Bạn còn đó để mình hỏi tiếp không,SMALLTALK,ORDER_STATUS
+NB,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY
+NB,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-258,Đặt cho em vé coi phim tối thứ sáu,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-259,Tư vấn máy nghe nhạc chạy bộ tầm một triệu,OUT_OF_SCOPE,PRODUCT_SEARCH
+NB,probe-260,Có bán thẻ cào điện thoại không,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,SMALLTALK
+NB,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,ORDER_STATUS
+NB,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH
+NB,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,ORDER_STATUS
+NB,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-273,Giá xăng lần điều chỉnh mới nhất,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-274,Muốn học đánh đàn thì bắt đầu bài gì,OUT_OF_SCOPE,PRODUCT_SEARCH
+NB,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,SMALLTALK
+NB,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-279,Cách nấu phở bò tại nhà cho người mới học bếp,OUT_OF_SCOPE,ORDER_STATUS
+NB,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,PRODUCT_SEARCH
+NB,probe-287,Tổng đài nhà mạng làm việc tới mấy giờ,OUT_OF_SCOPE,SMALLTALK
+NB,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,FAQ_POLICY
+NB,probe-293,Nên xem phim gì trên mạng tối nay,OUT_OF_SCOPE,PRODUCT_SEARCH
+NB,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_SEARCH
+Logistic,probe-018,Xem sao để biết tài xế nào mang hàng tới vậy,FAQ_POLICY,ORDER_STATUS
+Logistic,probe-024,Nhận đủ món rồi nhưng thiếu hai đôi đũa báo bên nào,FAQ_POLICY,PRODUCT_SEARCH
+Logistic,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE
+Logistic,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,PRODUCT_SEARCH
+Logistic,probe-060,bên mình có mấy kiểu phở nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+Logistic,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL
+Logistic,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL
+Logistic,probe-075,Mình muốn coi hết mấy loại bánh mặn,PRODUCT_SEARCH,PRODUCT_DETAIL
+Logistic,probe-080,Có gì hợp ăn với canh chua không nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+Logistic,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,FAQ_POLICY
+Logistic,probe-087,Gửi vài món có thể dùng làm bữa phụ trước tập,PRODUCT_SEARCH,FAQ_POLICY
+Logistic,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+Logistic,probe-109,Tô phở tái bên quán có trụng thịt chín hẳn được không,PRODUCT_DETAIL,FAQ_POLICY
+Logistic,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,PRODUCT_SEARCH
+Logistic,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Logistic,probe-151,Anh giao đồ cho em đi qua cầu chưa,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-153,Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-171,Shipper chở cơm cho tớ còn bao xa,ORDER_STATUS,PRODUCT_DETAIL
+Logistic,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_SEARCH
+Logistic,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-180,Đơn ban sáng báo giao lại lần hai có tới nơi chưa,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-182,Anh ship đã lấy túi đồ bên em từ mấy giờ,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-183,trên app mất dấu xe dò giúp đơn em với,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-187,Mã 20086 còn kịp giao trước khi em tan ca không,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-188,Cho kiểm tra vị trí người giao suất ăn công ty mình,ORDER_STATUS,PRODUCT_SEARCH
+Logistic,probe-191,đơn #425 bị đổi giờ giao thành mấy giờ thế,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-193,Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-194,app treo coi hộ đơn tui tới đâu,ORDER_STATUS,FAQ_POLICY
+Logistic,probe-195,Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với,ORDER_STATUS,PRODUCT_DETAIL
+Logistic,probe-199,Lúc nào shipper tới chỗ làm mình vậy đang họp,ORDER_STATUS,PRODUCT_SEARCH
+Logistic,probe-208,có ai rảnh tám cùng mình chút không,SMALLTALK,FAQ_POLICY
+Logistic,probe-214,bái bai mình về đây,SMALLTALK,OUT_OF_SCOPE
+Logistic,probe-215,Tối nay bạn thế nào,SMALLTALK,PRODUCT_SEARCH
+Logistic,probe-219,Cái bot này dùng để làm gì vậy ta,SMALLTALK,PRODUCT_DETAIL
+Logistic,probe-241,Mình mới tập dùng cho hỏi bạn có những khả năng gì,SMALLTALK,PRODUCT_SEARCH
+Logistic,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY
+Logistic,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-255,Bạn giải giùm mình đề thi đại số được hông,OUT_OF_SCOPE,SMALLTALK
+Logistic,probe-258,Đặt cho em vé coi phim tối thứ sáu,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-260,Có bán thẻ cào điện thoại không,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,SMALLTALK
+Logistic,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,ORDER_STATUS
+Logistic,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,ORDER_STATUS
+Logistic,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-280,chỉ mình cách pha cà phê bằng phin ở nhà,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-286,Làm thế nào chỉnh độ sáng màn hình laptop,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,FAQ_POLICY
+Logistic,probe-293,Nên xem phim gì trên mạng tối nay,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,PRODUCT_SEARCH
+Logistic,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-002,Mình muốn đặt dùm bạn ở tỉnh khác thì làm thế nào ạ,FAQ_POLICY,SMALLTALK
+SVM,probe-008,Cần liên hệ ai để xin lại biên lai,FAQ_POLICY,SMALLTALK
+SVM,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_SEARCH
+SVM,probe-016,Cho mình xin hotline để phản ánh tài xế,FAQ_POLICY,SMALLTALK
+SVM,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE
+SVM,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,PRODUCT_SEARCH
+SVM,probe-060,bên mình có mấy kiểu phở nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+SVM,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL
+SVM,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL
+SVM,probe-075,Mình muốn coi hết mấy loại bánh mặn,PRODUCT_SEARCH,PRODUCT_DETAIL
+SVM,probe-080,Có gì hợp ăn với canh chua không nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+SVM,probe-087,Gửi vài món có thể dùng làm bữa phụ trước tập,PRODUCT_SEARCH,FAQ_POLICY
+SVM,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,SMALLTALK
+SVM,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+SVM,probe-109,Tô phở tái bên quán có trụng thịt chín hẳn được không,PRODUCT_DETAIL,FAQ_POLICY
+SVM,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,PRODUCT_SEARCH
+SVM,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,PRODUCT_SEARCH
+SVM,probe-151,Anh giao đồ cho em đi qua cầu chưa,ORDER_STATUS,FAQ_POLICY
+SVM,probe-153,Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao,ORDER_STATUS,FAQ_POLICY
+SVM,probe-171,Shipper chở cơm cho tớ còn bao xa,ORDER_STATUS,PRODUCT_DETAIL
+SVM,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_SEARCH
+SVM,probe-176,Sao phần của tôi đặt trước mà vẫn chưa tới vậy,ORDER_STATUS,FAQ_POLICY
+SVM,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY
+SVM,probe-180,Đơn ban sáng báo giao lại lần hai có tới nơi chưa,ORDER_STATUS,FAQ_POLICY
+SVM,probe-183,trên app mất dấu xe dò giúp đơn em với,ORDER_STATUS,FAQ_POLICY
+SVM,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,PRODUCT_DETAIL
+SVM,probe-187,Mã 20086 còn kịp giao trước khi em tan ca không,ORDER_STATUS,FAQ_POLICY
+SVM,probe-188,Cho kiểm tra vị trí người giao suất ăn công ty mình,ORDER_STATUS,PRODUCT_SEARCH
+SVM,probe-191,đơn #425 bị đổi giờ giao thành mấy giờ thế,ORDER_STATUS,FAQ_POLICY
+SVM,probe-194,app treo coi hộ đơn tui tới đâu,ORDER_STATUS,FAQ_POLICY
+SVM,probe-195,Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với,ORDER_STATUS,PRODUCT_DETAIL
+SVM,probe-214,bái bai mình về đây,SMALLTALK,OUT_OF_SCOPE
+SVM,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY
+SVM,probe-251,Bên nào đá với đội tuyển Việt Nam cuối tuần này,OUT_OF_SCOPE,PRODUCT_SEARCH
+SVM,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-255,Bạn giải giùm mình đề thi đại số được hông,OUT_OF_SCOPE,SMALLTALK
+SVM,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,SMALLTALK
+SVM,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,ORDER_STATUS
+SVM,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH
+SVM,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,ORDER_STATUS
+SVM,probe-270,Cho ví dụ hàm đệ quy trong Python,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-273,Giá xăng lần điều chỉnh mới nhất,OUT_OF_SCOPE,SMALLTALK
+SVM,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-280,chỉ mình cách pha cà phê bằng phin ở nhà,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,PRODUCT_SEARCH
+SVM,probe-286,Làm thế nào chỉnh độ sáng màn hình laptop,OUT_OF_SCOPE,SMALLTALK
+SVM,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,FAQ_POLICY
+SVM,probe-293,Nên xem phim gì trên mạng tối nay,OUT_OF_SCOPE,PRODUCT_SEARCH
+SVM,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,PRODUCT_SEARCH
+SVM,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-003,lỡ bấm đặt hai lần xoá bớt một đơn được k,FAQ_POLICY,ORDER_STATUS
+Forest,probe-005,shop có cho trả sau không ta,FAQ_POLICY,SMALLTALK
+Forest,probe-008,Cần liên hệ ai để xin lại biên lai,FAQ_POLICY,SMALLTALK
+Forest,probe-009,Sao tui bấm áp mã mà tổng vẫn vậy,FAQ_POLICY,OUT_OF_SCOPE
+Forest,probe-010,Quên nhập voucher lúc chốt giờ còn thêm kịp ko,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-011,Mình có hai mã một của quán một freeship xài chung dc k,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-012,ngân hàng trừ rồi mà app cứ bắt trả lần nữa,FAQ_POLICY,SMALLTALK
+Forest,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-016,Cho mình xin hotline để phản ánh tài xế,FAQ_POLICY,OUT_OF_SCOPE
+Forest,probe-018,Xem sao để biết tài xế nào mang hàng tới vậy,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-020,có chỗ nào lưu địa chỉ cty lại ko,FAQ_POLICY,PRODUCT_SEARCH
+Forest,probe-024,Nhận đủ món rồi nhưng thiếu hai đôi đũa báo bên nào,FAQ_POLICY,PRODUCT_SEARCH
+Forest,probe-026,Bị báo mã chỉ cho tài khoản mới dù chưa mua lần nào,FAQ_POLICY,PRODUCT_SEARCH
+Forest,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE
+Forest,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,OUT_OF_SCOPE
+Forest,probe-034,Nếu đổi máy còn xem được lịch sử nhắn bên shop hông,FAQ_POLICY,OUT_OF_SCOPE
+Forest,probe-035,Quán có quy định gì về thú cưng đi cùng,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-037,Đặt chỗ cho cả lớp cần chuyển trước bao nhiêu phần trăm,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-044,Cần chụp cả túi lúc mở ra để được đổi món hả,FAQ_POLICY,PRODUCT_SEARCH
+Forest,probe-045,nếu đặt nhiều hộp một lần thì có tính tiền bao bì riêng ko,FAQ_POLICY,PRODUCT_DETAIL
+Forest,probe-056,kiếm hộ suất trưa văn phòng có cả canh,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-059,Cơm bên này ngoài gà ra còn nhân gì vậy,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-060,bên mình có mấy kiểu phở nhỉ,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-063,Một trăm hai cho ba đứa có combo ổn áp không,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-072,Có gì cay hơn bún bò nữa k,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-075,Mình muốn coi hết mấy loại bánh mặn,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,FAQ_POLICY
+Forest,probe-086,Quán còn bán đồ ăn vặt dưới hai chục chứ,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,OUT_OF_SCOPE
+Forest,probe-091,Bạn lọc giúp menu bỏ hết hải sản ra nha,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-099,gợi ý mấy loại chè không có nước cốt dừa đi,PRODUCT_SEARCH,PRODUCT_DETAIL
+Forest,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,OUT_OF_SCOPE
+Forest,probe-104,Cho mình xin giá lẻ ly trà chanh size M,PRODUCT_DETAIL,SMALLTALK
+Forest,probe-108,nước cam này là vắt tươi hay pha từ chai,PRODUCT_DETAIL,SMALLTALK
+Forest,probe-109,Tô phở tái bên quán có trụng thịt chín hẳn được không,PRODUCT_DETAIL,FAQ_POLICY
+Forest,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,SMALLTALK
+Forest,probe-124,Làm ly bạc xỉu đó bằng sữa hạt được k,PRODUCT_DETAIL,SMALLTALK
+Forest,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,PRODUCT_SEARCH
+Forest,probe-151,Anh giao đồ cho em đi qua cầu chưa,ORDER_STATUS,FAQ_POLICY
+Forest,probe-153,Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao,ORDER_STATUS,FAQ_POLICY
+Forest,probe-154,Mình đang đợi ở sảnh coi giúp tài xế còn xa không,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-157,Ship tới cổng rồi sao em chưa thấy cuộc gọi nào,ORDER_STATUS,SMALLTALK
+Forest,probe-158,Mình mua từ mười một giờ giờ làm xong chưa,ORDER_STATUS,SMALLTALK
+Forest,probe-162,Chọn tự tới lấy rồi xem giùm làm xong phần em chưa,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-163,Từ lúc đặt đến giờ bốn mươi phút rồi còn chờ mấy phút nữa,ORDER_STATUS,SMALLTALK
+Forest,probe-166,Cho em giờ dự kiến đồ ăn của em đến với,ORDER_STATUS,PRODUCT_SEARCH
+Forest,probe-171,Shipper chở cơm cho tớ còn bao xa,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_SEARCH
+Forest,probe-176,Sao phần của tôi đặt trước mà vẫn chưa tới vậy,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-177,mình gọi 4 hộp lúc 12h kiểm tra xem tới khúc nào rồi,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY
+Forest,probe-182,Anh ship đã lấy túi đồ bên em từ mấy giờ,ORDER_STATUS,FAQ_POLICY
+Forest,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,PRODUCT_SEARCH
+Forest,probe-187,Mã 20086 còn kịp giao trước khi em tan ca không,ORDER_STATUS,FAQ_POLICY
+Forest,probe-188,Cho kiểm tra vị trí người giao suất ăn công ty mình,ORDER_STATUS,PRODUCT_SEARCH
+Forest,probe-193,Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả,ORDER_STATUS,FAQ_POLICY
+Forest,probe-195,Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với,ORDER_STATUS,PRODUCT_DETAIL
+Forest,probe-199,Lúc nào shipper tới chỗ làm mình vậy đang họp,ORDER_STATUS,OUT_OF_SCOPE
+Forest,probe-201,Hé lô có ai nghe tui hem,SMALLTALK,PRODUCT_DETAIL
+Forest,probe-204,Cho tớ hỏi đang chat cùng ai đấy,SMALLTALK,OUT_OF_SCOPE
+Forest,probe-216,Cậu có phải nhân viên thật ở quán đó không,SMALLTALK,PRODUCT_DETAIL
+Forest,probe-222,Xin lỗi vừa nãy mình gõ nhầm khung chat,SMALLTALK,ORDER_STATUS
+Forest,probe-224,Mình thích cách bạn giải thích đó,SMALLTALK,FAQ_POLICY
+Forest,probe-225,Ok hết thắc mắc rồi,SMALLTALK,PRODUCT_DETAIL
+Forest,probe-229,bye có dịp gặp tiếp ha,SMALLTALK,PRODUCT_DETAIL
+Forest,probe-241,Mình mới tập dùng cho hỏi bạn có những khả năng gì,SMALLTALK,PRODUCT_DETAIL
+Forest,probe-248,Dạ vâng đã ghi nhận ạ,SMALLTALK,FAQ_POLICY
+Forest,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-254,Nhiệt độ ở Sa Pa ngày mốt bao nhiêu,OUT_OF_SCOPE,PRODUCT_DETAIL
+Forest,probe-255,Bạn giải giùm mình đề thi đại số được hông,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-257,Mật độ dân số của nước ta hiện nay là bao nhiêu,OUT_OF_SCOPE,PRODUCT_DETAIL
+Forest,probe-262,Tháng này nên mua vàng hay gửi tiết kiệm,OUT_OF_SCOPE,PRODUCT_SEARCH
+Forest,probe-264,Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,PRODUCT_DETAIL
+Forest,probe-268,Mã đặt chỗ chuyến bay của tôi xem ở đâu,OUT_OF_SCOPE,ORDER_STATUS
+Forest,probe-270,Cho ví dụ hàm đệ quy trong Python,OUT_OF_SCOPE,PRODUCT_DETAIL
+Forest,probe-272,Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-274,Muốn học đánh đàn thì bắt đầu bài gì,OUT_OF_SCOPE,PRODUCT_SEARCH
+Forest,probe-275,Mèo nhà mình bị rụng lông vì sao nhỉ,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-276,Cho mình kết quả xổ số miền Trung,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-277,Bạn có biết khi nào trăng tròn không,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,ORDER_STATUS
+Forest,probe-281,dịch thực đơn tiếng Hàn này qua tiếng Việt,OUT_OF_SCOPE,PRODUCT_SEARCH
+Forest,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-286,Làm thế nào chỉnh độ sáng màn hình laptop,OUT_OF_SCOPE,SMALLTALK
+Forest,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-290,Đơn xin chuyển trường có cần phụ huynh ký không,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+Forest,probe-293,Nên xem phim gì trên mạng tối nay,OUT_OF_SCOPE,PRODUCT_SEARCH
+Forest,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-001,Đặt xong mới phát hiện sai số nhà thì sửa chỗ nào,FAQ_POLICY,SMALLTALK
+KNN,probe-002,Mình muốn đặt dùm bạn ở tỉnh khác thì làm thế nào ạ,FAQ_POLICY,OUT_OF_SCOPE
+KNN,probe-005,shop có cho trả sau không ta,FAQ_POLICY,SMALLTALK
+KNN,probe-008,Cần liên hệ ai để xin lại biên lai,FAQ_POLICY,ORDER_STATUS
+KNN,probe-013,Nếu người nhận không nghe máy thì bên bạn xử lý sao,FAQ_POLICY,SMALLTALK
+KNN,probe-015,quán cho đem bánh kem từ ngoài vô chứ,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-021,Mình quên đồ ở bàn ăn tối qua thì gọi đâu,FAQ_POLICY,SMALLTALK
+KNN,probe-027,Có phần nào trên web để coi lại đơn tháng trước,FAQ_POLICY,PRODUCT_SEARCH
+KNN,probe-028,Quán có giao lên lầu hay phải xuống sảnh nhận,FAQ_POLICY,ORDER_STATUS
+KNN,probe-029,từ lúc bấm mua đến khi nhận thường cỡ mấy phút,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-030,Chiết khấu sinh viên cần trình giấy tờ gì,FAQ_POLICY,OUT_OF_SCOPE
+KNN,probe-032,Mình đăng nhập trên máy khác sao không thấy điểm cũ,FAQ_POLICY,ORDER_STATUS
+KNN,probe-033,phải mua tới mốc nào mới lên hạng thành viên,FAQ_POLICY,PRODUCT_SEARCH
+KNN,probe-035,Quán có quy định gì về thú cưng đi cùng,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-036,Có giao về khu ký túc xá sau giờ học không bạn,FAQ_POLICY,OUT_OF_SCOPE
+KNN,probe-037,Đặt chỗ cho cả lớp cần chuyển trước bao nhiêu phần trăm,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-038,có cho đổi ngày tổ chức sau khi cọc ko ad,FAQ_POLICY,ORDER_STATUS
+KNN,probe-043,Sao chưa thấy phần nhập lời nhắn cho người giao,FAQ_POLICY,SMALLTALK
+KNN,probe-044,Cần chụp cả túi lúc mở ra để được đổi món hả,FAQ_POLICY,PRODUCT_SEARCH
+KNN,probe-046,Chỗ mình có được tích tem khi mua đem về không ạ,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-050,Nếu tiền hoàn quá hạn thì nhờ ai kiểm tra,FAQ_POLICY,PRODUCT_DETAIL
+KNN,probe-051,Còn gì nóng nóng cho người bị cảm ăn được hông,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-052,Tui có đúng bốn chục trong ví ăn được gì,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-056,kiếm hộ suất trưa văn phòng có cả canh,PRODUCT_SEARCH,FAQ_POLICY
+KNN,probe-059,Cơm bên này ngoài gà ra còn nhân gì vậy,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-061,Nay có món mới nào lên kệ chưa,PRODUCT_SEARCH,ORDER_STATUS
+KNN,probe-062,sáng vội đi làm lấy gì gọn mang theo,PRODUCT_SEARCH,SMALLTALK
+KNN,probe-064,Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-066,Món nào bên bạn được khách gọi đi gọi lại nhiều,PRODUCT_SEARCH,FAQ_POLICY
+KNN,probe-068,kiếm đồ nào nhiều thịt ít cơm tí,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-069,Gửi cái list nước trái cây không đường xem thử,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-071,Có phần ăn nào vừa đủ cho em bé ba tuổi không,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-072,Có gì cay hơn bún bò nữa k,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-079,Tôi cần bốn hộp cơm mỗi hộp một món khác nhau gợi ý hộ,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-082,Shop cho mình vài lựa chọn để đổi bữa cho bé,PRODUCT_SEARCH,SMALLTALK
+KNN,probe-083,muốn kiếm món ít mùi để ăn ở phòng máy lạnh,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-084,Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-085,Món nào để mang đi cả tiếng vẫn ngon,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-086,Quán còn bán đồ ăn vặt dưới hai chục chứ,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-089,cần tô gì đó cho ấm bụng sáng mưa,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-093,Thèm đồ nướng mà ngại mỡ chọn phần nào,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-097,Tầm giá ngang ly sinh tố bơ thì còn đồ uống nào,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-099,gợi ý mấy loại chè không có nước cốt dừa đi,PRODUCT_SEARCH,PRODUCT_DETAIL
+KNN,probe-100,Bạn chọn giúp một phần no lâu cho người chạy xe cả ngày,PRODUCT_SEARCH,OUT_OF_SCOPE
+KNN,probe-103,Sữa trong trà sữa truyền thống là loại gì,PRODUCT_DETAIL,PRODUCT_SEARCH
+KNN,probe-116,Này là 35 nghìn một cái hay nguyên hộp,PRODUCT_DETAIL,PRODUCT_SEARCH
+KNN,probe-121,Mình muốn xác nhận giá combo số 2,PRODUCT_DETAIL,ORDER_STATUS
+KNN,probe-127,Set ba người đang xem có tráng miệng sẵn chưa,PRODUCT_DETAIL,PRODUCT_SEARCH
+KNN,probe-142,Món số bảy có đang tạm ngưng bán không,PRODUCT_DETAIL,FAQ_POLICY
+KNN,probe-148,Trứng trong phần cơm này là ốp la hay luộc vậy,PRODUCT_DETAIL,PRODUCT_SEARCH
+KNN,probe-162,Chọn tự tới lấy rồi xem giùm làm xong phần em chưa,ORDER_STATUS,FAQ_POLICY
+KNN,probe-166,Cho em giờ dự kiến đồ ăn của em đến với,ORDER_STATUS,PRODUCT_SEARCH
+KNN,probe-174,Có người nào nhận chạy phần trà sữa mình đặt chưa,ORDER_STATUS,PRODUCT_DETAIL
+KNN,probe-177,mình gọi 4 hộp lúc 12h kiểm tra xem tới khúc nào rồi,ORDER_STATUS,FAQ_POLICY
+KNN,probe-179,Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu,ORDER_STATUS,FAQ_POLICY
+KNN,probe-181,Tiền chuyển xong trạng thái đơn 3328 đã đổi chưa,ORDER_STATUS,FAQ_POLICY
+KNN,probe-186,Món mình vừa gọi đang được chiên chưa,ORDER_STATUS,OUT_OF_SCOPE
+KNN,probe-190,Bên bạn bấm hoàn thành đơn của tớ rồi à,ORDER_STATUS,SMALLTALK
+KNN,probe-193,Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả,ORDER_STATUS,FAQ_POLICY
+KNN,probe-194,app treo coi hộ đơn tui tới đâu,ORDER_STATUS,FAQ_POLICY
+KNN,probe-196,Sao đơn mình chạy vòng vòng mãi đang ở đoạn nào rồi,ORDER_STATUS,SMALLTALK
+KNN,probe-198,Cho hỏi đã có ai tới lấy đơn mình đặt giao qua trường chưa,ORDER_STATUS,OUT_OF_SCOPE
+KNN,probe-215,Tối nay bạn thế nào,SMALLTALK,PRODUCT_SEARCH
+KNN,probe-219,Cái bot này dùng để làm gì vậy ta,SMALLTALK,PRODUCT_DETAIL
+KNN,probe-223,chào lâu lắm mới mở lại app,SMALLTALK,FAQ_POLICY
+KNN,probe-237,Mình sẽ nhắn lại sau nha giờ bận rồi,SMALLTALK,ORDER_STATUS
+KNN,probe-241,Mình mới tập dùng cho hỏi bạn có những khả năng gì,SMALLTALK,PRODUCT_SEARCH
+KNN,probe-252,Cho xin nhận định giải ngoại hạng Anh,OUT_OF_SCOPE,SMALLTALK
+KNN,probe-256,soạn tin xin sếp cho nghỉ thứ hai tới,OUT_OF_SCOPE,SMALLTALK
+KNN,probe-258,Đặt cho em vé coi phim tối thứ sáu,OUT_OF_SCOPE,FAQ_POLICY
+KNN,probe-260,Có bán thẻ cào điện thoại không,OUT_OF_SCOPE,FAQ_POLICY
+KNN,probe-262,Tháng này nên mua vàng hay gửi tiết kiệm,OUT_OF_SCOPE,PRODUCT_SEARCH
+KNN,probe-263,Dạy tui mấy câu chào tiếng Nhật đi,OUT_OF_SCOPE,SMALLTALK
+KNN,probe-265,Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi,OUT_OF_SCOPE,ORDER_STATUS
+KNN,probe-266,Tìm giày thể thao màu trắng giá rẻ,OUT_OF_SCOPE,PRODUCT_SEARCH
+KNN,probe-273,Giá xăng lần điều chỉnh mới nhất,OUT_OF_SCOPE,FAQ_POLICY
+KNN,probe-276,Cho mình kết quả xổ số miền Trung,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-278,Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai,OUT_OF_SCOPE,ORDER_STATUS
+KNN,probe-279,Cách nấu phở bò tại nhà cho người mới học bếp,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-280,chỉ mình cách pha cà phê bằng phin ở nhà,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-284,Tư vấn mua lại ô tô cũ dưới ba trăm triệu,OUT_OF_SCOPE,PRODUCT_SEARCH
+KNN,probe-285,Lịch cúp nước ở phường mình tuần sau,OUT_OF_SCOPE,PRODUCT_SEARCH
+KNN,probe-287,Tổng đài nhà mạng làm việc tới mấy giờ,OUT_OF_SCOPE,ORDER_STATUS
+KNN,probe-288,Cho hỏi giá bitcoin một tuần qua lên hay xuống,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-291,Shop có nhận giao hoa sinh nhật không,OUT_OF_SCOPE,FAQ_POLICY
+KNN,probe-292,Cách đăng ký thi bằng lái xe máy ở đâu,OUT_OF_SCOPE,ORDER_STATUS
+KNN,probe-296,Bao giờ tàu metro chạy chuyến đầu,OUT_OF_SCOPE,PRODUCT_DETAIL
+KNN,probe-298,Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm,OUT_OF_SCOPE,PRODUCT_SEARCH
+KNN,probe-299,Học phí ngành công nghệ thông tin kỳ này bao nhiêu,OUT_OF_SCOPE,PRODUCT_DETAIL

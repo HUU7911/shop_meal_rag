@@ -1,13 +1,15 @@
 """Chẩn đoán truy xuất cho MỘT câu hỏi: in thứ hạng và điểm ở từng tầng, KHÔNG gọi LLM.
 
     python -m scripts.diagnose_retrieval "Làm sao để đặt hàng?" --types FAQ POLICY
-    python -m scripts.diagnose_retrieval "<câu hỏi>" --types FAQ POLICY --top-k 47 --expect faq-support-003
+    python -m scripts.diagnose_retrieval "<câu hỏi>" --top-k 47 --expect faq-support-003
 
-  --top-k N     số kết quả mỗi tầng (mặc định = RETRIEVAL_TOP_K). Đặt bằng số chunk của KB để thấy TOÀN BỘ bảng xếp hạng.
-  --expect ID   document_id đáng lẽ phải thắng: đánh dấu "<<< ĐÚNG" và in bảng TÓM TẮT thứ hạng ở từng tầng,
+  --top-k N     Số kết quả mỗi tầng (mặc định = RETRIEVAL_TOP_K).
+                Đặt bằng số chunk của KB để thấy toàn bộ bảng xếp hạng.
+  --expect ID   Đánh dấu document_id mong đợi bằng "<<< ĐÚNG" và in thứ hạng ở từng tầng
                 để biết chunk đúng bị mất ở đâu (tìm kiếm vòng đầu hay rerank).
 Ba tầng: dense-only (cosine) -> hybrid (RRF) -> sau rerank (điểm so với RETRIEVAL_SCORE_THRESHOLD).
 """
+
 import argparse
 import asyncio
 
@@ -24,15 +26,22 @@ def show(title: str, hits, expect: str | None = None) -> None:
     for i, h in enumerate(hits, 1):
         rr = f"  rerank={h.rerank_score:.3f}" if h.rerank_score is not None else ""
         mark = "   <<< ĐÚNG" if expect and h.document_id == expect else ""
-        print(f"  {i:2}. {h.score:8.4f} [{h.score_kind}] {h.content_type:8} {h.document_id:24} {h.title[:50]}{rr}{mark}")
+        print(
+            f"  {i:2}. {h.score:8.4f} [{h.score_kind}] {h.content_type:8} "
+            f"{h.document_id:24} {h.title[:50]}{rr}{mark}"
+        )
 
 
-async def main(question: str, types: list[str] | None, top_k: int | None, expect: str | None) -> None:
+async def main(
+    question: str, types: list[str] | None, top_k: int | None, expect: str | None
+) -> None:
     settings = get_settings()
     client, _embedder, retriever, reranker = await build_retrieval_stack(settings)
     k = top_k or settings.retrieval_top_k
-    print(f"Câu hỏi: {question}\nLoại nội dung: {types or 'tất cả'}   top_k: {k}   ngưỡng hiện tại: "
-          f"{settings.retrieval_score_threshold}   rerank trên: {reranker.device_in_use}")
+    print(
+        f"Câu hỏi: {question}\nLoại nội dung: {types or 'tất cả'}   top_k: {k}   ngưỡng hiện tại: "
+        f"{settings.retrieval_score_threshold}   rerank trên: {reranker.device_in_use}"
+    )
 
     retriever.hybrid_enabled = False
     dense = await retriever.search(question, content_types=types, top_k=k)
@@ -49,9 +58,23 @@ async def main(question: str, types: list[str] | None, top_k: int | None, expect
         print(f"\n== TÓM TẮT: chunk đúng '{expect}' nằm ở đâu ==")
         for name, hits in (("dense-only", dense), ("hybrid", hybrid), ("sau rerank", reranked)):
             r = rank_of(hits, expect)
-            score = next((h.rerank_score for h in hits if h.document_id == expect and h.rerank_score is not None), None)
-            print(f"  {name:11}: " + (f"hạng {r}/{len(hits)}" + (f", điểm rerank {score:.3f}" if score is not None else "")
-                                      if r else f"KHÔNG có trong {len(hits)} kết quả"))
+            score = next(
+                (
+                    h.rerank_score
+                    for h in hits
+                    if h.document_id == expect and h.rerank_score is not None
+                ),
+                None,
+            )
+            print(
+                f"  {name:11}: "
+                + (
+                    f"hạng {r}/{len(hits)}"
+                    + (f", điểm rerank {score:.3f}" if score is not None else "")
+                    if r
+                    else f"KHÔNG có trong {len(hits)} kết quả"
+                )
+            )
     await client.close()
 
 

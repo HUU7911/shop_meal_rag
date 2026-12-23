@@ -1,4 +1,5 @@
 """Bản giả để test RAGEngine mà không cần Qdrant/LLM/Product/Order Service."""
+
 from types import SimpleNamespace
 
 from mb_01_api.app.core.errors import GenerationError
@@ -7,21 +8,49 @@ from mb_01_api.app.integrations.product_client import ProductInfo
 from mb_02_embedding.app.rag.protocols import LLMChunk
 from mb_02_embedding.app.rag.types import Hit
 
+
 def make_settings(**over):
-    base = dict(retrieval_top_k=8, rerank_top_n=4, retrieval_score_threshold=0.35, context_max_tokens=1800,
-                llm_max_output_tokens=300, support_contact="CSKH Shop Meal")
+    base = dict(
+        retrieval_top_k=8,
+        rerank_top_n=4,
+        retrieval_score_threshold=0.35,
+        context_max_tokens=1800,
+        llm_max_output_tokens=300,
+        support_contact="CSKH Shop Meal",
+    )
     base.update(over)
     return SimpleNamespace(**base)
 
 
-def faq_hit(doc="cancellation", text="Khách có thể hủy đơn khi chưa xác nhận.", score=0.8, kind="cosine", **kw):
-    return Hit(chunk_id=f"{doc}-0", document_id=doc, content_type=kw.pop("content_type", "POLICY"),
-               title="Chính sách hủy đơn", text=text, score=score, score_kind=kind, payload=kw)
+def faq_hit(
+    doc="cancellation",
+    text="Khách có thể hủy đơn khi chưa xác nhận.",
+    score=0.8,
+    kind="cosine",
+    **kw,
+):
+    return Hit(
+        chunk_id=f"{doc}-0",
+        document_id=doc,
+        content_type=kw.pop("content_type", "POLICY"),
+        title="Chính sách hủy đơn",
+        text=text,
+        score=score,
+        score_kind=kind,
+        payload=kw,
+    )
 
 
 def product_hit(pid="product-001", score=0.8):
-    return Hit(chunk_id=f"{pid}-0", document_id=pid, content_type="PRODUCT", title="Cơm gà xối mỡ",
-               text="Cơm gà giòn, ăn kèm dưa leo.", score=score, payload={"product_id": pid})
+    return Hit(
+        chunk_id=f"{pid}-0",
+        document_id=pid,
+        content_type="PRODUCT",
+        title="Cơm gà xối mỡ",
+        text="Cơm gà giòn, ăn kèm dưa leo.",
+        score=score,
+        payload={"product_id": pid},
+    )
 
 
 class FakeRetriever:
@@ -46,7 +75,13 @@ class FakeLLM:
     model_name = "fake-llm"
 
     def __init__(self, answer="Câu trả lời thử.", fail=False, tokens=("Xin ", "chào")):
-        self.answer, self.fail, self.tokens, self.last_messages, self.calls = answer, fail, tokens, None, 0
+        self.answer, self.fail, self.tokens, self.last_messages, self.calls = (
+            answer,
+            fail,
+            tokens,
+            None,
+            0,
+        )
 
     async def generate(self, messages, *, max_tokens=None, temperature=0.2):
         self.calls += 1
@@ -95,10 +130,23 @@ class FakeOrderClient:
 
 
 def product(pid="product-001", name="Cơm gà xối mỡ", price=45000, status="AVAILABLE"):
-    return ProductInfo(product_id=pid, name=name, description="Cơm gà giòn", category="RICE",
-                       product_type="MAIN", price=price, status=status, url=f"/products/{pid}")
+    return ProductInfo(
+        product_id=pid,
+        name=name,
+        description="Cơm gà giòn",
+        category="RICE",
+        product_type="MAIN",
+        price=price,
+        status=status,
+        url=f"/products/{pid}",
+    )
 
 
 def order(oid="123", status="DELIVERING"):
-    return OrderInfo(order_id=oid, status=status, total=90000, created_at="2026-11-05 10:00",
-                     items=[{"name": "Cơm gà", "quantity": 2}])
+    return OrderInfo(
+        order_id=oid,
+        status=status,
+        total=90000,
+        created_at="2026-11-05 10:00",
+        items=[{"name": "Cơm gà", "quantity": 2}],
+    )

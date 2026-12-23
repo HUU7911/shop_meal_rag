@@ -1,14 +1,15 @@
 """Dựng các service một lần trong lifespan (main.py) và gắn vào app.state.services."""
+
 from dataclasses import dataclass
 
-from app.core.rate_limit import RateLimiter
-from app.db.unit_of_work import make_uow_factory
-from app.services.chat_service import ChatService
-from app.services.conversation_service import ConversationService
-from app.services.feedback_service import FeedbackService
-from app.services.health_service import HealthService
-from app.services.history_service import HistoryService
-from app.services.ingestion_service import IngestionService
+from mb_01_api.app.core.rate_limit import RateLimiter
+from mb_01_api.app.db.unit_of_work import make_uow_factory
+from mb_01_api.app.services.chat_service import ChatService
+from mb_01_api.app.services.conversation_service import ConversationService
+from mb_01_api.app.services.feedback_service import FeedbackService
+from mb_01_api.app.services.health_service import HealthService
+from mb_01_api.app.services.history_service import HistoryService
+from mb_01_api.app.services.ingestion_service import IngestionService
 
 
 @dataclass
@@ -26,8 +27,10 @@ def build_services(settings, *, db_engine, session_factory, redis, rag_engine) -
     uow_factory = make_uow_factory(session_factory)
     conversations = ConversationService(uow_factory)
     history = HistoryService(
-        uow_factory, redis,
-        max_turns=settings.history_max_turns, max_tokens=settings.history_max_tokens,
+        uow_factory,
+        redis,
+        max_turns=settings.history_max_turns,
+        max_tokens=settings.history_max_tokens,
     )
     return Services(
         chat=ChatService(conversations=conversations, history=history, rag_engine=rag_engine),

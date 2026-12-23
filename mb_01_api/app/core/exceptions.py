@@ -1,4 +1,5 @@
 """Handler chuẩn hóa lỗi API: mọi lỗi đều trả {"error": {code, message, requestId}}."""
+
 import logging
 
 from fastapi import FastAPI, Request
@@ -6,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.errors import (
+from mb_01_api.app.core.errors import (
     AppError,
     AuthenticationError,
     ConfigurationError,
@@ -112,9 +113,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(StarletteHTTPException)
-    async def handle_http_exception(
-        request: Request, exc: StarletteHTTPException
-    ) -> JSONResponse:
+    async def handle_http_exception(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         request_id = _request_id(request)
         code = _HTTP_CODES.get(exc.status_code, "HTTP_ERROR")
         message = exc.detail if isinstance(exc.detail, str) else code
