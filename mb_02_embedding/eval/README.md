@@ -38,3 +38,15 @@ Product/Order Service thật nên câu sản phẩm/đơn hàng có thể ra `UP
 (cần lưu context vào báo cáo hoặc dùng Ragas — việc tiếp theo).
 Quy tắc: mọi PR đổi chunking/embedding/prompt/retrieval phải đính kèm kết quả `make eval` trước/sau.
 Dùng eval để chọn embedding model (so `bge-m3` với `multilingual-e5-large`) và bật/tắt hybrid, rerank.
+## Đối chiếu nhãn với danh mục
+
+Chạy `python -m pytest tests/unit/test_golden_documents.py` để kiểm tra từng tệp
+`golden*.jsonl` với FAQ, chính sách, tài liệu và sản phẩm đang hiển thị trong `data/`.
+Một kết quả trùng bất kỳ mã nào trong `expected_doc_ids` được tính là trúng khi đo
+truy xuất. Câu trả lời cuối vẫn cần làm rõ phiên bản nếu có nhiều lựa chọn.
+
+Nhãn q009, q028, q029, q030 và q035 đã được đối chiếu lại với `food.json`.
+q028 chỉ chấp nhận hai phiên bản cùng giá 45.000đ trong lịch sử. q029 là ca
+thiếu dữ liệu vì danh mục chưa có cơm sườn nướng. Các báo cáo đã lưu trong
+`reports/` và `docs/defense/` sử dụng nhãn trước lần sửa này. Đánh giá lại
+trên cùng phiên bản bộ câu hỏi khi so sánh hai cấu hình.

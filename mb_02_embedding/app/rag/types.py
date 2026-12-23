@@ -2,6 +2,7 @@
 
 Module rag KHÔNG đọc/ghi MySQL và không biết HTTP. Nhận RAGRequest, trả RAGResult.
 """
+
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
@@ -10,13 +11,14 @@ from mb_01_api.app.schemas.chat_schema import Intent, SourceItem, SourceType
 
 # Giá trị hợp lệ của RAGResult.fallback_reason
 FALLBACK_REASONS = (
-    "NO_CONTEXT",        # không tìm thấy thông tin liên quan
-    "LLM_UNAVAILABLE",   # LLM lỗi/timeout sau retry + dự phòng
-    "UPSTREAM_DOWN",     # Qdrant/Product/Order Service không dùng được
-    "BLOCKED",           # guardrail đầu vào chặn
-    "LOGIN_REQUIRED",    # cần đăng nhập (tra đơn hàng)
-    "OUT_OF_SCOPE",      # ngoài phạm vi Shop Meal
-    "UNSAFE_OUTPUT",     # guardrail đầu ra thay câu trả lời
+    "CLARIFY",
+    "NO_CONTEXT",  # không tìm thấy thông tin liên quan
+    "LLM_UNAVAILABLE",  # LLM lỗi/timeout sau retry + dự phòng
+    "UPSTREAM_DOWN",  # Qdrant/Product/Order Service không dùng được
+    "BLOCKED",  # guardrail đầu vào chặn
+    "LOGIN_REQUIRED",  # cần đăng nhập (tra đơn hàng)
+    "OUT_OF_SCOPE",  # ngoài phạm vi Shop Meal
+    "UNSAFE_OUTPUT",  # guardrail đầu ra thay câu trả lời
 )
 
 
@@ -24,7 +26,7 @@ FALLBACK_REASONS = (
 class RAGUser:
     user_id: str | None
     roles: tuple[str, ...] = ()
-    token: str | None = None            # chuyển tiếp cho Order Service (chỉ ORDER_STATUS)
+    token: str | None = None  # chuyển tiếp cho Order Service (chỉ ORDER_STATUS)
 
     @property
     def is_guest(self) -> bool:
@@ -40,7 +42,7 @@ class HistoryTurn:
 @dataclass(frozen=True)
 class RAGRequest:
     question: str
-    history: list[HistoryTurn]          # đã cắt theo token budget bởi ChatService
+    history: list[HistoryTurn]  # đã cắt theo token budget bởi ChatService
     user: RAGUser
     request_id: str
 
@@ -48,15 +50,17 @@ class RAGRequest:
 @dataclass
 class Hit:
     """Một chunk truy xuất được từ Qdrant."""
+
     chunk_id: str
     document_id: str
-    content_type: str                   # FAQ | POLICY | PRODUCT | DOCUMENT
+    content_type: str  # FAQ | POLICY | PRODUCT | DOCUMENT
     title: str
     text: str
     score: float
-    score_kind: str = "cosine"          # "cosine" (dense) | "rrf" (hybrid, không so với ngưỡng cosine)
+    score_kind: str = "cosine"  # "cosine" (dense) | "rrf" (hybrid, không so với ngưỡng cosine)
     rerank_score: float | None = None
     payload: dict = field(default_factory=dict)
+    exact_faq_match: bool = False
 
     @property
     def product_id(self) -> str:
@@ -66,15 +70,18 @@ class Hit:
 @dataclass
 class ToolResult:
     """Kết quả của một tool (dữ liệu LIVE). `text` là phần đưa vào context cho LLM."""
+
     tool: str
     kind: SourceType
     ref_id: str
     title: str
     text: str
     url: str | None = None
-    ok: bool = True                     # False = dịch vụ ngoài lỗi (text là ghi chú "không kiểm tra được")
-    found: bool = True                  # False = không có dữ liệu (không tạo SourceItem)
-    data: dict = field(default_factory=dict)   # dữ liệu có cấu trúc (cho bộ tạo câu trả lời không dùng LLM)
+    ok: bool = True  # False = dịch vụ ngoài lỗi (text là ghi chú "không kiểm tra được")
+    found: bool = True  # False = không có dữ liệu (không tạo SourceItem)
+    data: dict = field(
+        default_factory=dict
+    )  # dữ liệu có cấu trúc (cho bộ tạo câu trả lời không dùng LLM)
 
 
 @dataclass
@@ -94,10 +101,13 @@ class TokenUsage:
 @dataclass
 class RAGTrace:
     """Lưu cùng message để truy ngược khi có feedback."""
+
     standalone_question: str | None = None
     filters: dict = field(default_factory=dict)
     retrieved: list[RetrievedChunk] = field(default_factory=list)
-    dropped: list[RetrievedChunk] = field(default_factory=list)   # có tìm thấy nhưng dưới ngưỡng điểm
+    dropped: list[RetrievedChunk] = field(
+        default_factory=list
+    )  # có tìm thấy nhưng dưới ngưỡng điểm
     tools_called: list[str] = field(default_factory=list)
     model: str | None = None
     prompt_version: str | None = None
@@ -119,6 +129,7 @@ class RAGResult:
 class RAGEvent:
     """Sự kiện stream. `done` mang RAGResult cuối cùng — client nên ưu tiên `done.answer`
     (guardrail đầu ra có thể thay câu trả lời sau khi token đã phát)."""
+
     type: Literal["token", "sources", "done", "error"]
     data: str | list[SourceItem] | RAGResult | None = None
 

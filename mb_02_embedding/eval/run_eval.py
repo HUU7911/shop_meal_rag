@@ -21,6 +21,7 @@ from pathlib import Path
 
 from mb_01_api.app.core.config import get_settings
 from mb_01_api.app.core.errors import GuardrailBlocked
+from mb_02_embedding.app.rag.faq_match import exact_faq
 from mb_02_embedding.app.rag.guardrails import Guardrails
 from mb_02_embedding.app.rag.intent_router import IntentRouter
 from mb_02_embedding.app.rag.query_processor import QueryProcessor, semantic_query
@@ -128,6 +129,9 @@ async def eval_retrieval(rows: list[dict], settings, k: int) -> dict:
         t0 = time.perf_counter()
         hits = await retriever.search(query, content_types=types, filters=filters, top_k=settings.retrieval_top_k)
         t1 = time.perf_counter()
+        match = exact_faq(query, hits) if reranker.enabled and not is_product else None
+        if match is not None:
+            return [match], [match], (t1 - t0) * 1000, 0.0
         limit = getattr(settings, "rerank_candidates", 0)
         hits = (await asyncio.to_thread(reranker.rerank, query, hits[:limit] if limit else hits, k)
                 if reranker.enabled else hits[:k])
