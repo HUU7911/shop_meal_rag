@@ -44,6 +44,23 @@ _BUDGET = re.compile(
     rf"(?:(\d{{1,3}}(?:\.\d{{3}})+)\s*({_BUDGET_UNIT})?|(\d+(?:[.,]\d+)?)\s*({_BUDGET_UNIT}))(?=\W|$)"
 )
 
+# Chỉ áp dụng cho câu ngân sách độc lập. Không nhận số đơn, phí ship hay mã giảm giá.
+_MENU_BUDGET = re.compile(
+    r"(?:(?:toi|minh|em|vi|vi toi|vi minh) )?(?:chi )?"
+    r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam )?(?:dung )?"
+    r"(?:(?:mon )?(?P<dish>com(?: ga| bo| tam)?|bun|pho|chao|banh mi|tra sua|do uong) )?"
+    r"(?P<number>\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*"
+    rf"(?P<unit>{_BUDGET_UNIT})"
+    r"(?: (?:thoi|do lai|tro xuong|a|ha|nhi|nhe|co khong|khong|thi|voi|"
+    r"an (?:duoc )?gi|(?:co |mua |an )?mon (?:gi|nao)(?: khong)?))*"
+)
+
+
+def menu_budget(question: str) -> re.Match | None:
+    text = " ".join(strip_accents(question).strip(" ?!.,").split())
+    return _MENU_BUDGET.fullmatch(text)
+
+
 _FOLLOWUP_START = ("con", "vay", "the", "thi", "va", "nhung", "roi", "ma")
 _FOLLOWUP_WORDS = ["do", "nay", "kia", "ay", "no", "tren", "vua roi"]
 
@@ -64,6 +81,7 @@ class ProcessedQuery:
     carried_over: str | None = None  # câu hỏi trước được NỐI vào (chỉ chế độ không LLM)
     selected_name: str | None = None
     product_reference: str | None = None  # câu hỏi gốc khi khách hỏi giá/tồn kho của "món này"
+    budget_dish: str | None = None  # "" tìm toàn thực đơn, None dùng luồng thông thường
 
 
 def to_vnd(number: str, unit: str | None) -> int:
@@ -83,6 +101,8 @@ def to_vnd(number: str, unit: str | None) -> int:
 
 
 def extract_filters(question: str) -> dict:
+    if budget := menu_budget(question):
+        return {"max_price": to_vnd(budget["number"], budget["unit"])}
     q = strip_accents(question)
     filters: dict = {}
     if m := _RANGE.search(q):
@@ -307,6 +327,10 @@ class QueryProcessor:
 
     async def process(self, question: str, history: list[HistoryTurn]) -> ProcessedQuery:
         original = normalize_text(question)
+        if budget := menu_budget(original):
+            return ProcessedQuery(
+                original, original, extract_filters(original), budget_dish=budget["dish"] or ""
+            )
         standalone, rewritten, carried_over = original, False, None
         selected = _resolve_selection(original, history)
         reference = None

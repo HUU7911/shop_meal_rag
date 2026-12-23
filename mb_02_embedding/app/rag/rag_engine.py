@@ -32,13 +32,14 @@ from mb_02_embedding.app.rag.answer_generator import TemplateAnswerGenerator, as
 from mb_02_embedding.app.rag.context_builder import BuiltContext
 from mb_02_embedding.app.rag.faq_match import exact_faq
 from mb_02_embedding.app.rag.query_processor import semantic_query
+from mb_02_embedding.app.rag.tools.common import format_price
 from mb_02_embedding.app.rag.tools.order_status import order_status
 from mb_02_embedding.app.rag.tools.product_detail import (
     product_detail,
     resolve_detail,
     resolve_retrieved_detail,
 )
-from mb_02_embedding.app.rag.tools.product_search import product_search
+from mb_02_embedding.app.rag.tools.product_search import budget_search, product_search
 from mb_02_embedding.app.rag.types import (
     Hit,
     RAGEvent,
@@ -189,7 +190,11 @@ class DefaultRAGEngine:
         trace.standalone_question, trace.filters = pq.standalone, pq.filters
 
         with timed(trace, "route"):
-            intent = self.router.route(pq.standalone, pq.filters)
+            intent = (
+                Intent.PRODUCT_SEARCH
+                if pq.budget_dish is not None
+                else self.router.route(pq.standalone, pq.filters)
+            )
             if pq.selected_name or pq.product_reference:
                 intent = Intent.PRODUCT_DETAIL
         if intent is None:
@@ -234,7 +239,23 @@ class DefaultRAGEngine:
         tool_results: list[ToolResult] = []
         retrieval_failed = False
 
-        if intent is Intent.FAQ_POLICY:
+        if pq.budget_dish is not None:
+            maximum = pq.filters["max_price"]
+            with timed(trace, "tools"):
+                trace.tools_called.append("product_search")
+                try:
+                    tool_results = await budget_search(self.product_client, pq.budget_dish, maximum)
+                except UpstreamUnavailableError:
+                    prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
+                    return prep
+            if not tool_results:
+                answer = (
+                    f"Mình chưa tìm thấy món phù hợp còn hàng với {format_price(maximum)}. "
+                    "Bạn muốn thử món khác hoặc đổi mức giá không?"
+                )
+                prep.result = self._done(prep, answer, "NO_CONTEXT")
+                return prep
+        elif intent is Intent.FAQ_POLICY:
             hits, retrieval_failed = await self._retrieve(pq, KNOWLEDGE_TYPES, trace)
         elif intent in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL):
             if intent is Intent.PRODUCT_DETAIL:
@@ -291,6 +312,19 @@ class DefaultRAGEngine:
                 prep.result = self._done(prep, tool_results[0].text, "NO_CONTEXT")
             else:
                 prep.result = self._done(prep, msg.no_info(contact), "NO_CONTEXT")
+            return prep
+
+        if pq.budget_dish is not None:
+            # Giá và tên hiển thị phải khớp dữ liệu đã lọc, kể cả khi bật Gemini.
+            lines = [
+                f"Với {format_price(pq.filters['max_price'])}, bạn có thể chọn các món sau "
+                "(đều còn hàng).",
+                "",
+            ]
+            for index, item in enumerate(tool_results, 1):
+                lines.append(f"{index}. **{item.title}** — {format_price(item.data['price'])}")
+            lines.extend(["", "Giá món chưa bao gồm phí giao hàng."])
+            prep.result = self._finalize(prep, "\n".join(lines), {})
             return prep
 
         if self.llm is None:  # chế độ không LLM: trích xuất + mẫu câu

@@ -7,6 +7,7 @@ import asyncio
 import logging
 import re
 
+from mb_01_api.app.core.errors import UpstreamUnavailableError
 from mb_01_api.app.schemas.chat_schema import SourceType
 from mb_02_embedding.app.rag.tools.common import UNAVAILABLE_NOTE, product_data, render_product
 from mb_02_embedding.app.rag.types import ToolResult
@@ -36,6 +37,45 @@ def _to_result(info) -> ToolResult:
         url=info.url,
         data=product_data(info),
     )
+
+
+async def budget_search(client, dish: str, maximum: int, size: int = 5) -> list[ToolResult]:
+    """Lọc trước khi lấy top món, kể cả khi trang đầu chỉ có đồ uống hoặc món hết."""
+    found = {}
+    seen = set()
+    for page in range(1, 101):
+        rows, total = await client.search(max_price=maximum, page=page, size=50)
+        before = len(seen)
+        for item in rows:
+            seen.add(item.product_id)
+            if item.status.strip().upper() not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}:
+                continue
+            if not 0 < item.price <= maximum:
+                continue
+            category = strip_accents(item.category or "")
+            if (
+                dish
+                and dish != category
+                and not re.search(rf"(?<!\w){re.escape(dish)}(?!\w)", strip_accents(item.name))
+            ):
+                continue
+            found[item.product_id] = item
+        if len(seen) >= total:
+            break
+        if len(seen) == before:
+            raise UpstreamUnavailableError("Trang thực đơn không đầy đủ")
+    else:
+        raise UpstreamUnavailableError("Quá nhiều trang thực đơn")
+
+    def priority(item):
+        main = (
+            strip_accents(item.category or "")
+            in {"com", "mon chinh", "mon nuoc", "mon chay", "an sang", "rice", "main"}
+            or strip_accents(item.product_type or "") == "main"
+        )
+        return not main, item.price, item.name
+
+    return [_to_result(item) for item in sorted(found.values(), key=priority)[:size]]
 
 
 async def product_search(
