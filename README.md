@@ -58,27 +58,6 @@ Embedding là mô hình phục vụ **tìm kiếm**, không phải LLM sinh câu
 
 Sơ đồ dưới đây thể hiện đường đi chính của câu hỏi. Các câu về đơn hàng hoặc sản phẩm có thể được chuyển sang công cụ tương ứng; không phải mọi câu hỏi đều đi qua LLM.
 
-```mermaid
-flowchart TD
-    U[Người dùng] --> UI[Giao diện React]
-    UI --> S[Spring Boot: xác thực và hội thoại]
-    S --> API[FastAPI: xử lý chatbot]
-    API --> R[Phân loại yêu cầu]
-    R -->|FAQ, chính sách, sản phẩm| E[Embedding câu hỏi]
-    E --> Q[(Qdrant: tìm vector liên quan)]
-    D[Dữ liệu FAQ, chính sách, sản phẩm] --> I[Nạp dữ liệu và tạo embedding]
-    I --> Q
-    Q --> C[Chọn nội dung và tạo ngữ cảnh]
-    C --> G[LLM tùy chọn hoặc trích đoạn và mẫu câu]
-    R -->|Đơn hàng, sản phẩm| T[Công cụ dịch vụ tương ứng]
-    T -->|Kết quả công cụ| API
-    G --> API
-    API --> S
-    S --> UI
-    UI --> U
-```
-
-```text
 Trình duyệt
     │
     ▼
