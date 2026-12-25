@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom'
-import { Avatar, Button, Chip, Drawer, Input, Separator, Spinner } from '@heroui/react'
+import { Avatar, Button, Chip, Drawer, Input, Spinner } from '@heroui/react'
 import { LogOut, Menu, Moon, Pencil, Plus, Settings, ShieldCheck, Sun, Trash2, User as UserIcon } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { ConversationsProvider, useConversations } from '../context/ConversationsContext'
@@ -106,7 +106,7 @@ function SidebarContent() {
   const name = user ? displayName(user) : ''
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-[var(--surface)]">
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
           <Link to="/chat" className="flex items-center gap-2.5 text-base font-semibold tracking-tight no-underline">
@@ -132,8 +132,6 @@ function SidebarContent() {
           Cuộc trò chuyện mới
         </Button>
       </div>
-
-      <Separator />
 
       <nav className="flex-1 overflow-y-auto px-2.5 py-3" aria-label="Lịch sử trò chuyện">
         {convs.loading && (
@@ -179,9 +177,7 @@ function SidebarContent() {
         )}
       </nav>
 
-      <Separator />
-
-      <div className="space-y-3 bg-[var(--surface-secondary)] p-3">
+      <div className="space-y-3 p-3">
         <div className="flex items-center gap-2.5 px-1">
           <Avatar size="sm" color="accent" variant="soft">
             <Avatar.Fallback>{name.charAt(0).toUpperCase()}</Avatar.Fallback>

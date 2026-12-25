@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { Spinner } from '@heroui/react'
 import { useAuth } from '../context/AuthContext'
@@ -17,7 +17,7 @@ export function RequireAuth() {
     )
   }
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
-  return <AppShell />
+  return location.pathname === '/admin' || location.pathname.startsWith('/admin/') ? <Outlet /> : <AppShell />
 }
 
 export function RequireAdmin({ children }: { children: ReactNode }) {

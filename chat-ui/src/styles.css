@@ -38,6 +38,61 @@
   }
 }
 
+.admin-area {
+  --admin-background: #f5f7f6;
+  --admin-accent: #176b61;
+  --admin-selected: #e7f3ef;
+  --accent: #176b61;
+  --focus: var(--accent);
+}
+
+.dark .admin-area {
+  --admin-background: #111916;
+  --admin-accent: #78c9b6;
+  --admin-selected: #203d35;
+  --accent: #78c9b6;
+  --accent-foreground: #10241e;
+}
+
+.admin-stat-icon { color: var(--stat-color); background: var(--stat-bg); }
+.tone-blue { --stat-color: #2563a8; --stat-bg: #e8f2fc; }
+.tone-green { --stat-color: #19805b; --stat-bg: #e5f5ec; }
+.tone-orange { --stat-color: #b65d1b; --stat-bg: #fff0e2; }
+.tone-teal { --stat-color: #087a80; --stat-bg: #e0f4f3; }
+.tone-coral { --stat-color: #b84e47; --stat-bg: #fcebe8; }
+.dark .tone-blue { --stat-color: #87bdff; --stat-bg: #1d344c; }
+.dark .tone-green { --stat-color: #75d3a4; --stat-bg: #193a2c; }
+.dark .tone-orange { --stat-color: #f6b67d; --stat-bg: #493124; }
+.dark .tone-teal { --stat-color: #78d3d0; --stat-bg: #1a3b3a; }
+.dark .tone-coral { --stat-color: #ffaca2; --stat-bg: #482d2b; }
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes contentEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: pageEnter 320ms ease-out backwards; }
+  .message-enter { animation: contentEnter 220ms ease-out backwards; }
+  .tooltip-enter { animation: contentEnter 140ms ease-out backwards; }
+  .motion-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+  button:not(:disabled) { transition: scale 140ms ease, color 140ms ease, background-color 140ms ease, box-shadow 140ms ease; }
+  button:not(:disabled):active { scale: 0.97; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgb(15 23 42 / 0.09); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none !important; opacity: 0.7; }
+}
+
 /* Markdown prose styling for assistant responses */
 .prose {
   font-size: 0.9375rem;

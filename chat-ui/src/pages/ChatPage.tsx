@@ -201,7 +201,7 @@ export function ChatPage() {
   const firstName = user?.firstName || user?.username
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col">
+    <section className="page-enter flex min-h-0 flex-1 flex-col">
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--separator)] bg-[var(--surface)] px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
           <h1 className="truncate text-sm font-semibold sm:text-base">
@@ -263,7 +263,7 @@ export function ChatPage() {
                   <Card
                     key={s.prompt}
                     variant="secondary"
-                    className="cursor-pointer border border-[var(--border)] transition-all hover:border-[var(--accent)] hover:shadow-sm"
+                    className="motion-card cursor-pointer border border-[var(--border)] transition-all hover:border-[var(--accent)] hover:shadow-sm"
                   >
                     <button
                       type="button"

@@ -60,7 +60,7 @@ export function LoginPage() {
         style={{ background: 'radial-gradient(circle, var(--accent), transparent 70%)' }}
       />
 
-      <div className="relative z-10 w-full max-w-md space-y-6">
+      <div className="page-enter relative z-10 w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
           <Link to="/chat" className="mb-3 flex items-center gap-2.5 text-xl font-bold tracking-tight no-underline">
             <img src="/chatboticon.png" alt="Shop Meal Assistant Logo" className="h-10 w-10 object-contain" />

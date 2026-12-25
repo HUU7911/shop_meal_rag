@@ -34,7 +34,7 @@ export function GoogleCallbackPage() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-[var(--background)] px-4">
-      <Card className="w-full max-w-md border border-[var(--border)] shadow-md">
+      <Card className="page-enter w-full max-w-md border border-[var(--border)] shadow-md">
         <Card.Content className="space-y-4 p-6 text-center">
           {error ? (
             <>

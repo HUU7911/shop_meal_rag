@@ -81,6 +81,7 @@ public class AdminDashboardController {
         data.put("tokensIn", tokensIn);
         data.put("tokensOut", tokensOut);
         data.put("volume", volume);
+        data.put("volumeStart", from.toString());
         data.put("intents", intents);
         data.put("stages", stages.entrySet().stream().map(e -> Map.of(
                 "name", e.getKey(), "count", e.getValue().size(),
