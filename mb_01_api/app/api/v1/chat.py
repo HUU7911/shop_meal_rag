@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
-from app.api.sse import SSE_HEADERS, encode_sse
-from app.core.config import get_settings
-from app.core.dependencies import ChatServiceDep, enforce_rate_limit
-from app.core.errors import ValidationFailed
-from app.schemas.chat_schema import ChatRequest, ChatResponse
+from mb_01_api.app.api.sse import SSE_HEADERS, encode_sse
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.dependencies import ChatServiceDep, enforce_rate_limit
+from mb_01_api.app.core.errors import ValidationFailed
+from mb_01_api.app.schemas.chat_schema import ChatRequest, ChatResponse
 
 router = APIRouter()
 
@@ -30,11 +30,14 @@ async def chat(body: ChatRequest, service: ChatServiceDep) -> ChatResponse:
 
 @router.post("/chat/stream", dependencies=[Depends(enforce_rate_limit)])
 async def chat_stream(body: ChatRequest, service: ChatServiceDep):
-    """SSE events: token {text}, sources {sources}, done {ChatResponse}, error {code,message,requestId}.
+    """SSE events: token {text}, sources {sources}, done {ChatResponse}, error
+    {code,message,requestId}.
 
     Lỗi trước khi bắt đầu stream (validate, 403/404/429) trả HTTP status bình thường;
     lỗi giữa chừng được báo bằng sự kiện `error`.
     """
     _validate_message_length(body)
     events = await service.stream(body)
-    return StreamingResponse(encode_sse(events), media_type="text/event-stream", headers=SSE_HEADERS)
+    return StreamingResponse(
+        encode_sse(events), media_type="text/event-stream", headers=SSE_HEADERS
+    )

@@ -6,6 +6,7 @@ Quy tắc (docs/CONTRACTS.md §5):
   * mọi lỗi cuối cùng quy về UpstreamUnavailableError (không lộ chi tiết nội bộ cho người dùng)
   * 404 -> None (không phải lỗi); 401 -> AuthenticationError (token của user hết hạn)
 """
+
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
@@ -13,8 +14,8 @@ from typing import Any
 
 import httpx
 
-from app.core.errors import AuthenticationError, UpstreamUnavailableError
-from app.core.logging import request_id_ctx
+from mb_01_api.app.core.errors import AuthenticationError, UpstreamUnavailableError
+from mb_01_api.app.core.logging import request_id_ctx
 
 log = logging.getLogger("app.integrations")
 
@@ -45,7 +46,7 @@ class ServiceHttpClient:
         self._client: httpx.AsyncClient | None = None
 
     def _get_client(self) -> httpx.AsyncClient:
-        # Tạo lười trong event loop đang chạy (client có thể được dựng ngoài loop, vd. CLI ingestion)
+        # Khởi tạo khi đã có event loop, kể cả khi CLI dựng client bên ngoài loop.
         if self._client is None:
             self._client = httpx.AsyncClient(
                 base_url=self.base_url,
@@ -66,12 +67,12 @@ class ServiceHttpClient:
         params: dict[str, Any] | None = None,
         bearer_token: str | None = None,
     ) -> Any | None:
-        """GET -> JSON. Trả None nếu 404 (hoặc 403 khi gọi bằng token user: không tiết lộ tồn tại)."""
+        """Trả JSON hoặc None khi gặp 404 hay 403 với token người dùng."""
         headers = dict(self.default_headers)
         headers["Accept"] = "application/json"
         rid = request_id_ctx.get()
         if rid and rid != "-":
-            headers["X-Request-ID"] = rid                 # nối trace xuyên service
+            headers["X-Request-ID"] = rid  # nối trace xuyên service
         if bearer_token:
             headers["Authorization"] = f"Bearer {bearer_token}"
         clean_params = {k: v for k, v in (params or {}).items() if v is not None}
@@ -101,11 +102,18 @@ class ServiceHttpClient:
                         return resp.json()
                     except ValueError as exc:
                         log.warning("%s trả JSON không hợp lệ cho %s", self._name, path)
-                        raise UpstreamUnavailableError(f"{self._name} trả dữ liệu không hợp lệ.") from exc
+                        raise UpstreamUnavailableError(
+                            f"{self._name} trả dữ liệu không hợp lệ."
+                        ) from exc
 
             if attempt < self.max_retries:
                 await self._sleep(self.backoff_seconds * (2**attempt))
 
-        log.warning("%s không khả dụng (%s) sau %d lần thử: %s", self._name, last_reason,
-                    self.max_retries + 1, path)
+        log.warning(
+            "%s không khả dụng (%s) sau %d lần thử: %s",
+            self._name,
+            last_reason,
+            self.max_retries + 1,
+            path,
+        )
         raise UpstreamUnavailableError(f"{self._name} tạm thời không khả dụng.")

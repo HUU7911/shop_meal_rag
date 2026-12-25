@@ -1,16 +1,21 @@
-"""Pytest session bootstrap: unify paths and shared module aliases across mb_01_api, mb_02_embedding, mb_03_ingestion."""
-from pathlib import Path
-import sys
+"""Keep unit tests independent of local connection strings and model credentials."""
 
-_ROOT = Path(__file__).resolve().parents[1]
-for _p in (_ROOT, _ROOT / "mb_01_api", _ROOT / "mb_02_embedding", _ROOT / "mb_03_ingestion"):
-    _s = str(_p)
-    if _p.is_dir() and _s not in sys.path:
-        sys.path.append(_s)
+import os
 
-# Prevent dual module identity when tests import `app.*` while mb_02_embedding/mb_03_ingestion import `mb_01_api.app.*`
-from app.core import errors as _app_errors  # noqa: E402
-from app.schemas import chat_schema as _app_chat_schema  # noqa: E402
+import pytest
 
-sys.modules.setdefault("mb_01_api.app.core.errors", _app_errors)
-sys.modules.setdefault("mb_01_api.app.schemas.chat_schema", _app_chat_schema)
+from mb_01_api.app.core.config import Settings, get_settings
+
+
+@pytest.fixture(autouse=True)
+def isolate_unit_settings(request, monkeypatch):
+    if request.node.get_closest_marker("integration"):
+        yield
+        return
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    for name in Settings.model_fields:
+        if name.upper() in os.environ:
+            monkeypatch.delenv(name.upper())
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()

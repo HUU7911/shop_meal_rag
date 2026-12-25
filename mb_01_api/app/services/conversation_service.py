@@ -1,16 +1,18 @@
-from app.core.errors import NotFoundError, PermissionDenied
-from app.core.ids import new_id
-from app.db.models.chat import Conversation
-from app.db.unit_of_work import UnitOfWorkFactory
-from app.schemas.common_schema import Page
-from app.schemas.history_schema import ConversationItem
+from mb_01_api.app.core.errors import NotFoundError, PermissionDenied
+from mb_01_api.app.core.ids import new_id
+from mb_01_api.app.db.models.chat import Conversation
+from mb_01_api.app.db.unit_of_work import UnitOfWorkFactory
+from mb_01_api.app.schemas.common_schema import Page
+from mb_01_api.app.schemas.history_schema import ConversationItem
 
 
-async def get_owned_conversation(repository, user_id: str | None, conversation_id: str) -> Conversation:
+async def get_owned_conversation(
+    repository, user_id: str | None, conversation_id: str
+) -> Conversation:
     """Lấy conversation và KIỂM TRA CHỦ SỞ HỮU (dùng chung cho chat/history/feedback).
 
     Khách (user_id=None) chỉ truy cập được conversation của khách; id là chuỗi ngẫu nhiên 128-bit
-    nên đóng vai trò bí mật. Người đã đăng nhập không truy cập được conversation của người khác/khách.
+    nên cần giữ bí mật. Người đã đăng nhập chỉ xem được hội thoại của mình.
     """
     conversation = await repository.get_by_id(conversation_id)
     if conversation is None:
@@ -46,7 +48,7 @@ class ConversationService:
                 )
             return await get_owned_conversation(uow.conversations, user_id, conversation_id)
 
-    async def create(self, user_id: str) -> ConversationItem:
+    async def create(self, user_id: str | None) -> ConversationItem:
         conversation = await self.get_or_create(user_id, None)
         return to_item(conversation)
 

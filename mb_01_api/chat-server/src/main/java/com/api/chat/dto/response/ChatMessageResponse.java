@@ -6,6 +6,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.Instant;
+import java.util.List;
 
 @Data
 @Builder
@@ -20,4 +21,7 @@ public class ChatMessageResponse {
     String content;
     MessageStatus status;
     Instant createdDate;
+    List<Source> sources;
+
+    public record Source(String type, String id, String title, String snippet, String url, Double score) {}
 }

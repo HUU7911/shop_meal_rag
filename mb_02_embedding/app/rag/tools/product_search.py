@@ -1,21 +1,25 @@
-"""Tool tìm sản phẩm. Hai đường, đều trả GIÁ/TRẠNG THÁI LIVE:
+"""Ưu tiên cụm từ khớp tên món, sau đó dùng kết quả ngữ nghĩa và tìm theo bộ lọc.
 
- 1. Có `product_ids` (từ truy xuất ngữ nghĩa trên mô tả): lấy live từng sản phẩm, lọc theo giá THẬT.
- 2. Không có kết quả ở (1) (hoặc câu hỏi dạng liệt kê/lọc giá): ProductClient.search(category, max_price)
-    có phân trang -> trả tối đa `size` món.
-Sản phẩm hết hàng/ẩn vẫn được trả (kèm trạng thái) để LLM nói đúng thực tế.
+Giá và trạng thái lấy từ nguồn sản phẩm. Món tạm ẩn chỉ được tra cứu qua product_detail.
 """
+
 import asyncio
 import logging
+import re
 
+from mb_01_api.app.core.errors import UpstreamUnavailableError
+from mb_01_api.app.schemas.chat_schema import SourceType
 from mb_02_embedding.app.rag.tools.common import UNAVAILABLE_NOTE, product_data, render_product
 from mb_02_embedding.app.rag.types import ToolResult
-from mb_01_api.app.schemas.chat_schema import SourceType
+from mb_02_embedding.app.rag.utils import strip_accents
 
 log = logging.getLogger("app.rag.tools")
 
 
-def _in_price_range(info, filters: dict) -> bool:
+def _matches_filters(info, filters: dict) -> bool:
+    # Kết quả ngữ nghĩa dùng get() nên vẫn có thể chứa món đã bị ẩn.
+    if info.status.strip().upper() == "HIDDEN":
+        return False
     if (hi := filters.get("max_price")) is not None and info.price > hi:
         return False
     if (lo := filters.get("min_price")) is not None and info.price < lo:
@@ -24,8 +28,54 @@ def _in_price_range(info, filters: dict) -> bool:
 
 
 def _to_result(info) -> ToolResult:
-    return ToolResult("product_search", SourceType.PRODUCT, info.product_id, info.name,
-                      render_product(info), url=info.url, data=product_data(info))
+    return ToolResult(
+        "product_search",
+        SourceType.PRODUCT,
+        info.product_id,
+        info.name,
+        render_product(info),
+        url=info.url,
+        data=product_data(info),
+    )
+
+
+async def budget_search(client, dish: str, maximum: int, size: int = 5) -> list[ToolResult]:
+    """Lọc trước khi lấy top món, kể cả khi trang đầu chỉ có đồ uống hoặc món hết."""
+    found = {}
+    seen = set()
+    for page in range(1, 101):
+        rows, total = await client.search(max_price=maximum, page=page, size=50)
+        before = len(seen)
+        for item in rows:
+            seen.add(item.product_id)
+            if item.status.strip().upper() not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}:
+                continue
+            if not 0 < item.price <= maximum:
+                continue
+            category = strip_accents(item.category or "")
+            if (
+                dish
+                and dish != category
+                and not re.search(rf"(?<!\w){re.escape(dish)}(?!\w)", strip_accents(item.name))
+            ):
+                continue
+            found[item.product_id] = item
+        if len(seen) >= total:
+            break
+        if len(seen) == before:
+            raise UpstreamUnavailableError("Trang thực đơn không đầy đủ")
+    else:
+        raise UpstreamUnavailableError("Quá nhiều trang thực đơn")
+
+    def priority(item):
+        main = (
+            strip_accents(item.category or "")
+            in {"com", "mon chinh", "mon nuoc", "mon chay", "an sang", "rice", "main"}
+            or strip_accents(item.product_type or "") == "main"
+        )
+        return not main, item.price, item.name
+
+    return [_to_result(item) for item in sorted(found.values(), key=priority)[:size]]
 
 
 async def product_search(
@@ -38,37 +88,65 @@ async def product_search(
 ) -> list[ToolResult]:
     results: list[ToolResult] = []
     failed = False
+    # Prefer a complete dish name over approximate semantic matches.
+    if keyword:
+        phrase = strip_accents(keyword)
+        try:
+            matches, _ = await client.search(
+                keyword=keyword,
+                category=filters.get("category"),
+                min_price=filters.get("min_price"),
+                max_price=filters.get("max_price"),
+                page=1,
+                size=size,
+            )
+            matches = [item for item in matches if _matches_filters(item, filters)]
+            exact = [
+                _to_result(item)
+                for item in matches
+                if re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", strip_accents(item.name))
+            ]
+            if exact:
+                return exact
+            results = [_to_result(item) for item in matches]
+        except Exception:
+            log.warning("Không tra được tên món", exc_info=True)
+            failed = True
     if product_ids:
-        infos = await asyncio.gather(*(client.get(pid) for pid in product_ids[:size]), return_exceptions=True)
-        for pid, info in zip(product_ids, infos):
+        infos = await asyncio.gather(
+            *(client.get(pid) for pid in product_ids[:size]), return_exceptions=True
+        )
+        semantic = []
+        for pid, info in zip(product_ids[:size], infos, strict=True):
             if isinstance(info, Exception):
                 log.warning("product_search: get(%s) lỗi: %s", pid, info)
                 failed = True
-            elif info is not None and _in_price_range(info, filters):
-                results.append(_to_result(info))
+            elif info is not None and _matches_filters(info, filters):
+                semantic.append(_to_result(info))
+        results = semantic or results
     if not results:
         try:
-            if keyword:
-                items, _total = await client.search(
-                    keyword=keyword,
-                    category=filters.get("category"),
-                    max_price=filters.get("max_price"),
-                    page=1,
-                    size=size,
-                )
-                results = [_to_result(i) for i in items if _in_price_range(i, filters)]
-            if not results:
-                items, _total = await client.search(
-                    category=filters.get("category"),
-                    max_price=filters.get("max_price"),
-                    page=1,
-                    size=size,
-                )
-                results = [_to_result(i) for i in items if _in_price_range(i, filters)]
+            items, _total = await client.search(
+                category=filters.get("category"),
+                min_price=filters.get("min_price"),
+                max_price=filters.get("max_price"),
+                page=1,
+                size=size,
+            )
+            results = [_to_result(i) for i in items if _matches_filters(i, filters)]
         except Exception:  # noqa: BLE001
             log.warning("product_search: search lỗi", exc_info=True)
             failed = True
     if not results and failed:
-        return [ToolResult("product_search", SourceType.PRODUCT, "-", "-", UNAVAILABLE_NOTE,
-                           ok=False, found=False)]
+        return [
+            ToolResult(
+                "product_search",
+                SourceType.PRODUCT,
+                "-",
+                "-",
+                UNAVAILABLE_NOTE,
+                ok=False,
+                found=False,
+            )
+        ]
     return results

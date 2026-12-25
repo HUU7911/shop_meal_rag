@@ -27,6 +27,15 @@
 @REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
 @REM ----------------------------------------------------------------------------
 
+@SETLOCAL
+@REM Prefer this project's JDK when the default Java is too old. No global PATH changes.
+@IF DEFINED JAVA_25_HOME (
+  SET "JAVA_HOME=%JAVA_25_HOME%"
+) ELSE (
+  IF EXIST "%ProgramFiles%\Java\jdk-25\bin\javac.exe" (
+    SET "JAVA_HOME=%ProgramFiles%\Java\jdk-25"
+  )
+)
 @IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
 @SET __MVNW_CMD__=
 @SET __MVNW_ERROR__=

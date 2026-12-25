@@ -1,0 +1,1088 @@
+﻿flags,id,split,expected_intent,question,text
+Kết hợp bất thường,intent-00265,train,PRODUCT_DETAIL,"ad ơi, nước ép cam có kèm nước chấm không?","ad ơi, nước ép cam có kèm nước chấm không?"
+Kết hợp bất thường,intent-00364,train,PRODUCT_DETAIL,trà đào cam sả có nhiều dầu mỡ ko?,trà đào cam sả có nhiều dầu mỡ không?
+Kết hợp bất thường,intent-01509,train,PRODUCT_DETAIL,Cà phê sữa đá có thể làm ít muối không nhỉ,cà phê sữa đá có thể làm ít muối không nhỉ
+Kết hợp bất thường,intent-02041,train,PRODUCT_DETAIL,"cho tớ hỏi, trà sữa trân châu có thể làm ít muối không?","cho tớ hỏi, trà sữa trân châu có thể làm ít muối không?"
+Kết hợp bất thường,intent-02333,train,PRODUCT_DETAIL,cà phê sữa đá có nhiều dầu mỡ không ạ,cà phê sữa đá có nhiều dầu mỡ không ạ
+Kết hợp bất thường,intent-02482,train,PRODUCT_DETAIL,"chào shop, trà sữa trân châu có kèm nước chấm ko","chào shop, trà sữa trân châu có kèm nước chấm không"
+Kết hợp bất thường,intent-02707,train,PRODUCT_DETAIL,nuoc ep cam co kem nuoc cham khong a?,nuoc ep cam co kem nuoc cham khong a?
+Kết hợp bất thường,intent-03069,train,PRODUCT_DETAIL,"Ê bot, nước ép cam có thể làm ít muối không?","ê bot, nước ép cam có thể làm ít muối không?"
+Kết hợp bất thường,intent-03914,train,PRODUCT_DETAIL,Sinh tố bơ có kèm nước chấm không?,sinh tố bơ có kèm nước chấm không?
+Kết hợp bất thường,intent-05156,train,PRODUCT_DETAIL,"xin hoi, tra dao cam sa co nhieu dau mo khong?","xin hoi, tra dao cam sa co nhieu dau mo khong?"
+Kết hợp bất thường,intent-05978,train,PRODUCT_DETAIL,"chào shop, trà đào cam sả có thể làm ít muối ko?","chào shop, trà đào cam sả có thể làm ít muối không?"
+Kết hợp bất thường,intent-06242,train,PRODUCT_DETAIL,Sinh tố bơ có nhiều dầu mỡ không?,sinh tố bơ có nhiều dầu mỡ không?
+Kết hợp bất thường,intent-06285,train,PRODUCT_DETAIL,"shop ơi, sinh tố bơ có thể làm ít muối không","shop ơi, sinh tố bơ có thể làm ít muối không"
+Kết hợp bất thường,intent-06537,train,PRODUCT_DETAIL,tra sua tran chau co nhieu dau mo khong nhi,tra sua tran chau co nhieu dau mo khong nhi
+Kết hợp bất thường,intent-07188,train,PRODUCT_DETAIL,Sinh to bo co cay khong,sinh to bo co cay khong
+Kết hợp bất thường,intent-07736,train,PRODUCT_DETAIL,Nước ép cam có cay ko,nước ép cam có cay không
+Kết hợp bất thường,intent-07754,train,PRODUCT_DETAIL,"Cho mình hỏi, nước ép cam có cay không?","cho mình hỏi, nước ép cam có cay không?"
+Kết hợp bất thường,intent-08555,train,PRODUCT_DETAIL,"ê bot, sinh tố bơ có cay không?","ê bot, sinh tố bơ có cay không?"
+Kết hợp bất thường,intent-09590,train,PRODUCT_DETAIL,"chị ơi, sinh tố bơ có kèm nước chấm không?","chị ơi, sinh tố bơ có kèm nước chấm không?"
+Cần ngữ cảnh,intent-00081,train,PRODUCT_SEARCH,gợi ý bánh mì ăn kèm món vừa xem,gợi ý bánh mì ăn kèm món vừa xem
+Nghi vấn phạm vi,intent-00082,train,OUT_OF_SCOPE,"shop cho hỏi, đơn mua máy lạnh trên sàn khác tới đâu rồi?","shop cho hỏi, đơn mua máy lạnh trên sàn khác tới đâu rồi?"
+Cần ngữ cảnh,intent-00130,train,PRODUCT_DETAIL,"ban oi, mon vua xem gia nhieu?","ban oi, mon vua xem gia nhieu?"
+Cần ngữ cảnh,intent-00150,train,PRODUCT_SEARCH,thích món đó thì nên thử thêm món gì nha,thích món đó thì nên thử thêm món gì nha
+Cần ngữ cảnh,intent-00184,train,PRODUCT_DETAIL,món này có cay không nhỉ,món này có cay không nhỉ
+Nghi vấn phạm vi,intent-00285,train,OUT_OF_SCOPE,đơn mua máy chiếu trên sàn khác tới đâu rồi nhỉ?,đơn mua máy chiếu trên sàn khác tới đâu rồi nhỉ?
+Nghi vấn phạm vi,intent-00311,train,OUT_OF_SCOPE,"shop cho hoi, don mua dien thoai tren san khac toi dau roi?","shop cho hoi, don mua dien thoai tren san khac toi dau roi?"
+Cần ngữ cảnh,intent-00547,train,PRODUCT_DETAIL,Mon nay an co ngay khong,mon nay an co ngay khong
+Cần ngữ cảnh,intent-00629,train,PRODUCT_DETAIL,"chào bạn, khẩu phần món đó nặng bao nhiêu","chào bạn, khẩu phần món đó nặng bao nhiêu"
+Cần ngữ cảnh,intent-00688,train,PRODUCT_DETAIL,món vừa xem có bao nhiêu calo vậy ạ?,món vừa xem có bao nhiêu calo vậy ạ?
+Cần ngữ cảnh,intent-00862,train,PRODUCT_DETAIL,suất này có kèm nước chấm không?,suất này có kèm nước chấm không?
+Cần ngữ cảnh,intent-00869,train,PRODUCT_SEARCH,Tìm món thay thế cho món ở trên nhỉ,tìm món thay thế cho món ở trên nhỉ
+Cần ngữ cảnh,intent-01005,train,PRODUCT_DETAIL,Suat nay gia nhieu nha,suat nay gia nhieu nha
+Cần ngữ cảnh,intent-01016,train,PRODUCT_SEARCH,"Anh ơi, ngoài suất này ra có lựa chọn nào khác","anh ơi, ngoài suất này ra có lựa chọn nào khác"
+Nghi vấn phạm vi,intent-01022,train,OUT_OF_SCOPE,"Shop cho hỏi, đơn mua máy in trên sàn khác tới đâu rồi?","shop cho hỏi, đơn mua máy in trên sàn khác tới đâu rồi?"
+Cần ngữ cảnh,intent-01031,train,PRODUCT_DETAIL,quán có làm suất này theo yêu cầu không nhỉ,quán có làm suất này theo yêu cầu không nhỉ
+Cần ngữ cảnh,intent-01072,train,PRODUCT_DETAIL,"Cho tớ hỏi, quán làm món đó từ gì?","cho tớ hỏi, quán làm món đó từ gì?"
+Cần ngữ cảnh,intent-01118,train,PRODUCT_DETAIL,"quán ơi, món vừa xem có nhiều đường không?","quán ơi, món vừa xem có nhiều đường không?"
+Cần ngữ cảnh,intent-01198,train,PRODUCT_DETAIL,mua hai phần món ở trên hết bao nhiêu,mua hai phần món ở trên hết bao nhiêu
+Nghi vấn phạm vi,intent-01383,train,OUT_OF_SCOPE,Đơn mua máy tính trên sàn khác tới đâu rồi?,đơn mua máy tính trên sàn khác tới đâu rồi?
+Nghi vấn phạm vi,intent-01542,train,OUT_OF_SCOPE,"Shop ơi, đơn mua điện thoại trên sàn khác tới đâu rồi?","shop ơi, đơn mua điện thoại trên sàn khác tới đâu rồi?"
+Cần ngữ cảnh,intent-01593,train,PRODUCT_DETAIL,"Quán ơi, giới thiệu kỹ về món ở trên","quán ơi, giới thiệu kỹ về món ở trên"
+Cần ngữ cảnh,intent-01680,train,PRODUCT_DETAIL,Muon xem gia niem yet cua mon vua xem a,muon xem gia niem yet cua mon vua xem a
+Cần ngữ cảnh,intent-01702,train,PRODUCT_SEARCH,"cho tớ hỏi, tìm món thay thế cho suất này","cho tớ hỏi, tìm món thay thế cho suất này"
+Nghi vấn phạm vi,intent-01709,train,OUT_OF_SCOPE,"Shop ơi, đơn mua tivi trên sàn khác tới đâu r","shop ơi, đơn mua tivi trên sàn khác tới đâu rồi"
+Cần ngữ cảnh,intent-01734,train,PRODUCT_SEARCH,tìm món thay thế cho món vừa xem ạ?,tìm món thay thế cho món vừa xem ạ?
+Cần ngữ cảnh,intent-01769,train,PRODUCT_DETAIL,"cho mình hỏi, xem chi tiết món ở trên","cho mình hỏi, xem chi tiết món ở trên"
+Cần ngữ cảnh,intent-01849,train,PRODUCT_DETAIL,"Shop ơi, muốn xem giá niêm yết của suất này","shop ơi, muốn xem giá niêm yết của suất này"
+Cần ngữ cảnh,intent-01912,train,PRODUCT_DETAIL,xem chi tiết món đó nha,xem chi tiết món đó nha
+Cần ngữ cảnh,intent-02001,train,PRODUCT_DETAIL,"ad ơi, phần món đó này có những gì?","ad ơi, phần món đó này có những gì?"
+Cần ngữ cảnh,intent-02039,train,PRODUCT_DETAIL,còn bao nhiêu suất suất này ạ?,còn bao nhiêu suất suất này ạ?
+Nghi vấn phạm vi,intent-02057,train,OUT_OF_SCOPE,đơn mua loa bluetooth trên sàn khác tới đâu r?,đơn mua loa bluetooth trên sàn khác tới đâu rồi?
+Cần ngữ cảnh,intent-02097,train,PRODUCT_DETAIL,"bạn cho mình hỏi, món vừa xem được chấm mấy sao","bạn cho mình hỏi, món vừa xem được chấm mấy sao"
+Cần ngữ cảnh,intent-02111,train,PRODUCT_DETAIL,"quan oi, mon nay duoc cham may sao?","quan oi, mon nay duoc cham may sao?"
+Cần ngữ cảnh,intent-02158,train,PRODUCT_DETAIL,"Alo shop, mon o tren co phu hop nguoi kieng tinh bot?","alo shop, mon o tren co phu hop nguoi kieng tinh bot?"
+Nghi vấn phạm vi,intent-02208,train,OUT_OF_SCOPE,đơn mua máy lạnh trên sàn khác tới đâu rồi?,đơn mua máy lạnh trên sàn khác tới đâu rồi?
+Cần ngữ cảnh,intent-02332,train,PRODUCT_DETAIL,"Xin hỏi, quán còn bán suất này chứ?","xin hỏi, quán còn bán suất này chứ?"
+Cần ngữ cảnh,intent-02481,train,PRODUCT_DETAIL,Quan con ban mon do chu,quan con ban mon do chu
+Cần ngữ cảnh,intent-02521,train,PRODUCT_DETAIL,quan dang ban suat nay bao nhieu mot suat nhi,quan dang ban suat nay bao nhieu mot suat nhi
+Cần ngữ cảnh,intent-02563,train,PRODUCT_DETAIL,"Cho em hoi, mua hai phan mon do het bao nhieu?","cho em hoi, mua hai phan mon do het bao nhieu?"
+Cần ngữ cảnh,intent-02610,train,PRODUCT_SEARCH,ngoài món này ra có lựa chọn nào khác,ngoài món này ra có lựa chọn nào khác
+Cần ngữ cảnh,intent-02622,train,PRODUCT_DETAIL,"bên mik ơi, món vừa xem còn sẵn ở bếp chứ?","bên mình ơi, món vừa xem còn sẵn ở bếp chứ?"
+Cần ngữ cảnh,intent-02716,train,PRODUCT_DETAIL,đọc giúp thông tin dinh dưỡng của suất này nha?,đọc giúp thông tin dinh dưỡng của suất này nha?
+Nghi vấn phạm vi,intent-02884,train,OUT_OF_SCOPE,don mua dien thoai tren san khac toi dau roi vay a?,don mua dien thoai tren san khac toi dau roi vay a?
+Cần ngữ cảnh,intent-02959,train,PRODUCT_DETAIL,một suất món ở trên được bao nhiêu gram?,một suất món ở trên được bao nhiêu gram?
+Cần ngữ cảnh,intent-03002,train,PRODUCT_DETAIL,"Ê bot, món vừa xem có bao nhiêu calo","ê bot, món vừa xem có bao nhiêu calo"
+Cần ngữ cảnh,intent-03061,train,PRODUCT_DETAIL,"cho em hỏi, mô tả hương vị suất này đi","cho em hỏi, mô tả hương vị suất này đi"
+Nghi vấn phạm vi,intent-03114,train,OUT_OF_SCOPE,đơn mua xe đạp trên sàn khác tới đâu r nha,đơn mua xe đạp trên sàn khác tới đâu rồi nha
+Cần ngữ cảnh,intent-03160,train,PRODUCT_DETAIL,Mô tả hương vị món ở trên đi,mô tả hương vị món ở trên đi
+Cần ngữ cảnh,intent-03258,train,PRODUCT_SEARCH,tìm món thay thế cho món này vậy ạ,tìm món thay thế cho món này vậy ạ
+Cần ngữ cảnh,intent-03290,train,PRODUCT_DETAIL,suat nay gom nhung nguyen lieu gi nha,suat nay gom nhung nguyen lieu gi nha
+Nghi vấn phạm vi,intent-03309,train,OUT_OF_SCOPE,"alo shop, đơn mua máy tính trên sàn khác tới đâu rồi","alo shop, đơn mua máy tính trên sàn khác tới đâu rồi"
+Nghi vấn phạm vi,intent-03549,train,OUT_OF_SCOPE,Đơn mua điện thoại trên sàn khác tới đâu rồi ạ?,đơn mua điện thoại trên sàn khác tới đâu rồi ạ?
+Nghi vấn phạm vi,intent-03680,train,OUT_OF_SCOPE,Don mua may giat tren san khac toi dau roi?,don mua may giat tren san khac toi dau roi?
+Cần ngữ cảnh,intent-03765,train,PRODUCT_DETAIL,"Alo shop, đọc giùm thông tin dinh dưỡng của suất này?","alo shop, đọc giùm thông tin dinh dưỡng của suất này?"
+Cần ngữ cảnh,intent-03781,train,PRODUCT_DETAIL,"cho mik hỏi, món món vừa xem có phù hợp cho trẻ nhỏ không?","cho mình hỏi, món món vừa xem có phù hợp cho trẻ nhỏ không?"
+Cần ngữ cảnh,intent-03791,train,PRODUCT_DETAIL,Muon xem gia niem yet cua mon nay?,muon xem gia niem yet cua mon nay?
+Cần ngữ cảnh,intent-03810,train,PRODUCT_DETAIL,"Chào bạn, xem chi tiết món ở trên?","chào bạn, xem chi tiết món ở trên?"
+Cần ngữ cảnh,intent-03816,train,PRODUCT_DETAIL,Giới thiệu kỹ về món vừa xem nha?,giới thiệu kỹ về món vừa xem nha?
+Cần ngữ cảnh,intent-03854,train,PRODUCT_DETAIL,"bên mình ơi, quán còn bán món này chứ","bên mình ơi, quán còn bán món này chứ"
+Cần ngữ cảnh,intent-04002,train,PRODUCT_DETAIL,Hôm nay món vừa xem đã hết chưa?,hôm nay món vừa xem đã hết chưa?
+Cần ngữ cảnh,intent-04022,train,PRODUCT_DETAIL,Món này có nhiều dầu mỡ không ạ?,món này có nhiều dầu mỡ không ạ?
+Cần ngữ cảnh,intent-04063,train,PRODUCT_DETAIL,"alo shop, món này được chấm mấy sao","alo shop, món này được chấm mấy sao"
+Nghi vấn phạm vi,intent-04077,train,OUT_OF_SCOPE,Don mua may chieu tren san khac toi dau roi a?,don mua may chieu tren san khac toi dau roi a?
+Nghi vấn phạm vi,intent-04128,train,OUT_OF_SCOPE,"Chi oi, don mua xe dap tren san khac toi dau roi","chi oi, don mua xe dap tren san khac toi dau roi"
+Cần ngữ cảnh,intent-04149,train,PRODUCT_DETAIL,"cho mình hỏi, món này gồm những nguyên liệu gì?","cho mình hỏi, món này gồm những nguyên liệu gì?"
+Cần ngữ cảnh,intent-04181,train,PRODUCT_DETAIL,"Shop ơi, một suất món đó được bao nhiêu gram?","shop ơi, một suất món đó được bao nhiêu gram?"
+Nghi vấn phạm vi,intent-04296,train,OUT_OF_SCOPE,"xin hỏi, đơn mua đồng hồ trên sàn khác tới đâu r?","xin hỏi, đơn mua đồng hồ trên sàn khác tới đâu rồi?"
+Cần ngữ cảnh,intent-04419,train,PRODUCT_DETAIL,"Anh ơi, món đó gồm những nguyên liệu gì","anh ơi, món đó gồm những nguyên liệu gì"
+Cần ngữ cảnh,intent-04499,train,PRODUCT_SEARCH,Ngoài món đó ra có lựa chọn nào khác nha?,ngoài món đó ra có lựa chọn nào khác nha?
+Cần ngữ cảnh,intent-04644,train,PRODUCT_DETAIL,Xem chi tiết món vừa xem ạ?,xem chi tiết món vừa xem ạ?
+Cần ngữ cảnh,intent-04818,train,PRODUCT_DETAIL,mon o tren gia nhieu a,mon o tren gia nhieu a
+Cần ngữ cảnh,intent-04842,train,PRODUCT_DETAIL,suất này có nhiều đường không ạ,suất này có nhiều đường không ạ
+Cần ngữ cảnh,intent-04888,train,PRODUCT_DETAIL,"Shop cho hỏi, xin bảng thành phần của món này?","shop cho hỏi, xin bảng thành phần của món này?"
+Cần ngữ cảnh,intent-04943,train,PRODUCT_DETAIL,Món này có dùng chung dầu với món khác không,món này có dùng chung dầu với món khác không
+Nghi vấn phạm vi,intent-04945,train,OUT_OF_SCOPE,đơn mua đồng hồ trên sàn khác tới đâu rồi?,đơn mua đồng hồ trên sàn khác tới đâu rồi?
+Cần ngữ cảnh,intent-04973,train,PRODUCT_DETAIL,Món đó có phù hợp người kiêng tinh bột?,món đó có phù hợp người kiêng tinh bột?
+Cần ngữ cảnh,intent-05096,train,PRODUCT_DETAIL,Mot suat mon do duoc bao nhieu gram,mot suat mon do duoc bao nhieu gram
+Cần ngữ cảnh,intent-05163,train,PRODUCT_DETAIL,"mình hỏi chút, hôm nay món đó đã hết chưa?","mình hỏi chút, hôm nay món đó đã hết chưa?"
+Cần ngữ cảnh,intent-05244,train,PRODUCT_DETAIL,"mình hỏi chút, suất này bán hết rồi à?","mình hỏi chút, suất này bán hết rồi à?"
+Cần ngữ cảnh,intent-05287,train,PRODUCT_DETAIL,"chào shop, còn bao nhiêu suất món này","chào shop, còn bao nhiêu suất món này"
+Cần ngữ cảnh,intent-05446,train,PRODUCT_DETAIL,mon o tren an co ngay khong,mon o tren an co ngay khong
+Cần ngữ cảnh,intent-05506,train,PRODUCT_DETAIL,mon nay co cay khong?,mon nay co cay khong?
+Cần ngữ cảnh,intent-05551,train,PRODUCT_DETAIL,khẩu phần món ở trên nặng bao nhiêu nha?,khẩu phần món ở trên nặng bao nhiêu nha?
+Cần ngữ cảnh,intent-05573,train,PRODUCT_DETAIL,Xem chi tiết món vừa xem nha,xem chi tiết món vừa xem nha
+Cần ngữ cảnh,intent-05703,train,PRODUCT_DETAIL,"Cho em hỏi, suất này có giá dưới 95 nghìn không","cho em hỏi, suất này có giá dưới 95 nghìn không"
+Cần ngữ cảnh,intent-05731,train,PRODUCT_SEARCH,Thích suất này thì nên thử thêm món gì ạ,thích suất này thì nên thử thêm món gì ạ
+Cần ngữ cảnh,intent-05880,train,PRODUCT_DETAIL,"Cho minh hoi, hom nay mon o tren da het chua?","cho minh hoi, hom nay mon o tren da het chua?"
+Cần ngữ cảnh,intent-05948,train,PRODUCT_DETAIL,"chào shop, mua hai phần món ở trên hết bn?","chào shop, mua hai phần món ở trên hết bao nhiêu?"
+Cần ngữ cảnh,intent-06005,train,PRODUCT_DETAIL,xem chi tiết món vừa xem?,xem chi tiết món vừa xem?
+Cần ngữ cảnh,intent-06129,train,PRODUCT_DETAIL,"Chào shop, món ở trên có phù hợp người kiêng tinh bột?","chào shop, món ở trên có phù hợp người kiêng tinh bột?"
+Nghi vấn phạm vi,intent-06225,train,OUT_OF_SCOPE,đơn mua tivi trên sàn khác tới đâu rồi nhỉ?,đơn mua tivi trên sàn khác tới đâu rồi nhỉ?
+Cần ngữ cảnh,intent-06325,train,PRODUCT_DETAIL,"Chào bạn, suất này có nhiều dầu mỡ không?","chào bạn, suất này có nhiều dầu mỡ không?"
+Cần ngữ cảnh,intent-06487,train,PRODUCT_DETAIL,"ban oi, mot phan suat nay du may nguoi","ban oi, mot phan suat nay du may nguoi"
+Nghi vấn phạm vi,intent-06494,train,OUT_OF_SCOPE,"Chị ơi, đơn mua máy lạnh trên sàn khác tới đâu rồi","chị ơi, đơn mua máy lạnh trên sàn khác tới đâu rồi"
+Cần ngữ cảnh,intent-06606,train,PRODUCT_DETAIL,"shop ơi, kiểm tra tồn kho món này","shop ơi, kiểm tra tồn kho món này"
+Nghi vấn phạm vi,intent-06644,train,OUT_OF_SCOPE,Đơn mua bàn phím trên sàn khác tới đâu rồi nha,đơn mua bàn phím trên sàn khác tới đâu rồi nha
+Cần ngữ cảnh,intent-07013,train,PRODUCT_DETAIL,"chị ơi, cho mình biết lượng đạm trong món này?","chị ơi, cho mình biết lượng đạm trong món này?"
+Nghi vấn phạm vi,intent-07040,train,OUT_OF_SCOPE,"Chi oi, don mua tivi tren san khac toi dau roi","chi oi, don mua tivi tren san khac toi dau roi"
+Cần ngữ cảnh,intent-07065,train,PRODUCT_DETAIL,Món vừa xem đc chấm mấy sao,món vừa xem được chấm mấy sao
+Cần ngữ cảnh,intent-07067,train,PRODUCT_DETAIL,Tôi dị ứng cua ăn được món ở trên chứ,tôi dị ứng cua ăn được món ở trên chứ
+Cần ngữ cảnh,intent-07250,train,PRODUCT_DETAIL,"cho mình hỏi, cho mình biết lượng đạm trong món vừa xem?","cho mình hỏi, cho mình biết lượng đạm trong món vừa xem?"
+Cần ngữ cảnh,intent-07406,train,PRODUCT_DETAIL,"e bot, quan lam mon vua xem tu gi","e bot, quan lam mon vua xem tu gi"
+Cần ngữ cảnh,intent-07422,train,PRODUCT_DETAIL,Suất này có giá dưới 80.000 đồng ko nhỉ,suất này có giá dưới 80.000 đồng không nhỉ
+Cần ngữ cảnh,intent-07433,train,PRODUCT_DETAIL,Món đó ăn có ngấy không,món đó ăn có ngấy không
+Nghi vấn phạm vi,intent-07623,train,OUT_OF_SCOPE,"alo shop, đơn mua loa bluetooth trên sàn khác tới đâu rồi","alo shop, đơn mua loa bluetooth trên sàn khác tới đâu rồi"
+Cần ngữ cảnh,intent-07636,train,PRODUCT_DETAIL,Món ở trên có thể làm ít muối ko v ạ,món ở trên có thể làm ít muối không vậy ạ
+Nghi vấn phạm vi,intent-07637,train,OUT_OF_SCOPE,don mua may giat tren san khac toi dau roi a?,don mua may giat tren san khac toi dau roi a?
+Cần ngữ cảnh,intent-07691,train,PRODUCT_DETAIL,Tính tiền riêng món ở trên là mấy đồng,tính tiền riêng món ở trên là mấy đồng
+Cần ngữ cảnh,intent-07741,train,PRODUCT_SEARCH,"alo shop, tìm món thay thế cho suất này","alo shop, tìm món thay thế cho suất này"
+Cần ngữ cảnh,intent-07810,train,PRODUCT_DETAIL,"Chị ơi, một phần suất này đủ mấy người","chị ơi, một phần suất này đủ mấy người"
+Cần ngữ cảnh,intent-07846,train,PRODUCT_DETAIL,"quan oi, mon vua xem co bao nhieu calo?","quan oi, mon vua xem co bao nhieu calo?"
+Cần ngữ cảnh,intent-08042,train,PRODUCT_DETAIL,Trong suất này có bột mì không nha,trong suất này có bột mì không nha
+Cần ngữ cảnh,intent-08046,train,PRODUCT_DETAIL,Đọc giúp thông tin dinh dưỡng của món ở trên?,đọc giúp thông tin dinh dưỡng của món ở trên?
+Cần ngữ cảnh,intent-08061,train,PRODUCT_DETAIL,"chào shop, món này có dùng chung dầu với món khác ko?","chào shop, món này có dùng chung dầu với món khác không?"
+Cần ngữ cảnh,intent-08072,train,PRODUCT_DETAIL,Mua hai phần món ở trên hết bao nhiêu nha?,mua hai phần món ở trên hết bao nhiêu nha?
+Cần ngữ cảnh,intent-08145,train,PRODUCT_DETAIL,"bạn cho mình hỏi, món này ăn có ngấy không","bạn cho mình hỏi, món này ăn có ngấy không"
+Nghi vấn phạm vi,intent-08193,train,OUT_OF_SCOPE,"Minh hoi chut, don mua may tinh tren san khac toi dau roi?","minh hoi chut, don mua may tinh tren san khac toi dau roi?"
+Cần ngữ cảnh,intent-08205,train,PRODUCT_DETAIL,"Chào bạn, hôm nay suất này đã hết chưa?","chào bạn, hôm nay suất này đã hết chưa?"
+Cần ngữ cảnh,intent-08222,train,PRODUCT_DETAIL,"Chi oi, mon nay co bao nhieu calo","chi oi, mon nay co bao nhieu calo"
+Cần ngữ cảnh,intent-08238,train,PRODUCT_DETAIL,hoi rieng mon nay co chua gluten chu?,hoi rieng mon nay co chua gluten chu?
+Cần ngữ cảnh,intent-08257,train,PRODUCT_DETAIL,"ban oi, phan suat nay nay co nhung gi","ban oi, phan suat nay nay co nhung gi"
+Cần ngữ cảnh,intent-08395,train,PRODUCT_DETAIL,"quán ơi, xem chi tiết suất này","quán ơi, xem chi tiết suất này"
+Nghi vấn phạm vi,intent-08423,train,OUT_OF_SCOPE,"Quán ơi, đơn mua điện thoại trên sàn khác tới đâu rồi?","quán ơi, đơn mua điện thoại trên sàn khác tới đâu rồi?"
+Cần ngữ cảnh,intent-08470,train,PRODUCT_DETAIL,"bạn ơi, đọc giúp thông tin dinh dưỡng của món vừa xem?","bạn ơi, đọc giúp thông tin dinh dưỡng của món vừa xem?"
+Cần ngữ cảnh,intent-08572,train,PRODUCT_DETAIL,"Shop ơi, quán làm suất này từ gì","shop ơi, quán làm suất này từ gì"
+Cần ngữ cảnh,intent-08579,train,PRODUCT_DETAIL,tôi dị ứng cua ăn được món này chứ?,tôi dị ứng cua ăn được món này chứ?
+Cần ngữ cảnh,intent-08602,train,PRODUCT_DETAIL,suat nay con san o bep chu,suat nay con san o bep chu
+Cần ngữ cảnh,intent-08644,train,PRODUCT_DETAIL,"Cho tớ hỏi, một suất món vừa xem đc bn gram?","cho tớ hỏi, một suất món vừa xem được bao nhiêu gram?"
+Nghi vấn phạm vi,intent-08666,train,OUT_OF_SCOPE,Đơn mua xe đạp trên sàn khác tới đâu rồi?,đơn mua xe đạp trên sàn khác tới đâu rồi?
+Cần ngữ cảnh,intent-08844,train,PRODUCT_DETAIL,Suất này có kèm nước chấm không nha?,suất này có kèm nước chấm không nha?
+Cần ngữ cảnh,intent-08854,train,PRODUCT_DETAIL,Một suất suất này được bao nhiêu gram vậy ạ,một suất suất này được bao nhiêu gram vậy ạ
+Cần ngữ cảnh,intent-08890,train,PRODUCT_DETAIL,"Chao shop, mon nay ban het roi a","chao shop, mon nay ban het roi a"
+Cần ngữ cảnh,intent-08894,train,PRODUCT_DETAIL,Quan lam mon do tu gi,quan lam mon do tu gi
+Cần ngữ cảnh,intent-08910,train,PRODUCT_DETAIL,"ban cho minh hoi, muon xem gia niem yet cua mon nay","ban cho minh hoi, muon xem gia niem yet cua mon nay"
+Cần ngữ cảnh,intent-08964,train,PRODUCT_DETAIL,"Ad ơi, món vừa xem bán hết rồi à?","ad ơi, món vừa xem bán hết rồi à?"
+Cần ngữ cảnh,intent-08969,train,PRODUCT_DETAIL,món ở trên có nhiều dầu mỡ không,món ở trên có nhiều dầu mỡ không
+Nghi vấn phạm vi,intent-09005,train,OUT_OF_SCOPE,đơn mua máy chiếu trên sàn khác tới đâu rồi,đơn mua máy chiếu trên sàn khác tới đâu rồi
+Cần ngữ cảnh,intent-09054,train,PRODUCT_SEARCH,"alo shop, ngoai mon nay ra co lua chon nao khac","alo shop, ngoai mon nay ra co lua chon nao khac"
+Cần ngữ cảnh,intent-09063,train,PRODUCT_DETAIL,"Xin hỏi, giới thiệu kỹ về món này?","xin hỏi, giới thiệu kỹ về món này?"
+Cần ngữ cảnh,intent-09264,train,PRODUCT_DETAIL,món ở trên có cay không,món ở trên có cay không
+Cần ngữ cảnh,intent-09292,train,PRODUCT_DETAIL,"Xin hoi, quan dang ban mon o tren bao nhieu mot suat?","xin hoi, quan dang ban mon o tren bao nhieu mot suat?"
+Cần ngữ cảnh,intent-09302,train,PRODUCT_DETAIL,Trong món ở trên có thịt bò không,trong món ở trên có thịt bò không
+Cần ngữ cảnh,intent-09313,train,PRODUCT_DETAIL,còn bao nhiêu suất món này nhỉ,còn bao nhiêu suất món này nhỉ
+Cần ngữ cảnh,intent-09439,train,PRODUCT_DETAIL,"chao shop, quan lam mon vua xem tu gi","chao shop, quan lam mon vua xem tu gi"
+Cần ngữ cảnh,intent-09698,train,PRODUCT_DETAIL,"quán ơi, món này còn sẵn ở bếp chứ","quán ơi, món này còn sẵn ở bếp chứ"
+Cần ngữ cảnh,intent-09707,train,PRODUCT_DETAIL,Món vừa xem bán hết rồi à,món vừa xem bán hết rồi à
+Cần ngữ cảnh,intent-09748,train,PRODUCT_DETAIL,hom nay suat nay da het chua,hom nay suat nay da het chua
+Cần ngữ cảnh,intent-09763,train,PRODUCT_DETAIL,Mon nay ban het roi a nha?,mon nay ban het roi a nha?
+Cần ngữ cảnh,intent-09782,train,PRODUCT_DETAIL,"Cho to hoi, quan co lam mon nay theo yeu cau khong","cho to hoi, quan co lam mon nay theo yeu cau khong"
+Cần ngữ cảnh,intent-09807,train,PRODUCT_DETAIL,"quán ơi, khẩu phần món ở trên nặng bao nhiêu","quán ơi, khẩu phần món ở trên nặng bao nhiêu"
+Cần ngữ cảnh,intent-09956,train,PRODUCT_DETAIL,Quán làm món đó từ gì nhỉ,quán làm món đó từ gì nhỉ
+Giao thoa trạng thái và yêu cầu,intent-10024,train,ORDER_STATUS,"Bạn ơi, check giùm trạng thái thanh toán của đơn mang về của mình?","bạn ơi, check giùm trạng thái thanh toán của đơn mang về của mình?"
+Giao thoa chính sách và món,intent-10039,train,PRODUCT_SEARCH,"chào bạn, có chương trình combo món nước nào cho hai người","chào bạn, có chương trình combo món nước nào cho hai người"
+Giao thoa chính sách và món,intent-10053,train,PRODUCT_SEARCH,"Xin hỏi, có chương trình combo món gà nào cho hai người","xin hỏi, có chương trình combo món gà nào cho hai người"
+Cần ngữ cảnh,intent-10117,train,PRODUCT_DETAIL,"Cho em hỏi, xem giúp món này có dùng chung dụng cụ với món chứa thịt heo không?","cho em hỏi, xem giúp món này có dùng chung dụng cụ với món chứa thịt heo không?"
+Giao thoa chính sách và món,intent-10124,train,PRODUCT_DETAIL,Giá của chè khúc bạch đã tính cả phần ăn kèm chưa,giá của chè khúc bạch đã tính cả phần ăn kèm chưa
+Giao thoa chính sách và món,intent-10141,train,PRODUCT_DETAIL,"Anh oi, banh mi thit nuong co duoc dong hop rieng khong?","anh oi, banh mi thit nuong co duoc dong hop rieng khong?"
+Giao thoa chính sách và món,intent-10185,train,PRODUCT_DETAIL,Bánh canh giò heo có đc đóng hộp riêng ko nhỉ,bánh canh giò heo có được đóng hộp riêng không nhỉ
+Giao thoa chính sách và món,intent-10227,train,PRODUCT_SEARCH,Có chương trình combo nước ép nào cho hai người?,có chương trình combo nước ép nào cho hai người?
+Giao thoa trạng thái và yêu cầu,intent-10251,train,ORDER_STATUS,"Chào bạn, đơn #11106 giao trước giờ hẹn đc không xem tiến độ giùm","chào bạn, đơn order_id giao trước giờ hẹn được không xem tiến độ giùm"
+Giao thoa trạng thái và yêu cầu,intent-10278,train,ORDER_STATUS,"Anh ơi, đơn sáng nay của chị giao trước giờ hẹn được ko xem tiến độ giúp","anh ơi, đơn sáng nay của chị giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-10294,train,PRODUCT_DETAIL,"ê bot, giá trên menu của phở gà đã gồm hộp chưa","ê bot, giá trên menu của phở gà đã gồm hộp chưa"
+Cần ngữ cảnh,intent-10308,train,PRODUCT_DETAIL,"Xin hỏi, món vừa xem có nguyên liệu từ sữa không?","xin hỏi, món vừa xem có nguyên liệu từ sữa không?"
+Giao thoa chính sách và món,intent-10344,train,PRODUCT_DETAIL,canh chua cá có được đóng hộp riêng không ạ?,canh chua cá có được đóng hộp riêng không ạ?
+Giao thoa trạng thái và yêu cầu,intent-10364,train,ORDER_STATUS,"ad ơi, check giúp trạng thái thanh toán của đơn tối nay của anh?","ad ơi, check giúp trạng thái thanh toán của đơn tối nay của anh?"
+Cần ngữ cảnh,intent-10384,train,PRODUCT_DETAIL,Mua 12 phần món vừa xem tính riêng hết bao nhiêu ạ,mua 12 phần món vừa xem tính riêng hết bao nhiêu ạ
+Cần ngữ cảnh,intent-10396,train,PRODUCT_DETAIL,Có sẵn món này ở chi nhánh Hà Nội chứ,có sẵn món này ở chi nhánh hà nội chứ
+Giao thoa chính sách và món,intent-10425,train,PRODUCT_DETAIL,Giá của bún chả hà nội đã tính cả phần ăn kèm chưa vậy ạ?,giá của bún chả hà nội đã tính cả phần ăn kèm chưa vậy ạ?
+Giao thoa chính sách và món,intent-10455,train,PRODUCT_DETAIL,Giá của cá basa kho đã tính cả phần ăn kèm ch nhỉ?,giá của cá basa kho đã tính cả phần ăn kèm chưa nhỉ?
+Cần ngữ cảnh,intent-10497,train,PRODUCT_SEARCH,trừ món vừa xem thì bữa trưa nay nên ăn gì nhỉ,trừ món vừa xem thì bữa trưa nay nên ăn gì nhỉ
+Giao thoa trạng thái và yêu cầu,intent-10520,train,ORDER_STATUS,"shop cho hỏi, check giúp trạng thái thanh toán của đơn hàng 12784","shop cho hỏi, check giúp trạng thái thanh toán của đơn hàng order_id"
+Giao thoa trạng thái và yêu cầu,intent-10618,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn #16236,check giúp trạng thái thanh toán của đơn order_id
+Giao thoa chính sách và món,intent-10650,train,PRODUCT_DETAIL,"anh ơi, giá trên menu của trứng cuộn đã gồm hộp chưa","anh ơi, giá trên menu của trứng cuộn đã gồm hộp chưa"
+Cần ngữ cảnh,intent-10652,train,PRODUCT_DETAIL,"alo shop, muốn thêm tỏi vào suất này có đc chứ","alo shop, muốn thêm tỏi vào suất này có được chứ"
+Cần ngữ cảnh,intent-10658,train,PRODUCT_DETAIL,Muốn bít suất này có bao gồm đồ uống ko nhỉ,muốn biết suất này có bao gồm đồ uống không nhỉ
+Cần ngữ cảnh,intent-10674,train,PRODUCT_SEARCH,Có món nào rẻ hơn món vừa xem ko,có món nào rẻ hơn món vừa xem không
+Cần ngữ cảnh,intent-10711,train,PRODUCT_DETAIL,Phần tiêu chuẩn của món này đủ hai người chia nhau không,phần tiêu chuẩn của món này đủ hai người chia nhau không
+Cần ngữ cảnh,intent-10713,train,PRODUCT_DETAIL,"Chị ơi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không?","chị ơi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không?"
+Giao thoa chính sách và món,intent-10740,train,PRODUCT_SEARCH,Có chương trình combo món xào nào cho hai người?,có chương trình combo món xào nào cho hai người?
+Giao thoa trạng thái và yêu cầu,intent-10765,train,ORDER_STATUS,"Anh ơi, đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp","anh ơi, đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-10771,train,PRODUCT_SEARCH,"quán ơi, có chương trình combo đồ uống nào cho hai người","quán ơi, có chương trình combo đồ uống nào cho hai người"
+Giao thoa chính sách và món,intent-10800,train,PRODUCT_DETAIL,gia cua nem ran da tinh ca phan an kem chua a,gia cua nem ran da tinh ca phan an kem chua a
+Nghi vấn phạm vi,intent-10841,train,OUT_OF_SCOPE,"Cho mình hỏi, tra đơn sửa bàn phím ở trung tâm điện máy?","cho mình hỏi, tra đơn sửa bàn phím ở trung tâm điện máy?"
+Nghi vấn phạm vi,intent-10853,train,OUT_OF_SCOPE,"shop cho hoi, tra don sua may anh o trung tam dien may","shop cho hoi, tra don sua may anh o trung tam dien may"
+Giao thoa chính sách và món,intent-10867,train,PRODUCT_DETAIL,Giá của mì xào bò đã tính cả phần ăn kèm chưa?,giá của mì xào bò đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-10932,train,PRODUCT_SEARCH,"Anh ơi, có chương trình combo món tráng miệng nào cho hai người","anh ơi, có chương trình combo món tráng miệng nào cho hai người"
+Giao thoa trạng thái và yêu cầu,intent-10946,train,ORDER_STATUS,"e bot, don #19602 giao truoc gio hen duoc khong xem tien do giup","e bot, don order_id giao truoc gio hen duoc khong xem tien do giup"
+Cần ngữ cảnh,intent-10976,train,PRODUCT_DETAIL,"quán ơi, phần tiêu chuẩn của món đó đủ hai người chia nhau không?","quán ơi, phần tiêu chuẩn của món đó đủ hai người chia nhau không?"
+Giao thoa chính sách và món,intent-11023,train,PRODUCT_DETAIL,"Xin hỏi, giá của há cảo hấp đã tính cả phần ăn kèm ch","xin hỏi, giá của há cảo hấp đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-11059,train,PRODUCT_DETAIL,Trà đào cam sả có được đóng hộp riêng ko nha,trà đào cam sả có được đóng hộp riêng không nha
+Cần ngữ cảnh,intent-11076,train,PRODUCT_DETAIL,"cho tớ hỏi, check giá bán món này tại Vũng Tàu","cho tớ hỏi, check giá bán món này tại vũng tàu"
+Nghi vấn phạm vi,intent-11078,train,OUT_OF_SCOPE,"Mình hỏi chút, tra đơn sửa đồng hồ ở trung tâm điện máy","mình hỏi chút, tra đơn sửa đồng hồ ở trung tâm điện máy"
+Giao thoa trạng thái và yêu cầu,intent-11080,train,ORDER_STATUS,đơn tôi vừa đặt giao trước giờ hẹn đc ko xem tiến độ giùm nhỉ?,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giùm nhỉ?
+Giao thoa trạng thái và yêu cầu,intent-11095,train,ORDER_STATUS,"Cho tớ hỏi, check giúp trạng thái thanh toán của đơn #18653?","cho tớ hỏi, check giúp trạng thái thanh toán của đơn order_id?"
+Nghi vấn phạm vi,intent-11134,train,OUT_OF_SCOPE,Tra đơn sửa loa bluetooth ở trung tâm điện máy?,tra đơn sửa loa bluetooth ở trung tâm điện máy?
+Giao thoa trạng thái và yêu cầu,intent-11145,train,ORDER_STATUS,Đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp vậy ạ,đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp vậy ạ
+Cần ngữ cảnh,intent-11147,train,PRODUCT_DETAIL,hạn dùng sau khi nhận suất này là bao lâu,hạn dùng sau khi nhận suất này là bao lâu
+Giao thoa chính sách và món,intent-11169,train,PRODUCT_DETAIL,"chị ơi, bánh xèo có được đóng hộp riêng không?","chị ơi, bánh xèo có được đóng hộp riêng không?"
+Nghi vấn phạm vi,intent-11184,train,OUT_OF_SCOPE,"ê bot, tra đơn sửa máy in ở trung tâm điện máy","ê bot, tra đơn sửa máy in ở trung tâm điện máy"
+Nghi vấn phạm vi,intent-11212,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Tây Ban Nha nha,dịch tên món ăn sang tiếng tây ban nha nha
+Giao thoa chính sách và món,intent-11224,train,PRODUCT_DETAIL,"Cho tớ hỏi, giá trên menu của khoai tây chiên đã gồm hộp chưa?","cho tớ hỏi, giá trên menu của khoai tây chiên đã gồm hộp chưa?"
+Giao thoa chính sách và món,intent-11236,train,PRODUCT_SEARCH,có chương trình combo nước ép nào cho hai người nha,có chương trình combo nước ép nào cho hai người nha
+Giao thoa chính sách và món,intent-11240,train,PRODUCT_DETAIL,Giá của bún mắm đã tính cả phần ăn kèm chưa nha,giá của bún mắm đã tính cả phần ăn kèm chưa nha
+Cần ngữ cảnh,intent-11246,train,PRODUCT_DETAIL,"Cho em hỏi, cho biết kích thước suất tiêu chuẩn của suất này","cho em hỏi, cho biết kích thước suất tiêu chuẩn của suất này"
+Cần ngữ cảnh,intent-11258,train,PRODUCT_DETAIL,Mon do co nguyen lieu tu sua khong a,mon do co nguyen lieu tu sua khong a
+Nghi vấn phạm vi,intent-11283,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Tây Ban Nha,dịch tên món ăn sang tiếng tây ban nha
+Giao thoa chính sách và món,intent-11306,train,PRODUCT_DETAIL,giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm ch?,giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm chưa?
+Giao thoa trạng thái và yêu cầu,intent-11316,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn của mình?,check giúp trạng thái thanh toán của đơn của mình?
+Giao thoa chính sách và món,intent-11354,train,PRODUCT_DETAIL,"Ad ơi, giá của chè đậu xanh đã tính cả phần ăn kèm ch","ad ơi, giá của chè đậu xanh đã tính cả phần ăn kèm chưa"
+Cần ngữ cảnh,intent-11355,train,PRODUCT_DETAIL,Có thể yêu cầu để riêng sốt của món đó không vậy ạ,có thể yêu cầu để riêng sốt của món đó không vậy ạ
+Nghi vấn phạm vi,intent-11368,train,OUT_OF_SCOPE,"shop oi, dich ten mon an sang tieng han?","shop oi, dich ten mon an sang tieng han?"
+Cần ngữ cảnh,intent-11398,train,PRODUCT_DETAIL,"Shop cho hoi, cho biet nguon goc nguyen lieu lam mon nay?","shop cho hoi, cho biet nguon goc nguyen lieu lam mon nay?"
+Cần ngữ cảnh,intent-11408,train,PRODUCT_DETAIL,"Cho mình hỏi, món ở trên có nguyên liệu từ sữa không?","cho mình hỏi, món ở trên có nguyên liệu từ sữa không?"
+Giao thoa chính sách và món,intent-11409,train,PRODUCT_DETAIL,sữa chua trái cây có được đóng hộp riêng không ạ?,sữa chua trái cây có được đóng hộp riêng không ạ?
+Cần ngữ cảnh,intent-11447,train,PRODUCT_DETAIL,"Chào shop, mục nguyên liệu của món này có ghi tôm không?","chào shop, mục nguyên liệu của món này có ghi tôm không?"
+Giao thoa trạng thái và yêu cầu,intent-11463,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn mình đặt lúc nãy nhỉ,check giúp trạng thái thanh toán của đơn mình đặt lúc nãy nhỉ
+Cần ngữ cảnh,intent-11478,train,PRODUCT_DETAIL,Phan lon cua suat nay dat hon phan thuong bao nhieu,phan lon cua suat nay dat hon phan thuong bao nhieu
+Giao thoa trạng thái và yêu cầu,intent-11500,train,ORDER_STATUS,Đơn hàng 13318 giao trước giờ hẹn được không xem tiến độ giúp ạ?,đơn hàng order_id giao trước giờ hẹn được không xem tiến độ giúp ạ?
+Nghi vấn phạm vi,intent-11537,train,OUT_OF_SCOPE,"ê bot, dịch tên món ăn sang tiếng Nga?","ê bot, dịch tên món ăn sang tiếng nga?"
+Cần ngữ cảnh,intent-11548,train,PRODUCT_DETAIL,món suất này ăn lúc nguội có ngon không vậy ạ?,món suất này ăn lúc nguội có ngon không vậy ạ?
+Giao thoa chính sách và món,intent-11612,train,PRODUCT_DETAIL,Cà phê sữa đá có được đóng hộp riêng không,cà phê sữa đá có được đóng hộp riêng không
+Nghi vấn phạm vi,intent-11623,train,OUT_OF_SCOPE,"Chào shop, dịch tên món ăn sang tiếng Anh","chào shop, dịch tên món ăn sang tiếng anh"
+Nghi vấn phạm vi,intent-11626,train,OUT_OF_SCOPE,"mình hỏi chút, dịch tên món ăn sang tiếng Đức","mình hỏi chút, dịch tên món ăn sang tiếng đức"
+Cần ngữ cảnh,intent-11688,train,PRODUCT_DETAIL,"E bot, muon xem nhan dinh duong tren phan mon nay","e bot, muon xem nhan dinh duong tren phan mon nay"
+Cần ngữ cảnh,intent-11690,train,PRODUCT_DETAIL,"bạn cho mình hỏi, xem giúp suất này có dùng chung dụng cụ với món chứa cua không","bạn cho mình hỏi, xem giúp suất này có dùng chung dụng cụ với món chứa cua không"
+Nghi vấn phạm vi,intent-11699,train,OUT_OF_SCOPE,"chào shop, tra đơn sửa máy ảnh ở trung tâm điện máy","chào shop, tra đơn sửa máy ảnh ở trung tâm điện máy"
+Nghi vấn phạm vi,intent-11734,train,OUT_OF_SCOPE,Tra don sua may anh o trung tam dien may a,tra don sua may anh o trung tam dien may a
+Giao thoa trạng thái và yêu cầu,intent-11774,train,ORDER_STATUS,"Bên mình ơi, check giúp trạng thái thanh toán của đơn của mình?","bên mình ơi, check giúp trạng thái thanh toán của đơn của mình?"
+Giao thoa chính sách và món,intent-11776,train,PRODUCT_DETAIL,"Chị ơi, giá trên menu của hamburger bò đã gồm hộp chưa","chị ơi, giá trên menu của hamburger bò đã gồm hộp chưa"
+Giao thoa trạng thái và yêu cầu,intent-11785,train,ORDER_STATUS,"xin hỏi, check giùm trạng thái thanh toán của mã đơn 19893","xin hỏi, check giùm trạng thái thanh toán của mã đơn order_id"
+Giao thoa trạng thái và yêu cầu,intent-11795,train,ORDER_STATUS,Don vua chot giao truoc gio hen duoc khong xem tien do giup a,don vua chot giao truoc gio hen duoc khong xem tien do giup a
+Nghi vấn phạm vi,intent-11807,train,OUT_OF_SCOPE,Tra don sua may lanh o trung tam dien may nha,tra don sua may lanh o trung tam dien may nha
+Cần ngữ cảnh,intent-11832,train,PRODUCT_DETAIL,"shop cho hỏi, cho xem lượng muối trong món đó?","shop cho hỏi, cho xem lượng muối trong món đó?"
+Giao thoa chính sách và món,intent-11845,train,PRODUCT_SEARCH,Có chương trình combo phở nào cho hai người nha?,có chương trình combo phở nào cho hai người nha?
+Giao thoa chính sách và món,intent-11847,train,PRODUCT_DETAIL,"Chị ơi, bún thịt nướng có được đóng hộp riêng không?","chị ơi, bún thịt nướng có được đóng hộp riêng không?"
+Giao thoa trạng thái và yêu cầu,intent-11893,train,ORDER_STATUS,"Quán ơi, check giúp trạng thái thanh toán của đơn vừa rồi","quán ơi, check giúp trạng thái thanh toán của đơn vừa rồi"
+Cần ngữ cảnh,intent-11913,train,PRODUCT_SEARCH,"Cho em hỏi, có món nào rẻ hơn món vừa xem không?","cho em hỏi, có món nào rẻ hơn món vừa xem không?"
+Cần ngữ cảnh,intent-11926,train,PRODUCT_SEARCH,"Cho tớ hỏi, có món nào rẻ hơn món ở trên không","cho tớ hỏi, có món nào rẻ hơn món ở trên không"
+Giao thoa chính sách và món,intent-11938,train,PRODUCT_DETAIL,"shop ơi, giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm ch","shop ơi, giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm chưa"
+Giao thoa trạng thái và yêu cầu,intent-11972,train,ORDER_STATUS,đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp ạ,đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp ạ
+Nghi vấn phạm vi,intent-11973,train,OUT_OF_SCOPE,"Mình hỏi chút, tra đơn sửa tivi ở trung tâm điện máy","mình hỏi chút, tra đơn sửa tivi ở trung tâm điện máy"
+Giao thoa trạng thái và yêu cầu,intent-11981,train,ORDER_STATUS,"bạn ơi, check giúp trạng thái thanh toán của đơn tôi vừa đặt","bạn ơi, check giúp trạng thái thanh toán của đơn tôi vừa đặt"
+Nghi vấn phạm vi,intent-11993,train,OUT_OF_SCOPE,dich ten mon an sang tieng duc a?,dich ten mon an sang tieng duc a?
+Giao thoa chính sách và món,intent-12000,train,PRODUCT_DETAIL,"Cho em hỏi, bánh mì thịt nướng có đc đóng hộp riêng không","cho em hỏi, bánh mì thịt nướng có được đóng hộp riêng không"
+Nghi vấn phạm vi,intent-12001,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Thái nhỉ?,dịch tên món ăn sang tiếng thái nhỉ?
+Cần ngữ cảnh,intent-12007,train,PRODUCT_SEARCH,Gợi ý món tương tự suất này nhưng ít dầu hơn ạ?,gợi ý món tương tự suất này nhưng ít dầu hơn ạ?
+Cần ngữ cảnh,intent-12016,train,PRODUCT_SEARCH,Trừ món này thì bữa tối nên ăn gì,trừ món này thì bữa tối nên ăn gì
+Giao thoa chính sách và món,intent-12025,train,PRODUCT_DETAIL,"Ê bot, giá trên menu của bánh canh giò heo đã gồm hộp ch?","ê bot, giá trên menu của bánh canh giò heo đã gồm hộp chưa?"
+Nghi vấn phạm vi,intent-12056,train,OUT_OF_SCOPE,dich ten mon an sang tieng han?,dich ten mon an sang tieng han?
+Cần ngữ cảnh,intent-12090,train,PRODUCT_SEARCH,muốn chọn món ngoài món vừa xem mà cùng tầm giá?,muốn chọn món ngoài món vừa xem mà cùng tầm giá?
+Giao thoa chính sách và món,intent-12098,train,PRODUCT_DETAIL,"Ban oi, gia cua bun bo hue da tinh ca phan an kem chua","ban oi, gia cua bun bo hue da tinh ca phan an kem chua"
+Cần ngữ cảnh,intent-12110,train,PRODUCT_DETAIL,"shop cho hoi, mon mon do an luc nguoi co ngon khong?","shop cho hoi, mon mon do an luc nguoi co ngon khong?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-12138,train,PRODUCT_DETAIL,giá trên menu của suất này đã gồm hộp ch nhỉ?,giá trên menu của suất này đã gồm hộp chưa nhỉ?
+Giao thoa chính sách và món,intent-12158,train,PRODUCT_DETAIL,"Cho em hỏi, bún măng vịt có được đóng hộp riêng không","cho em hỏi, bún măng vịt có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-12159,train,PRODUCT_DETAIL,Giá trên menu của bánh cuốn đã gồm hộp chưa ạ,giá trên menu của bánh cuốn đã gồm hộp chưa ạ
+Giao thoa chính sách và món,intent-12200,train,PRODUCT_SEARCH,có chương trình combo bánh mì nào cho hai người nhỉ,có chương trình combo bánh mì nào cho hai người nhỉ
+Giao thoa chính sách và món,intent-12201,train,PRODUCT_DETAIL,Giá trên menu của chè khúc bạch đã gồm hộp chưa vậy ạ,giá trên menu của chè khúc bạch đã gồm hộp chưa vậy ạ
+Cần ngữ cảnh,intent-12206,train,PRODUCT_DETAIL,menu đang ghi món vừa xem là hết hay còn?,menu đang ghi món vừa xem là hết hay còn?
+Nghi vấn phạm vi,intent-12207,train,OUT_OF_SCOPE,"cho em hỏi, dịch tên món ăn sang tiếng Pháp","cho em hỏi, dịch tên món ăn sang tiếng pháp"
+Giao thoa chính sách và món,intent-12311,train,PRODUCT_DETAIL,Cơm gà xối mỡ có được đóng hộp riêng không,cơm gà xối mỡ có được đóng hộp riêng không
+Giao thoa trạng thái và yêu cầu,intent-12355,train,ORDER_STATUS,"Xin hỏi, check giúp trạng thái thanh toán của đơn khách vừa đặt","xin hỏi, check giúp trạng thái thanh toán của đơn khách vừa đặt"
+Cần ngữ cảnh,intent-12362,train,PRODUCT_SEARCH,"chào bạn, muốn chọn món ngoài món đó mà cùng tầm giá","chào bạn, muốn chọn món ngoài món đó mà cùng tầm giá"
+Giao thoa trạng thái và yêu cầu,intent-12369,train,ORDER_STATUS,"mình hỏi chút, check giúp trạng thái thanh toán của đơn bên em","mình hỏi chút, check giúp trạng thái thanh toán của đơn bên em"
+Cần ngữ cảnh,intent-12374,train,PRODUCT_SEARCH,Muốn chọn món ngoài món vừa xem mà cùng tầm giá vậy ạ?,muốn chọn món ngoài món vừa xem mà cùng tầm giá vậy ạ?
+Giao thoa chính sách và món,intent-12389,train,PRODUCT_SEARCH,"shop cho hoi, co chuong trinh combo pho nao cho hai nguoi?","shop cho hoi, co chuong trinh combo pho nao cho hai nguoi?"
+Giao thoa trạng thái và yêu cầu,intent-12444,train,ORDER_STATUS,"Chào shop, check giúp trạng thái thanh toán của đơn mang về của mình?","chào shop, check giúp trạng thái thanh toán của đơn mang về của mình?"
+Giao thoa chính sách và món,intent-12450,train,PRODUCT_DETAIL,"Chao shop, gia tren menu cua com ca kho to da gom hop chua","chao shop, gia tren menu cua com ca kho to da gom hop chua"
+Nghi vấn phạm vi,intent-12496,train,OUT_OF_SCOPE,tra đơn sửa máy tính ở trung tâm điện máy?,tra đơn sửa máy tính ở trung tâm điện máy?
+Giao thoa chính sách và món,intent-12503,train,PRODUCT_SEARCH,"shop cho hoi, co chuong trinh combo tra sua nao cho hai nguoi","shop cho hoi, co chuong trinh combo tra sua nao cho hai nguoi"
+Giao thoa chính sách và món,intent-12509,train,PRODUCT_DETAIL,Gia cua banh cuon da tinh ca phan an kem chua a,gia cua banh cuon da tinh ca phan an kem chua a
+Cần ngữ cảnh,intent-12546,train,PRODUCT_DETAIL,món đó có ghi cảnh báo dị ứng nào vậy ạ?,món đó có ghi cảnh báo dị ứng nào vậy ạ?
+Giao thoa chính sách và món,intent-12552,train,PRODUCT_DETAIL,giá trên menu của cơm tấm sườn đã gồm hộp ch v ạ,giá trên menu của cơm tấm sườn đã gồm hộp chưa vậy ạ
+Giao thoa chính sách và món,intent-12554,train,PRODUCT_SEARCH,Có chương trình combo món xào nào cho hai người nhỉ,có chương trình combo món xào nào cho hai người nhỉ
+Giao thoa chính sách và món,intent-12563,train,PRODUCT_DETAIL,"alo shop, giá trên menu của đậu hũ sốt cà đã gồm hộp chưa","alo shop, giá trên menu của đậu hũ sốt cà đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-12591,train,PRODUCT_DETAIL,"ê bot, đậu hũ sốt cà có được đóng hộp riêng không","ê bot, đậu hũ sốt cà có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-12609,train,PRODUCT_DETAIL,"Quan oi, che khuc bach co duoc dong hop rieng khong?","quan oi, che khuc bach co duoc dong hop rieng khong?"
+Nghi vấn phạm vi,intent-12612,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Ý ạ,dịch tên món ăn sang tiếng ý ạ
+Giao thoa chính sách và món,intent-12618,train,PRODUCT_SEARCH,Co chuong trinh combo mon xao nao cho hai nguoi nha,co chuong trinh combo mon xao nao cho hai nguoi nha
+Giao thoa trạng thái và yêu cầu,intent-12720,train,ORDER_STATUS,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp
+Nghi vấn phạm vi,intent-12762,train,OUT_OF_SCOPE,tra đơn sửa máy ảnh ở trung tâm điện máy,tra đơn sửa máy ảnh ở trung tâm điện máy
+Cần ngữ cảnh,intent-12768,train,PRODUCT_DETAIL,"ad ơi, món này có ghi cảnh báo dị ứng nào","ad ơi, món này có ghi cảnh báo dị ứng nào"
+Giao thoa chính sách và món,intent-12770,train,PRODUCT_DETAIL,Giá trên menu của cá viên chiên đã gồm hộp chưa?,giá trên menu của cá viên chiên đã gồm hộp chưa?
+Cần ngữ cảnh,intent-12801,train,PRODUCT_DETAIL,"Xin hỏi, nếu chỉ gọi đúng món ở trên thì bao nhiêu tiền","xin hỏi, nếu chỉ gọi đúng món ở trên thì bao nhiêu tiền"
+Giao thoa trạng thái và yêu cầu,intent-12806,train,ORDER_STATUS,Đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp,đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp
+Nghi vấn phạm vi,intent-12826,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Ý,dịch tên món ăn sang tiếng ý
+Giao thoa trạng thái và yêu cầu,intent-12860,train,ORDER_STATUS,"Chào bạn, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp","chào bạn, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp"
+Cần ngữ cảnh,intent-12973,train,PRODUCT_DETAIL,"shop ơi, menu đang ghi món này là hết hay còn?","shop ơi, menu đang ghi món này là hết hay còn?"
+Giao thoa trạng thái và yêu cầu,intent-12983,train,ORDER_STATUS,Don cua toi giao truoc gio hen duoc khong xem tien do giup vay a?,don cua toi giao truoc gio hen duoc khong xem tien do giup vay a?
+Giao thoa chính sách và món,intent-13022,train,PRODUCT_DETAIL,"quan oi, gia cua bun mang vit da tinh ca phan an kem chua?","quan oi, gia cua bun mang vit da tinh ca phan an kem chua?"
+Giao thoa trạng thái và yêu cầu,intent-13055,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn vừa chốt nhỉ?,check giúp trạng thái thanh toán của đơn vừa chốt nhỉ?
+Giao thoa chính sách và món,intent-13090,train,PRODUCT_DETAIL,"Alo shop, giá trên menu của gỏi cuốn tôm thịt đã gồm hộp chưa","alo shop, giá trên menu của gỏi cuốn tôm thịt đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-13105,train,PRODUCT_DETAIL,Giá trên menu của bánh xèo đã gồm hộp chưa nhỉ,giá trên menu của bánh xèo đã gồm hộp chưa nhỉ
+Cần ngữ cảnh,intent-13110,train,PRODUCT_DETAIL,"shop oi, mua 3 phan mon vua xem tinh rieng het bao nhieu","shop oi, mua 3 phan mon vua xem tinh rieng het bao nhieu"
+Giao thoa chính sách và món,intent-13113,train,PRODUCT_DETAIL,giá trên menu của bánh canh giò heo đã gồm hộp chưa?,giá trên menu của bánh canh giò heo đã gồm hộp chưa?
+Cần ngữ cảnh,intent-13135,train,PRODUCT_SEARCH,"ê bot, cho vài lựa chọn khác nếu hết món vừa xem?","ê bot, cho vài lựa chọn khác nếu hết món vừa xem?"
+Cần ngữ cảnh,intent-13163,train,PRODUCT_DETAIL,"chị ơi, muốn biết món đó có bao gồm đồ uống không","chị ơi, muốn biết món đó có bao gồm đồ uống không"
+Giao thoa chính sách và món,intent-13170,train,PRODUCT_DETAIL,Giá của cơm rang dưa bò đã tính cả phần ăn kèm chưa,giá của cơm rang dưa bò đã tính cả phần ăn kèm chưa
+Cần ngữ cảnh,intent-13187,train,PRODUCT_SEARCH,"Chào bạn, cho vài lựa chọn khác nếu hết món ở trên","chào bạn, cho vài lựa chọn khác nếu hết món ở trên"
+Giao thoa trạng thái và yêu cầu,intent-13209,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn của tớ nhỉ,check giúp trạng thái thanh toán của đơn của tớ nhỉ
+Giao thoa chính sách và món,intent-13213,train,PRODUCT_DETAIL,"Cho tớ hỏi, giá trên menu của cơm gà xối mỡ đã gồm hộp chưa","cho tớ hỏi, giá trên menu của cơm gà xối mỡ đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-13254,train,PRODUCT_DETAIL,"Cho minh hoi, com rang dua bo co duoc dong hop rieng khong","cho minh hoi, com rang dua bo co duoc dong hop rieng khong"
+Nghi vấn phạm vi,intent-13276,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Nga ạ,dịch tên món ăn sang tiếng nga ạ
+Giao thoa chính sách và món,intent-13289,train,PRODUCT_DETAIL,"Quán ơi, rau câu dừa có được đóng hộp riêng không?","quán ơi, rau câu dừa có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-13344,train,PRODUCT_SEARCH,co chuong trinh combo mon khai vi nao cho hai nguoi vay a?,co chuong trinh combo mon khai vi nao cho hai nguoi vay a?
+Giao thoa chính sách và món,intent-13345,train,PRODUCT_DETAIL,giá của mực chiên giòn đã tính cả phần ăn kèm chưa?,giá của mực chiên giòn đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-13363,train,PRODUCT_DETAIL,"Minh hoi chut, nuoc ep cam co duoc dong hop rieng khong","minh hoi chut, nuoc ep cam co duoc dong hop rieng khong"
+Giao thoa chính sách và món,intent-13400,train,PRODUCT_DETAIL,cháo sườn có được đóng hộp riêng không,cháo sườn có được đóng hộp riêng không
+Nghi vấn phạm vi,intent-13474,train,OUT_OF_SCOPE,Tra đơn sửa bàn phím ở trung tâm điện máy ạ?,tra đơn sửa bàn phím ở trung tâm điện máy ạ?
+Giao thoa chính sách và món,intent-13479,train,PRODUCT_DETAIL,Nem rán có được đóng hộp riêng không,nem rán có được đóng hộp riêng không
+Giao thoa trạng thái và yêu cầu,intent-13496,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn tôi vừa đặt nha,check giúp trạng thái thanh toán của đơn tôi vừa đặt nha
+Cần ngữ cảnh,intent-13508,train,PRODUCT_DETAIL,"bên mình ơi, món vừa xem có ghi cảnh báo dị ứng nào","bên mình ơi, món vừa xem có ghi cảnh báo dị ứng nào"
+Giao thoa trạng thái và yêu cầu,intent-13575,train,ORDER_STATUS,"bên mình ơi, check giúp trạng thái thanh toán của đơn vừa rồi","bên mình ơi, check giúp trạng thái thanh toán của đơn vừa rồi"
+Nghi vấn phạm vi,intent-13589,train,OUT_OF_SCOPE,"shop cho hỏi, tra đơn sửa bàn phím ở trung tâm điện máy","shop cho hỏi, tra đơn sửa bàn phím ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-13632,train,PRODUCT_SEARCH,có chương trình combo bún nào cho hai người nha?,có chương trình combo bún nào cho hai người nha?
+Cần ngữ cảnh,intent-13656,train,PRODUCT_DETAIL,"Anh oi, an mot phan mon o tren nap bao nhieu nang luong","anh oi, an mot phan mon o tren nap bao nhieu nang luong"
+Nghi vấn phạm vi,intent-13660,train,OUT_OF_SCOPE,tra đơn sửa máy lạnh ở trung tâm điện máy nhỉ?,tra đơn sửa máy lạnh ở trung tâm điện máy nhỉ?
+Giao thoa chính sách và món,intent-13701,train,PRODUCT_SEARCH,có chương trình combo món xào nào cho hai người vậy ạ,có chương trình combo món xào nào cho hai người vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-13873,train,ORDER_STATUS,"cho tớ hỏi, check giúp trạng thái thanh toán của đơn hàng 12451","cho tớ hỏi, check giúp trạng thái thanh toán của đơn hàng order_id"
+Nghi vấn phạm vi,intent-13927,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Nga,dịch tên món ăn sang tiếng nga
+Giao thoa chính sách và món,intent-13932,train,PRODUCT_DETAIL,Giá trên menu của bún bò huế đã gồm hộp chưa ạ,giá trên menu của bún bò huế đã gồm hộp chưa ạ
+Giao thoa trạng thái và yêu cầu,intent-13934,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn khách vừa đặt ạ,check giúp trạng thái thanh toán của đơn khách vừa đặt ạ
+Giao thoa trạng thái và yêu cầu,intent-13989,train,ORDER_STATUS,"chào bạn, mã đơn 13655 giao trước giờ hẹn được không xem tiến độ giúp","chào bạn, mã đơn order_id giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-14002,train,PRODUCT_DETAIL,"ad ơi, giá trên menu của nước ép cam đã gồm hộp chưa","ad ơi, giá trên menu của nước ép cam đã gồm hộp chưa"
+Cần ngữ cảnh,intent-14015,train,PRODUCT_DETAIL,"Shop cho hỏi, món món này ăn lúc nguội có ngon không?","shop cho hỏi, món món này ăn lúc nguội có ngon không?"
+Giao thoa chính sách và món,intent-14131,train,PRODUCT_DETAIL,giá trên menu của bánh cuốn đã gồm hộp ch?,giá trên menu của bánh cuốn đã gồm hộp chưa?
+Giao thoa trạng thái và yêu cầu,intent-14149,train,ORDER_STATUS,Check giup trang thai thanh toan cua don minh dat luc nay vay a,check giup trang thai thanh toan cua don minh dat luc nay vay a
+Giao thoa chính sách và món,intent-14218,train,PRODUCT_DETAIL,giá trên menu của sữa chua trái cây đã gồm hộp chưa ạ,giá trên menu của sữa chua trái cây đã gồm hộp chưa ạ
+Giao thoa trạng thái và yêu cầu,intent-14229,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn tôi vừa đặt,check giúp trạng thái thanh toán của đơn tôi vừa đặt
+Giao thoa chính sách và món,intent-14246,train,PRODUCT_DETAIL,"ben minh oi, gia cua mi xao bo da tinh ca phan an kem chua","ben minh oi, gia cua mi xao bo da tinh ca phan an kem chua"
+Nghi vấn phạm vi,intent-14265,train,OUT_OF_SCOPE,"Alo shop, dịch tên món ăn sang tiếng Đức?","alo shop, dịch tên món ăn sang tiếng đức?"
+Giao thoa chính sách và món,intent-14295,train,PRODUCT_SEARCH,"Bạn cho mik hỏi, có chương trình combo món tráng miệng nào cho hai người","bạn cho mình hỏi, có chương trình combo món tráng miệng nào cho hai người"
+Giao thoa trạng thái và yêu cầu,intent-14367,train,ORDER_STATUS,Don khach vua dat giao truoc gio hen duoc khong xem tien do giup nhi?,don khach vua dat giao truoc gio hen duoc khong xem tien do giup nhi?
+Cần ngữ cảnh,intent-14374,train,PRODUCT_DETAIL,Thấy ảnh món đó ngon quá bên trong có gì nha,thấy ảnh món đó ngon quá bên trong có gì nha
+Giao thoa trạng thái và yêu cầu,intent-14395,train,ORDER_STATUS,"bên mình ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt?","bên mình ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt?"
+Nghi vấn phạm vi,intent-14436,train,OUT_OF_SCOPE,"Xin hoi, dich ten mon an sang tieng nga","xin hoi, dich ten mon an sang tieng nga"
+Giao thoa chính sách và món,intent-14441,train,PRODUCT_DETAIL,"Chào bạn, cơm gà xối mỡ có được đóng hộp riêng không","chào bạn, cơm gà xối mỡ có được đóng hộp riêng không"
+Nghi vấn phạm vi,intent-14452,train,OUT_OF_SCOPE,tra đơn sửa điện thoại ở trung tâm điện máy nha,tra đơn sửa điện thoại ở trung tâm điện máy nha
+Giao thoa trạng thái và yêu cầu,intent-14485,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn trưa nay của tôi nha?,check giúp trạng thái thanh toán của đơn trưa nay của tôi nha?
+Cần ngữ cảnh,intent-14516,train,PRODUCT_DETAIL,"Ad ơi, phần tiêu chuẩn của món vừa xem đủ hai người chia nhau không","ad ơi, phần tiêu chuẩn của món vừa xem đủ hai người chia nhau không"
+Cần ngữ cảnh,intent-14522,train,PRODUCT_DETAIL,Cho xem lượng muối trong suất này,cho xem lượng muối trong suất này
+Cần ngữ cảnh,intent-14533,train,PRODUCT_DETAIL,muốn thêm tôm vào món này có được chứ,muốn thêm tôm vào món này có được chứ
+Nghi vấn phạm vi,intent-14600,train,OUT_OF_SCOPE,Tra đơn sửa máy giặt ở trung tâm điện máy vậy ạ,tra đơn sửa máy giặt ở trung tâm điện máy vậy ạ
+Nghi vấn phạm vi,intent-14602,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Tây Ban Nha vậy ạ,dịch tên món ăn sang tiếng tây ban nha vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-14628,train,ORDER_STATUS,"cho tớ hỏi, đơn sáng nay của chị giao trước giờ hẹn được không xem tiến độ giùm","cho tớ hỏi, đơn sáng nay của chị giao trước giờ hẹn được không xem tiến độ giùm"
+Cần ngữ cảnh,intent-14651,train,PRODUCT_DETAIL,muốn xem nhãn dinh dưỡng trên phần suất này,muốn xem nhãn dinh dưỡng trên phần suất này
+Cần ngữ cảnh,intent-14679,train,PRODUCT_DETAIL,muốn xem nhãn dinh dưỡng trên phần món vừa xem nhỉ,muốn xem nhãn dinh dưỡng trên phần món vừa xem nhỉ
+Cần ngữ cảnh,intent-14774,train,PRODUCT_DETAIL,"Mình hỏi chút, phần tiêu chuẩn của suất này đủ hai người chia nhau ko","mình hỏi chút, phần tiêu chuẩn của suất này đủ hai người chia nhau không"
+Cần ngữ cảnh,intent-14804,train,PRODUCT_DETAIL,phần lớn của món này đắt hơn phần thường bao nhiêu?,phần lớn của món này đắt hơn phần thường bao nhiêu?
+Giao thoa chính sách và món,intent-14860,train,PRODUCT_SEARCH,Có chương trình combo bún nào cho hai người nhỉ?,có chương trình combo bún nào cho hai người nhỉ?
+Cần ngữ cảnh,intent-14878,train,PRODUCT_DETAIL,"Xin hỏi, cho mình xin hình phần lớn của món đó","xin hỏi, cho mình xin hình phần lớn của món đó"
+Giao thoa chính sách và món,intent-14890,train,PRODUCT_DETAIL,"bạn cho mình hỏi, giá của bánh canh cua đã tính cả phần ăn kèm chưa","bạn cho mình hỏi, giá của bánh canh cua đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-14902,train,PRODUCT_DETAIL,"Mình hỏi chút, giá trên menu của cơm cá kho tộ đã gồm hộp chưa","mình hỏi chút, giá trên menu của cơm cá kho tộ đã gồm hộp chưa"
+Nghi vấn phạm vi,intent-14911,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Pháp,dịch tên món ăn sang tiếng pháp
+Giao thoa trạng thái và yêu cầu,intent-14921,train,ORDER_STATUS,"bạn ơi, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp?","bạn ơi, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa chính sách và món,intent-14940,train,PRODUCT_SEARCH,Có chương trình combo món chay nào cho hai người?,có chương trình combo món chay nào cho hai người?
+Giao thoa chính sách và món,intent-14969,train,PRODUCT_SEARCH,Có chương trình combo đồ uống nào cho hai người,có chương trình combo đồ uống nào cho hai người
+Giao thoa trạng thái và yêu cầu,intent-14979,train,ORDER_STATUS,"Cho em hỏi, đơn vừa rồi giao trước giờ hẹn được không xem tiến độ giúp?","cho em hỏi, đơn vừa rồi giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa trạng thái và yêu cầu,intent-15003,train,ORDER_STATUS,"minh hoi chut, don sang nay cua chi giao truoc gio hen duoc khong xem tien do giup","minh hoi chut, don sang nay cua chi giao truoc gio hen duoc khong xem tien do giup"
+Giao thoa trạng thái và yêu cầu,intent-15040,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn tôi vừa đặt nhỉ,check giúp trạng thái thanh toán của đơn tôi vừa đặt nhỉ
+Cần ngữ cảnh,intent-15089,train,PRODUCT_DETAIL,"E bot, cho biet kich thuoc suat tieu chuan cua mon vua xem","e bot, cho biet kich thuoc suat tieu chuan cua mon vua xem"
+Giao thoa trạng thái và yêu cầu,intent-15106,train,ORDER_STATUS,"Cho mình hỏi, đơn sáng nay của chị giao trước giờ hẹn được không xem tiến độ giúp?","cho mình hỏi, đơn sáng nay của chị giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa trạng thái và yêu cầu,intent-15145,train,ORDER_STATUS,"Bạn cho mình hỏi, check giúp trạng thái thanh toán của đơn mang về của mình","bạn cho mình hỏi, check giúp trạng thái thanh toán của đơn mang về của mình"
+Giao thoa chính sách và món,intent-15153,train,PRODUCT_DETAIL,"Xin hỏi, giá của khoai tây chiên đã tính cả phần ăn kèm chưa?","xin hỏi, giá của khoai tây chiên đã tính cả phần ăn kèm chưa?"
+Cần ngữ cảnh,intent-15200,train,PRODUCT_DETAIL,"Bên mình ơi, mua 10 phần món đó tính riêng hết bao nhiêu?","bên mình ơi, mua 10 phần món đó tính riêng hết bao nhiêu?"
+Cần ngữ cảnh,intent-15206,train,PRODUCT_SEARCH,"chi oi, muon chon mon ngoai suat nay ma cung tam gia","chi oi, muon chon mon ngoai suat nay ma cung tam gia"
+Giao thoa chính sách và món,intent-15223,train,PRODUCT_DETAIL,Giá của hamburger bò đã tính cả phần ăn kèm ch,giá của hamburger bò đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-15231,train,ORDER_STATUS,Đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp ạ?,đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp ạ?
+Cần ngữ cảnh,intent-15236,train,PRODUCT_DETAIL,"minh hoi chut, mua 8 phan mon do tinh rieng het bao nhieu","minh hoi chut, mua 8 phan mon do tinh rieng het bao nhieu"
+Giao thoa chính sách và món,intent-15304,train,PRODUCT_DETAIL,giá trên menu của bánh khọt đã gồm hộp chưa ạ,giá trên menu của bánh khọt đã gồm hộp chưa ạ
+Giao thoa chính sách và món,intent-15377,train,PRODUCT_DETAIL,"Shop cho hỏi, giá của cơm tấm sườn đã tính cả phần ăn kèm chưa?","shop cho hỏi, giá của cơm tấm sườn đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-15379,train,PRODUCT_DETAIL,Xíu mại sốt cà có được đóng hộp riêng không ạ,xíu mại sốt cà có được đóng hộp riêng không ạ
+Nghi vấn phạm vi,intent-15417,train,OUT_OF_SCOPE,"anh ơi, tra đơn sửa điện thoại ở trung tâm điện máy","anh ơi, tra đơn sửa điện thoại ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-15509,train,PRODUCT_DETAIL,cá viên chiên có được đóng hộp riêng không,cá viên chiên có được đóng hộp riêng không
+Giao thoa chính sách và món,intent-15582,train,PRODUCT_SEARCH,"Shop cho hỏi, có chương trình combo món gà nào cho hai người","shop cho hỏi, có chương trình combo món gà nào cho hai người"
+Giao thoa chính sách và món,intent-15591,train,PRODUCT_DETAIL,xiu mai sot ca co duoc dong hop rieng khong?,xiu mai sot ca co duoc dong hop rieng khong?
+Giao thoa chính sách và món,intent-15600,train,PRODUCT_SEARCH,"Mình hỏi chút, có chương trình combo bún nào cho hai người","mình hỏi chút, có chương trình combo bún nào cho hai người"
+Giao thoa chính sách và món,intent-15691,train,PRODUCT_SEARCH,"Alo shop, có chương trình combo phở nào cho hai người","alo shop, có chương trình combo phở nào cho hai người"
+Giao thoa chính sách và món,intent-15707,train,PRODUCT_SEARCH,"chào bạn, có chương trình combo món xào nào cho hai người?","chào bạn, có chương trình combo món xào nào cho hai người?"
+Cần ngữ cảnh,intent-15742,train,PRODUCT_DETAIL,phần lớn của món đó đắt hơn phần thường bao nhiêu nha?,phần lớn của món đó đắt hơn phần thường bao nhiêu nha?
+Giao thoa chính sách và món,intent-15829,train,PRODUCT_DETAIL,giá của há cảo hấp đã tính cả phần ăn kèm ch ạ?,giá của há cảo hấp đã tính cả phần ăn kèm chưa ạ?
+Giao thoa chính sách và món,intent-15835,train,PRODUCT_DETAIL,gia tren menu cua bun cha ha noi da gom hop chua,gia tren menu cua bun cha ha noi da gom hop chua
+Cần ngữ cảnh,intent-15845,train,PRODUCT_DETAIL,Cho xem luong muoi trong mon nay?,cho xem luong muoi trong mon nay?
+Nghi vấn phạm vi,intent-15865,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Pháp ạ,dịch tên món ăn sang tiếng pháp ạ
+Giao thoa chính sách và món,intent-15929,train,PRODUCT_DETAIL,Giá của cơm cá kho tộ đã tính cả phần ăn kèm chưa?,giá của cơm cá kho tộ đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-15965,train,PRODUCT_DETAIL,"Xin hỏi, giá của chè khúc bạch đã tính cả phần ăn kèm chưa?","xin hỏi, giá của chè khúc bạch đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-15967,train,PRODUCT_DETAIL,giá của chè đậu xanh đã tính cả phần ăn kèm chưa vậy ạ,giá của chè đậu xanh đã tính cả phần ăn kèm chưa vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-15969,train,ORDER_STATUS,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giùm,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giùm
+Cần ngữ cảnh,intent-15975,train,PRODUCT_SEARCH,Gợi ý món tương tự món vừa xem nhưng ít dầu hơn?,gợi ý món tương tự món vừa xem nhưng ít dầu hơn?
+Giao thoa chính sách và món,intent-16020,train,PRODUCT_DETAIL,mực chiên giòn có được đóng hộp riêng không,mực chiên giòn có được đóng hộp riêng không
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-16025,train,PRODUCT_DETAIL,giá trên menu của món đó đã gồm hộp chưa,giá trên menu của món đó đã gồm hộp chưa
+Giao thoa chính sách và món,intent-16041,train,PRODUCT_DETAIL,Gia tren menu cua trung cuon da gom hop chua vay a?,gia tren menu cua trung cuon da gom hop chua vay a?
+Giao thoa chính sách và món,intent-16050,train,PRODUCT_DETAIL,giá của salad ức gà đã tính cả phần ăn kèm chưa ạ?,giá của salad ức gà đã tính cả phần ăn kèm chưa ạ?
+Giao thoa chính sách và món,intent-16081,train,PRODUCT_DETAIL,"chào shop, giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm chưa?","chào shop, giá của gỏi cuốn tôm thịt đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-16095,train,PRODUCT_SEARCH,"Bạn cho mình hỏi, có chương trình combo phở nào cho hai người?","bạn cho mình hỏi, có chương trình combo phở nào cho hai người?"
+Cần ngữ cảnh,intent-16302,train,PRODUCT_DETAIL,xem giúp món vừa xem có dùng chung dụng cụ với món chứa cá không,xem giúp món vừa xem có dùng chung dụng cụ với món chứa cá không
+Cần ngữ cảnh,intent-16329,train,PRODUCT_DETAIL,Xem giup mon o tren co dung chung dung cu voi mon chua ca khong,xem giup mon o tren co dung chung dung cu voi mon chua ca khong
+Cần ngữ cảnh,intent-16339,train,PRODUCT_DETAIL,Suất này có vị ngọt nhiều ko,suất này có vị ngọt nhiều không
+Giao thoa chính sách và món,intent-16361,train,PRODUCT_DETAIL,Giá của canh bí đỏ thịt bằm đã tính cả phần ăn kèm chưa ạ?,giá của canh bí đỏ thịt bằm đã tính cả phần ăn kèm chưa ạ?
+Cần ngữ cảnh,intent-16364,train,PRODUCT_DETAIL,Nếu chỉ gọi đúng món này thì bn tiền nhỉ?,nếu chỉ gọi đúng món này thì bao nhiêu tiền nhỉ?
+Giao thoa chính sách và món,intent-16373,train,PRODUCT_DETAIL,"shop cho hỏi, giá của sườn nướng bbq đã tính cả phần ăn kèm chưa?","shop cho hỏi, giá của sườn nướng bbq đã tính cả phần ăn kèm chưa?"
+Nghi vấn phạm vi,intent-16394,train,OUT_OF_SCOPE,"Alo shop, dich ten mon an sang tieng thai","alo shop, dich ten mon an sang tieng thai"
+Giao thoa chính sách và món,intent-16414,train,PRODUCT_DETAIL,giá của cá viên chiên đã tính cả phần ăn kèm chưa,giá của cá viên chiên đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-16450,train,ORDER_STATUS,Check giúp trạng thái thanh toán của mã đơn 14576,check giúp trạng thái thanh toán của mã đơn order_id
+Nghi vấn phạm vi,intent-16453,train,OUT_OF_SCOPE,tra đơn sửa bàn phím ở trung tâm điện máy nha,tra đơn sửa bàn phím ở trung tâm điện máy nha
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-16461,train,PRODUCT_DETAIL,món này có được đóng hộp riêng không?,món này có được đóng hộp riêng không?
+Cần ngữ cảnh,intent-16491,train,PRODUCT_DETAIL,Cho xem lượng muối trong món này ạ,cho xem lượng muối trong món này ạ
+Giao thoa chính sách và món,intent-16517,train,PRODUCT_SEARCH,Có chương trình combo món gà nào cho hai người vậy ạ,có chương trình combo món gà nào cho hai người vậy ạ
+Cần ngữ cảnh,intent-16522,train,PRODUCT_DETAIL,phần lớn của món đó đắt hơn phần thường bao nhiêu ạ,phần lớn của món đó đắt hơn phần thường bao nhiêu ạ
+Cần ngữ cảnh,intent-16540,train,PRODUCT_DETAIL,cho xem lượng muối trong món đó nha,cho xem lượng muối trong món đó nha
+Giao thoa trạng thái và yêu cầu,intent-16564,train,ORDER_STATUS,"Cho em hỏi, check giúp trạng thái thanh toán của đơn gần nhất của mình?","cho em hỏi, check giúp trạng thái thanh toán của đơn gần nhất của mình?"
+Giao thoa chính sách và món,intent-16606,train,PRODUCT_SEARCH,"Shop ơi, có chương trình combo món xào nào cho hai người?","shop ơi, có chương trình combo món xào nào cho hai người?"
+Giao thoa chính sách và món,intent-16628,train,PRODUCT_DETAIL,"Quan oi, gia cua canh bi do thit bam da tinh ca phan an kem chua?","quan oi, gia cua canh bi do thit bam da tinh ca phan an kem chua?"
+Cần ngữ cảnh,intent-16633,train,PRODUCT_DETAIL,"bạn cho mình hỏi, thấy ảnh món đó ngon quá bên trong có gì","bạn cho mình hỏi, thấy ảnh món đó ngon quá bên trong có gì"
+Giao thoa trạng thái và yêu cầu,intent-16709,train,ORDER_STATUS,"shop ơi, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp","shop ơi, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa trạng thái và yêu cầu,intent-16713,train,ORDER_STATUS,"Cho mình hỏi, check giúp trạng thái thanh toán của đơn trưa nay của tôi","cho mình hỏi, check giúp trạng thái thanh toán của đơn trưa nay của tôi"
+Giao thoa chính sách và món,intent-16715,train,PRODUCT_DETAIL,giá của bánh khọt đã tính cả phần ăn kèm chưa?,giá của bánh khọt đã tính cả phần ăn kèm chưa?
+Cần ngữ cảnh,intent-16720,train,PRODUCT_DETAIL,"chi oi, minh can doc nhan xet khach da thu mon o tren?","chi oi, minh can doc nhan xet khach da thu mon o tren?"
+Cần ngữ cảnh,intent-16748,train,PRODUCT_DETAIL,"Shop cho hỏi, cho xem lượng muối trong món này?","shop cho hỏi, cho xem lượng muối trong món này?"
+Giao thoa chính sách và món,intent-16758,train,PRODUCT_SEARCH,"quán ơi, có chương trình combo món gà nào cho hai người?","quán ơi, có chương trình combo món gà nào cho hai người?"
+Cần ngữ cảnh,intent-16781,train,PRODUCT_DETAIL,muốn thêm đậu nành vào món ở trên có đc chứ,muốn thêm đậu nành vào món ở trên có được chứ
+Cần ngữ cảnh,intent-16821,train,PRODUCT_DETAIL,Cho biết nguồn gốc nguyên liệu làm suất này?,cho biết nguồn gốc nguyên liệu làm suất này?
+Giao thoa trạng thái và yêu cầu,intent-16841,train,ORDER_STATUS,"chào shop, check giúp trạng thái thanh toán của đơn của mình","chào shop, check giúp trạng thái thanh toán của đơn của mình"
+Giao thoa trạng thái và yêu cầu,intent-16861,train,ORDER_STATUS,"chị ơi, đơn mang về của mình giao trước giờ hẹn được không xem tiến độ giúp","chị ơi, đơn mang về của mình giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-16880,train,PRODUCT_DETAIL,"Chào shop, bánh canh giò heo có được đóng hộp riêng ko?","chào shop, bánh canh giò heo có được đóng hộp riêng không?"
+Cần ngữ cảnh,intent-16964,train,PRODUCT_DETAIL,mục nguyên liệu của món đó có ghi sữa không nha,mục nguyên liệu của món đó có ghi sữa không nha
+Cần ngữ cảnh,intent-16970,train,PRODUCT_DETAIL,"Ban oi, han dung sau khi nhan mon vua xem la bao lau","ban oi, han dung sau khi nhan mon vua xem la bao lau"
+Nghi vấn phạm vi,intent-16982,train,OUT_OF_SCOPE,"Chào bạn, tra đơn sửa xe đạp ở trung tâm điện máy","chào bạn, tra đơn sửa xe đạp ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-16985,train,PRODUCT_DETAIL,Bánh mì thịt nướng có được đóng hộp riêng không,bánh mì thịt nướng có được đóng hộp riêng không
+Nghi vấn phạm vi,intent-17006,train,OUT_OF_SCOPE,"Chao shop, dich ten mon an sang tieng duc","chao shop, dich ten mon an sang tieng duc"
+Giao thoa chính sách và món,intent-17013,train,PRODUCT_DETAIL,"mình hỏi chút, giá của mì ý sốt bò bằm đã tính cả phần ăn kèm chưa?","mình hỏi chút, giá của mì ý sốt bò bằm đã tính cả phần ăn kèm chưa?"
+Cần ngữ cảnh,intent-17079,train,PRODUCT_SEARCH,"bạn ơi, muốn chọn món ngoài suất này mà cùng tầm giá?","bạn ơi, muốn chọn món ngoài suất này mà cùng tầm giá?"
+Giao thoa trạng thái và yêu cầu,intent-17099,train,ORDER_STATUS,đơn hàng của em giao trước giờ hẹn được không xem tiến độ giúp nha,đơn hàng của em giao trước giờ hẹn được không xem tiến độ giúp nha
+Giao thoa chính sách và món,intent-17123,train,PRODUCT_DETAIL,"Xin hoi, gia tren menu cua khoai tay chien da gom hop chua?","xin hoi, gia tren menu cua khoai tay chien da gom hop chua?"
+Giao thoa chính sách và món,intent-17127,train,PRODUCT_DETAIL,Hamburger bò có được đóng hộp riêng không ạ?,hamburger bò có được đóng hộp riêng không ạ?
+Giao thoa trạng thái và yêu cầu,intent-17149,train,ORDER_STATUS,"bạn cho mình hỏi, đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp?","bạn cho mình hỏi, đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp?"
+Cần ngữ cảnh,intent-17154,train,PRODUCT_DETAIL,món vừa xem có vị ngọt nhiều không?,món vừa xem có vị ngọt nhiều không?
+Cần ngữ cảnh,intent-17183,train,PRODUCT_DETAIL,Suat nay co nguyen lieu tu sua khong a?,suat nay co nguyen lieu tu sua khong a?
+Cần ngữ cảnh,intent-17184,train,PRODUCT_DETAIL,phần lớn của món vừa xem đắt hơn phần thường bao nhiêu nha,phần lớn của món vừa xem đắt hơn phần thường bao nhiêu nha
+Giao thoa chính sách và món,intent-17198,train,PRODUCT_DETAIL,"Cho em hỏi, giá trên menu của sữa chua trái cây đã gồm hộp chưa","cho em hỏi, giá trên menu của sữa chua trái cây đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-17225,train,PRODUCT_DETAIL,"Mình hỏi chút, giá của mực chiên giòn đã tính cả phần ăn kèm chưa?","mình hỏi chút, giá của mực chiên giòn đã tính cả phần ăn kèm chưa?"
+Cần ngữ cảnh,intent-17227,train,PRODUCT_DETAIL,"Bên mik ơi, thấy ảnh món đó ngon quá bên trong có j?","bên mình ơi, thấy ảnh món đó ngon quá bên trong có gì?"
+Giao thoa trạng thái và yêu cầu,intent-17236,train,ORDER_STATUS,check giup trang thai thanh toan cua don cua minh nha,check giup trang thai thanh toan cua don cua minh nha
+Giao thoa chính sách và món,intent-17241,train,PRODUCT_DETAIL,bánh canh giò heo có được đóng hộp riêng không vậy ạ,bánh canh giò heo có được đóng hộp riêng không vậy ạ
+Cần ngữ cảnh,intent-17244,train,PRODUCT_DETAIL,"anh ơi, món vừa xem có mấy cỡ để chọn","anh ơi, món vừa xem có mấy cỡ để chọn"
+Cần ngữ cảnh,intent-17250,train,PRODUCT_DETAIL,"Mình hỏi chút, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không","mình hỏi chút, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không"
+Giao thoa chính sách và món,intent-17259,train,PRODUCT_SEARCH,có chương trình combo đồ ăn vặt nào cho hai người ạ?,có chương trình combo đồ ăn vặt nào cho hai người ạ?
+Giao thoa chính sách và món,intent-17263,train,PRODUCT_DETAIL,"Chào shop, pizza phô mai có được đóng hộp riêng không?","chào shop, pizza phô mai có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-17276,train,PRODUCT_DETAIL,"quán ơi, giá của cháo gà đã tính cả phần ăn kèm chưa?","quán ơi, giá của cháo gà đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-17278,train,PRODUCT_SEARCH,có chương trình combo món nước nào cho hai người?,có chương trình combo món nước nào cho hai người?
+Nghi vấn phạm vi,intent-17281,train,OUT_OF_SCOPE,"alo shop, dịch tên món ăn sang tiếng Nga?","alo shop, dịch tên món ăn sang tiếng nga?"
+Giao thoa chính sách và món,intent-17283,train,PRODUCT_DETAIL,"Alo shop, gia tren menu cua sua chua trai cay da gom hop chua?","alo shop, gia tren menu cua sua chua trai cay da gom hop chua?"
+Giao thoa trạng thái và yêu cầu,intent-17288,train,ORDER_STATUS,don gan nhat cua minh giao truoc gio hen duoc khong xem tien do giup a,don gan nhat cua minh giao truoc gio hen duoc khong xem tien do giup a
+Cần ngữ cảnh,intent-17298,train,PRODUCT_DETAIL,"bạn ơi, cho mình xin hình phần lớn của món ở trên","bạn ơi, cho mình xin hình phần lớn của món ở trên"
+Giao thoa trạng thái và yêu cầu,intent-17326,train,ORDER_STATUS,Đơn bên em giao trước giờ hẹn đc ko xem tiến độ giùm,đơn bên em giao trước giờ hẹn được không xem tiến độ giùm
+Nghi vấn phạm vi,intent-17350,train,OUT_OF_SCOPE,"Shop cho hoi, dich ten mon an sang tieng y","shop cho hoi, dich ten mon an sang tieng y"
+Giao thoa chính sách và món,intent-17355,train,PRODUCT_DETAIL,"Ad ơi, giá của trứng cuộn đã tính cả phần ăn kèm chưa?","ad ơi, giá của trứng cuộn đã tính cả phần ăn kèm chưa?"
+Cần ngữ cảnh,intent-17356,train,PRODUCT_SEARCH,Cho vài lựa chọn khác nếu hết món đó,cho vài lựa chọn khác nếu hết món đó
+Cần ngữ cảnh,intent-17381,train,PRODUCT_DETAIL,hương vị chính của món này là gì,hương vị chính của món này là gì
+Giao thoa trạng thái và yêu cầu,intent-17411,train,ORDER_STATUS,check giup trang thai thanh toan cua don ben em vay a,check giup trang thai thanh toan cua don ben em vay a
+Giao thoa trạng thái và yêu cầu,intent-17413,train,ORDER_STATUS,"chào bạn, đơn hàng 16629 giao trước giờ hẹn được không xem tiến độ giúp","chào bạn, đơn hàng order_id giao trước giờ hẹn được không xem tiến độ giúp"
+Nghi vấn phạm vi,intent-17422,train,OUT_OF_SCOPE,dich ten mon an sang tieng thai?,dich ten mon an sang tieng thai?
+Giao thoa trạng thái và yêu cầu,intent-17425,train,ORDER_STATUS,check giup trang thai thanh toan cua don vua roi,check giup trang thai thanh toan cua don vua roi
+Cần ngữ cảnh,intent-17432,train,PRODUCT_DETAIL,"Chào bạn, món vừa xem có mấy cỡ để chọn?","chào bạn, món vừa xem có mấy cỡ để chọn?"
+Giao thoa trạng thái và yêu cầu,intent-17465,train,ORDER_STATUS,"bạn ơi, đơn hàng 18826 giao trước giờ hẹn được không xem tiến độ giúp?","bạn ơi, đơn hàng order_id giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa chính sách và món,intent-17476,train,PRODUCT_DETAIL,"Ban cho minh hoi, gia tren menu cua banh mi cha lua da gom hop chua","ban cho minh hoi, gia tren menu cua banh mi cha lua da gom hop chua"
+Giao thoa chính sách và món,intent-17515,train,PRODUCT_SEARCH,"Quan oi, co chuong trinh combo mon com nao cho hai nguoi?","quan oi, co chuong trinh combo mon com nao cho hai nguoi?"
+Nghi vấn phạm vi,intent-17537,train,OUT_OF_SCOPE,"Bên mik ơi, tra đơn sửa bàn phím ở trung tâm điện máy?","bên mình ơi, tra đơn sửa bàn phím ở trung tâm điện máy?"
+Giao thoa trạng thái và yêu cầu,intent-17546,train,ORDER_STATUS,don vua roi giao truoc gio hen duoc khong xem tien do giup?,don vua roi giao truoc gio hen duoc khong xem tien do giup?
+Giao thoa chính sách và món,intent-17553,train,PRODUCT_DETAIL,"Cho em hỏi, giá trên menu của sườn nướng bbq đã gồm hộp chưa?","cho em hỏi, giá trên menu của sườn nướng bbq đã gồm hộp chưa?"
+Nghi vấn phạm vi,intent-17585,train,OUT_OF_SCOPE,Tra đơn sửa máy giặt ở trung tâm điện máy nha,tra đơn sửa máy giặt ở trung tâm điện máy nha
+Nghi vấn phạm vi,intent-17624,train,OUT_OF_SCOPE,Tra don sua may chieu o trung tam dien may vay a,tra don sua may chieu o trung tam dien may vay a
+Cần ngữ cảnh,intent-17631,train,PRODUCT_DETAIL,"Cho mình hỏi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không?","cho mình hỏi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không?"
+Giao thoa chính sách và món,intent-17646,train,PRODUCT_DETAIL,"Ê bot, giá trên menu của cánh gà chiên nước mắm đã gồm hộp chưa?","ê bot, giá trên menu của cánh gà chiên nước mắm đã gồm hộp chưa?"
+Giao thoa trạng thái và yêu cầu,intent-17668,train,ORDER_STATUS,"Chào shop, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp","chào shop, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-17724,train,PRODUCT_SEARCH,co chuong trinh combo tra sua nao cho hai nguoi vay a,co chuong trinh combo tra sua nao cho hai nguoi vay a
+Nghi vấn phạm vi,intent-17776,train,OUT_OF_SCOPE,tra đơn sửa máy chiếu ở trung tâm điện máy ạ,tra đơn sửa máy chiếu ở trung tâm điện máy ạ
+Cần ngữ cảnh,intent-17782,train,PRODUCT_DETAIL,Món ở trên có mấy cỡ để chọn?,món ở trên có mấy cỡ để chọn?
+Cần ngữ cảnh,intent-17823,train,PRODUCT_SEARCH,Có món nào rẻ hơn món này không,có món nào rẻ hơn món này không
+Cần ngữ cảnh,intent-17825,train,PRODUCT_DETAIL,Check giá bán món này tại Bình Thạnh?,check giá bán món này tại bình thạnh?
+Nghi vấn phạm vi,intent-17853,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Thái ạ,dịch tên món ăn sang tiếng thái ạ
+Giao thoa chính sách và món,intent-17855,train,PRODUCT_DETAIL,giá của bánh canh giò heo đã tính cả phần ăn kèm chưa vậy ạ,giá của bánh canh giò heo đã tính cả phần ăn kèm chưa vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-17896,train,ORDER_STATUS,"Ê bot, check giúp trạng thái thanh toán của đơn trưa nay của tôi","ê bot, check giúp trạng thái thanh toán của đơn trưa nay của tôi"
+Nghi vấn phạm vi,intent-17902,train,OUT_OF_SCOPE,"Cho mình hỏi, tra đơn sửa máy in ở trung tâm điện máy","cho mình hỏi, tra đơn sửa máy in ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-17914,train,PRODUCT_DETAIL,bánh canh cua có được đóng hộp riêng không,bánh canh cua có được đóng hộp riêng không
+Giao thoa chính sách và món,intent-17939,train,PRODUCT_SEARCH,"shop cho hỏi, có chương trình combo món cơm nào cho hai người?","shop cho hỏi, có chương trình combo món cơm nào cho hai người?"
+Nghi vấn phạm vi,intent-17944,train,OUT_OF_SCOPE,Tra đơn sửa đồng hồ ở trung tâm điện máy,tra đơn sửa đồng hồ ở trung tâm điện máy
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-17968,train,PRODUCT_DETAIL,Món đó có được đóng hộp riêng không vậy ạ?,món đó có được đóng hộp riêng không vậy ạ?
+Cần ngữ cảnh,intent-17971,train,PRODUCT_DETAIL,Cho biết nguồn gốc nguyên liệu làm món ở trên,cho biết nguồn gốc nguyên liệu làm món ở trên
+Nghi vấn phạm vi,intent-17992,train,OUT_OF_SCOPE,tra đơn sửa điện thoại ở trung tâm điện máy vậy ạ,tra đơn sửa điện thoại ở trung tâm điện máy vậy ạ
+Cần ngữ cảnh,intent-18000,train,PRODUCT_DETAIL,"anh ơi, món ở trên có ghi cảnh báo dị ứng nào?","anh ơi, món ở trên có ghi cảnh báo dị ứng nào?"
+Cần ngữ cảnh,intent-18067,train,PRODUCT_DETAIL,"Xin hỏi, suất này có vị ngọt nhiều không","xin hỏi, suất này có vị ngọt nhiều không"
+Nghi vấn phạm vi,intent-18071,train,OUT_OF_SCOPE,"Chao shop, dich ten mon an sang tieng phap","chao shop, dich ten mon an sang tieng phap"
+Giao thoa trạng thái và yêu cầu,intent-18106,train,ORDER_STATUS,"Xin hỏi, đơn bên em giao trước giờ hẹn đc ko xem tiến độ giùm","xin hỏi, đơn bên em giao trước giờ hẹn được không xem tiến độ giùm"
+Giao thoa chính sách và món,intent-18117,train,PRODUCT_SEARCH,có chương trình combo món cơm nào cho hai người nha?,có chương trình combo món cơm nào cho hai người nha?
+Giao thoa chính sách và món,intent-18164,train,PRODUCT_SEARCH,có chương trình combo đồ ăn vặt nào cho hai người vậy ạ?,có chương trình combo đồ ăn vặt nào cho hai người vậy ạ?
+Giao thoa chính sách và món,intent-18198,train,PRODUCT_DETAIL,Tom rang muoi co duoc dong hop rieng khong,tom rang muoi co duoc dong hop rieng khong
+Giao thoa chính sách và món,intent-18212,train,PRODUCT_DETAIL,Giá trên menu của bún bò huế đã gồm hộp chưa nhỉ?,giá trên menu của bún bò huế đã gồm hộp chưa nhỉ?
+Giao thoa trạng thái và yêu cầu,intent-18229,train,ORDER_STATUS,Đơn của mik giao trước giờ hẹn được không xem tiến độ giúp,đơn của mình giao trước giờ hẹn được không xem tiến độ giúp
+Cần ngữ cảnh,intent-18274,train,PRODUCT_SEARCH,co mon nao re hon mon vua xem khong vay a,co mon nao re hon mon vua xem khong vay a
+Giao thoa chính sách và món,intent-18296,train,PRODUCT_SEARCH,Có chương trình combo bún nào cho hai người?,có chương trình combo bún nào cho hai người?
+Cần ngữ cảnh,intent-18301,train,PRODUCT_DETAIL,Nếu chỉ gọi đúng suất này thì bao nhiêu tiền?,nếu chỉ gọi đúng suất này thì bao nhiêu tiền?
+Giao thoa trạng thái và yêu cầu,intent-18357,train,ORDER_STATUS,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?,đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?
+Giao thoa chính sách và món,intent-18372,train,PRODUCT_DETAIL,Giá của mực chiên giòn đã tính cả phần ăn kèm chưa ạ,giá của mực chiên giòn đã tính cả phần ăn kèm chưa ạ
+Giao thoa chính sách và món,intent-18378,train,PRODUCT_SEARCH,co chuong trinh combo tra sua nao cho hai nguoi,co chuong trinh combo tra sua nao cho hai nguoi
+Cần ngữ cảnh,intent-18399,train,PRODUCT_DETAIL,co san suat nay o chi nhanh quan 1 chu?,co san suat nay o chi nhanh quan 1 chu?
+Giao thoa chính sách và món,intent-18420,train,PRODUCT_DETAIL,giá trên menu của trà đào cam sả đã gồm hộp chưa nha?,giá trên menu của trà đào cam sả đã gồm hộp chưa nha?
+Cần ngữ cảnh,intent-18445,train,PRODUCT_SEARCH,"xin hỏi, muốn chọn món ngoài món vừa xem mà cùng tầm giá?","xin hỏi, muốn chọn món ngoài món vừa xem mà cùng tầm giá?"
+Cần ngữ cảnh,intent-18484,train,PRODUCT_DETAIL,món vừa xem có vị ngọt nhiều không nha,món vừa xem có vị ngọt nhiều không nha
+Giao thoa trạng thái và yêu cầu,intent-18518,train,ORDER_STATUS,"bạn ơi, check giúp trạng thái thanh toán của đơn của mình?","bạn ơi, check giúp trạng thái thanh toán của đơn của mình?"
+Cần ngữ cảnh,intent-18562,train,PRODUCT_SEARCH,"chào bạn, trừ món đó thì bữa xế chiều nên ăn gì","chào bạn, trừ món đó thì bữa xế chiều nên ăn gì"
+Giao thoa chính sách và món,intent-18602,train,PRODUCT_DETAIL,"Quan oi, gia cua mi y sot bo bam da tinh ca phan an kem chua?","quan oi, gia cua mi y sot bo bam da tinh ca phan an kem chua?"
+Cần ngữ cảnh,intent-18607,train,PRODUCT_DETAIL,Món này có vị ngọt nhiều không ạ,món này có vị ngọt nhiều không ạ
+Giao thoa chính sách và món,intent-18616,train,PRODUCT_DETAIL,"b ơi, giá của bánh cuốn đã tính cả phần ăn kèm chưa","b ơi, giá của bánh cuốn đã tính cả phần ăn kèm chưa"
+Cần ngữ cảnh,intent-18637,train,PRODUCT_DETAIL,"Cho em hoi, muc nguyen lieu cua mon nay co ghi sua khong","cho em hoi, muc nguyen lieu cua mon nay co ghi sua khong"
+Giao thoa trạng thái và yêu cầu,intent-18639,train,ORDER_STATUS,"Chào bạn, check giúp trạng thái thanh toán của đơn của tớ?","chào bạn, check giúp trạng thái thanh toán của đơn của tớ?"
+Giao thoa trạng thái và yêu cầu,intent-18655,train,ORDER_STATUS,"shop cho hỏi, check giúp trạng thái thanh toán của đơn mình đặt lúc nãy","shop cho hỏi, check giúp trạng thái thanh toán của đơn mình đặt lúc nãy"
+Nghi vấn phạm vi,intent-18658,train,OUT_OF_SCOPE,"cho em hỏi, dịch tên món ăn sang tiếng Anh?","cho em hỏi, dịch tên món ăn sang tiếng anh?"
+Giao thoa chính sách và món,intent-18684,train,PRODUCT_DETAIL,"Ban cho minh hoi, gia cua mi xao bo da tinh ca phan an kem chua?","ban cho minh hoi, gia cua mi xao bo da tinh ca phan an kem chua?"
+Nghi vấn phạm vi,intent-18697,train,OUT_OF_SCOPE,"chi oi, dich ten mon an sang tieng thai?","chi oi, dich ten mon an sang tieng thai?"
+Giao thoa trạng thái và yêu cầu,intent-18713,train,ORDER_STATUS,"Bạn cho mình hỏi, check giúp trạng thái thanh toán của đơn bên mình?","bạn cho mình hỏi, check giúp trạng thái thanh toán của đơn bên mình?"
+Giao thoa chính sách và món,intent-18764,train,PRODUCT_SEARCH,"Bạn cho mình hỏi, có chương trình combo trà sữa nào cho hai người?","bạn cho mình hỏi, có chương trình combo trà sữa nào cho hai người?"
+Giao thoa chính sách và món,intent-18775,train,PRODUCT_SEARCH,"Shop cho hỏi, có chương trình combo món nước nào cho hai người","shop cho hỏi, có chương trình combo món nước nào cho hai người"
+Nghi vấn phạm vi,intent-18806,train,OUT_OF_SCOPE,"anh ơi, tra đơn sửa máy chiếu ở trung tâm điện máy?","anh ơi, tra đơn sửa máy chiếu ở trung tâm điện máy?"
+Nghi vấn phạm vi,intent-18826,train,OUT_OF_SCOPE,"Alo shop, tra đơn sửa máy giặt ở trung tâm điện máy?","alo shop, tra đơn sửa máy giặt ở trung tâm điện máy?"
+Giao thoa chính sách và món,intent-18827,train,PRODUCT_DETAIL,"xin hoi, ca basa kho co duoc dong hop rieng khong?","xin hoi, ca basa kho co duoc dong hop rieng khong?"
+Giao thoa trạng thái và yêu cầu,intent-18849,train,ORDER_STATUS,"Cho em hỏi, check giúp trạng thái thanh toán của đơn mình đặt lúc nãy","cho em hỏi, check giúp trạng thái thanh toán của đơn mình đặt lúc nãy"
+Giao thoa chính sách và món,intent-18871,train,PRODUCT_DETAIL,bun mam co duoc dong hop rieng khong,bun mam co duoc dong hop rieng khong
+Giao thoa chính sách và món,intent-18873,train,PRODUCT_DETAIL,"cho tớ hỏi, bánh canh giò heo có được đóng hộp riêng không","cho tớ hỏi, bánh canh giò heo có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-18905,train,PRODUCT_DETAIL,"Quán ơi, muốn xem nhãn dinh dưỡng trên phần món vừa xem?","quán ơi, muốn xem nhãn dinh dưỡng trên phần món vừa xem?"
+Cần ngữ cảnh,intent-18931,train,PRODUCT_SEARCH,cho vài lựa chọn khác nếu hết món vừa xem vậy ạ,cho vài lựa chọn khác nếu hết món vừa xem vậy ạ
+Cần ngữ cảnh,intent-18966,train,PRODUCT_DETAIL,Mon o tren co vi ngot nhieu khong nhi,mon o tren co vi ngot nhieu khong nhi
+Cần ngữ cảnh,intent-18989,train,PRODUCT_DETAIL,Check giá bán món này tại quận 1 nhỉ,check giá bán món này tại quận 1 nhỉ
+Giao thoa chính sách và món,intent-18991,train,PRODUCT_SEARCH,"shop ơi, có chương trình combo món gà nào cho hai người","shop ơi, có chương trình combo món gà nào cho hai người"
+Cần ngữ cảnh,intent-19024,train,PRODUCT_DETAIL,thấy ảnh món này ngon quá bên trong có gì nhỉ,thấy ảnh món này ngon quá bên trong có gì nhỉ
+Giao thoa trạng thái và yêu cầu,intent-19046,train,ORDER_STATUS,"Mình hỏi chút, đơn của mình giao trước giờ hẹn được không xem tiến độ giúp","mình hỏi chút, đơn của mình giao trước giờ hẹn được không xem tiến độ giúp"
+Cần ngữ cảnh,intent-19049,train,PRODUCT_DETAIL,"shop oi, cho xem luong muoi trong suat nay?","shop oi, cho xem luong muoi trong suat nay?"
+Cần ngữ cảnh,intent-19099,train,PRODUCT_DETAIL,"alo shop, phần tiêu chuẩn của món vừa xem đủ hai người chia nhau ko?","alo shop, phần tiêu chuẩn của món vừa xem đủ hai người chia nhau không?"
+Giao thoa chính sách và món,intent-19110,train,PRODUCT_DETAIL,giá trên menu của mì xào bò đã gồm hộp chưa,giá trên menu của mì xào bò đã gồm hộp chưa
+Giao thoa chính sách và món,intent-19127,train,PRODUCT_DETAIL,"Chị ơi, trà sữa trân châu có được đóng hộp riêng không","chị ơi, trà sữa trân châu có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-19164,train,PRODUCT_DETAIL,Menu đang ghi món vừa xem là hết hay còn nhỉ,menu đang ghi món vừa xem là hết hay còn nhỉ
+Cần ngữ cảnh,intent-19237,train,PRODUCT_DETAIL,"cho mình hỏi, hạn dùng sau khi nhận món ở trên là bao lâu","cho mình hỏi, hạn dùng sau khi nhận món ở trên là bao lâu"
+Cần ngữ cảnh,intent-19278,train,PRODUCT_DETAIL,check giá bán món vừa xem tại Biên Hòa,check giá bán món vừa xem tại biên hòa
+Cần ngữ cảnh,intent-19320,train,PRODUCT_DETAIL,"Cho minh hoi, mon nay con ban vao trua mai khong","cho minh hoi, mon nay con ban vao trua mai khong"
+Giao thoa chính sách và món,intent-19338,train,PRODUCT_SEARCH,"bên mình ơi, có chương trình combo món khai vị nào cho hai người","bên mình ơi, có chương trình combo món khai vị nào cho hai người"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-19387,train,PRODUCT_DETAIL,Mon vua xem co duoc dong hop rieng khong nhi?,mon vua xem co duoc dong hop rieng khong nhi?
+Cần ngữ cảnh,intent-19422,train,PRODUCT_DETAIL,"Alo shop, có sẵn món vừa xem ở chi nhánh Thủ Đức chứ?","alo shop, có sẵn món vừa xem ở chi nhánh thủ đức chứ?"
+Giao thoa chính sách và món,intent-19423,train,PRODUCT_SEARCH,"shop ơi, có chương trình combo phở nào cho hai người?","shop ơi, có chương trình combo phở nào cho hai người?"
+Giao thoa chính sách và món,intent-19439,train,PRODUCT_DETAIL,"Shop cho hỏi, trà sữa trân châu có được đóng hộp riêng không?","shop cho hỏi, trà sữa trân châu có được đóng hộp riêng không?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-19483,train,PRODUCT_DETAIL,giá của suất này đã tính cả phần ăn kèm ch nhỉ?,giá của suất này đã tính cả phần ăn kèm chưa nhỉ?
+Giao thoa chính sách và món,intent-19505,train,PRODUCT_DETAIL,Giá của canh chua cá đã tính cả phần ăn kèm chưa nhỉ,giá của canh chua cá đã tính cả phần ăn kèm chưa nhỉ
+Giao thoa trạng thái và yêu cầu,intent-19506,train,ORDER_STATUS,"Ban oi, don toi nay cua anh giao truoc gio hen duoc khong xem tien do giup","ban oi, don toi nay cua anh giao truoc gio hen duoc khong xem tien do giup"
+Giao thoa chính sách và món,intent-19518,train,PRODUCT_DETAIL,giá trên menu của tôm rang muối đã gồm hộp chưa?,giá trên menu của tôm rang muối đã gồm hộp chưa?
+Giao thoa chính sách và món,intent-19584,train,PRODUCT_DETAIL,Giá trên menu của bún bò huế đã gồm hộp chưa,giá trên menu của bún bò huế đã gồm hộp chưa
+Cần ngữ cảnh,intent-19628,train,PRODUCT_DETAIL,"Shop cho hỏi, món vừa xem có ghi cảnh báo dị ứng nào?","shop cho hỏi, món vừa xem có ghi cảnh báo dị ứng nào?"
+Cần ngữ cảnh,intent-19645,train,PRODUCT_SEARCH,Goi y mon tuong tu mon do nhung it dau hon,goi y mon tuong tu mon do nhung it dau hon
+Giao thoa trạng thái và yêu cầu,intent-19662,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn gần nhất của mình nhỉ,check giúp trạng thái thanh toán của đơn gần nhất của mình nhỉ
+Nghi vấn phạm vi,intent-19739,train,OUT_OF_SCOPE,"Bạn cho mình hỏi, dịch tên món ăn sang tiếng Thái?","bạn cho mình hỏi, dịch tên món ăn sang tiếng thái?"
+Giao thoa chính sách và món,intent-19770,train,PRODUCT_SEARCH,"chào bạn, có chương trình combo món chay nào cho hai người?","chào bạn, có chương trình combo món chay nào cho hai người?"
+Nghi vấn phạm vi,intent-19787,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Nga nhỉ?,dịch tên món ăn sang tiếng nga nhỉ?
+Nghi vấn phạm vi,intent-19801,train,OUT_OF_SCOPE,"Ê bot, tra đơn sửa tivi ở trung tâm điện máy?","ê bot, tra đơn sửa tivi ở trung tâm điện máy?"
+Giao thoa chính sách và món,intent-19804,train,PRODUCT_DETAIL,cơm sườn non rim có được đóng hộp riêng không,cơm sườn non rim có được đóng hộp riêng không
+Cần ngữ cảnh,intent-19834,train,PRODUCT_DETAIL,"Chào bạn, mua 14 phần món vừa xem tính riêng hết bao nhiêu?","chào bạn, mua 14 phần món vừa xem tính riêng hết bao nhiêu?"
+Nghi vấn phạm vi,intent-19841,train,OUT_OF_SCOPE,"quán ơi, dịch tên món ăn sang tiếng Ý","quán ơi, dịch tên món ăn sang tiếng ý"
+Giao thoa chính sách và món,intent-19849,train,PRODUCT_DETAIL,"Shop cho hỏi, giá của nước ép cam đã tính cả phần ăn kèm chưa?","shop cho hỏi, giá của nước ép cam đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-19871,train,PRODUCT_DETAIL,giá của cháo gà đã tính cả phần ăn kèm chưa nhỉ?,giá của cháo gà đã tính cả phần ăn kèm chưa nhỉ?
+Giao thoa trạng thái và yêu cầu,intent-19879,train,ORDER_STATUS,Check giup trang thai thanh toan cua don mang ve cua minh,check giup trang thai thanh toan cua don mang ve cua minh
+Giao thoa chính sách và món,intent-19887,train,PRODUCT_DETAIL,Giá trên menu của miến gà đã gồm hộp ch?,giá trên menu của miến gà đã gồm hộp chưa?
+Cần ngữ cảnh,intent-19888,train,PRODUCT_DETAIL,menu đang ghi món vừa xem là hết hay còn ạ?,menu đang ghi món vừa xem là hết hay còn ạ?
+Giao thoa chính sách và món,intent-19947,train,PRODUCT_SEARCH,"bên mình ơi, có chương trình combo món gà nào cho hai người?","bên mình ơi, có chương trình combo món gà nào cho hai người?"
+Giao thoa chính sách và món,intent-19981,train,PRODUCT_DETAIL,Giá trên menu của cá basa kho đã gồm hộp chưa,giá trên menu của cá basa kho đã gồm hộp chưa
+Nghi vấn phạm vi,intent-19985,train,OUT_OF_SCOPE,"Xin hỏi, dịch tên món ăn sang tiếng Ý?","xin hỏi, dịch tên món ăn sang tiếng ý?"
+Giao thoa chính sách và món,intent-20020,train,PRODUCT_DETAIL,"Xin hỏi, giá của bún chả hà nội đã tính cả phần ăn kèm ch","xin hỏi, giá của bún chả hà nội đã tính cả phần ăn kèm chưa"
+Cần ngữ cảnh,intent-20049,train,PRODUCT_DETAIL,món đó còn đủ cho 15 suất không,món đó còn đủ cho 15 suất không
+Giao thoa chính sách và món,intent-20064,train,PRODUCT_DETAIL,Giá của cơm cá kho tộ đã tính cả phần ăn kèm ch nhỉ?,giá của cơm cá kho tộ đã tính cả phần ăn kèm chưa nhỉ?
+Cần ngữ cảnh,intent-20066,train,PRODUCT_DETAIL,Check giá bán món đó tại Hội An nhỉ?,check giá bán món đó tại hội an nhỉ?
+Giao thoa chính sách và món,intent-20070,train,PRODUCT_DETAIL,"Ad ơi, bún chả hà nội có được đóng hộp riêng không","ad ơi, bún chả hà nội có được đóng hộp riêng không"
+Nghi vấn phạm vi,intent-20079,train,OUT_OF_SCOPE,"cho em hỏi, tra đơn sửa xe đạp ở trung tâm điện máy","cho em hỏi, tra đơn sửa xe đạp ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-20097,train,PRODUCT_DETAIL,giá của bánh xèo đã tính cả phần ăn kèm chưa nha,giá của bánh xèo đã tính cả phần ăn kèm chưa nha
+Giao thoa chính sách và món,intent-20114,train,PRODUCT_DETAIL,hủ tiếu nam vang có được đóng hộp riêng không?,hủ tiếu nam vang có được đóng hộp riêng không?
+Giao thoa trạng thái và yêu cầu,intent-20162,train,ORDER_STATUS,Đơn vừa rồi giao trước giờ hẹn được không xem tiến độ giúp ạ,đơn vừa rồi giao trước giờ hẹn được không xem tiến độ giúp ạ
+Giao thoa trạng thái và yêu cầu,intent-20176,train,ORDER_STATUS,"Cho em hỏi, đơn bên mình giao trước giờ hẹn được không xem tiến độ giúp?","cho em hỏi, đơn bên mình giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa chính sách và món,intent-20223,train,PRODUCT_DETAIL,Giá trên menu của rau muống xào tỏi đã gồm hộp chưa?,giá trên menu của rau muống xào tỏi đã gồm hộp chưa?
+Giao thoa chính sách và món,intent-20225,train,PRODUCT_DETAIL,"mình hỏi chút, cơm bò lúc lắc có được đóng hộp riêng không","mình hỏi chút, cơm bò lúc lắc có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-20226,train,PRODUCT_SEARCH,Gợi ý món tương tự suất này nhưng ít dầu hơn nhỉ?,gợi ý món tương tự suất này nhưng ít dầu hơn nhỉ?
+Cần ngữ cảnh,intent-20251,train,PRODUCT_DETAIL,cho biết kích thước suất tiêu chuẩn của suất này vậy ạ,cho biết kích thước suất tiêu chuẩn của suất này vậy ạ
+Cần ngữ cảnh,intent-20257,train,PRODUCT_SEARCH,"Chào shop, gợi ý món tương tự suất này nhưng ít dầu hơn?","chào shop, gợi ý món tương tự suất này nhưng ít dầu hơn?"
+Giao thoa chính sách và món,intent-20259,train,PRODUCT_DETAIL,Giá trên menu của đậu hũ sốt cà đã gồm hộp chưa ạ,giá trên menu của đậu hũ sốt cà đã gồm hộp chưa ạ
+Cần ngữ cảnh,intent-20261,train,PRODUCT_DETAIL,ăn một phần suất này nạp bao nhiêu năng lượng,ăn một phần suất này nạp bao nhiêu năng lượng
+Cần ngữ cảnh,intent-20267,train,PRODUCT_DETAIL,Muốn biết món này có bao gồm đồ uống không nhỉ?,muốn biết món này có bao gồm đồ uống không nhỉ?
+Cần ngữ cảnh,intent-20273,train,PRODUCT_DETAIL,"Ad ơi, muốn xem nhãn dinh dưỡng trên phần suất này?","ad ơi, muốn xem nhãn dinh dưỡng trên phần suất này?"
+Giao thoa chính sách và món,intent-20291,train,PRODUCT_DETAIL,giá của hủ tiếu nam vang đã tính cả phần ăn kèm chưa,giá của hủ tiếu nam vang đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-20307,train,ORDER_STATUS,"chị ơi, check giúp trạng thái thanh toán của mã đơn 19188","chị ơi, check giúp trạng thái thanh toán của mã đơn order_id"
+Giao thoa chính sách và món,intent-20322,train,PRODUCT_DETAIL,giá của mì quảng đã tính cả phần ăn kèm chưa,giá của mì quảng đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-20327,train,ORDER_STATUS,"quan oi, ma don 15880 giao truoc gio hen duoc khong xem tien do giup","quan oi, ma don order_id giao truoc gio hen duoc khong xem tien do giup"
+Nghi vấn phạm vi,intent-20333,train,OUT_OF_SCOPE,"Xin hoi, dich ten mon an sang tieng trung","xin hoi, dich ten mon an sang tieng trung"
+Nghi vấn phạm vi,intent-20465,train,OUT_OF_SCOPE,"Xin hỏi, tra đơn sửa điện thoại ở trung tâm điện máy","xin hỏi, tra đơn sửa điện thoại ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-20486,train,PRODUCT_DETAIL,"cho em hỏi, canh bí đỏ thịt bằm có được đóng hộp riêng không","cho em hỏi, canh bí đỏ thịt bằm có được đóng hộp riêng không"
+Nghi vấn phạm vi,intent-20492,train,OUT_OF_SCOPE,dich ten mon an sang tieng anh a?,dich ten mon an sang tieng anh a?
+Giao thoa chính sách và món,intent-20557,train,PRODUCT_DETAIL,"xin hỏi, giá trên menu của cơm cá kho tộ đã gồm hộp chưa?","xin hỏi, giá trên menu của cơm cá kho tộ đã gồm hộp chưa?"
+Giao thoa trạng thái và yêu cầu,intent-20569,train,ORDER_STATUS,"shop cho hỏi, check giúp trạng thái thanh toán của đơn của mình","shop cho hỏi, check giúp trạng thái thanh toán của đơn của mình"
+Giao thoa trạng thái và yêu cầu,intent-20582,train,ORDER_STATUS,"Chị ơi, đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp","chị ơi, đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giúp"
+Cần ngữ cảnh,intent-20605,train,PRODUCT_SEARCH,"Bạn cho mình hỏi, trừ món đó thì bữa tối nên ăn gì","bạn cho mình hỏi, trừ món đó thì bữa tối nên ăn gì"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-20615,train,PRODUCT_DETAIL,"Anh ơi, giá của món vừa xem đã tính cả phần ăn kèm chưa","anh ơi, giá của món vừa xem đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-20619,train,PRODUCT_DETAIL,"chào shop, rau muống xào tỏi có đc đóng hộp riêng không","chào shop, rau muống xào tỏi có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-20651,train,PRODUCT_SEARCH,"Ad ơi, có chương trình combo món nước nào cho hai người","ad ơi, có chương trình combo món nước nào cho hai người"
+Nghi vấn phạm vi,intent-20754,train,OUT_OF_SCOPE,"alo shop, tra don sua dong ho o trung tam dien may?","alo shop, tra don sua dong ho o trung tam dien may?"
+Cần ngữ cảnh,intent-20755,train,PRODUCT_DETAIL,Suất này có nguyên liệu từ sữa không,suất này có nguyên liệu từ sữa không
+Cần ngữ cảnh,intent-20780,train,PRODUCT_DETAIL,"Cho mình hỏi, mua 12 phần món này tính riêng hết bao nhiêu","cho mình hỏi, mua 12 phần món này tính riêng hết bao nhiêu"
+Cần ngữ cảnh,intent-20807,train,PRODUCT_DETAIL,Món này có nguyên liệu từ sữa không?,món này có nguyên liệu từ sữa không?
+Nghi vấn phạm vi,intent-20842,train,OUT_OF_SCOPE,"bạn ơi, dịch tên món ăn sang tiếng Ý","bạn ơi, dịch tên món ăn sang tiếng ý"
+Giao thoa chính sách và món,intent-20872,train,PRODUCT_DETAIL,Gia tren menu cua ga nuong mat ong da gom hop chua?,gia tren menu cua ga nuong mat ong da gom hop chua?
+Giao thoa chính sách và món,intent-20884,train,PRODUCT_DETAIL,Giá trên menu của bún măng vịt đã gồm hộp chưa,giá trên menu của bún măng vịt đã gồm hộp chưa
+Giao thoa trạng thái và yêu cầu,intent-20912,train,ORDER_STATUS,Check giup trang thai thanh toan cua don com cua minh a?,check giup trang thai thanh toan cua don com cua minh a?
+Cần ngữ cảnh,intent-20919,train,PRODUCT_DETAIL,Muốn bít món này có bao gồm đồ uống không nha,muốn biết món này có bao gồm đồ uống không nha
+Cần ngữ cảnh,intent-20927,train,PRODUCT_DETAIL,"Chị ơi, phần lớn của món ở trên đắt hơn phần thường bao nhiêu?","chị ơi, phần lớn của món ở trên đắt hơn phần thường bao nhiêu?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-20957,train,PRODUCT_DETAIL,Giá của món vừa xem đã tính cả phần ăn kèm chưa?,giá của món vừa xem đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-20973,train,PRODUCT_DETAIL,"Xin hỏi, bún cá có được đóng hộp riêng không?","xin hỏi, bún cá có được đóng hộp riêng không?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-20982,train,PRODUCT_DETAIL,giá trên menu của món vừa xem đã gồm hộp chưa vậy ạ?,giá trên menu của món vừa xem đã gồm hộp chưa vậy ạ?
+Cần ngữ cảnh,intent-21025,train,PRODUCT_SEARCH,Có món nào rẻ hơn suất này không nha,có món nào rẻ hơn suất này không nha
+Giao thoa chính sách và món,intent-21036,train,PRODUCT_DETAIL,"cho tớ hỏi, mì quảng có được đóng hộp riêng không","cho tớ hỏi, mì quảng có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-21086,train,PRODUCT_SEARCH,"shop oi, co chuong trinh combo do an vat nao cho hai nguoi?","shop oi, co chuong trinh combo do an vat nao cho hai nguoi?"
+Giao thoa chính sách và món,intent-21119,train,PRODUCT_SEARCH,Có chương trình combo bún nào cho hai người ạ?,có chương trình combo bún nào cho hai người ạ?
+Giao thoa trạng thái và yêu cầu,intent-21125,train,ORDER_STATUS,check giùm trạng thái thanh toán của đơn cơm của mình,check giùm trạng thái thanh toán của đơn cơm của mình
+Cần ngữ cảnh,intent-21134,train,PRODUCT_SEARCH,"bên mik ơi, muốn chọn món ngoài suất này mà cùng tầm giá","bên mình ơi, muốn chọn món ngoài suất này mà cùng tầm giá"
+Nghi vấn phạm vi,intent-21192,train,OUT_OF_SCOPE,tra đơn sửa đồng hồ ở trung tâm điện máy nhỉ?,tra đơn sửa đồng hồ ở trung tâm điện máy nhỉ?
+Nghi vấn phạm vi,intent-21200,train,OUT_OF_SCOPE,"cho mình hỏi, dịch tên món ăn sang tiếng Tây Ban Nha?","cho mình hỏi, dịch tên món ăn sang tiếng tây ban nha?"
+Nghi vấn phạm vi,intent-21235,train,OUT_OF_SCOPE,"xin hỏi, tra đơn sửa máy chiếu ở trung tâm điện máy?","xin hỏi, tra đơn sửa máy chiếu ở trung tâm điện máy?"
+Cần ngữ cảnh,intent-21260,train,PRODUCT_DETAIL,Mục nguyên liệu của món vừa xem có ghi trứng không nha,mục nguyên liệu của món vừa xem có ghi trứng không nha
+Giao thoa chính sách và món,intent-21264,train,PRODUCT_DETAIL,Giá trên menu của canh chua cá đã gồm hộp chưa,giá trên menu của canh chua cá đã gồm hộp chưa
+Cần ngữ cảnh,intent-21326,train,PRODUCT_SEARCH,"cho mình hỏi, muốn chọn món ngoài món đó mà cùng tầm giá?","cho mình hỏi, muốn chọn món ngoài món đó mà cùng tầm giá?"
+Giao thoa chính sách và món,intent-21340,train,PRODUCT_SEARCH,"xin hoi, co chuong trinh combo mon nuoc nao cho hai nguoi","xin hoi, co chuong trinh combo mon nuoc nao cho hai nguoi"
+Giao thoa chính sách và món,intent-21351,train,PRODUCT_DETAIL,"Alo shop, giá trên menu của bánh canh cua đã gồm hộp chưa?","alo shop, giá trên menu của bánh canh cua đã gồm hộp chưa?"
+Nghi vấn phạm vi,intent-21357,train,OUT_OF_SCOPE,"Bạn cho mình hỏi, tra đơn sửa máy ảnh ở trung tâm điện máy","bạn cho mình hỏi, tra đơn sửa máy ảnh ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-21373,train,PRODUCT_DETAIL,"Xin hỏi, giá trên menu của bún măng vịt đã gồm hộp chưa","xin hỏi, giá trên menu của bún măng vịt đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-21397,train,PRODUCT_SEARCH,Có chương trình combo nước ép nào cho hai người ạ,có chương trình combo nước ép nào cho hai người ạ
+Cần ngữ cảnh,intent-21417,train,PRODUCT_DETAIL,"Shop cho hỏi, menu đang ghi món đó là hết hay còn","shop cho hỏi, menu đang ghi món đó là hết hay còn"
+Cần ngữ cảnh,intent-21447,train,PRODUCT_DETAIL,"Chào bạn, ăn một phần món này nạp bao nhiêu năng lượng","chào bạn, ăn một phần món này nạp bao nhiêu năng lượng"
+Giao thoa trạng thái và yêu cầu,intent-21501,train,ORDER_STATUS,Check giup trang thai thanh toan cua don ben em,check giup trang thai thanh toan cua don ben em
+Cần ngữ cảnh,intent-21523,train,PRODUCT_DETAIL,"Cho mik hỏi, ăn một phần món đó nạp bao nhiêu năng lượng?","cho mình hỏi, ăn một phần món đó nạp bao nhiêu năng lượng?"
+Giao thoa chính sách và món,intent-21529,train,PRODUCT_SEARCH,có chương trình combo đồ ăn vặt nào cho hai người nhỉ?,có chương trình combo đồ ăn vặt nào cho hai người nhỉ?
+Giao thoa chính sách và món,intent-21538,train,PRODUCT_DETAIL,Bun thit nuong co duoc dong hop rieng khong a,bun thit nuong co duoc dong hop rieng khong a
+Cần ngữ cảnh,intent-21595,train,PRODUCT_DETAIL,"Bạn ơi, mục nguyên liệu của suất này có ghi hải sản không","bạn ơi, mục nguyên liệu của suất này có ghi hải sản không"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-21614,train,PRODUCT_DETAIL,"Bạn ơi, giá trên menu của món đó đã gồm hộp chưa","bạn ơi, giá trên menu của món đó đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-21632,train,PRODUCT_DETAIL,Giá của cháo sườn đã tính cả phần ăn kèm chưa,giá của cháo sườn đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-21667,train,ORDER_STATUS,check giùm trạng thái thanh toán của đơn trưa nay của tôi,check giùm trạng thái thanh toán của đơn trưa nay của tôi
+Giao thoa chính sách và món,intent-21679,train,PRODUCT_SEARCH,"Bên mình ơi, có chương trình combo món xào nào cho hai người","bên mình ơi, có chương trình combo món xào nào cho hai người"
+Giao thoa trạng thái và yêu cầu,intent-21692,train,ORDER_STATUS,"Chao ban, don cua toi giao truoc gio hen duoc khong xem tien do giup?","chao ban, don cua toi giao truoc gio hen duoc khong xem tien do giup?"
+Giao thoa chính sách và món,intent-21696,train,PRODUCT_SEARCH,Co chuong trinh combo pho nao cho hai nguoi nhi,co chuong trinh combo pho nao cho hai nguoi nhi
+Cần ngữ cảnh,intent-21711,train,PRODUCT_SEARCH,có món nào rẻ hơn suất này không?,có món nào rẻ hơn suất này không?
+Giao thoa chính sách và món,intent-21716,train,PRODUCT_DETAIL,Com ga xoi mo co duoc dong hop rieng khong nhi,com ga xoi mo co duoc dong hop rieng khong nhi
+Cần ngữ cảnh,intent-21735,train,PRODUCT_SEARCH,"Ad ơi, muốn chọn món ngoài suất này mà cùng tầm giá?","ad ơi, muốn chọn món ngoài suất này mà cùng tầm giá?"
+Giao thoa chính sách và món,intent-21753,train,PRODUCT_SEARCH,"bạn ơi, có chương trình combo nước ép nào cho hai người?","bạn ơi, có chương trình combo nước ép nào cho hai người?"
+Giao thoa chính sách và món,intent-21755,train,PRODUCT_DETAIL,bún riêu cua có được đóng hộp riêng không,bún riêu cua có được đóng hộp riêng không
+Giao thoa chính sách và món,intent-21766,train,PRODUCT_SEARCH,"cho mik hỏi, có chương trình combo món chay nào cho hai người?","cho mình hỏi, có chương trình combo món chay nào cho hai người?"
+Cần ngữ cảnh,intent-21803,train,PRODUCT_DETAIL,"Mình hỏi chút, phần tiêu chuẩn của món đó đủ hai người chia nhau không?","mình hỏi chút, phần tiêu chuẩn của món đó đủ hai người chia nhau không?"
+Cần ngữ cảnh,intent-21811,train,PRODUCT_DETAIL,"Ad ơi, món này có mấy cỡ để chọn","ad ơi, món này có mấy cỡ để chọn"
+Giao thoa chính sách và món,intent-21870,train,PRODUCT_DETAIL,Khoai tây chiên có được đóng hộp riêng không vậy ạ?,khoai tây chiên có được đóng hộp riêng không vậy ạ?
+Giao thoa chính sách và món,intent-21900,train,PRODUCT_DETAIL,"Alo shop, trứng cuộn có được đóng hộp riêng ko","alo shop, trứng cuộn có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-21928,train,PRODUCT_DETAIL,"xin hỏi, nước ép cam có được đóng hộp riêng không?","xin hỏi, nước ép cam có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-21950,train,PRODUCT_DETAIL,"anh ơi, mì ý sốt bò bằm có được đóng hộp riêng không?","anh ơi, mì ý sốt bò bằm có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-21974,train,PRODUCT_DETAIL,"Alo shop, gia tren menu cua nuoc ep cam da gom hop chua?","alo shop, gia tren menu cua nuoc ep cam da gom hop chua?"
+Giao thoa trạng thái và yêu cầu,intent-22000,train,ORDER_STATUS,"chào shop, đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp","chào shop, đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp"
+Nghi vấn phạm vi,intent-22003,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Hàn ạ,dịch tên món ăn sang tiếng hàn ạ
+Cần ngữ cảnh,intent-22033,train,PRODUCT_DETAIL,"Alo shop, menu đang ghi món đó là hết hay còn?","alo shop, menu đang ghi món đó là hết hay còn?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-22041,train,PRODUCT_DETAIL,"Bạn ơi, giá của món này đã tính cả phần ăn kèm chưa","bạn ơi, giá của món này đã tính cả phần ăn kèm chưa"
+Giao thoa trạng thái và yêu cầu,intent-22056,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn mình đặt lúc nãy ạ?,check giúp trạng thái thanh toán của đơn mình đặt lúc nãy ạ?
+Giao thoa chính sách và món,intent-22070,train,PRODUCT_DETAIL,giá của phở gà đã tính cả phần ăn kèm chưa,giá của phở gà đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-22162,train,ORDER_STATUS,đơn trưa nay của tôi giao trước giờ hẹn được không xem tiến độ giúp?,đơn trưa nay của tôi giao trước giờ hẹn được không xem tiến độ giúp?
+Giao thoa chính sách và món,intent-22170,train,PRODUCT_DETAIL,ca vien chien co duoc dong hop rieng khong a,ca vien chien co duoc dong hop rieng khong a
+Giao thoa chính sách và món,intent-22196,train,PRODUCT_SEARCH,"Minh hoi chut, co chuong trinh combo mon khai vi nao cho hai nguoi","minh hoi chut, co chuong trinh combo mon khai vi nao cho hai nguoi"
+Cần ngữ cảnh,intent-22216,train,PRODUCT_SEARCH,"chao ban, cho vai lua chon khac neu het mon vua xem?","chao ban, cho vai lua chon khac neu het mon vua xem?"
+Giao thoa trạng thái và yêu cầu,intent-22222,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn hàng 12554,check giúp trạng thái thanh toán của đơn hàng order_id
+Cần ngữ cảnh,intent-22290,train,PRODUCT_DETAIL,"Shop cho hỏi, muốn biết món này có bao gồm đồ uống không","shop cho hỏi, muốn biết món này có bao gồm đồ uống không"
+Nghi vấn phạm vi,intent-22336,train,OUT_OF_SCOPE,tra đơn sửa máy giặt ở trung tâm điện máy?,tra đơn sửa máy giặt ở trung tâm điện máy?
+Giao thoa trạng thái và yêu cầu,intent-22363,train,ORDER_STATUS,Check giùm trạng thái thanh toán của đơn bên mik v ạ,check giùm trạng thái thanh toán của đơn bên mình vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-22403,train,ORDER_STATUS,"bạn ơi, check giúp trạng thái thanh toán của đơn hàng 11411","bạn ơi, check giúp trạng thái thanh toán của đơn hàng order_id"
+Giao thoa chính sách và món,intent-22416,train,PRODUCT_DETAIL,Giá trên menu của cơm cá kho tộ đã gồm hộp ch v ạ,giá trên menu của cơm cá kho tộ đã gồm hộp chưa vậy ạ
+Cần ngữ cảnh,intent-22426,train,PRODUCT_DETAIL,"ad ơi, muốn thêm bơ vào món đó có được chứ","ad ơi, muốn thêm bơ vào món đó có được chứ"
+Giao thoa chính sách và món,intent-22438,train,PRODUCT_DETAIL,Chè đậu xanh có được đóng hộp riêng không,chè đậu xanh có được đóng hộp riêng không
+Giao thoa trạng thái và yêu cầu,intent-22513,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn sáng nay của chị,check giúp trạng thái thanh toán của đơn sáng nay của chị
+Giao thoa chính sách và món,intent-22518,train,PRODUCT_DETAIL,"alo shop, bánh xèo có được đóng hộp riêng không","alo shop, bánh xèo có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-22532,train,PRODUCT_DETAIL,phần tiêu chuẩn của món đó đủ hai người chia nhau ko ạ?,phần tiêu chuẩn của món đó đủ hai người chia nhau không ạ?
+Nghi vấn phạm vi,intent-22560,train,OUT_OF_SCOPE,"E bot, dich ten mon an sang tieng tay ban nha","e bot, dich ten mon an sang tieng tay ban nha"
+Nghi vấn phạm vi,intent-22570,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Trung vậy ạ,dịch tên món ăn sang tiếng trung vậy ạ
+Giao thoa chính sách và món,intent-22571,train,PRODUCT_SEARCH,"alo shop, có chương trình combo món xào nào cho hai người","alo shop, có chương trình combo món xào nào cho hai người"
+Cần ngữ cảnh,intent-22576,train,PRODUCT_DETAIL,Thấy ảnh món này ngon quá bên trong có gì,thấy ảnh món này ngon quá bên trong có gì
+Giao thoa chính sách và món,intent-22603,train,PRODUCT_DETAIL,"Bạn cho mình hỏi, giá của mì quảng đã tính cả phần ăn kèm chưa?","bạn cho mình hỏi, giá của mì quảng đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-22628,train,PRODUCT_DETAIL,Giá của miến gà đã tính cả phần ăn kèm chưa?,giá của miến gà đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-22680,train,PRODUCT_DETAIL,"Cho tớ hỏi, giá của xíu mại sốt cà đã tính cả phần ăn kèm chưa","cho tớ hỏi, giá của xíu mại sốt cà đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-22747,train,PRODUCT_DETAIL,cánh gà chiên nước mắm có được đóng hộp riêng không nha?,cánh gà chiên nước mắm có được đóng hộp riêng không nha?
+Nghi vấn phạm vi,intent-22782,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Nhật vậy ạ?,dịch tên món ăn sang tiếng nhật vậy ạ?
+Nghi vấn phạm vi,intent-22801,train,OUT_OF_SCOPE,"Shop oi, tra don sua may in o trung tam dien may?","shop oi, tra don sua may in o trung tam dien may?"
+Giao thoa chính sách và món,intent-22808,train,PRODUCT_DETAIL,bánh khọt có được đóng hộp riêng không ạ?,bánh khọt có được đóng hộp riêng không ạ?
+Cần ngữ cảnh,intent-22809,train,PRODUCT_SEARCH,Gợi ý món tương tự món này nhưng ít dầu hơn?,gợi ý món tương tự món này nhưng ít dầu hơn?
+Cần ngữ cảnh,intent-22829,train,PRODUCT_DETAIL,"Shop cho hỏi, ăn một phần món ở trên nạp bn năng lượng","shop cho hỏi, ăn một phần món ở trên nạp bao nhiêu năng lượng"
+Giao thoa chính sách và món,intent-22859,train,PRODUCT_DETAIL,"ban oi, gia cua pizza pho mai da tinh ca phan an kem chua?","ban oi, gia cua pizza pho mai da tinh ca phan an kem chua?"
+Nghi vấn phạm vi,intent-22885,train,OUT_OF_SCOPE,"ê bot, dịch tên món ăn sang tiếng Trung","ê bot, dịch tên món ăn sang tiếng trung"
+Cần ngữ cảnh,intent-22919,train,PRODUCT_DETAIL,"bên mình ơi, muốn xem nhãn dinh dưỡng trên phần món đó","bên mình ơi, muốn xem nhãn dinh dưỡng trên phần món đó"
+Giao thoa trạng thái và yêu cầu,intent-22925,train,ORDER_STATUS,Đơn vừa chốt giao trước giờ hẹn được không xem tiến độ giúp?,đơn vừa chốt giao trước giờ hẹn được không xem tiến độ giúp?
+Nghi vấn phạm vi,intent-22926,train,OUT_OF_SCOPE,Tra đơn sửa tivi ở trung tâm điện máy,tra đơn sửa tivi ở trung tâm điện máy
+Nghi vấn phạm vi,intent-22936,train,OUT_OF_SCOPE,"Shop cho hỏi, dịch tên món ăn sang tiếng Nga","shop cho hỏi, dịch tên món ăn sang tiếng nga"
+Cần ngữ cảnh,intent-22951,train,PRODUCT_DETAIL,muốn biết món vừa xem có bao gồm đồ uống không vậy ạ?,muốn biết món vừa xem có bao gồm đồ uống không vậy ạ?
+Cần ngữ cảnh,intent-22959,train,PRODUCT_DETAIL,Mua 3 phần món vừa xem tính riêng hết bao nhiêu,mua 3 phần món vừa xem tính riêng hết bao nhiêu
+Giao thoa chính sách và món,intent-22976,train,PRODUCT_DETAIL,giá trên menu của canh chua cá đã gồm hộp ch nha,giá trên menu của canh chua cá đã gồm hộp chưa nha
+Giao thoa trạng thái và yêu cầu,intent-22988,train,ORDER_STATUS,Đơn #17623 giao trước giờ hẹn được không xem tiến độ giúp nhỉ?,đơn order_id giao trước giờ hẹn được không xem tiến độ giúp nhỉ?
+Giao thoa chính sách và món,intent-23037,train,PRODUCT_DETAIL,"Mình hỏi chút, bún măng vịt có được đóng hộp riêng không?","mình hỏi chút, bún măng vịt có được đóng hộp riêng không?"
+Giao thoa trạng thái và yêu cầu,intent-23045,train,ORDER_STATUS,"E bot, don mang ve cua minh giao truoc gio hen duoc khong xem tien do giup?","e bot, don mang ve cua minh giao truoc gio hen duoc khong xem tien do giup?"
+Cần ngữ cảnh,intent-23054,train,PRODUCT_DETAIL,"Ad ơi, muốn thêm thịt heo vào món vừa xem có được chứ","ad ơi, muốn thêm thịt heo vào món vừa xem có được chứ"
+Nghi vấn phạm vi,intent-23094,train,OUT_OF_SCOPE,tra đơn sửa xe đạp ở trung tâm điện máy,tra đơn sửa xe đạp ở trung tâm điện máy
+Giao thoa trạng thái và yêu cầu,intent-23111,train,ORDER_STATUS,"Cho mik hỏi, đơn bên em giao trước giờ hẹn đc không xem tiến độ giùm","cho mình hỏi, đơn bên em giao trước giờ hẹn được không xem tiến độ giùm"
+Nghi vấn phạm vi,intent-23126,train,OUT_OF_SCOPE,"Ad ơi, dịch tên món ăn sang tiếng Ý","ad ơi, dịch tên món ăn sang tiếng ý"
+Cần ngữ cảnh,intent-23148,train,PRODUCT_SEARCH,"cho tớ hỏi, muốn chọn món ngoài món đó mà cùng tầm giá","cho tớ hỏi, muốn chọn món ngoài món đó mà cùng tầm giá"
+Giao thoa trạng thái và yêu cầu,intent-23196,train,ORDER_STATUS,"chị ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt","chị ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt"
+Giao thoa chính sách và món,intent-23271,train,PRODUCT_DETAIL,"mình hỏi chút, giá của cá viên chiên đã tính cả phần ăn kèm chưa","mình hỏi chút, giá của cá viên chiên đã tính cả phần ăn kèm chưa"
+Giao thoa trạng thái và yêu cầu,intent-23284,train,ORDER_STATUS,Đơn mang về của mình giao trước giờ hẹn được không xem tiến độ giúp vậy ạ,đơn mang về của mình giao trước giờ hẹn được không xem tiến độ giúp vậy ạ
+Cần ngữ cảnh,intent-23302,train,PRODUCT_DETAIL,phan lon cua mon o tren dat hon phan thuong bao nhieu nha?,phan lon cua mon o tren dat hon phan thuong bao nhieu nha?
+Giao thoa chính sách và món,intent-23307,train,PRODUCT_DETAIL,Bún bò huế có được đóng hộp riêng không,bún bò huế có được đóng hộp riêng không
+Cần ngữ cảnh,intent-23320,train,PRODUCT_DETAIL,"Xin hỏi, cho mình xin hình phần lớn của món vừa xem?","xin hỏi, cho mình xin hình phần lớn của món vừa xem?"
+Giao thoa chính sách và món,intent-23321,train,PRODUCT_DETAIL,"Cho em hỏi, bánh khọt có được đóng hộp riêng không","cho em hỏi, bánh khọt có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-23328,train,PRODUCT_DETAIL,Giá trên menu của canh bí đỏ thịt bằm đã gồm hộp chưa,giá trên menu của canh bí đỏ thịt bằm đã gồm hộp chưa
+Giao thoa chính sách và món,intent-23333,train,PRODUCT_SEARCH,có chương trình combo món nước nào cho hai người nha?,có chương trình combo món nước nào cho hai người nha?
+Nghi vấn phạm vi,intent-23354,train,OUT_OF_SCOPE,"alo shop, dịch tên món ăn sang tiếng Anh?","alo shop, dịch tên món ăn sang tiếng anh?"
+Giao thoa chính sách và món,intent-23388,train,PRODUCT_DETAIL,"Chào shop, giá trên menu của phở gà đã gồm hộp chưa","chào shop, giá trên menu của phở gà đã gồm hộp chưa"
+Giao thoa trạng thái và yêu cầu,intent-23395,train,ORDER_STATUS,"Alo shop, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp?","alo shop, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp?"
+Cần ngữ cảnh,intent-23405,train,PRODUCT_DETAIL,Mon mon o tren an luc nguoi co ngon khong?,mon mon o tren an luc nguoi co ngon khong?
+Cần ngữ cảnh,intent-23467,train,PRODUCT_SEARCH,"ê bot, trừ suất này thì bữa sáng nên ăn gì","ê bot, trừ suất này thì bữa sáng nên ăn gì"
+Nghi vấn phạm vi,intent-23469,train,OUT_OF_SCOPE,"shop ơi, dịch tên món ăn sang tiếng Anh?","shop ơi, dịch tên món ăn sang tiếng anh?"
+Cần ngữ cảnh,intent-23493,train,PRODUCT_DETAIL,Phần tiêu chuẩn của suất này đủ hai người chia nhau không?,phần tiêu chuẩn của suất này đủ hai người chia nhau không?
+Giao thoa chính sách và món,intent-23503,train,PRODUCT_DETAIL,"Alo shop, giá của pizza phô mai đã tính cả phần ăn kèm chưa","alo shop, giá của pizza phô mai đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-23527,train,PRODUCT_SEARCH,Có chương trình combo bún nào cho hai người vậy ạ,có chương trình combo bún nào cho hai người vậy ạ
+Giao thoa chính sách và món,intent-23530,train,PRODUCT_DETAIL,"xin hỏi, giá trên menu của bánh mì chả lụa đã gồm hộp chưa","xin hỏi, giá trên menu của bánh mì chả lụa đã gồm hộp chưa"
+Cần ngữ cảnh,intent-23556,train,PRODUCT_SEARCH,Gợi ý món tương tự món ở trên nhưng ít dầu hơn,gợi ý món tương tự món ở trên nhưng ít dầu hơn
+Nghi vấn phạm vi,intent-23582,train,OUT_OF_SCOPE,Dich ten mon an sang tieng anh vay a?,dich ten mon an sang tieng anh vay a?
+Giao thoa trạng thái và yêu cầu,intent-23596,train,ORDER_STATUS,Đơn cơm của mik giao trước giờ hẹn đc ko xem tiến độ giùm nha,đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giùm nha
+Giao thoa chính sách và món,intent-23638,train,PRODUCT_DETAIL,Cơm chiên hải sản có được đóng hộp riêng không,cơm chiên hải sản có được đóng hộp riêng không
+Giao thoa trạng thái và yêu cầu,intent-23667,train,ORDER_STATUS,"B ơi, đơn cơm của mik giao trước giờ hẹn đc ko xem tiến độ giùm","b ơi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giùm"
+Cần ngữ cảnh,intent-23691,train,PRODUCT_SEARCH,"shop ơi, muốn chọn món ngoài món vừa xem mà cùng tầm giá?","shop ơi, muốn chọn món ngoài món vừa xem mà cùng tầm giá?"
+Giao thoa chính sách và món,intent-23696,train,PRODUCT_DETAIL,"Quán ơi, giá trên menu của nấm xào thập cẩm đã gồm hộp chưa","quán ơi, giá trên menu của nấm xào thập cẩm đã gồm hộp chưa"
+Cần ngữ cảnh,intent-23709,train,PRODUCT_SEARCH,gợi ý món tương tự suất này nhưng ít dầu hơn,gợi ý món tương tự suất này nhưng ít dầu hơn
+Giao thoa trạng thái và yêu cầu,intent-23735,train,ORDER_STATUS,"cho tớ hỏi, đơn tôi vừa đặt giao trước giờ hẹn đc ko xem tiến độ giùm","cho tớ hỏi, đơn tôi vừa đặt giao trước giờ hẹn được không xem tiến độ giùm"
+Giao thoa chính sách và món,intent-23746,train,PRODUCT_DETAIL,"Cho to hoi, gia cua banh cuon da tinh ca phan an kem chua?","cho to hoi, gia cua banh cuon da tinh ca phan an kem chua?"
+Giao thoa chính sách và món,intent-23813,train,PRODUCT_DETAIL,"shop cho hỏi, giá trên menu của chè đậu xanh đã gồm hộp chưa","shop cho hỏi, giá trên menu của chè đậu xanh đã gồm hộp chưa"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-23859,train,PRODUCT_DETAIL,"Mình hỏi chút, món vừa xem có được đóng hộp riêng không?","mình hỏi chút, món vừa xem có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-23866,train,PRODUCT_DETAIL,"shop oi, gia tren menu cua nuoc ep cam da gom hop chua","shop oi, gia tren menu cua nuoc ep cam da gom hop chua"
+Giao thoa trạng thái và yêu cầu,intent-23902,train,ORDER_STATUS,đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp,đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp
+Cần ngữ cảnh,intent-23921,train,PRODUCT_DETAIL,Co the yeu cau de rieng sot cua mon vua xem khong,co the yeu cau de rieng sot cua mon vua xem khong
+Cần ngữ cảnh,intent-23939,train,PRODUCT_DETAIL,"Ad ơi, cho xem lượng muối trong suất này","ad ơi, cho xem lượng muối trong suất này"
+Giao thoa chính sách và món,intent-23957,train,PRODUCT_SEARCH,"Ad ơi, có chương trình combo bánh mì nào cho hai người","ad ơi, có chương trình combo bánh mì nào cho hai người"
+Nghi vấn phạm vi,intent-23978,train,OUT_OF_SCOPE,tra don sua dong ho o trung tam dien may nha,tra don sua dong ho o trung tam dien may nha
+Nghi vấn phạm vi,intent-23981,train,OUT_OF_SCOPE,"Quán ơi, dịch tên món ăn sang tiếng Đức","quán ơi, dịch tên món ăn sang tiếng đức"
+Giao thoa chính sách và món,intent-23989,train,PRODUCT_DETAIL,gia tren menu cua goi cuon tom thit da gom hop chua,gia tren menu cua goi cuon tom thit da gom hop chua
+Giao thoa chính sách và món,intent-24058,train,PRODUCT_DETAIL,"Alo shop, giá trên menu của chả giò hải sản đã gồm hộp chưa","alo shop, giá trên menu của chả giò hải sản đã gồm hộp chưa"
+Nghi vấn phạm vi,intent-24118,train,OUT_OF_SCOPE,"Bạn cho mình hỏi, tra đơn sửa máy in ở trung tâm điện máy","bạn cho mình hỏi, tra đơn sửa máy in ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-24131,train,PRODUCT_DETAIL,"cho minh hoi, hu tieu nam vang co duoc dong hop rieng khong","cho minh hoi, hu tieu nam vang co duoc dong hop rieng khong"
+Giao thoa chính sách và món,intent-24182,train,PRODUCT_SEARCH,Có chương trình combo món gà nào cho hai người nha?,có chương trình combo món gà nào cho hai người nha?
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-24187,train,PRODUCT_DETAIL,"alo shop, gia cua mon vua xem da tinh ca phan an kem chua?","alo shop, gia cua mon vua xem da tinh ca phan an kem chua?"
+Giao thoa chính sách và món,intent-24210,train,PRODUCT_DETAIL,"cho tớ hỏi, giá trên menu của bún thịt nướng đã gồm hộp chưa?","cho tớ hỏi, giá trên menu của bún thịt nướng đã gồm hộp chưa?"
+Nghi vấn phạm vi,intent-24238,train,OUT_OF_SCOPE,"shop cho hỏi, tra đơn sửa đồng hồ ở trung tâm điện máy","shop cho hỏi, tra đơn sửa đồng hồ ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-24264,train,PRODUCT_DETAIL,Giá của bún mắm đã tính cả phần ăn kèm chưa nhỉ,giá của bún mắm đã tính cả phần ăn kèm chưa nhỉ
+Giao thoa trạng thái và yêu cầu,intent-24267,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn hàng của em nha,check giúp trạng thái thanh toán của đơn hàng của em nha
+Nghi vấn phạm vi,intent-24287,train,OUT_OF_SCOPE,"Anh oi, tra don sua dong ho o trung tam dien may","anh oi, tra don sua dong ho o trung tam dien may"
+Cần ngữ cảnh,intent-24308,train,PRODUCT_SEARCH,muốn chọn món ngoài món đó mà cùng tầm giá vậy ạ,muốn chọn món ngoài món đó mà cùng tầm giá vậy ạ
+Giao thoa chính sách và món,intent-24313,train,PRODUCT_SEARCH,có chương trình combo phở nào cho hai người vậy ạ,có chương trình combo phở nào cho hai người vậy ạ
+Giao thoa chính sách và món,intent-24317,train,PRODUCT_DETAIL,"ben minh oi, gia tren menu cua com tam suon da gom hop chua?","ben minh oi, gia tren menu cua com tam suon da gom hop chua?"
+Cần ngữ cảnh,intent-24331,train,PRODUCT_DETAIL,"anh ơi, xem giùm món đó có dùng chung dụng cụ với món chứa hải sản không?","anh ơi, xem giùm món đó có dùng chung dụng cụ với món chứa hải sản không?"
+Giao thoa trạng thái và yêu cầu,intent-24349,train,ORDER_STATUS,"bạn cho mình hỏi, đơn #17345 giao trước giờ hẹn được không xem tiến độ giúp?","bạn cho mình hỏi, đơn order_id giao trước giờ hẹn được không xem tiến độ giúp?"
+Cần ngữ cảnh,intent-24371,train,PRODUCT_DETAIL,"ad ơi, mình cần đọc nhận xét khách đã thử suất này?","ad ơi, mình cần đọc nhận xét khách đã thử suất này?"
+Nghi vấn phạm vi,intent-24407,train,OUT_OF_SCOPE,"Quan oi, dich ten mon an sang tieng anh","quan oi, dich ten mon an sang tieng anh"
+Giao thoa chính sách và món,intent-24414,train,PRODUCT_DETAIL,"Alo shop, cánh gà chiên nước mắm có được đóng hộp riêng không?","alo shop, cánh gà chiên nước mắm có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-24427,train,PRODUCT_DETAIL,Giá của cơm bò lúc lắc đã tính cả phần ăn kèm chưa nhỉ,giá của cơm bò lúc lắc đã tính cả phần ăn kèm chưa nhỉ
+Giao thoa chính sách và món,intent-24433,train,PRODUCT_SEARCH,"Bạn ơi, có chương trình combo món gà nào cho hai người","bạn ơi, có chương trình combo món gà nào cho hai người"
+Nghi vấn phạm vi,intent-24439,train,OUT_OF_SCOPE,"Bên mình ơi, tra đơn sửa máy giặt ở trung tâm điện máy","bên mình ơi, tra đơn sửa máy giặt ở trung tâm điện máy"
+Giao thoa trạng thái và yêu cầu,intent-24443,train,ORDER_STATUS,"cho mình hỏi, đơn #18211 giao trước giờ hẹn được không xem tiến độ giúp?","cho mình hỏi, đơn order_id giao trước giờ hẹn được không xem tiến độ giúp?"
+Cần ngữ cảnh,intent-24468,train,PRODUCT_DETAIL,Check giá bán món vừa xem tại Cầu Giấy vậy ạ?,check giá bán món vừa xem tại cầu giấy vậy ạ?
+Nghi vấn phạm vi,intent-24500,train,OUT_OF_SCOPE,Tra đơn sửa điện thoại ở trung tâm điện máy,tra đơn sửa điện thoại ở trung tâm điện máy
+Giao thoa chính sách và món,intent-24503,train,PRODUCT_SEARCH,có chương trình combo bánh mì nào cho hai người,có chương trình combo bánh mì nào cho hai người
+Nghi vấn phạm vi,intent-24504,train,OUT_OF_SCOPE,"Chào bạn, dịch tên món ăn sang tiếng Pháp","chào bạn, dịch tên món ăn sang tiếng pháp"
+Cần ngữ cảnh,intent-24517,train,PRODUCT_DETAIL,"Anh ơi, menu đang ghi món này là hết hay còn","anh ơi, menu đang ghi món này là hết hay còn"
+Cần ngữ cảnh,intent-24528,train,PRODUCT_DETAIL,check giá bán suất này tại Bình Thạnh,check giá bán suất này tại bình thạnh
+Giao thoa trạng thái và yêu cầu,intent-24537,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn của tớ,check giúp trạng thái thanh toán của đơn của tớ
+Giao thoa chính sách và món,intent-24559,train,PRODUCT_DETAIL,Gia tren menu cua rau cau dua da gom hop chua,gia tren menu cua rau cau dua da gom hop chua
+Cần ngữ cảnh,intent-24560,train,PRODUCT_DETAIL,cho biet kich thuoc suat tieu chuan cua suat nay nha?,cho biet kich thuoc suat tieu chuan cua suat nay nha?
+Giao thoa chính sách và món,intent-24581,train,PRODUCT_DETAIL,"Shop ơi, bún thịt nướng có được đóng hộp riêng không?","shop ơi, bún thịt nướng có được đóng hộp riêng không?"
+Giao thoa trạng thái và yêu cầu,intent-24604,train,ORDER_STATUS,"minh hoi chut, don hang cua em giao truoc gio hen duoc khong xem tien do giup?","minh hoi chut, don hang cua em giao truoc gio hen duoc khong xem tien do giup?"
+Nghi vấn phạm vi,intent-24633,train,OUT_OF_SCOPE,"Anh ơi, dịch tên món ăn sang tiếng Ý","anh ơi, dịch tên món ăn sang tiếng ý"
+Cần ngữ cảnh,intent-24635,train,PRODUCT_DETAIL,"Cho to hoi, huong vi chinh cua mon do la gi?","cho to hoi, huong vi chinh cua mon do la gi?"
+Cần ngữ cảnh,intent-24719,train,PRODUCT_DETAIL,hương vị chính của món vừa xem là gì ạ,hương vị chính của món vừa xem là gì ạ
+Giao thoa chính sách và món,intent-24727,train,PRODUCT_DETAIL,"Bên mình ơi, giá trên menu của pizza phô mai đã gồm hộp chưa?","bên mình ơi, giá trên menu của pizza phô mai đã gồm hộp chưa?"
+Nghi vấn phạm vi,intent-24735,train,OUT_OF_SCOPE,tra đơn sửa loa bluetooth ở trung tâm điện máy nha,tra đơn sửa loa bluetooth ở trung tâm điện máy nha
+Giao thoa chính sách và món,intent-24769,train,PRODUCT_DETAIL,"Cho em hỏi, súp cua có được đóng hộp riêng không?","cho em hỏi, súp cua có được đóng hộp riêng không?"
+Cần ngữ cảnh,intent-24838,train,PRODUCT_DETAIL,muon biet mon o tren co bao gom do uong khong,muon biet mon o tren co bao gom do uong khong
+Giao thoa chính sách và món,intent-24839,train,PRODUCT_SEARCH,Có chương trình combo đồ uống nào cho hai người ạ,có chương trình combo đồ uống nào cho hai người ạ
+Giao thoa trạng thái và yêu cầu,intent-24840,train,ORDER_STATUS,"Bạn ơi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp","bạn ơi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp"
+Cần ngữ cảnh,intent-24862,train,PRODUCT_DETAIL,"cho minh hoi, co san mon nay o chi nhanh vung tau chu","cho minh hoi, co san mon nay o chi nhanh vung tau chu"
+Giao thoa chính sách và món,intent-24869,train,PRODUCT_DETAIL,bún thịt nướng có được đóng hộp riêng ko,bún thịt nướng có được đóng hộp riêng không
+Giao thoa trạng thái và yêu cầu,intent-24892,train,ORDER_STATUS,"Ben minh oi, don toi nay cua anh giao truoc gio hen duoc khong xem tien do giup","ben minh oi, don toi nay cua anh giao truoc gio hen duoc khong xem tien do giup"
+Giao thoa chính sách và món,intent-24906,train,PRODUCT_DETAIL,Cá basa kho có được đóng hộp riêng không,cá basa kho có được đóng hộp riêng không
+Giao thoa chính sách và món,intent-24968,train,PRODUCT_DETAIL,"Anh ơi, giá trên menu của đậu hũ sốt cà đã gồm hộp chưa","anh ơi, giá trên menu của đậu hũ sốt cà đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-25053,train,PRODUCT_DETAIL,"cho em hỏi, nước ép cam có đc đóng hộp riêng ko","cho em hỏi, nước ép cam có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-25097,train,PRODUCT_DETAIL,ăn một phần món ở trên nạp bao nhiêu năng lượng nhỉ,ăn một phần món ở trên nạp bao nhiêu năng lượng nhỉ
+Giao thoa chính sách và món,intent-25130,train,PRODUCT_DETAIL,Giá của chè đậu xanh đã tính cả phần ăn kèm chưa,giá của chè đậu xanh đã tính cả phần ăn kèm chưa
+Giao thoa trạng thái và yêu cầu,intent-25139,train,ORDER_STATUS,"cho mình hỏi, check giúp trạng thái thanh toán của đơn bên em","cho mình hỏi, check giúp trạng thái thanh toán của đơn bên em"
+Giao thoa chính sách và món,intent-25148,train,PRODUCT_DETAIL,Ga nuong mat ong co duoc dong hop rieng khong,ga nuong mat ong co duoc dong hop rieng khong
+Giao thoa trạng thái và yêu cầu,intent-25182,train,ORDER_STATUS,"Xin hỏi, mã đơn 19937 giao trước giờ hẹn được không xem tiến độ giúp","xin hỏi, mã đơn order_id giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-25189,train,PRODUCT_DETAIL,Gia cua com tam suon da tinh ca phan an kem chua a?,gia cua com tam suon da tinh ca phan an kem chua a?
+Giao thoa trạng thái và yêu cầu,intent-25190,train,ORDER_STATUS,Check giúp trạng thái thanh toán của đơn trưa nay của tôi?,check giúp trạng thái thanh toán của đơn trưa nay của tôi?
+Cần ngữ cảnh,intent-25204,train,PRODUCT_DETAIL,"Cho tớ hỏi, muốn xem nhãn dinh dưỡng trên phần suất này","cho tớ hỏi, muốn xem nhãn dinh dưỡng trên phần suất này"
+Giao thoa chính sách và món,intent-25232,train,PRODUCT_SEARCH,"Bạn cho mình hỏi, có chương trình combo bánh mì nào cho hai người?","bạn cho mình hỏi, có chương trình combo bánh mì nào cho hai người?"
+Nghi vấn phạm vi,intent-25241,train,OUT_OF_SCOPE,Tra đơn sửa bàn phím ở trung tâm điện máy,tra đơn sửa bàn phím ở trung tâm điện máy
+Giao thoa trạng thái và yêu cầu,intent-25248,train,ORDER_STATUS,"Cho minh hoi, don cua to giao truoc gio hen duoc khong xem tien do giup","cho minh hoi, don cua to giao truoc gio hen duoc khong xem tien do giup"
+Giao thoa chính sách và món,intent-25275,train,PRODUCT_SEARCH,co chuong trinh combo mon trang mieng nao cho hai nguoi vay a?,co chuong trinh combo mon trang mieng nao cho hai nguoi vay a?
+Giao thoa chính sách và món,intent-25301,train,PRODUCT_DETAIL,Giá của bánh canh cua đã tính cả phần ăn kèm chưa?,giá của bánh canh cua đã tính cả phần ăn kèm chưa?
+Cần ngữ cảnh,intent-25303,train,PRODUCT_DETAIL,"Shop cho hỏi, cho xem lượng muối trong món ở trên?","shop cho hỏi, cho xem lượng muối trong món ở trên?"
+Cần ngữ cảnh,intent-25323,train,PRODUCT_DETAIL,"Cho minh hoi, muon them hanh vao mon o tren co duoc chu","cho minh hoi, muon them hanh vao mon o tren co duoc chu"
+Cần ngữ cảnh,intent-25325,train,PRODUCT_DETAIL,"Chào bạn, thấy ảnh món đó ngon quá bên trong có gì","chào bạn, thấy ảnh món đó ngon quá bên trong có gì"
+Cần ngữ cảnh,intent-25374,train,PRODUCT_SEARCH,"ê bot, có món nào rẻ hơn món đó không","ê bot, có món nào rẻ hơn món đó không"
+Cần ngữ cảnh,intent-25389,train,PRODUCT_DETAIL,"Bên mình ơi, check giá bán món vừa xem tại Hội An?","bên mình ơi, check giá bán món vừa xem tại hội an?"
+Cần ngữ cảnh,intent-25393,train,PRODUCT_DETAIL,"Cho em hỏi, nếu chỉ gọi đúng món vừa xem thì bao nhiêu tiền?","cho em hỏi, nếu chỉ gọi đúng món vừa xem thì bao nhiêu tiền?"
+Cần ngữ cảnh,intent-25437,train,PRODUCT_DETAIL,Thay anh mon do ngon qua ben trong co gi vay a,thay anh mon do ngon qua ben trong co gi vay a
+Cần ngữ cảnh,intent-25463,train,PRODUCT_DETAIL,Suat nay con du cho 9 suat khong,suat nay con du cho 9 suat khong
+Giao thoa chính sách và món,intent-25467,train,PRODUCT_DETAIL,Giá của bánh mì thịt nướng đã tính cả phần ăn kèm chưa nha,giá của bánh mì thịt nướng đã tính cả phần ăn kèm chưa nha
+Nghi vấn phạm vi,intent-25483,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Nga nha,dịch tên món ăn sang tiếng nga nha
+Giao thoa chính sách và món,intent-25557,train,PRODUCT_SEARCH,"Cho tớ hỏi, có chương trình combo món gà nào cho hai người","cho tớ hỏi, có chương trình combo món gà nào cho hai người"
+Giao thoa chính sách và món,intent-25595,train,PRODUCT_DETAIL,"bạn ơi, giá của đậu hũ sốt cà đã tính cả phần ăn kèm chưa?","bạn ơi, giá của đậu hũ sốt cà đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-25602,train,PRODUCT_DETAIL,Giá của gà nướng mật ong đã tính cả phần ăn kèm chưa nhỉ?,giá của gà nướng mật ong đã tính cả phần ăn kèm chưa nhỉ?
+Giao thoa trạng thái và yêu cầu,intent-25608,train,ORDER_STATUS,"xin hỏi, check giúp trạng thái thanh toán của đơn vừa rồi?","xin hỏi, check giúp trạng thái thanh toán của đơn vừa rồi?"
+Cần ngữ cảnh,intent-25612,train,PRODUCT_DETAIL,"mình hỏi chút, xem giúp món này có dùng chung dụng cụ với món chứa đậu phộng không?","mình hỏi chút, xem giúp món này có dùng chung dụng cụ với món chứa đậu phộng không?"
+Giao thoa chính sách và món,intent-25690,train,PRODUCT_DETAIL,giá trên menu của cà phê sữa đá đã gồm hộp chưa vậy ạ?,giá trên menu của cà phê sữa đá đã gồm hộp chưa vậy ạ?
+Giao thoa chính sách và món,intent-25723,train,PRODUCT_DETAIL,"quan oi, gia tren menu cua com suon non rim da gom hop chua","quan oi, gia tren menu cua com suon non rim da gom hop chua"
+Giao thoa chính sách và món,intent-25733,train,PRODUCT_DETAIL,"shop ơi, giá trên menu của trà đào cam sả đã gồm hộp chưa","shop ơi, giá trên menu của trà đào cam sả đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-25745,train,PRODUCT_DETAIL,"bạn cho mình hỏi, giá trên menu của bún riêu cua đã gồm hộp chưa","bạn cho mình hỏi, giá trên menu của bún riêu cua đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-25779,train,PRODUCT_DETAIL,gia cua pizza pho mai da tinh ca phan an kem chua,gia cua pizza pho mai da tinh ca phan an kem chua
+Giao thoa chính sách và món,intent-25837,train,PRODUCT_DETAIL,banh beo co duoc dong hop rieng khong nha,banh beo co duoc dong hop rieng khong nha
+Giao thoa chính sách và món,intent-25844,train,PRODUCT_SEARCH,"bạn ơi, có chương trình combo bún nào cho hai người?","bạn ơi, có chương trình combo bún nào cho hai người?"
+Giao thoa chính sách và món,intent-25882,train,PRODUCT_DETAIL,"quán ơi, bánh bột lọc có được đóng hộp riêng không","quán ơi, bánh bột lọc có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-25885,train,PRODUCT_SEARCH,"minh hoi chut, co mon nao re hon mon do khong","minh hoi chut, co mon nao re hon mon do khong"
+Giao thoa trạng thái và yêu cầu,intent-25911,train,ORDER_STATUS,"anh ơi, check giúp trạng thái thanh toán của đơn của tôi?","anh ơi, check giúp trạng thái thanh toán của đơn của tôi?"
+Nghi vấn phạm vi,intent-25923,train,OUT_OF_SCOPE,tra đơn sửa tivi ở trung tâm điện máy nhỉ,tra đơn sửa tivi ở trung tâm điện máy nhỉ
+Giao thoa chính sách và món,intent-25924,train,PRODUCT_DETAIL,Rau muống xào tỏi có được đóng hộp riêng không?,rau muống xào tỏi có được đóng hộp riêng không?
+Giao thoa trạng thái và yêu cầu,intent-25934,train,ORDER_STATUS,Đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?,đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?
+Giao thoa trạng thái và yêu cầu,intent-25988,train,ORDER_STATUS,Don #11122 giao truoc gio hen duoc khong xem tien do giup a,don order_id giao truoc gio hen duoc khong xem tien do giup a
+Giao thoa chính sách và món,intent-26009,train,PRODUCT_DETAIL,"Quán ơi, giá trên menu của cá viên chiên đã gồm hộp chưa?","quán ơi, giá trên menu của cá viên chiên đã gồm hộp chưa?"
+Cần ngữ cảnh,intent-26014,train,PRODUCT_DETAIL,xem giúp món đó có dùng chung dụng cụ với món chứa tôm không nha?,xem giúp món đó có dùng chung dụng cụ với món chứa tôm không nha?
+Giao thoa chính sách và món,intent-26050,train,PRODUCT_DETAIL,gia cua banh beo da tinh ca phan an kem chua?,gia cua banh beo da tinh ca phan an kem chua?
+Giao thoa chính sách và món,intent-26068,train,PRODUCT_DETAIL,Bún cá có được đóng hộp riêng không,bún cá có được đóng hộp riêng không
+Cần ngữ cảnh,intent-26070,train,PRODUCT_DETAIL,"Bên mik ơi, có sẵn món vừa xem ở chi nhánh Hà Nội chứ","bên mình ơi, có sẵn món vừa xem ở chi nhánh hà nội chứ"
+Giao thoa chính sách và món,intent-26074,train,PRODUCT_DETAIL,giá trên menu của đậu hũ sốt cà đã gồm hộp chưa?,giá trên menu của đậu hũ sốt cà đã gồm hộp chưa?
+Giao thoa trạng thái và yêu cầu,intent-26079,train,ORDER_STATUS,"shop ơi, check giùm trạng thái thanh toán của đơn của tôi","shop ơi, check giùm trạng thái thanh toán của đơn của tôi"
+Giao thoa chính sách và món,intent-26133,train,PRODUCT_DETAIL,"ê bot, giá của hủ tiếu nam vang đã tính cả phần ăn kèm chưa?","ê bot, giá của hủ tiếu nam vang đã tính cả phần ăn kèm chưa?"
+Cần ngữ cảnh,intent-26140,train,PRODUCT_DETAIL,xem giúp món đó có dùng chung dụng cụ với món chứa đậu nành không ạ,xem giúp món đó có dùng chung dụng cụ với món chứa đậu nành không ạ
+Cần ngữ cảnh,intent-26206,train,PRODUCT_DETAIL,Cho mình xin hình phần lớn của món vừa xem,cho mình xin hình phần lớn của món vừa xem
+Nghi vấn phạm vi,intent-26263,train,OUT_OF_SCOPE,"E bot, tra don sua may anh o trung tam dien may","e bot, tra don sua may anh o trung tam dien may"
+Cần ngữ cảnh,intent-26269,train,PRODUCT_DETAIL,"cho em hỏi, hạn dùng sau khi nhận món ở trên là bao lâu","cho em hỏi, hạn dùng sau khi nhận món ở trên là bao lâu"
+Giao thoa chính sách và món,intent-26314,train,PRODUCT_DETAIL,Giá của gà nướng mật ong đã tính cả phần ăn kèm chưa ạ,giá của gà nướng mật ong đã tính cả phần ăn kèm chưa ạ
+Giao thoa trạng thái và yêu cầu,intent-26354,train,ORDER_STATUS,Đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp,đơn mình đặt lúc nãy giao trước giờ hẹn được không xem tiến độ giúp
+Giao thoa chính sách và món,intent-26393,train,PRODUCT_DETAIL,"Xin hỏi, giá của salad ức gà đã tính cả phần ăn kèm chưa?","xin hỏi, giá của salad ức gà đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-26407,train,PRODUCT_DETAIL,"Cho em hoi, com tam suon co duoc dong hop rieng khong?","cho em hoi, com tam suon co duoc dong hop rieng khong?"
+Cần ngữ cảnh,intent-26413,train,PRODUCT_DETAIL,Món này còn bán vào cuối tuần không ạ,món này còn bán vào cuối tuần không ạ
+Giao thoa chính sách và món,intent-26416,train,PRODUCT_DETAIL,Giá trên menu của mực chiên giòn đã gồm hộp chưa vậy ạ,giá trên menu của mực chiên giòn đã gồm hộp chưa vậy ạ
+Nghi vấn phạm vi,intent-26425,train,OUT_OF_SCOPE,tra đơn sửa máy in ở trung tâm điện máy nhỉ,tra đơn sửa máy in ở trung tâm điện máy nhỉ
+Nghi vấn phạm vi,intent-26437,train,OUT_OF_SCOPE,Tra don sua may chieu o trung tam dien may?,tra don sua may chieu o trung tam dien may?
+Cần ngữ cảnh,intent-26461,train,PRODUCT_DETAIL,"cho em hỏi, món này còn đủ cho 6 suất không?","cho em hỏi, món này còn đủ cho 6 suất không?"
+Cần ngữ cảnh,intent-26531,train,PRODUCT_SEARCH,có món nào rẻ hơn món ở trên không,có món nào rẻ hơn món ở trên không
+Giao thoa chính sách và món,intent-26539,train,PRODUCT_SEARCH,Có chương trình combo món khai vị nào cho hai người nha,có chương trình combo món khai vị nào cho hai người nha
+Giao thoa chính sách và món,intent-26633,train,PRODUCT_DETAIL,Giá của bún bò huế đã tính cả phần ăn kèm chưa ạ?,giá của bún bò huế đã tính cả phần ăn kèm chưa ạ?
+Cần ngữ cảnh,intent-26641,train,PRODUCT_DETAIL,thấy ảnh món đó ngon quá bên trong có gì,thấy ảnh món đó ngon quá bên trong có gì
+Giao thoa chính sách và món,intent-26653,train,PRODUCT_DETAIL,gia cua banh mi cha lua da tinh ca phan an kem chua a?,gia cua banh mi cha lua da tinh ca phan an kem chua a?
+Giao thoa chính sách và món,intent-26704,train,PRODUCT_SEARCH,"mình hỏi chút, có chương trình combo trà sữa nào cho hai người","mình hỏi chút, có chương trình combo trà sữa nào cho hai người"
+Giao thoa chính sách và món,intent-26720,train,PRODUCT_SEARCH,"Alo shop, có chương trình combo bún nào cho hai người","alo shop, có chương trình combo bún nào cho hai người"
+Cần ngữ cảnh,intent-26766,train,PRODUCT_DETAIL,"chào shop, check giá bán món đó tại Đà Lạt","chào shop, check giá bán món đó tại đà lạt"
+Giao thoa chính sách và món,intent-26779,train,PRODUCT_DETAIL,gia cua hu tieu nam vang da tinh ca phan an kem chua nha,gia cua hu tieu nam vang da tinh ca phan an kem chua nha
+Nghi vấn phạm vi,intent-26783,train,OUT_OF_SCOPE,Tra đơn sửa máy lạnh ở trung tâm điện máy,tra đơn sửa máy lạnh ở trung tâm điện máy
+Nghi vấn phạm vi,intent-26817,train,OUT_OF_SCOPE,Tra don sua xe dap o trung tam dien may vay a?,tra don sua xe dap o trung tam dien may vay a?
+Nghi vấn phạm vi,intent-26835,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Pháp nhỉ,dịch tên món ăn sang tiếng pháp nhỉ
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-26856,train,PRODUCT_DETAIL,"Ad ơi, giá của món đó đã tính cả phần ăn kèm chưa?","ad ơi, giá của món đó đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-26858,train,PRODUCT_DETAIL,"Xin hỏi, đậu hũ sốt cà có được đóng hộp riêng không","xin hỏi, đậu hũ sốt cà có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-26865,train,PRODUCT_DETAIL,giá của salad ức gà đã tính cả phần ăn kèm chưa vậy ạ?,giá của salad ức gà đã tính cả phần ăn kèm chưa vậy ạ?
+Cần ngữ cảnh,intent-26880,train,PRODUCT_DETAIL,Món vừa xem còn bán vào trưa nay không?,món vừa xem còn bán vào trưa nay không?
+Giao thoa chính sách và món,intent-26895,train,PRODUCT_DETAIL,Mì quảng có được đóng hộp riêng không vậy ạ,mì quảng có được đóng hộp riêng không vậy ạ
+Nghi vấn phạm vi,intent-26987,train,OUT_OF_SCOPE,"Ad oi, dich ten mon an sang tieng han?","ad oi, dich ten mon an sang tieng han?"
+Giao thoa trạng thái và yêu cầu,intent-26994,train,ORDER_STATUS,"Anh ơi, check giúp trạng thái thanh toán của đơn tối nay của anh","anh ơi, check giúp trạng thái thanh toán của đơn tối nay của anh"
+Nghi vấn phạm vi,intent-27000,train,OUT_OF_SCOPE,"cho mình hỏi, dịch tên món ăn sang tiếng Ý","cho mình hỏi, dịch tên món ăn sang tiếng ý"
+Nghi vấn phạm vi,intent-27016,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Trung,dịch tên món ăn sang tiếng trung
+Nghi vấn phạm vi,intent-27029,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Đức nhỉ?,dịch tên món ăn sang tiếng đức nhỉ?
+Giao thoa chính sách và món,intent-27042,train,PRODUCT_DETAIL,giá trên menu của chè khúc bạch đã gồm hộp chưa?,giá trên menu của chè khúc bạch đã gồm hộp chưa?
+Giao thoa chính sách và món,intent-27079,train,PRODUCT_SEARCH,Co chuong trinh combo mon trang mieng nao cho hai nguoi?,co chuong trinh combo mon trang mieng nao cho hai nguoi?
+Giao thoa chính sách và món,intent-27090,train,PRODUCT_DETAIL,"minh hoi chut, gia tren menu cua cha gio hai san da gom hop chua","minh hoi chut, gia tren menu cua cha gio hai san da gom hop chua"
+Nghi vấn phạm vi,intent-27098,train,OUT_OF_SCOPE,tra don sua ban phim o trung tam dien may vay a?,tra don sua ban phim o trung tam dien may vay a?
+Cần ngữ cảnh,intent-27111,train,PRODUCT_SEARCH,Trừ món này thì bữa trưa mai nên ăn gì nha?,trừ món này thì bữa trưa mai nên ăn gì nha?
+Cần ngữ cảnh,intent-27133,train,PRODUCT_DETAIL,"Bạn cho mình hỏi, mình cần đọc nhận xét khách đã thử suất này?","bạn cho mình hỏi, mình cần đọc nhận xét khách đã thử suất này?"
+Giao thoa chính sách và món,intent-27203,train,PRODUCT_DETAIL,giá của canh bí đỏ thịt bằm đã tính cả phần ăn kèm chưa nha,giá của canh bí đỏ thịt bằm đã tính cả phần ăn kèm chưa nha
+Giao thoa chính sách và món,intent-27216,train,PRODUCT_DETAIL,"Anh ơi, giá trên menu của bánh canh giò heo đã gồm hộp chưa","anh ơi, giá trên menu của bánh canh giò heo đã gồm hộp chưa"
+Nghi vấn phạm vi,intent-27241,train,OUT_OF_SCOPE,"Chào bạn, tra đơn sửa máy tính ở trung tâm điện máy","chào bạn, tra đơn sửa máy tính ở trung tâm điện máy"
+Giao thoa chính sách và món,intent-27286,train,PRODUCT_DETAIL,"shop cho hỏi, bún riêu cua có được đóng hộp riêng không?","shop cho hỏi, bún riêu cua có được đóng hộp riêng không?"
+Giao thoa trạng thái và yêu cầu,intent-27288,train,ORDER_STATUS,đơn bên em giao trước giờ hẹn được không xem tiến độ giúp ạ?,đơn bên em giao trước giờ hẹn được không xem tiến độ giúp ạ?
+Giao thoa trạng thái và yêu cầu,intent-27290,train,ORDER_STATUS,"Chào bạn, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp","chào bạn, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-27295,train,PRODUCT_DETAIL,"Ê bot, giá trên menu của bánh khọt đã gồm hộp chưa?","ê bot, giá trên menu của bánh khọt đã gồm hộp chưa?"
+Cần ngữ cảnh,intent-27337,train,PRODUCT_DETAIL,"ad ơi, nếu chỉ gọi đúng món này thì bao nhiêu tiền","ad ơi, nếu chỉ gọi đúng món này thì bao nhiêu tiền"
+Giao thoa trạng thái và yêu cầu,intent-27380,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn vừa chốt vậy ạ,check giúp trạng thái thanh toán của đơn vừa chốt vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-27399,train,ORDER_STATUS,Đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp,đơn tối nay của anh giao trước giờ hẹn được không xem tiến độ giúp
+Giao thoa chính sách và món,intent-27403,train,PRODUCT_DETAIL,"Cho em hoi, gia tren menu cua sup cua da gom hop chua","cho em hoi, gia tren menu cua sup cua da gom hop chua"
+Giao thoa chính sách và món,intent-27406,train,PRODUCT_DETAIL,"Shop cho hỏi, giá trên menu của bánh canh giò heo đã gồm hộp ch","shop cho hỏi, giá trên menu của bánh canh giò heo đã gồm hộp chưa"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-27411,train,PRODUCT_DETAIL,"bạn ơi, giá của suất này đã tính cả phần ăn kèm chưa?","bạn ơi, giá của suất này đã tính cả phần ăn kèm chưa?"
+Giao thoa trạng thái và yêu cầu,intent-27416,train,ORDER_STATUS,"Shop ơi, check giùm trạng thái thanh toán của đơn bên em","shop ơi, check giùm trạng thái thanh toán của đơn bên em"
+Giao thoa trạng thái và yêu cầu,intent-27418,train,ORDER_STATUS,đơn hàng 12411 giao trước giờ hẹn được không xem tiến độ giúp,đơn hàng order_id giao trước giờ hẹn được không xem tiến độ giúp
+Cần ngữ cảnh,intent-27421,train,PRODUCT_DETAIL,"chào bạn, mục nguyên liệu của món ở trên có ghi thịt heo không","chào bạn, mục nguyên liệu của món ở trên có ghi thịt heo không"
+Giao thoa trạng thái và yêu cầu,intent-27473,train,ORDER_STATUS,đơn bên mình giao trước giờ hẹn được không xem tiến độ giúp ạ,đơn bên mình giao trước giờ hẹn được không xem tiến độ giúp ạ
+Giao thoa chính sách và món,intent-27475,train,PRODUCT_DETAIL,"Chao shop, nuoc ep cam co duoc dong hop rieng khong?","chao shop, nuoc ep cam co duoc dong hop rieng khong?"
+Giao thoa trạng thái và yêu cầu,intent-27484,train,ORDER_STATUS,"alo shop, check giúp trạng thái thanh toán của mã đơn 12521","alo shop, check giúp trạng thái thanh toán của mã đơn order_id"
+Cần ngữ cảnh,intent-27502,train,PRODUCT_DETAIL,"Chào shop, cho biết nguồn gốc nguyên liệu làm món vừa xem","chào shop, cho biết nguồn gốc nguyên liệu làm món vừa xem"
+Cần ngữ cảnh,intent-27507,train,PRODUCT_DETAIL,"Ad oi, muon xem nhan dinh duong tren phan mon do","ad oi, muon xem nhan dinh duong tren phan mon do"
+Nghi vấn phạm vi,intent-27532,train,OUT_OF_SCOPE,"shop ơi, dịch tên món ăn sang tiếng Ý","shop ơi, dịch tên món ăn sang tiếng ý"
+Giao thoa chính sách và món,intent-27567,train,PRODUCT_SEARCH,Có chương trình combo món gà nào cho hai người?,có chương trình combo món gà nào cho hai người?
+Giao thoa chính sách và món,intent-27572,train,PRODUCT_DETAIL,"Cho tớ hỏi, giá của bún thịt nướng đã tính cả phần ăn kèm chưa","cho tớ hỏi, giá của bún thịt nướng đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-27608,train,PRODUCT_SEARCH,có chương trình combo món chay nào cho hai người ạ,có chương trình combo món chay nào cho hai người ạ
+Giao thoa trạng thái và yêu cầu,intent-27611,train,ORDER_STATUS,đơn gần nhất của mình giao trước giờ hẹn đc ko xem tiến độ giúp nha,đơn gần nhất của mình giao trước giờ hẹn được không xem tiến độ giúp nha
+Giao thoa chính sách và món,intent-27624,train,PRODUCT_DETAIL,Giá trên menu của nước ép cam đã gồm hộp chưa vậy ạ?,giá trên menu của nước ép cam đã gồm hộp chưa vậy ạ?
+Nghi vấn phạm vi,intent-27690,train,OUT_OF_SCOPE,dich ten mon an sang tieng han nha?,dich ten mon an sang tieng han nha?
+Giao thoa chính sách và món,intent-27720,train,PRODUCT_DETAIL,"Bạn ơi, giá trên menu của gà nướng mật ong đã gồm hộp chưa","bạn ơi, giá trên menu của gà nướng mật ong đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-27807,train,PRODUCT_DETAIL,tôm rang muối có được đóng hộp riêng không nhỉ?,tôm rang muối có được đóng hộp riêng không nhỉ?
+Nghi vấn phạm vi,intent-27860,train,OUT_OF_SCOPE,Tra đơn sửa đồng hồ ở trung tâm điện máy ạ?,tra đơn sửa đồng hồ ở trung tâm điện máy ạ?
+Cần ngữ cảnh,intent-27888,train,PRODUCT_DETAIL,"Ê bot, cho mình xin hình phần lớn của món đó?","ê bot, cho mình xin hình phần lớn của món đó?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-27898,train,PRODUCT_DETAIL,giá trên menu của món ở trên đã gồm hộp chưa?,giá trên menu của món ở trên đã gồm hộp chưa?
+Giao thoa chính sách và món,intent-27905,train,PRODUCT_DETAIL,"Cho to hoi, tra dao cam sa co duoc dong hop rieng khong","cho to hoi, tra dao cam sa co duoc dong hop rieng khong"
+Nghi vấn phạm vi,intent-27943,train,OUT_OF_SCOPE,"quán ơi, dịch tên món ăn sang tiếng Trung","quán ơi, dịch tên món ăn sang tiếng trung"
+Cần ngữ cảnh,intent-27945,train,PRODUCT_DETAIL,"bạn ơi, muốn thêm trứng vào món đó có được chứ","bạn ơi, muốn thêm trứng vào món đó có được chứ"
+Cần ngữ cảnh,intent-27959,train,PRODUCT_SEARCH,Muon chon mon ngoai mon do ma cung tam gia nha,muon chon mon ngoai mon do ma cung tam gia nha
+Nghi vấn phạm vi,intent-27982,train,OUT_OF_SCOPE,Dịch tên món ăn sang tiếng Đức vậy ạ,dịch tên món ăn sang tiếng đức vậy ạ
+Giao thoa chính sách và món,intent-27994,train,PRODUCT_DETAIL,"Shop ơi, giá của bún thịt nướng đã tính cả phần ăn kèm chưa","shop ơi, giá của bún thịt nướng đã tính cả phần ăn kèm chưa"
+Cần ngữ cảnh,intent-28001,train,PRODUCT_DETAIL,"Chào shop, cho biết kích thước suất tiêu chuẩn của suất này?","chào shop, cho biết kích thước suất tiêu chuẩn của suất này?"
+Nghi vấn phạm vi,intent-28011,train,OUT_OF_SCOPE,Tra don sua may chieu o trung tam dien may nhi?,tra don sua may chieu o trung tam dien may nhi?
+Nghi vấn phạm vi,intent-28062,train,OUT_OF_SCOPE,Tra don sua may in o trung tam dien may?,tra don sua may in o trung tam dien may?
+Giao thoa chính sách và món,intent-28094,train,PRODUCT_DETAIL,Chả giò hải sản có đc đóng hộp riêng không?,chả giò hải sản có được đóng hộp riêng không?
+Giao thoa chính sách và món,intent-28098,train,PRODUCT_DETAIL,"quan oi, banh cuon co duoc dong hop rieng khong?","quan oi, banh cuon co duoc dong hop rieng khong?"
+Nghi vấn phạm vi,intent-28140,train,OUT_OF_SCOPE,"Alo shop, tra đơn sửa máy lạnh ở trung tâm điện máy","alo shop, tra đơn sửa máy lạnh ở trung tâm điện máy"
+Nghi vấn phạm vi,intent-28175,train,OUT_OF_SCOPE,Tra đơn sửa xe đạp ở trung tâm điện máy ạ?,tra đơn sửa xe đạp ở trung tâm điện máy ạ?
+Giao thoa chính sách và món,intent-28181,train,PRODUCT_DETAIL,tra sua tran chau co duoc dong hop rieng khong vay a,tra sua tran chau co duoc dong hop rieng khong vay a
+Giao thoa chính sách và món,intent-28183,train,PRODUCT_DETAIL,"Shop cho hỏi, giá của tôm rang muối đã tính cả phần ăn kèm chưa","shop cho hỏi, giá của tôm rang muối đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-28204,train,PRODUCT_DETAIL,giá của bún riêu cua đã tính cả phần ăn kèm chưa?,giá của bún riêu cua đã tính cả phần ăn kèm chưa?
+Cần ngữ cảnh,intent-28274,train,PRODUCT_DETAIL,"ad ơi, cho biết nguồn gốc nguyên liệu làm món ở trên?","ad ơi, cho biết nguồn gốc nguyên liệu làm món ở trên?"
+Giao thoa chính sách và món | Cần ngữ cảnh,intent-28275,train,PRODUCT_DETAIL,gia tren menu cua mon do da gom hop chua nha?,gia tren menu cua mon do da gom hop chua nha?
+Nghi vấn phạm vi,intent-28281,train,OUT_OF_SCOPE,"Xin hỏi, dịch tên món ăn sang tiếng Pháp","xin hỏi, dịch tên món ăn sang tiếng pháp"
+Giao thoa chính sách và món,intent-28302,train,PRODUCT_SEARCH,"Chào shop, có chương trình combo bánh mì nào cho hai người","chào shop, có chương trình combo bánh mì nào cho hai người"
+Giao thoa trạng thái và yêu cầu,intent-28309,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn trưa nay của tôi vậy ạ?,check giúp trạng thái thanh toán của đơn trưa nay của tôi vậy ạ?
+Cần ngữ cảnh,intent-28314,train,PRODUCT_DETAIL,"Anh ơi, món đó có nguyên liệu từ sữa không?","anh ơi, món đó có nguyên liệu từ sữa không?"
+Giao thoa trạng thái và yêu cầu,intent-28315,train,ORDER_STATUS,check giúp trạng thái thanh toán của đơn bên mình,check giúp trạng thái thanh toán của đơn bên mình
+Cần ngữ cảnh,intent-28325,train,PRODUCT_DETAIL,menu đang ghi suất này là hết hay còn vậy ạ,menu đang ghi suất này là hết hay còn vậy ạ
+Cần ngữ cảnh,intent-28345,train,PRODUCT_DETAIL,"Cho em hỏi, thấy ảnh món vừa xem ngon quá bên trong có gì","cho em hỏi, thấy ảnh món vừa xem ngon quá bên trong có gì"
+Giao thoa trạng thái và yêu cầu,intent-28350,train,ORDER_STATUS,"shop cho hỏi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp?","shop cho hỏi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp?"
+Nghi vấn phạm vi,intent-28356,train,OUT_OF_SCOPE,"ê bot, dịch tên món ăn sang tiếng Thái","ê bot, dịch tên món ăn sang tiếng thái"
+Giao thoa chính sách và món,intent-28371,train,PRODUCT_DETAIL,mực chiên giòn có được đóng hộp riêng không ạ?,mực chiên giòn có được đóng hộp riêng không ạ?
+Giao thoa chính sách và món,intent-28419,train,PRODUCT_SEARCH,"Xin hỏi, có chương trình combo nước ép nào cho hai người","xin hỏi, có chương trình combo nước ép nào cho hai người"
+Nghi vấn phạm vi,intent-28425,train,OUT_OF_SCOPE,"cho tớ hỏi, tra đơn sửa máy in ở trung tâm điện máy?","cho tớ hỏi, tra đơn sửa máy in ở trung tâm điện máy?"
+Cần ngữ cảnh,intent-28434,train,PRODUCT_DETAIL,"shop oi, muon biet mon nay co bao gom do uong khong","shop oi, muon biet mon nay co bao gom do uong khong"
+Giao thoa trạng thái và yêu cầu,intent-28460,train,ORDER_STATUS,"Cho em hỏi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp?","cho em hỏi, đơn cơm của mình giao trước giờ hẹn được không xem tiến độ giúp?"
+Giao thoa chính sách và món,intent-28462,train,PRODUCT_DETAIL,Giá của cơm gà xối mỡ đã tính cả phần ăn kèm chưa?,giá của cơm gà xối mỡ đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-28465,train,PRODUCT_SEARCH,"Cho mình hỏi, có chương trình combo trà sữa nào cho hai người","cho mình hỏi, có chương trình combo trà sữa nào cho hai người"
+Giao thoa chính sách và món,intent-28477,train,PRODUCT_SEARCH,co chuong trinh combo mon com nao cho hai nguoi nhi,co chuong trinh combo mon com nao cho hai nguoi nhi
+Giao thoa trạng thái và yêu cầu,intent-28492,train,ORDER_STATUS,Check giup trang thai thanh toan cua don cua toi nha,check giup trang thai thanh toan cua don cua toi nha
+Giao thoa chính sách và món,intent-28513,train,PRODUCT_DETAIL,"shop cho hỏi, cháo gà có được đóng hộp riêng không","shop cho hỏi, cháo gà có được đóng hộp riêng không"
+Cần ngữ cảnh,intent-28515,train,PRODUCT_DETAIL,"Ad oi, mon vua xem co vi ngot nhieu khong?","ad oi, mon vua xem co vi ngot nhieu khong?"
+Cần ngữ cảnh,intent-28526,train,PRODUCT_DETAIL,có sẵn món đó ở chi nhánh quận 1 chứ?,có sẵn món đó ở chi nhánh quận 1 chứ?
+Nghi vấn phạm vi,intent-28544,train,OUT_OF_SCOPE,tra đơn sửa xe đạp ở trung tâm điện máy nhỉ,tra đơn sửa xe đạp ở trung tâm điện máy nhỉ
+Giao thoa chính sách và món,intent-28560,train,PRODUCT_DETAIL,mì xào bò có đc đóng hộp riêng không?,mì xào bò có được đóng hộp riêng không?
+Cần ngữ cảnh,intent-28573,train,PRODUCT_DETAIL,Xem giúp món đó có dùng chung dụng cụ với món chứa hải sản không,xem giúp món đó có dùng chung dụng cụ với món chứa hải sản không
+Giao thoa chính sách và món,intent-28579,train,PRODUCT_DETAIL,"anh ơi, giá trên menu của mì xào bò đã gồm hộp chưa","anh ơi, giá trên menu của mì xào bò đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-28585,train,PRODUCT_DETAIL,Giá của tôm rang muối đã tính cả phần ăn kèm ch?,giá của tôm rang muối đã tính cả phần ăn kèm chưa?
+Cần ngữ cảnh,intent-28593,train,PRODUCT_DETAIL,Cho mình xin hình phần lớn của món đó,cho mình xin hình phần lớn của món đó
+Giao thoa trạng thái và yêu cầu,intent-28621,train,ORDER_STATUS,"Mình hỏi chút, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp","mình hỏi chút, đơn của tớ giao trước giờ hẹn được không xem tiến độ giúp"
+Cần ngữ cảnh,intent-28629,train,PRODUCT_DETAIL,"E bot, huong vi chinh cua mon nay la gi?","e bot, huong vi chinh cua mon nay la gi?"
+Giao thoa chính sách và món,intent-28636,train,PRODUCT_DETAIL,"mình hỏi chút, giá trên menu của trứng cuộn đã gồm hộp chưa?","mình hỏi chút, giá trên menu của trứng cuộn đã gồm hộp chưa?"
+Giao thoa chính sách và món,intent-28694,train,PRODUCT_DETAIL,"Alo shop, giá của bánh canh giò heo đã tính cả phần ăn kèm chưa?","alo shop, giá của bánh canh giò heo đã tính cả phần ăn kèm chưa?"
+Giao thoa trạng thái và yêu cầu,intent-28724,train,ORDER_STATUS,"Anh ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt?","anh ơi, check giúp trạng thái thanh toán của đơn khách vừa đặt?"
+Giao thoa chính sách và món,intent-28728,train,PRODUCT_DETAIL,gia cua tra sua tran chau da tinh ca phan an kem chua nha,gia cua tra sua tran chau da tinh ca phan an kem chua nha
+Giao thoa chính sách và món,intent-28749,train,PRODUCT_SEARCH,Co chuong trinh combo pho nao cho hai nguoi?,co chuong trinh combo pho nao cho hai nguoi?
+Giao thoa chính sách và món,intent-28772,train,PRODUCT_DETAIL,Nước ép cam có được đóng hộp riêng không?,nước ép cam có được đóng hộp riêng không?
+Giao thoa chính sách và món,intent-28773,train,PRODUCT_DETAIL,Giá của gà nướng mật ong đã tính cả phần ăn kèm chưa,giá của gà nướng mật ong đã tính cả phần ăn kèm chưa
+Nghi vấn phạm vi,intent-28796,train,OUT_OF_SCOPE,dịch tên món ăn sang tiếng Anh?,dịch tên món ăn sang tiếng anh?
+Giao thoa chính sách và món,intent-28810,train,PRODUCT_DETAIL,"Shop cho hỏi, giá trên menu của khoai tây chiên đã gồm hộp chưa","shop cho hỏi, giá trên menu của khoai tây chiên đã gồm hộp chưa"
+Cần ngữ cảnh,intent-28834,train,PRODUCT_DETAIL,Món ở trên có ghi cảnh báo dị ứng nào,món ở trên có ghi cảnh báo dị ứng nào
+Giao thoa trạng thái và yêu cầu,intent-28845,train,ORDER_STATUS,"Cho mình hỏi, đơn trưa nay của tôi giao trước giờ hẹn được không xem tiến độ giúp?","cho mình hỏi, đơn trưa nay của tôi giao trước giờ hẹn được không xem tiến độ giúp?"
+Cần ngữ cảnh,intent-28857,train,PRODUCT_DETAIL,Muc nguyen lieu cua mon vua xem co ghi trung khong vay a?,muc nguyen lieu cua mon vua xem co ghi trung khong vay a?
+Giao thoa chính sách và món,intent-28865,train,PRODUCT_SEARCH,"Ê bot, có chương trình combo nước ép nào cho hai người","ê bot, có chương trình combo nước ép nào cho hai người"
+Cần ngữ cảnh,intent-28886,train,PRODUCT_DETAIL,"ad ơi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không","ad ơi, phần tiêu chuẩn của món ở trên đủ hai người chia nhau không"
+Nghi vấn phạm vi,intent-28888,train,OUT_OF_SCOPE,"ad ơi, dịch tên món ăn sang tiếng Tây Ban Nha?","ad ơi, dịch tên món ăn sang tiếng tây ban nha?"
+Cần ngữ cảnh,intent-28899,train,PRODUCT_DETAIL,"xin hỏi, suất này có mấy cỡ để chọn?","xin hỏi, suất này có mấy cỡ để chọn?"
+Giao thoa trạng thái và yêu cầu,intent-28945,train,ORDER_STATUS,"Bên mình ơi, check giúp trạng thái thanh toán của đơn tôi vừa đặt","bên mình ơi, check giúp trạng thái thanh toán của đơn tôi vừa đặt"
+Giao thoa trạng thái và yêu cầu,intent-28957,train,ORDER_STATUS,đơn bên mình giao trước giờ hẹn được ko xem tiến độ giúp?,đơn bên mình giao trước giờ hẹn được không xem tiến độ giúp?
+Giao thoa chính sách và món,intent-28966,train,PRODUCT_DETAIL,giá của cơm tấm sườn đã tính cả phần ăn kèm chưa,giá của cơm tấm sườn đã tính cả phần ăn kèm chưa
+Giao thoa chính sách và món,intent-28975,train,PRODUCT_DETAIL,cơm gà hội an có được đóng hộp riêng không?,cơm gà hội an có được đóng hộp riêng không?
+Giao thoa chính sách và món,intent-29036,train,PRODUCT_SEARCH,"Mình hỏi chút, có chương trình combo món nước nào cho hai người","mình hỏi chút, có chương trình combo món nước nào cho hai người"
+Nghi vấn phạm vi,intent-29050,train,OUT_OF_SCOPE,"Bạn cho mình hỏi, tra đơn sửa tivi ở trung tâm điện máy","bạn cho mình hỏi, tra đơn sửa tivi ở trung tâm điện máy"
+Giao thoa trạng thái và yêu cầu,intent-29094,train,ORDER_STATUS,Đơn #13923 giao trước giờ hẹn được không xem tiến độ giúp?,đơn order_id giao trước giờ hẹn được không xem tiến độ giúp?
+Cần ngữ cảnh,intent-29101,train,PRODUCT_DETAIL,Món vừa xem có ghi cảnh báo dị ứng nào nha?,món vừa xem có ghi cảnh báo dị ứng nào nha?
+Giao thoa trạng thái và yêu cầu,intent-29130,train,ORDER_STATUS,Đơn hàng của em giao trước giờ hẹn được không xem tiến độ giúp,đơn hàng của em giao trước giờ hẹn được không xem tiến độ giúp
+Giao thoa chính sách và món,intent-29136,train,PRODUCT_DETAIL,"Cho em hỏi, giá của bánh canh giò heo đã tính cả phần ăn kèm ch","cho em hỏi, giá của bánh canh giò heo đã tính cả phần ăn kèm chưa"
+Giao thoa chính sách và món,intent-29151,train,PRODUCT_DETAIL,"chị ơi, giá trên menu của cơm bò lúc lắc đã gồm hộp chưa","chị ơi, giá trên menu của cơm bò lúc lắc đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-29225,train,PRODUCT_DETAIL,"chị ơi, giá của cánh gà chiên nước mắm đã tính cả phần ăn kèm chưa?","chị ơi, giá của cánh gà chiên nước mắm đã tính cả phần ăn kèm chưa?"
+Giao thoa chính sách và món,intent-29233,train,PRODUCT_DETAIL,"ban cho minh hoi, gia tren menu cua com rang dua bo da gom hop chua","ban cho minh hoi, gia tren menu cua com rang dua bo da gom hop chua"
+Cần ngữ cảnh,intent-29256,train,PRODUCT_DETAIL,"Cho em hỏi, phần lớn của món vừa xem đắt hơn phần thường bao nhiêu","cho em hỏi, phần lớn của món vừa xem đắt hơn phần thường bao nhiêu"
+Giao thoa chính sách và món,intent-29307,train,PRODUCT_DETAIL,"chào bạn, giá trên menu của bún bò huế đã gồm hộp chưa","chào bạn, giá trên menu của bún bò huế đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-29317,train,PRODUCT_DETAIL,canh ga chien nuoc mam co duoc dong hop rieng khong?,canh ga chien nuoc mam co duoc dong hop rieng khong?
+Giao thoa chính sách và món,intent-29326,train,PRODUCT_DETAIL,Giá trên menu của cơm gà xối mỡ đã gồm hộp chưa ạ,giá trên menu của cơm gà xối mỡ đã gồm hộp chưa ạ
+Giao thoa chính sách và món,intent-29331,train,PRODUCT_SEARCH,có chương trình combo món tráng miệng nào cho hai người nhỉ,có chương trình combo món tráng miệng nào cho hai người nhỉ
+Cần ngữ cảnh,intent-29361,train,PRODUCT_SEARCH,"chao ban, tru mon o tren thi bua xe chieu nen an gi?","chao ban, tru mon o tren thi bua xe chieu nen an gi?"
+Giao thoa chính sách và món,intent-29363,train,PRODUCT_DETAIL,"Chị ơi, cơm bò lúc lắc có được đóng hộp riêng không?","chị ơi, cơm bò lúc lắc có được đóng hộp riêng không?"
+Giao thoa chính sách và món,intent-29382,train,PRODUCT_SEARCH,"Ê bot, có chương trình combo món xào nào cho hai người?","ê bot, có chương trình combo món xào nào cho hai người?"
+Giao thoa chính sách và món,intent-29391,train,PRODUCT_DETAIL,giá của bánh xèo đã tính cả phần ăn kèm chưa nhỉ?,giá của bánh xèo đã tính cả phần ăn kèm chưa nhỉ?
+Giao thoa trạng thái và yêu cầu,intent-29394,train,ORDER_STATUS,Đơn của mình giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?,đơn của mình giao trước giờ hẹn được không xem tiến độ giúp vậy ạ?
+Giao thoa chính sách và món,intent-29395,train,PRODUCT_SEARCH,"Ad ơi, có chương trình combo món xào nào cho hai người?","ad ơi, có chương trình combo món xào nào cho hai người?"
+Nghi vấn phạm vi,intent-29471,train,OUT_OF_SCOPE,"cho tớ hỏi, dịch tên món ăn sang tiếng Anh?","cho tớ hỏi, dịch tên món ăn sang tiếng anh?"
+Giao thoa trạng thái và yêu cầu,intent-29475,train,ORDER_STATUS,"Ben minh oi, check giup trang thai thanh toan cua don hang 12679?","ben minh oi, check giup trang thai thanh toan cua don hang order_id?"
+Cần ngữ cảnh,intent-29531,train,PRODUCT_DETAIL,"Anh ơi, hạn dùng sau khi nhận món ở trên là bao lâu?","anh ơi, hạn dùng sau khi nhận món ở trên là bao lâu?"
+Giao thoa chính sách và món,intent-29546,train,PRODUCT_DETAIL,"Mik hỏi chút, giá trên menu của đậu hũ sốt cà đã gồm hộp ch","mình hỏi chút, giá trên menu của đậu hũ sốt cà đã gồm hộp chưa"
+Giao thoa chính sách và món,intent-29549,train,PRODUCT_DETAIL,"Chào bạn, há cảo hấp có được đóng hộp riêng không","chào bạn, há cảo hấp có được đóng hộp riêng không"
+Giao thoa trạng thái và yêu cầu,intent-29559,train,ORDER_STATUS,don ben em giao truoc gio hen duoc khong xem tien do giup?,don ben em giao truoc gio hen duoc khong xem tien do giup?
+Giao thoa chính sách và món,intent-29625,train,PRODUCT_DETAIL,"Cho tớ hỏi, giá trên menu của hamburger bò đã gồm hộp chưa","cho tớ hỏi, giá trên menu của hamburger bò đã gồm hộp chưa"
+Cần ngữ cảnh,intent-29648,train,PRODUCT_DETAIL,"Ban cho minh hoi, co san suat nay o chi nhanh hai phong chu","ban cho minh hoi, co san suat nay o chi nhanh hai phong chu"
+Giao thoa chính sách và món,intent-29672,train,PRODUCT_SEARCH,Có chương trình combo trà sữa nào cho hai người ạ,có chương trình combo trà sữa nào cho hai người ạ
+Giao thoa chính sách và món,intent-29682,train,PRODUCT_SEARCH,"anh ơi, có chương trình combo món chay nào cho hai người?","anh ơi, có chương trình combo món chay nào cho hai người?"
+Giao thoa chính sách và món,intent-29707,train,PRODUCT_DETAIL,"Cho to hoi, gia tren menu cua ca vien chien da gom hop chua","cho to hoi, gia tren menu cua ca vien chien da gom hop chua"
+Giao thoa chính sách và món,intent-29724,train,PRODUCT_DETAIL,giá của trà sữa trân châu đã tính cả phần ăn kèm ch?,giá của trà sữa trân châu đã tính cả phần ăn kèm chưa?
+Giao thoa chính sách và món,intent-29738,train,PRODUCT_SEARCH,có chương trình combo món khai vị nào cho hai người,có chương trình combo món khai vị nào cho hai người
+Giao thoa chính sách và món,intent-29763,train,PRODUCT_DETAIL,Gia tren menu cua bun mam da gom hop chua nha?,gia tren menu cua bun mam da gom hop chua nha?
+Nghi vấn phạm vi,intent-29846,train,OUT_OF_SCOPE,"Cho em hỏi, tra đơn sửa máy giặt ở trung tâm điện máy","cho em hỏi, tra đơn sửa máy giặt ở trung tâm điện máy"
+Nghi vấn phạm vi,intent-29864,train,OUT_OF_SCOPE,"alo shop, tra don sua may anh o trung tam dien may?","alo shop, tra don sua may anh o trung tam dien may?"
+Giao thoa chính sách và món,intent-29866,train,PRODUCT_DETAIL,"Alo shop, sườn nướng bbq có được đóng hộp riêng không","alo shop, sườn nướng bbq có được đóng hộp riêng không"
+Giao thoa chính sách và món,intent-29871,train,PRODUCT_SEARCH,"Chào bạn, có chương trình combo bánh mì nào cho hai người","chào bạn, có chương trình combo bánh mì nào cho hai người"
+Giao thoa chính sách và món,intent-29878,train,PRODUCT_DETAIL,giá trên menu của rau muống xào tỏi đã gồm hộp chưa ạ,giá trên menu của rau muống xào tỏi đã gồm hộp chưa ạ
+Giao thoa chính sách và món,intent-29891,train,PRODUCT_DETAIL,gia tren menu cua pho ga da gom hop chua,gia tren menu cua pho ga da gom hop chua
+Nghi vấn phạm vi,intent-29915,train,OUT_OF_SCOPE,Tra đơn sửa máy lạnh ở trung tâm điện máy v ạ,tra đơn sửa máy lạnh ở trung tâm điện máy vậy ạ
+Giao thoa trạng thái và yêu cầu,intent-29985,train,ORDER_STATUS,"Bạn cho mình hỏi, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp","bạn cho mình hỏi, đơn khách vừa đặt giao trước giờ hẹn được không xem tiến độ giúp"
+Giao thoa chính sách và món,intent-29990,train,PRODUCT_DETAIL,"Bạn ơi, giá của cháo sườn đã tính cả phần ăn kèm chưa","bạn ơi, giá của cháo sườn đã tính cả phần ăn kèm chưa"
+Cần ngữ cảnh,intent-00148,validation,PRODUCT_DETAIL,"xin hỏi, tìm thông tin nguyên liệu món đó?","xin hỏi, tìm thông tin nguyên liệu món đó?"
+Cần ngữ cảnh,intent-01720,validation,PRODUCT_DETAIL,"Cho mình hỏi, tìm thông tin nguyên liệu món đó?","cho mình hỏi, tìm thông tin nguyên liệu món đó?"
+Cần ngữ cảnh,intent-03248,validation,PRODUCT_DETAIL,"Alo shop, người ăn chay dùng suất này được không?","alo shop, người ăn chay dùng suất này được không?"
+Cần ngữ cảnh,intent-04757,validation,PRODUCT_DETAIL,"Mình hỏi chút, mình chỉ cần biết giá của món vừa xem","mình hỏi chút, mình chỉ cần biết giá của món vừa xem"
+Cần ngữ cảnh,intent-06440,validation,PRODUCT_DETAIL,tìm thông tin nguyên liệu món đó?,tìm thông tin nguyên liệu món đó?
+Cần ngữ cảnh,intent-08254,validation,PRODUCT_DETAIL,Người ăn chay dùng món vừa xem được không,người ăn chay dùng món vừa xem được không
+Cần ngữ cảnh,intent-08623,validation,PRODUCT_DETAIL,Món đó bán theo phần hay theo cân,món đó bán theo phần hay theo cân
+Cần ngữ cảnh,intent-09173,validation,PRODUCT_DETAIL,Người ăn chay dùng món đó được không,người ăn chay dùng món đó được không
+Cần ngữ cảnh,intent-09980,validation,PRODUCT_DETAIL,Mình chỉ cần biết giá của suất này?,mình chỉ cần biết giá của suất này?
+Cần ngữ cảnh,intent-10086,validation,PRODUCT_DETAIL,"cho mình hỏi, shop có bán phiên bản ít cay của món đó không","cho mình hỏi, shop có bán phiên bản ít cay của món đó không"
+Cần ngữ cảnh,intent-11786,validation,PRODUCT_DETAIL,mot suat suat nay gom bao nhieu chat beo,mot suat suat nay gom bao nhieu chat beo
+Cần ngữ cảnh,intent-12650,validation,PRODUCT_DETAIL,"chị ơi, suất này có phải món theo mùa không?","chị ơi, suất này có phải món theo mùa không?"
+Cần ngữ cảnh,intent-12831,validation,PRODUCT_DETAIL,"bên mình ơi, món đó có phải món theo mùa không","bên mình ơi, món đó có phải món theo mùa không"
+Cần ngữ cảnh,intent-13024,validation,PRODUCT_DETAIL,Suất này có phải món theo mùa không vậy ạ,suất này có phải món theo mùa không vậy ạ
+Cần ngữ cảnh,intent-13081,validation,PRODUCT_DETAIL,"bạn ơi, một suất món đó gồm bao nhiêu chất béo?","bạn ơi, một suất món đó gồm bao nhiêu chất béo?"
+Cần ngữ cảnh,intent-13438,validation,PRODUCT_DETAIL,"alo shop, shop có bán phiên bản ít cay của suất này không","alo shop, shop có bán phiên bản ít cay của suất này không"
+Cần ngữ cảnh,intent-13634,validation,PRODUCT_DETAIL,shop co ban phien ban it cay cua suat nay khong a,shop co ban phien ban it cay cua suat nay khong a
+Cần ngữ cảnh,intent-13697,validation,PRODUCT_DETAIL,Một suất món vừa xem gồm bao nhiêu chất béo,một suất món vừa xem gồm bao nhiêu chất béo
+Cần ngữ cảnh,intent-14985,validation,PRODUCT_DETAIL,Món này làm sẵn hay đợi khách gọi mới làm vậy ạ,món này làm sẵn hay đợi khách gọi mới làm vậy ạ
+Cần ngữ cảnh,intent-15025,validation,PRODUCT_DETAIL,Shop có bán phiên bản ít cay của món vừa xem không,shop có bán phiên bản ít cay của món vừa xem không
+Cần ngữ cảnh,intent-16707,validation,PRODUCT_DETAIL,"Bên mik ơi, shop có bán phiên bản ít cay của món này không?","bên mình ơi, shop có bán phiên bản ít cay của món này không?"
+Cần ngữ cảnh,intent-17548,validation,PRODUCT_DETAIL,món này làm sẵn hay đợi khách gọi mới làm ạ,món này làm sẵn hay đợi khách gọi mới làm ạ
+Cần ngữ cảnh,intent-18614,validation,PRODUCT_DETAIL,"Bên mình ơi, món vừa xem làm sẵn hay đợi khách gọi mới làm?","bên mình ơi, món vừa xem làm sẵn hay đợi khách gọi mới làm?"
+Cần ngữ cảnh,intent-19172,validation,PRODUCT_DETAIL,"Xin hỏi, suất này có phải món theo mùa không?","xin hỏi, suất này có phải món theo mùa không?"
+Cần ngữ cảnh,intent-19983,validation,PRODUCT_DETAIL,Món ở trên làm sẵn hay đợi khách gọi mới làm ạ,món ở trên làm sẵn hay đợi khách gọi mới làm ạ
+Cần ngữ cảnh,intent-20057,validation,PRODUCT_DETAIL,Shop có bán phiên bản ít cay của món đó không nha,shop có bán phiên bản ít cay của món đó không nha
+Cần ngữ cảnh,intent-20193,validation,PRODUCT_DETAIL,shop có bán phiên bản ít cay của món ở trên không?,shop có bán phiên bản ít cay của món ở trên không?
+Cần ngữ cảnh,intent-21005,validation,PRODUCT_DETAIL,"Ad ơi, món đó có phải món theo mùa không?","ad ơi, món đó có phải món theo mùa không?"
+Cần ngữ cảnh,intent-21688,validation,PRODUCT_DETAIL,Một suất món ở trên gồm bao nhiêu chất béo,một suất món ở trên gồm bao nhiêu chất béo
+Cần ngữ cảnh,intent-21924,validation,PRODUCT_DETAIL,Một suất món này gồm bao nhiêu chất béo,một suất món này gồm bao nhiêu chất béo
+Cần ngữ cảnh,intent-23912,validation,PRODUCT_DETAIL,"Anh ơi, shop có bán phiên bản ít cay của món đó ko","anh ơi, shop có bán phiên bản ít cay của món đó không"
+Cần ngữ cảnh,intent-24402,validation,PRODUCT_DETAIL,"ban oi, mon vua xem lam san hay doi khach goi moi lam","ban oi, mon vua xem lam san hay doi khach goi moi lam"
+Cần ngữ cảnh,intent-26266,validation,PRODUCT_DETAIL,"Cho tớ hỏi, một suất món ở trên gồm bn chất béo?","cho tớ hỏi, một suất món ở trên gồm bao nhiêu chất béo?"
+Cần ngữ cảnh,intent-29269,validation,PRODUCT_DETAIL,món vừa xem làm sẵn hay đợi khách gọi mới làm nha?,món vừa xem làm sẵn hay đợi khách gọi mới làm nha?

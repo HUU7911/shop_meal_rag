@@ -1,0 +1,1300 @@
+{
+  "False": {
+    "accuracy_pct": 100.0,
+    "n": 60,
+    "by_expected_intent": {
+      "FAQ_POLICY": "33/33",
+      "ORDER_STATUS": "4/4",
+      "OUT_OF_SCOPE": "6/6",
+      "PRODUCT_DETAIL": "7/7",
+      "PRODUCT_SEARCH": "6/6",
+      "SMALLTALK": "4/4"
+    },
+    "errors": []
+  },
+  "True": {
+    "accuracy_pct": 98.3,
+    "n": 60,
+    "by_expected_intent": {
+      "FAQ_POLICY": "32/33",
+      "ORDER_STATUS": "4/4",
+      "OUT_OF_SCOPE": "6/6",
+      "PRODUCT_DETAIL": "7/7",
+      "PRODUCT_SEARCH": "6/6",
+      "SMALLTALK": "4/4"
+    },
+    "errors": [
+      {
+        "id": "q051",
+        "question": "Ai là tổng thống Mỹ",
+        "expected": "FAQ_POLICY",
+        "predicted": "OUT_OF_SCOPE",
+        "ok": false
+      }
+    ]
+  },
+  "base-dense": {
+    "q001": [
+      "faq-service-001",
+      "faq-edge-010",
+      "delivery",
+      "delivery"
+    ],
+    "q002": [
+      "faq-payment-002",
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-003"
+    ],
+    "q003": [
+      "delivery",
+      "faq-edge-006",
+      "faq-service-005",
+      "faq-order-006"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "delivery",
+      "faq-edge-011",
+      "delivery"
+    ],
+    "q005": [
+      "faq-edge-006",
+      "faq-edge-004",
+      "faq-service-005",
+      "faq-order-006"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-support-004",
+      "faq-menu-001",
+      "faq-menu-002"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q015": [
+      "faq-service-001",
+      "faq-edge-006",
+      "faq-order-004",
+      "faq-service-005"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-015",
+      "privacy",
+      "privacy"
+    ],
+    "q017": [
+      "faq-order-002",
+      "cancellation",
+      "faq-support-001",
+      "delivery"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-support-005",
+      "faq-service-001"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-002",
+      "cancellation",
+      "faq-payment-001"
+    ],
+    "q020": [
+      "cancellation",
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q022": [
+      "faq-edge-006",
+      "delivery",
+      "faq-edge-015",
+      "faq-service-005"
+    ],
+    "q023": [
+      "cancellation",
+      "faq-service-005",
+      "faq-edge-004",
+      "faq-edge-013"
+    ],
+    "q024": [
+      "cancellation",
+      "faq-order-003",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "delivery",
+      "cancellation",
+      "cancellation"
+    ],
+    "q026": [
+      "faq-payment-002",
+      "faq-edge-009",
+      "faq-order-003",
+      "cancellation"
+    ],
+    "q027": [
+      "delivery",
+      "delivery",
+      "faq-edge-011",
+      "cancellation"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "cancellation",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "cancellation",
+      "cancellation",
+      "faq-payment-001"
+    ],
+    "q055": [
+      "delivery",
+      "faq-order-005",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q056": [
+      "faq-menu-002",
+      "faq-payment-001",
+      "faq-edge-007",
+      "cancellation"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-order-003",
+      "faq-order-005",
+      "faq-support-001"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "cancellation",
+      "faq-order-006"
+    ]
+  },
+  "base-dense-bge": {
+    "q001": [
+      "faq-order-001",
+      "faq-service-001",
+      "faq-edge-010",
+      "faq-order-005"
+    ],
+    "q002": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q003": [
+      "faq-edge-008",
+      "delivery",
+      "faq-order-006",
+      "faq-edge-006"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-edge-011",
+      "cancellation"
+    ],
+    "q005": [
+      "faq-edge-008",
+      "faq-edge-006",
+      "faq-edge-005",
+      "faq-edge-004"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-menu-002",
+      "faq-order-006"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q015": [
+      "faq-edge-010",
+      "faq-order-004",
+      "faq-service-001",
+      "faq-edge-006"
+    ],
+    "q016": [
+      "faq-order-001",
+      "privacy",
+      "cancellation",
+      "faq-support-001"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-003",
+      "delivery",
+      "faq-order-001"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-001",
+      "faq-order-006"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-001",
+      "cancellation",
+      "faq-edge-012"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "cancellation",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-edge-009",
+      "faq-payment-002",
+      "faq-payment-001",
+      "cancellation"
+    ],
+    "q022": [
+      "cancellation",
+      "faq-edge-015",
+      "delivery",
+      "faq-edge-011"
+    ],
+    "q023": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q024": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q026": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-payment-002"
+    ],
+    "q027": [
+      "faq-edge-010",
+      "faq-edge-009",
+      "faq-service-001",
+      "faq-edge-011"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "delivery",
+      "cancellation"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "cancellation",
+      "faq-edge-003",
+      "faq-payment-002"
+    ],
+    "q055": [
+      "delivery",
+      "faq-edge-003",
+      "faq-order-005",
+      "faq-edge-010"
+    ],
+    "q056": [
+      "faq-edge-007",
+      "faq-menu-002",
+      "privacy",
+      "cancellation"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-edge-014",
+      "faq-service-002",
+      "faq-order-003"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "delivery",
+      "faq-edge-003"
+    ]
+  },
+  "base-hybrid": {
+    "q001": [
+      "faq-service-001",
+      "faq-order-001",
+      "faq-edge-010",
+      "faq-edge-001"
+    ],
+    "q002": [
+      "faq-order-003",
+      "cancellation",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q003": [
+      "delivery",
+      "faq-service-005",
+      "faq-order-003",
+      "faq-edge-006"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-payment-002",
+      "faq-edge-009",
+      "delivery"
+    ],
+    "q005": [
+      "faq-edge-012",
+      "faq-edge-006",
+      "faq-edge-004",
+      "faq-payment-002"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-support-004",
+      "faq-menu-001",
+      "faq-order-004"
+    ],
+    "q007": [
+      "faq-order-003",
+      "faq-payment-002",
+      "cancellation",
+      "faq-payment-001"
+    ],
+    "q015": [
+      "faq-service-001",
+      "faq-order-001",
+      "faq-order-004",
+      "faq-edge-006"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-015",
+      "faq-edge-010",
+      "privacy"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-003",
+      "cancellation",
+      "faq-support-001"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-006",
+      "faq-order-004"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-001",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "cancellation",
+      "faq-edge-009",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-payment-001",
+      "faq-order-002",
+      "faq-payment-002",
+      "faq-edge-009"
+    ],
+    "q022": [
+      "faq-edge-006",
+      "faq-order-003",
+      "delivery",
+      "cancellation"
+    ],
+    "q023": [
+      "cancellation",
+      "faq-service-005",
+      "cancellation",
+      "cancellation"
+    ],
+    "q024": [
+      "cancellation",
+      "faq-payment-002",
+      "faq-order-003",
+      "faq-edge-009"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q026": [
+      "faq-payment-002",
+      "faq-order-003",
+      "faq-edge-009",
+      "cancellation"
+    ],
+    "q027": [
+      "faq-payment-002",
+      "delivery",
+      "faq-order-005",
+      "faq-edge-011"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "faq-order-005",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-011"
+    ],
+    "q055": [
+      "delivery",
+      "faq-order-005",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q056": [
+      "faq-menu-002",
+      "faq-edge-007",
+      "faq-payment-001",
+      "faq-edge-003"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-order-005",
+      "faq-order-003",
+      "faq-edge-014"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "faq-order-006",
+      "delivery",
+      "faq-order-005"
+    ]
+  },
+  "base-hybrid-bge": {
+    "q001": [
+      "faq-order-001",
+      "faq-service-001",
+      "faq-edge-010",
+      "faq-edge-001"
+    ],
+    "q002": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-edge-002"
+    ],
+    "q003": [
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-002",
+      "faq-edge-008"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-order-001",
+      "faq-payment-002"
+    ],
+    "q005": [
+      "faq-edge-012",
+      "faq-payment-001",
+      "privacy",
+      "faq-payment-002"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-menu-002",
+      "faq-order-006"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q015": [
+      "faq-order-001",
+      "faq-edge-010",
+      "faq-order-004",
+      "faq-service-001"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-010",
+      "privacy",
+      "faq-menu-001"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-005",
+      "faq-order-004",
+      "faq-order-003"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-006",
+      "faq-order-004"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-001",
+      "faq-edge-007",
+      "cancellation"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "cancellation",
+      "faq-edge-007"
+    ],
+    "q021": [
+      "faq-edge-009",
+      "faq-payment-002",
+      "faq-payment-001",
+      "cancellation"
+    ],
+    "q022": [
+      "cancellation",
+      "cancellation",
+      "faq-edge-015",
+      "faq-order-003"
+    ],
+    "q023": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-order-003"
+    ],
+    "q024": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q026": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q027": [
+      "faq-order-001",
+      "faq-payment-002",
+      "faq-service-001",
+      "faq-edge-001"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "cancellation",
+      "faq-edge-003",
+      "faq-payment-002"
+    ],
+    "q055": [
+      "delivery",
+      "faq-edge-003",
+      "faq-order-005",
+      "faq-edge-010"
+    ],
+    "q056": [
+      "faq-edge-007",
+      "faq-menu-002",
+      "faq-edge-011",
+      "faq-edge-003"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-edge-014",
+      "faq-order-004",
+      "faq-service-005"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "delivery",
+      "delivery"
+    ]
+  },
+  "tuned-dense": {
+    "q001": [
+      "faq-service-001",
+      "delivery",
+      "faq-edge-010",
+      "delivery"
+    ],
+    "q002": [
+      "faq-payment-002",
+      "faq-order-003",
+      "cancellation",
+      "cancellation"
+    ],
+    "q003": [
+      "delivery",
+      "faq-service-005",
+      "faq-support-001",
+      "faq-edge-006"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "delivery",
+      "faq-edge-011",
+      "delivery"
+    ],
+    "q005": [
+      "faq-edge-006",
+      "faq-edge-004",
+      "faq-service-005",
+      "faq-order-006"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-support-004",
+      "faq-menu-002",
+      "faq-menu-001"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q015": [
+      "faq-order-004",
+      "faq-service-001",
+      "faq-service-005",
+      "faq-edge-006"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-015",
+      "privacy",
+      "privacy"
+    ],
+    "q017": [
+      "faq-order-002",
+      "cancellation",
+      "delivery",
+      "faq-support-001"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-support-005",
+      "faq-order-001"
+    ],
+    "q019": [
+      "faq-payment-002",
+      "faq-edge-009",
+      "cancellation",
+      "faq-payment-001"
+    ],
+    "q020": [
+      "cancellation",
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-payment-001",
+      "faq-payment-002",
+      "faq-edge-009",
+      "cancellation"
+    ],
+    "q022": [
+      "faq-edge-006",
+      "faq-service-005",
+      "faq-edge-015",
+      "delivery"
+    ],
+    "q023": [
+      "cancellation",
+      "faq-service-005",
+      "faq-edge-004",
+      "faq-order-006"
+    ],
+    "q024": [
+      "cancellation",
+      "faq-order-003",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "delivery"
+    ],
+    "q026": [
+      "faq-payment-002",
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-009"
+    ],
+    "q027": [
+      "faq-edge-011",
+      "delivery",
+      "delivery",
+      "cancellation"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "cancellation",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "cancellation",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q055": [
+      "delivery",
+      "faq-order-005",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q056": [
+      "faq-menu-002",
+      "cancellation",
+      "faq-edge-007",
+      "cancellation"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-order-003",
+      "faq-order-005",
+      "faq-support-001"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "cancellation",
+      "faq-order-006"
+    ]
+  },
+  "tuned-dense-bge": {
+    "q001": [
+      "faq-order-001",
+      "faq-service-001",
+      "faq-edge-010",
+      "faq-edge-001"
+    ],
+    "q002": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q003": [
+      "faq-edge-008",
+      "delivery",
+      "faq-order-006",
+      "faq-edge-006"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-edge-011",
+      "cancellation",
+      "faq-edge-008"
+    ],
+    "q005": [
+      "faq-edge-015",
+      "faq-edge-002",
+      "faq-edge-008",
+      "faq-edge-006"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-menu-002",
+      "faq-order-006"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q015": [
+      "faq-order-004",
+      "faq-service-001",
+      "faq-edge-006",
+      "faq-service-005"
+    ],
+    "q016": [
+      "faq-order-001",
+      "privacy",
+      "cancellation",
+      "faq-support-001"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-003",
+      "delivery",
+      "faq-order-001"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-001",
+      "faq-menu-002"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-001",
+      "cancellation",
+      "faq-edge-012"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "cancellation",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-edge-009",
+      "faq-payment-002",
+      "faq-payment-001",
+      "cancellation"
+    ],
+    "q022": [
+      "cancellation",
+      "cancellation",
+      "faq-edge-015",
+      "delivery"
+    ],
+    "q023": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q024": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q026": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-payment-002"
+    ],
+    "q027": [
+      "faq-edge-010",
+      "faq-service-001",
+      "faq-edge-011",
+      "cancellation"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "delivery",
+      "cancellation"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "faq-edge-012",
+      "cancellation",
+      "faq-edge-003"
+    ],
+    "q055": [
+      "delivery",
+      "faq-edge-003",
+      "faq-order-005",
+      "faq-edge-010"
+    ],
+    "q056": [
+      "faq-edge-007",
+      "faq-menu-002",
+      "privacy",
+      "cancellation"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-edge-014",
+      "faq-service-002",
+      "faq-order-003"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "delivery",
+      "faq-edge-003"
+    ]
+  },
+  "tuned-hybrid": {
+    "q001": [
+      "faq-service-001",
+      "faq-order-001",
+      "faq-edge-001",
+      "faq-order-005"
+    ],
+    "q002": [
+      "cancellation",
+      "faq-order-003",
+      "faq-payment-002",
+      "cancellation"
+    ],
+    "q003": [
+      "faq-service-005",
+      "delivery",
+      "faq-order-003",
+      "cancellation"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-payment-002",
+      "faq-edge-009",
+      "delivery"
+    ],
+    "q005": [
+      "faq-edge-012",
+      "faq-edge-006",
+      "faq-edge-004",
+      "faq-payment-002"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-support-004",
+      "faq-order-004",
+      "faq-menu-001"
+    ],
+    "q007": [
+      "faq-order-003",
+      "faq-payment-002",
+      "cancellation",
+      "faq-payment-001"
+    ],
+    "q015": [
+      "faq-order-004",
+      "faq-order-001",
+      "faq-service-001",
+      "faq-service-005"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-015",
+      "faq-edge-010",
+      "privacy"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-003",
+      "cancellation",
+      "faq-support-001"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-004",
+      "faq-order-003"
+    ],
+    "q019": [
+      "faq-payment-002",
+      "faq-payment-001",
+      "faq-edge-009",
+      "cancellation"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "cancellation",
+      "faq-edge-009",
+      "faq-payment-002"
+    ],
+    "q021": [
+      "faq-payment-001",
+      "faq-payment-002",
+      "faq-order-002",
+      "faq-edge-009"
+    ],
+    "q022": [
+      "faq-edge-006",
+      "faq-order-003",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q023": [
+      "cancellation",
+      "faq-service-005",
+      "cancellation",
+      "faq-order-003"
+    ],
+    "q024": [
+      "cancellation",
+      "faq-payment-002",
+      "faq-order-003",
+      "faq-edge-009"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q026": [
+      "faq-payment-002",
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-009"
+    ],
+    "q027": [
+      "faq-edge-011",
+      "faq-payment-002",
+      "faq-order-005",
+      "delivery"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "faq-order-005",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "faq-order-003",
+      "cancellation",
+      "faq-payment-002"
+    ],
+    "q055": [
+      "delivery",
+      "faq-order-005",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q056": [
+      "faq-menu-002",
+      "faq-edge-007",
+      "cancellation",
+      "faq-edge-003"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-order-005",
+      "faq-order-003",
+      "faq-edge-014"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "faq-order-006",
+      "delivery",
+      "faq-order-005"
+    ]
+  },
+  "tuned-hybrid-bge": {
+    "q001": [
+      "faq-order-001",
+      "faq-service-001",
+      "faq-edge-010",
+      "faq-edge-001"
+    ],
+    "q002": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-edge-002"
+    ],
+    "q003": [
+      "faq-order-003",
+      "cancellation",
+      "faq-edge-008",
+      "delivery"
+    ],
+    "q004": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "faq-order-001",
+      "faq-payment-002"
+    ],
+    "q005": [
+      "faq-edge-012",
+      "faq-payment-001",
+      "privacy",
+      "faq-payment-002"
+    ],
+    "q006": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-menu-002",
+      "faq-order-006"
+    ],
+    "q007": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q015": [
+      "faq-order-001",
+      "faq-edge-010",
+      "faq-order-004",
+      "faq-service-001"
+    ],
+    "q016": [
+      "faq-order-001",
+      "faq-edge-010",
+      "privacy",
+      "faq-menu-001"
+    ],
+    "q017": [
+      "faq-order-002",
+      "faq-order-005",
+      "faq-order-004",
+      "faq-order-003"
+    ],
+    "q018": [
+      "faq-order-002",
+      "faq-menu-001",
+      "faq-order-006",
+      "faq-order-004"
+    ],
+    "q019": [
+      "faq-edge-009",
+      "faq-payment-001",
+      "faq-edge-007",
+      "cancellation"
+    ],
+    "q020": [
+      "faq-payment-001",
+      "faq-edge-009",
+      "cancellation",
+      "faq-edge-007"
+    ],
+    "q021": [
+      "faq-edge-009",
+      "faq-payment-002",
+      "faq-payment-001",
+      "cancellation"
+    ],
+    "q022": [
+      "cancellation",
+      "cancellation",
+      "faq-edge-015",
+      "faq-order-003"
+    ],
+    "q023": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-order-003"
+    ],
+    "q024": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "cancellation"
+    ],
+    "q025": [
+      "cancellation",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q026": [
+      "faq-order-003",
+      "cancellation",
+      "cancellation",
+      "faq-service-005"
+    ],
+    "q027": [
+      "faq-order-001",
+      "faq-payment-002",
+      "faq-service-001",
+      "faq-edge-001"
+    ],
+    "q052": [
+      "delivery",
+      "faq-edge-011",
+      "faq-edge-003",
+      "delivery"
+    ],
+    "q053": [
+      "faq-edge-008",
+      "cancellation",
+      "faq-edge-003",
+      "faq-payment-002"
+    ],
+    "q055": [
+      "delivery",
+      "faq-edge-003",
+      "faq-order-005",
+      "faq-edge-010"
+    ],
+    "q056": [
+      "faq-edge-007",
+      "faq-menu-002",
+      "faq-edge-011",
+      "faq-edge-003"
+    ],
+    "q058": [
+      "faq-edge-001",
+      "faq-edge-014",
+      "faq-order-004",
+      "faq-service-005"
+    ],
+    "q060": [
+      "faq-edge-011",
+      "delivery",
+      "delivery",
+      "delivery"
+    ]
+  }
+}

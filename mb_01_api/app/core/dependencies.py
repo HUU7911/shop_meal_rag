@@ -1,17 +1,19 @@
-"""DI cho FastAPI. Tài nguyên nặng (DB engine, Redis, RAGEngine, services) được dựng một lần trong lifespan
+"""DI cho FastAPI. Tài nguyên nặng (DB engine, Redis, RAGEngine, services) được dựng một lần
+trong lifespan
 và đọc lại từ `app.state`. Test có thể thay bằng `app.dependency_overrides`."""
+
 from typing import Annotated
 
 from fastapi import Depends, Request
 
-from app.core.security import client_ip
-from app.services.chat_service import ChatService
-from app.services.container import Services
-from app.services.conversation_service import ConversationService
-from app.services.feedback_service import FeedbackService
-from app.services.health_service import HealthService
-from app.services.history_service import HistoryService
-from app.services.ingestion_service import IngestionService
+from mb_01_api.app.core.security import client_ip
+from mb_01_api.app.services.chat_service import ChatService
+from mb_01_api.app.services.container import Services
+from mb_01_api.app.services.conversation_service import ConversationService
+from mb_01_api.app.services.feedback_service import FeedbackService
+from mb_01_api.app.services.health_service import HealthService
+from mb_01_api.app.services.history_service import HistoryService
+from mb_01_api.app.services.ingestion_service import IngestionService
 
 
 def get_rag_engine(request: Request):

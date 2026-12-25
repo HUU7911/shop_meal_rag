@@ -1,8 +1,10 @@
 """Repository: chỉ truy cập DB (không chứa nghiệp vụ)."""
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import load_only
 
-from app.db.models.chat import ChatMessage
+from mb_01_api.app.db.models.chat import ChatMessage
 
 
 class MessageRepository:
@@ -16,10 +18,23 @@ class MessageRepository:
     async def get_by_id(self, message_id: str) -> ChatMessage | None:
         return await self.session.get(ChatMessage, message_id)
 
+    async def latest_id(self, conversation_id: str) -> str | None:
+        return await self.session.scalar(
+            select(ChatMessage.id)
+            .where(ChatMessage.conversation_id == conversation_id)
+            .order_by(ChatMessage.created_at.desc(), ChatMessage.id.desc())
+            .limit(1)
+        )
+
     async def list_recent(self, conversation_id: str, limit: int) -> list[ChatMessage]:
         """`limit` message mới nhất, trả theo thứ tự thời gian TĂNG dần."""
         stmt = (
             select(ChatMessage)
+            .options(
+                load_only(
+                    ChatMessage.id, ChatMessage.created_at, ChatMessage.role, ChatMessage.content
+                )
+            )
             .where(ChatMessage.conversation_id == conversation_id)
             .order_by(ChatMessage.created_at.desc(), ChatMessage.id.desc())
             .limit(limit)

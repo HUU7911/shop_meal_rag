@@ -1,0 +1,47 @@
+faq-menu-001|Mở danh sách đồ ăn hôm nay ở mục nào?|Tôi muốn lướt hết menu trước khi chọn món|Bấm đâu để xem quán đang bán những món gì?
+faq-menu-002|Tìm kho mã ưu đãi ở đâu nhỉ?|Chưa đặt món thì xem các deal hiện có ở mục nào?|Muốn săn voucher của quán thì vào trang nào?
+faq-menu-003|Con tôi dị ứng lạc, xem cảnh báo ở đâu?|Làm sao tra các nguyên liệu có thể gây dị ứng trước khi chọn món?|Tôi cần kiểm tra thành phần gây dị ứng trên menu
+faq-edge-006|Bếp có tách riêng chảo xào đồ chay không?|Dầu rán món chay có từng chiên thịt không vậy?|Tôi ăn chay nghiêm ngặt, bếp có dùng riêng dụng cụ không?
+faq-order-001|Từ lúc chọn món đến khi gửi đơn phải bấm những gì?|Lần đầu mua đồ ăn qua Shop Meal, hướng dẫn mình từng bước với|Cho mình xem quy trình mua đồ ăn trực tuyến của quán
+faq-order-002|Xem tiến trình xử lý các đơn đã đặt ở mục nào?|Chỉ giúp cách theo dõi đơn trên ứng dụng|Trong app có chỗ nào tra trạng thái giao món?
+faq-order-003|Muốn tự hủy đơn đồ ăn trên app cần thao tác gì?|Đặt xong đổi ý thì bấm vào đâu để hủy đơn?|Hướng dẫn bỏ đơn vừa đặt qua mạng
+faq-order-004|Lỡ chọn hai suất, giờ bỏ bớt một suất thế nào?|Đã gửi đơn rồi muốn đổi món chính thì làm sao?|Sửa số lượng món sau bước xác nhận được không?
+faq-order-005|Mốc dự kiến nhận món hiển thị chỗ nào?|Chỉ mình cách xem giờ tài xế dự kiến tới|Vào mục nào để tra thời điểm giao dự kiến?
+faq-order-006|Túi đồ giao tới thiếu một hộp cơm thì báo ở đâu?|Cơm giao nguội ngắt, phản ánh qua kênh nào?|Ship nhầm món thì liên lạc ai?
+faq-edge-001|Lỡ để địa chỉ nhà thay vì công ty khi chốt đơn, sửa sao?|Đổi điểm nhận đồ sau khi gửi đơn kiểu gì?|Gõ nhầm số nhà rồi mới phát hiện lúc đặt xong
+faq-edge-002|Shipper gọi ba cuộc mà mình ngủ quên thì đơn đi đâu?|Khách không nghe điện thoại lúc giao thì quán giải quyết sao?|Tới điểm nhận nhưng tài xế không liên lạc được người mua
+faq-edge-003|Trễ hơn cam kết cả tiếng được đền bù gì?|Có bồi thường nếu giao muộn hơn hẹn 50 phút không?|Quá giờ hẹn gần một tiếng thì được hỗ trợ khoản nào?
+faq-edge-004|Quên cho đôi đũa vào túi, mình xin bổ sung thế nào?|Thiếu gói sốt đi kèm thì phải báo làm sao?|Giao đủ món nhưng thiếu thìa với tương ớt
+faq-edge-005|Đã dặn bỏ hành nhưng bếp vẫn cho vào, xử lý sao?|Quán làm cay quá dù mình ghi chú rồi thì phản ánh sao?|Đầu bếp bỏ qua yêu cầu về gia vị của mình
+faq-edge-010|Đặt từ tối nay để trưa mai giao được chứ?|Tôi muốn chọn giờ nhận cơm trước khi đi làm|Có hẹn ngày giao sau khi đặt trước được không?
+faq-edge-011|Giỏ hàng bao nhiêu tiền thì đủ điều kiện giao tận nhà?|Đơn ít tiền có bị từ chối giao vì chưa đủ mức tối thiểu không?|Mức sàn giá trị đơn để gọi ship là bao nhiêu?
+faq-edge-012|Đơn COD cho kiểm món rồi mới đưa tiền chứ?|Có được mở túi xem trước khi trả tiền mặt cho shipper?|Thanh toán khi nhận thì kiểm hàng trước được chứ?
+faq-edge-014|Một tài khoản đặt đồng thời cho nhà và văn phòng được không?|Muốn gửi hai đơn cùng lúc tới hai nơi khác nhau|Có thể đặt song song nhiều đơn cho nhiều người nhận không?
+faq-payment-001|Quán cho trả tiền bằng những cách nào?|Lúc chốt giỏ hàng có các lựa chọn trả tiền gì?|Cho mình danh sách kênh thanh toán được hỗ trợ
+faq-payment-002|Ngân hàng đã trừ tiền mà app không có đơn mới|Quẹt thẻ báo thất bại nhưng số dư vẫn giảm|Tiền bị trừ hai bên chưa xác nhận đơn thì xử lý sao?
+faq-edge-007|Nhập coupon xong tổng tiền vẫn y nguyên|Sao đến bước trả tiền lại báo voucher không hợp lệ?|Mã ưu đãi của tôi bị từ chối ở bước thanh toán
+faq-edge-009|Một đơn chia ra trả cả tiền mặt lẫn chuyển khoản được không?|Tôi thiếu tiền lẻ, có chuyển khoản phần còn lại được chứ?|Dùng hai cách thanh toán chung cho một đơn được không?
+faq-edge-015|Có nút gửi tiền cảm ơn anh giao hàng trên app không?|Muốn boa cho shipper qua ứng dụng thì làm sao?|Thêm tiền tip vào đơn cho bác tài được chứ?
+faq-service-001|Muốn giữ chỗ ăn tại quán tối nay phải làm sao?|Đặt trước một bàn cho gia đình bằng cách nào?|Quy trình đăng ký chỗ ngồi tại nhà hàng ra sao?
+faq-service-002|Bàn đã giữ cho bốn người giờ tăng lên sáu được không?|Đổi giờ tới ăn cho lịch giữ bàn hiện có thế nào?|Sửa số khách trong phiếu đặt bàn ở đâu?
+faq-service-003|Tối nay không tới nữa, bỏ lịch giữ bàn bằng cách nào?|Chỉ mình thao tác hủy chỗ ngồi đã đặt|Muốn trả lại bàn đã đặt thì bấm đâu?
+faq-service-004|Bên mình có nhận nấu tiệc cho buổi họp công ty không?|Đăng ký suất ăn cho sự kiện doanh nghiệp thế nào?|Muốn đặt catering văn phòng phải bắt đầu ở đâu?
+faq-service-005|Đổi thực đơn tiệc công ty đã chốt thì liên hệ ai?|Điều chỉnh đơn catering đã đặt như thế nào?|Muốn hủy dịch vụ tiệc đã đăng ký thì báo ai?
+faq-edge-008|Kế toán cần hóa đơn VAT cho tiệc công ty thì gửi thông tin gì?|Catering có xuất được hóa đơn đỏ cho doanh nghiệp không?|Xin hóa đơn thuế sau buổi tiệc công ty thế nào?
+faq-support-001|Mình có thể tìm các kênh liên hệ CSKH ở đâu?|Quán có những đầu mối nào để khách liên lạc hỗ trợ?|Cho mình thông tin liên hệ bộ phận hỗ trợ khách
+faq-support-002|Chuyển từ bot sang nhân viên thật bằng cách nào?|Mình muốn nhắn trực tiếp với tư vấn viên|Có thể gặp người thật ngay trong khung chat không?
+faq-support-003|Muốn góp ý về thái độ nhân viên phục vụ thì gửi đâu?|Phục vụ thiếu lịch sự, tôi cần gửi khiếu nại thế nào?|Có kênh nào phản ánh chất lượng phục vụ tại quán?
+faq-support-004|Ăn xong muốn chấm sao món vừa mua ở đâu?|Viết nhận xét về bữa ăn đã đặt như thế nào?|Muốn đăng review món sau khi nhận hàng
+faq-support-005|Cách tra điểm bán Shop Meal gần vị trí hiện tại?|Tìm chi nhánh gần nhà trên ứng dụng thế nào?|Có công cụ dò cửa hàng quanh đây không?
+faq-edge-013|Mở hộp thấy vật lạ trong thức ăn thì báo thế nào?|Nghi bị ngộ độc sau khi ăn món của quán thì báo cho quán ra sao?|Đồ ăn có mùi ôi, quy trình tiếp nhận sự cố vệ sinh thế nào?
+cancellation/1|Bếp đã nấu rồi mà từ chối nhận vô cớ có được hoàn tiền?|Ứng dụng còn cho hủy tự động khi tài xế đang đi giao không?|Nếu chưa bắt đầu nấu thì hủy có mất phí không?
+cancellation/2|Muốn nhận lại toàn bộ cọc tiệc phải báo hủy trước mấy tiếng?|Báo hủy tiệc sát giờ có mất phí chuẩn bị nguyên liệu không?|Hủy lịch dùng bữa tại quán trước bao lâu để kịp sắp xếp bàn?
+cancellation/3|Hủy hợp lệ thì tiền về Visa trong mấy ngày làm việc?|Hoàn qua ví điện tử nhanh hơn qua ATM nội địa bao lâu?|Quán hết món thì khoản đã trả sẽ hoàn vào đâu?
+cancellation/4|Qua hạn hoàn tiền rồi mà chưa thấy tiền về thì yêu cầu đối soát ở đâu?|Nhờ ai kiểm tra tiền hoàn bị trễ hạn?|Muốn tra soát khoản hoàn quá hạn qua website thì vào mục nào?
+delivery/1|Gặp mưa bão thì thời gian giao có thể kéo dài thêm mấy phút?|Đặt hơn mười lăm suất có thể chậm thêm bao lâu?|Thời gian giao tiêu chuẩn tính từ lúc nào?
+delivery/2|Nhà cách quán bốn cây số thì phí vận chuyển bao nhiêu?|Điểm nhận cách chi nhánh gần nhất 12km có nằm trong vùng giao không?|Qua km thứ năm thì phụ phí mỗi cây số tính sao?
+delivery/3|Hộp thức ăn bị đổ lúc vận chuyển thì cần chụp ảnh không?|Giao bù món bị thiếu có thu phí ship lần nữa không?|Quá giờ giao và mất liên lạc với tài xế thì cần làm gì?
+privacy/1|Chatbot có giữ lại số thẻ và CVV sau khi thanh toán không?|Quán thu thập dữ liệu liên hệ nào lúc đăng ký?|Thông tin thẻ được đơn vị nào xử lý?
+privacy/2|Shop có dùng thông tin của tôi để gửi quảng cáo khi chưa đồng ý không?|Thông tin cá nhân được sử dụng vào các việc gì?|Phản hồi của khách có được dùng để cải thiện trợ lý chat không?
+privacy/3|Lịch sử nhắn với bot mặc định được giữ mấy ngày?|Dữ liệu truyền từ máy của tôi tới shop dùng chuẩn mã hóa gì?|Shop có bán dữ liệu khách cho bên thứ ba để quảng cáo không?
+privacy/4|Muốn xóa toàn bộ lịch sử trò chuyện thì yêu cầu ở đâu?|Tôi có quyền yêu cầu xóa dữ liệu cá nhân đã lưu không?|Có thể tự chỉnh thông tin cá nhân ở trang quản lý tài khoản không?

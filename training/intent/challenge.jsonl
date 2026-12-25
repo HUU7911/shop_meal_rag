@@ -1,0 +1,300 @@
+{"id":"probe-001","question":"Đặt xong mới phát hiện sai số nhà thì sửa chỗ nào","expected_intent":"FAQ_POLICY"}
+{"id":"probe-002","question":"Mình muốn đặt dùm bạn ở tỉnh khác thì làm thế nào ạ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-003","question":"lỡ bấm đặt hai lần xoá bớt một đơn được k","expected_intent":"FAQ_POLICY"}
+{"id":"probe-004","question":"Cho hỏi thẻ nội địa thanh toán trên điện thoại được hông","expected_intent":"FAQ_POLICY"}
+{"id":"probe-005","question":"shop có cho trả sau không ta","expected_intent":"FAQ_POLICY"}
+{"id":"probe-006","question":"Phí giao tính theo khoảng cách hay theo giá trị giỏ vậy","expected_intent":"FAQ_POLICY"}
+{"id":"probe-007","question":"Bên bạn nhận giao sau 10h đêm chứ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-008","question":"Cần liên hệ ai để xin lại biên lai","expected_intent":"FAQ_POLICY"}
+{"id":"probe-009","question":"Sao tui bấm áp mã mà tổng vẫn vậy","expected_intent":"FAQ_POLICY"}
+{"id":"probe-010","question":"Quên nhập voucher lúc chốt giờ còn thêm kịp ko","expected_intent":"FAQ_POLICY"}
+{"id":"probe-011","question":"Mình có hai mã một của quán một freeship xài chung dc k","expected_intent":"FAQ_POLICY"}
+{"id":"probe-012","question":"ngân hàng trừ rồi mà app cứ bắt trả lần nữa","expected_intent":"FAQ_POLICY"}
+{"id":"probe-013","question":"Nếu người nhận không nghe máy thì bên bạn xử lý sao","expected_intent":"FAQ_POLICY"}
+{"id":"probe-014","question":"Chuyển từ giao tận nơi sang ghé lấy ở đâu trên app","expected_intent":"FAQ_POLICY"}
+{"id":"probe-015","question":"quán cho đem bánh kem từ ngoài vô chứ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-016","question":"Cho mình xin hotline để phản ánh tài xế","expected_intent":"FAQ_POLICY"}
+{"id":"probe-017","question":"Tôi không muốn nhận tin khuyến mại nữa","expected_intent":"FAQ_POLICY"}
+{"id":"probe-018","question":"Xem sao để biết tài xế nào mang hàng tới vậy","expected_intent":"FAQ_POLICY"}
+{"id":"probe-019","question":"Lần sau mua lại y chang hôm nay thì bấm đâu cho nhanh","expected_intent":"FAQ_POLICY"}
+{"id":"probe-020","question":"có chỗ nào lưu địa chỉ cty lại ko","expected_intent":"FAQ_POLICY"}
+{"id":"probe-021","question":"Mình quên đồ ở bàn ăn tối qua thì gọi đâu","expected_intent":"FAQ_POLICY"}
+{"id":"probe-022","question":"Làm sao xin hóa đơn ghi tên công ty","expected_intent":"FAQ_POLICY"}
+{"id":"probe-023","question":"Đã trả trước bằng ví giờ không lấy nữa có mất tiền không","expected_intent":"FAQ_POLICY"}
+{"id":"probe-024","question":"Nhận đủ món rồi nhưng thiếu hai đôi đũa báo bên nào","expected_intent":"FAQ_POLICY"}
+{"id":"probe-025","question":"Đơn bị nguội có cách nào phản hồi trực tiếp với bếp","expected_intent":"FAQ_POLICY"}
+{"id":"probe-026","question":"Bị báo mã chỉ cho tài khoản mới dù chưa mua lần nào","expected_intent":"FAQ_POLICY"}
+{"id":"probe-027","question":"Có phần nào trên web để coi lại đơn tháng trước","expected_intent":"FAQ_POLICY"}
+{"id":"probe-028","question":"Quán có giao lên lầu hay phải xuống sảnh nhận","expected_intent":"FAQ_POLICY"}
+{"id":"probe-029","question":"từ lúc bấm mua đến khi nhận thường cỡ mấy phút","expected_intent":"FAQ_POLICY"}
+{"id":"probe-030","question":"Chiết khấu sinh viên cần trình giấy tờ gì","expected_intent":"FAQ_POLICY"}
+{"id":"probe-031","question":"Lỡ xóa tài khoản rồi điểm thưởng còn giữ không","expected_intent":"FAQ_POLICY"}
+{"id":"probe-032","question":"Mình đăng nhập trên máy khác sao không thấy điểm cũ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-033","question":"phải mua tới mốc nào mới lên hạng thành viên","expected_intent":"FAQ_POLICY"}
+{"id":"probe-034","question":"Nếu đổi máy còn xem được lịch sử nhắn bên shop hông","expected_intent":"FAQ_POLICY"}
+{"id":"probe-035","question":"Quán có quy định gì về thú cưng đi cùng","expected_intent":"FAQ_POLICY"}
+{"id":"probe-036","question":"Có giao về khu ký túc xá sau giờ học không bạn","expected_intent":"FAQ_POLICY"}
+{"id":"probe-037","question":"Đặt chỗ cho cả lớp cần chuyển trước bao nhiêu phần trăm","expected_intent":"FAQ_POLICY"}
+{"id":"probe-038","question":"có cho đổi ngày tổ chức sau khi cọc ko ad","expected_intent":"FAQ_POLICY"}
+{"id":"probe-039","question":"Muốn chia tiền ăn ra hai thẻ thì quẹt được chứ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-040","question":"Mỗi người tự trả phần mình có tách bill được không","expected_intent":"FAQ_POLICY"}
+{"id":"probe-041","question":"Bạn chỉ mình cách xem shipper đi tới đâu trên bản đồ với","expected_intent":"FAQ_POLICY"}
+{"id":"probe-042","question":"khi nao thi nut huy bi khoa","expected_intent":"FAQ_POLICY"}
+{"id":"probe-043","question":"Sao chưa thấy phần nhập lời nhắn cho người giao","expected_intent":"FAQ_POLICY"}
+{"id":"probe-044","question":"Cần chụp cả túi lúc mở ra để được đổi món hả","expected_intent":"FAQ_POLICY"}
+{"id":"probe-045","question":"nếu đặt nhiều hộp một lần thì có tính tiền bao bì riêng ko","expected_intent":"FAQ_POLICY"}
+{"id":"probe-046","question":"Chỗ mình có được tích tem khi mua đem về không ạ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-047","question":"em thiếu tiền mặt thì bù phần còn lại bằng QR được chứ","expected_intent":"FAQ_POLICY"}
+{"id":"probe-048","question":"mình muốn bảo mật số người nhận với tài xế thì làm sao","expected_intent":"FAQ_POLICY"}
+{"id":"probe-049","question":"Hủy trước khi bếp làm có bị tính công gì không","expected_intent":"FAQ_POLICY"}
+{"id":"probe-050","question":"Nếu tiền hoàn quá hạn thì nhờ ai kiểm tra","expected_intent":"FAQ_POLICY"}
+{"id":"probe-051","question":"Còn gì nóng nóng cho người bị cảm ăn được hông","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-052","question":"Tui có đúng bốn chục trong ví ăn được gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-053","question":"Muốn uống gì mát mà đừng cho sữa","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-054","question":"Có đồ ăn nào mềm để bà mình khỏi phải nhai nhiều","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-055","question":"Cho mình mấy lựa chọn toàn rau nha","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-056","question":"kiếm hộ suất trưa văn phòng có cả canh","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-057","question":"Em thích vị chua chua còn quán có món nào kiểu vậy","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-058","question":"Không ăn được cá thì còn loại bún nào","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-059","question":"Cơm bên này ngoài gà ra còn nhân gì vậy","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-060","question":"bên mình có mấy kiểu phở nhỉ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-061","question":"Nay có món mới nào lên kệ chưa","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-062","question":"sáng vội đi làm lấy gì gọn mang theo","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-063","question":"Một trăm hai cho ba đứa có combo ổn áp không","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-064","question":"Có cái gì vừa mặn vừa giòn để nhâm nhi xem đá banh","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-065","question":"Gợi ý cho mình một thứ ngọt ngọt để ăn sau bữa chính","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-066","question":"Món nào bên bạn được khách gọi đi gọi lại nhiều","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-067","question":"đồ ăn khuya giờ còn lựa được gì shop","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-068","question":"kiếm đồ nào nhiều thịt ít cơm tí","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-069","question":"Gửi cái list nước trái cây không đường xem thử","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-070","question":"Muốn đổi gió ngoài trà đào có thức uống nào na ná","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-071","question":"Có phần ăn nào vừa đủ cho em bé ba tuổi không","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-072","question":"Có gì cay hơn bún bò nữa k","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-073","question":"Tìm món chính cho người không ăn bò lẫn heo","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-074","question":"Chỉ còn 65 nghìn tính cả nước thì chọn gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-075","question":"Mình muốn coi hết mấy loại bánh mặn","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-076","question":"Loại mì nào không dùng nước xương","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-077","question":"Co mon nao nhieu rau ma khong dau phong ko a","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-078","question":"Mua về đãi sinh nhật thì nên gọi đồ ăn gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-079","question":"Tôi cần bốn hộp cơm mỗi hộp một món khác nhau gợi ý hộ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-080","question":"Có gì hợp ăn với canh chua không nhỉ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-081","question":"đang giảm cân tối nay ăn gì ở đây","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-082","question":"Shop cho mình vài lựa chọn để đổi bữa cho bé","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-083","question":"muốn kiếm món ít mùi để ăn ở phòng máy lạnh","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-084","question":"Tôi không uống được cà phê thì bên quán có gì cho tỉnh ngủ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-085","question":"Món nào để mang đi cả tiếng vẫn ngon","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-086","question":"Quán còn bán đồ ăn vặt dưới hai chục chứ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-087","question":"Gửi vài món có thể dùng làm bữa phụ trước tập","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-088","question":"Ăn chay mà muốn có nước lèo thì đặt gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-089","question":"cần tô gì đó cho ấm bụng sáng mưa","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-090","question":"Cho coi các phần ăn không bột mì ạ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-091","question":"Bạn lọc giúp menu bỏ hết hải sản ra nha","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-092","question":"Đang có những vị trà nào nhỉ","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-093","question":"Thèm đồ nướng mà ngại mỡ chọn phần nào","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-094","question":"kiếm giúp món có trứng mà không phải cơm chiên","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-095","question":"Ăn một mình gọi gì đỡ thừa ta","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-096","question":"Có gói nào cho nhóm đi picnic tám người không","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-097","question":"Tầm giá ngang ly sinh tố bơ thì còn đồ uống nào","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-098","question":"Hôm nay bếp còn những món cá gì","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-099","question":"gợi ý mấy loại chè không có nước cốt dừa đi","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-100","question":"Bạn chọn giúp một phần no lâu cho người chạy xe cả ngày","expected_intent":"PRODUCT_SEARCH"}
+{"id":"probe-101","question":"Tô bún riêu ở đây có kèm huyết không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-102","question":"Cái bánh mì trong hình là ổ dài bao nhiêu phân","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-103","question":"Sữa trong trà sữa truyền thống là loại gì","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-104","question":"Cho mình xin giá lẻ ly trà chanh size M","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-105","question":"Cơm gà da giòn còn làm kịp một suất chứ","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-106","question":"Dĩa này đủ cho hai bé chia nhau không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-107","question":"Phần mì Ý sốt bò có rắc phô mai sẵn à","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-108","question":"nước cam này là vắt tươi hay pha từ chai","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-109","question":"Tô phở tái bên quán có trụng thịt chín hẳn được không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-110","question":"Hộp cơm sườn này có đồ chua đi cùng hông","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-111","question":"Tra sua vi khoai mon het thi bao minh nhe con ko","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-112","question":"Khoai tây lắc đang hiện 0 phần là bán hết rồi à","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-113","question":"Miếng cá trong suất này cỡ mấy lạng","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-114","question":"Bánh flan có dùng trứng vịt hay gà","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-115","question":"Cho mình coi bên trong cuốn gỏi có gì","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-116","question":"Này là 35 nghìn một cái hay nguyên hộp","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-117","question":"Gà chiên nước mắm bị cay nhiều không shop","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-118","question":"Tách riêng hành trong tô bún bò đó được hả","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-119","question":"Canh bí đỏ này nấu chay hoàn toàn chứ","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-120","question":"Trong nước chấm đi với bánh xèo có lạc xay ko","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-121","question":"Mình muốn xác nhận giá combo số 2","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-122","question":"phần gà xối mỡ vừa nói bên trên bao nhiêu tiền","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-123","question":"Cái này có ghi lượng đường ở đâu vậy","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-124","question":"Làm ly bạc xỉu đó bằng sữa hạt được k","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-125","question":"Món cà ri này có cốt dừa nhiều không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-126","question":"Ăn hết tô cháo gà thường thì được bao nhiêu đạm","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-127","question":"Set ba người đang xem có tráng miệng sẵn chưa","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-128","question":"Một bịch bánh tráng trộn được mấy quả trứng cút vậy","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-129","question":"Tôi muốn biết loại dầu dùng chiên đậu hũ của quán","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-130","question":"Gà luộc nửa con có chặt ra cho khách luôn chứ","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-131","question":"Sinh tố xoài có thể làm không đá được không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-132","question":"Còn đủ mười cái bánh bao vị thịt bây giờ ko","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-133","question":"Mình muốn biết giá thêm topping của ly vừa xem","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-134","question":"Nước dùng của hủ tiếu này lấy từ xương gì","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-135","question":"Phần bò lúc nãy là bò ta hay bò nhập","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-136","question":"Cơm chiên ở đây có lẫn tôm khô không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-137","question":"Cái bánh chuối này có gluten không bạn","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-138","question":"Món này đông lạnh sẵn hay quán làm trong ngày","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-139","question":"cá kho tộ bán theo niêu bao nhiêu một niêu","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-140","question":"Có hình thật của hộp salad cá ngừ chưa trộn không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-141","question":"Topping mặc định của trà đào gồm mấy lát đào","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-142","question":"Món số bảy có đang tạm ngưng bán không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-143","question":"một suất bún thịt nướng tổng cộng bao nhiêu kcal","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-144","question":"Loại nước sốt màu cam trên phần mì là sốt gì","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-145","question":"Súp cua ở đây có thể bỏ tiêu hoàn toàn không","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-146","question":"Milk tea trân châu đen size bự nhiêu z","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-147","question":"Đĩa rau xào mình đang xem có bỏ dầu hào chứ","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-148","question":"Trứng trong phần cơm này là ốp la hay luộc vậy","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-149","question":"Có phải phần bún chả này chỉ có một chả viên","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-150","question":"Lấy ba tô mì cay cấp một thì riêng tiền mì là bao nhiêu","expected_intent":"PRODUCT_DETAIL"}
+{"id":"probe-151","question":"Anh giao đồ cho em đi qua cầu chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-152","question":"Bếp có thấy đơn em gửi hồi nãy chưa vậy","expected_intent":"ORDER_STATUS"}
+{"id":"probe-153","question":"Nãy mình đặt hai tô sao vẫn chưa thấy ai nhận giao","expected_intent":"ORDER_STATUS"}
+{"id":"probe-154","question":"Mình đang đợi ở sảnh coi giúp tài xế còn xa không","expected_intent":"ORDER_STATUS"}
+{"id":"probe-155","question":"Đơn 8492 giờ nằm bên quán hay đã ra xe","expected_intent":"ORDER_STATUS"}
+{"id":"probe-156","question":"Check giùm mã 9762 quán xác nhận chưa nha","expected_intent":"ORDER_STATUS"}
+{"id":"probe-157","question":"Ship tới cổng rồi sao em chưa thấy cuộc gọi nào","expected_intent":"ORDER_STATUS"}
+{"id":"probe-158","question":"Mình mua từ mười một giờ giờ làm xong chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-159","question":"đơn tui đặt trưa bị đứng ở bước chuẩn bị nãy giờ","expected_intent":"ORDER_STATUS"}
+{"id":"probe-160","question":"Tra hộ đơn mới nhất xem khách nhận được chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-161","question":"Đợt giao thứ hai của mình rời bếp chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-162","question":"Chọn tự tới lấy rồi xem giùm làm xong phần em chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-163","question":"Từ lúc đặt đến giờ bốn mươi phút rồi còn chờ mấy phút nữa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-164","question":"mã đơn 9871 đang hiện chờ lâu quá có chuyện gì ko","expected_intent":"ORDER_STATUS"}
+{"id":"probe-165","question":"Nhà hàng bắt đầu nấu mấy suất của mình chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-166","question":"Cho em giờ dự kiến đồ ăn của em đến với","expected_intent":"ORDER_STATUS"}
+{"id":"probe-167","question":"Tình trạng hiện tại cái đơn hôm qua của anh là gì","expected_intent":"ORDER_STATUS"}
+{"id":"probe-168","question":"app vừa nhảy đã nhận nhưng đồ tôi đang ở chỗ nào","expected_intent":"ORDER_STATUS"}
+{"id":"probe-169","question":"Chuyến giao của mình còn phải ghé mấy chỗ nữa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-170","question":"Đơn đặt cho mẹ hồi chiều giao thành công chưa vậy","expected_intent":"ORDER_STATUS"}
+{"id":"probe-171","question":"Shipper chở cơm cho tớ còn bao xa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-172","question":"Đồ ăn của tôi đã được bàn giao cho người vận chuyển chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-173","question":"Xác nhận hộ đơn 4386 đã bị hủy thật chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-174","question":"Có người nào nhận chạy phần trà sữa mình đặt chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-175","question":"Nãy đặt xong mất mạng giờ quán đã thấy đơn chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-176","question":"Sao phần của tôi đặt trước mà vẫn chưa tới vậy","expected_intent":"ORDER_STATUS"}
+{"id":"probe-177","question":"mình gọi 4 hộp lúc 12h kiểm tra xem tới khúc nào rồi","expected_intent":"ORDER_STATUS"}
+{"id":"probe-178","question":"Kiểm tra hộ 72981 đã đổi tài xế xong chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-179","question":"Tối nay em đặt trước giờ coi giúp quán đã chuẩn bị tới đâu","expected_intent":"ORDER_STATUS"}
+{"id":"probe-180","question":"Đơn ban sáng báo giao lại lần hai có tới nơi chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-181","question":"Tiền chuyển xong trạng thái đơn 3328 đã đổi chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-182","question":"Anh ship đã lấy túi đồ bên em từ mấy giờ","expected_intent":"ORDER_STATUS"}
+{"id":"probe-183","question":"trên app mất dấu xe dò giúp đơn em với","expected_intent":"ORDER_STATUS"}
+{"id":"probe-184","question":"Cơm của mình đang trên đường hay vẫn còn chưa làm","expected_intent":"ORDER_STATUS"}
+{"id":"probe-185","question":"Chờ lâu quá có bị bỏ quên đơn của chị không","expected_intent":"ORDER_STATUS"}
+{"id":"probe-186","question":"Món mình vừa gọi đang được chiên chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-187","question":"Mã 20086 còn kịp giao trước khi em tan ca không","expected_intent":"ORDER_STATUS"}
+{"id":"probe-188","question":"Cho kiểm tra vị trí người giao suất ăn công ty mình","expected_intent":"ORDER_STATUS"}
+{"id":"probe-189","question":"cái đơn gần đây nhất quán có từ chối ko","expected_intent":"ORDER_STATUS"}
+{"id":"probe-190","question":"Bên bạn bấm hoàn thành đơn của tớ rồi à","expected_intent":"ORDER_STATUS"}
+{"id":"probe-191","question":"đơn #425 bị đổi giờ giao thành mấy giờ thế","expected_intent":"ORDER_STATUS"}
+{"id":"probe-192","question":"Dò lại coi đơn vừa rồi có ai nhận thay mình không","expected_intent":"ORDER_STATUS"}
+{"id":"probe-193","question":"Đặt đồ lúc sáu giờ rồi giờ anh giao còn ở quán hả","expected_intent":"ORDER_STATUS"}
+{"id":"probe-194","question":"app treo coi hộ đơn tui tới đâu","expected_intent":"ORDER_STATUS"}
+{"id":"probe-195","question":"Hệ thống ghi món đã sẵn sàng kiểm tra lại phần của em với","expected_intent":"ORDER_STATUS"}
+{"id":"probe-196","question":"Sao đơn mình chạy vòng vòng mãi đang ở đoạn nào rồi","expected_intent":"ORDER_STATUS"}
+{"id":"probe-197","question":"Đơn em mua tối qua bị trả về chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-198","question":"Cho hỏi đã có ai tới lấy đơn mình đặt giao qua trường chưa","expected_intent":"ORDER_STATUS"}
+{"id":"probe-199","question":"Lúc nào shipper tới chỗ làm mình vậy đang họp","expected_intent":"ORDER_STATUS"}
+{"id":"probe-200","question":"Bên bếp xong đồ của khách mã 7643 chưa ạ","expected_intent":"ORDER_STATUS"}
+{"id":"probe-201","question":"Hé lô có ai nghe tui hem","expected_intent":"SMALLTALK"}
+{"id":"probe-202","question":"Chào cả đội buổi tối an lành","expected_intent":"SMALLTALK"}
+{"id":"probe-203","question":"mới vô đây lần đầu chào mọi người","expected_intent":"SMALLTALK"}
+{"id":"probe-204","question":"Cho tớ hỏi đang chat cùng ai đấy","expected_intent":"SMALLTALK"}
+{"id":"probe-205","question":"Ồ ra là trợ lý ảo hả","expected_intent":"SMALLTALK"}
+{"id":"probe-206","question":"Bạn được gọi bằng tên nào vậy","expected_intent":"SMALLTALK"}
+{"id":"probe-207","question":"nói chuyện một lát cho vui nha","expected_intent":"SMALLTALK"}
+{"id":"probe-208","question":"có ai rảnh tám cùng mình chút không","expected_intent":"SMALLTALK"}
+{"id":"probe-209","question":"Cảm ơn rất nhiều nha bạn tốt","expected_intent":"SMALLTALK"}
+{"id":"probe-210","question":"Nãy giờ tư vấn kỹ ghê cám ơn","expected_intent":"SMALLTALK"}
+{"id":"probe-211","question":"Chúc quán một ngày đông khách","expected_intent":"SMALLTALK"}
+{"id":"probe-212","question":"Thôi mai mình quay lại nói tiếp nhen","expected_intent":"SMALLTALK"}
+{"id":"probe-213","question":"Rồi hiểu cảm ơn khỏi giải thích thêm ha","expected_intent":"SMALLTALK"}
+{"id":"probe-214","question":"bái bai mình về đây","expected_intent":"SMALLTALK"}
+{"id":"probe-215","question":"Tối nay bạn thế nào","expected_intent":"SMALLTALK"}
+{"id":"probe-216","question":"Cậu có phải nhân viên thật ở quán đó không","expected_intent":"SMALLTALK"}
+{"id":"probe-217","question":"nhắn này thử coi chat chạy chưa","expected_intent":"SMALLTALK"}
+{"id":"probe-218","question":"Dạ mình biết rồi cảm ơn nhiều","expected_intent":"SMALLTALK"}
+{"id":"probe-219","question":"Cái bot này dùng để làm gì vậy ta","expected_intent":"SMALLTALK"}
+{"id":"probe-220","question":"Tui nên xưng hô với bạn ra sao","expected_intent":"SMALLTALK"}
+{"id":"probe-221","question":"Thử giới thiệu bạn bằng một câu coi","expected_intent":"SMALLTALK"}
+{"id":"probe-222","question":"Xin lỗi vừa nãy mình gõ nhầm khung chat","expected_intent":"SMALLTALK"}
+{"id":"probe-223","question":"chào lâu lắm mới mở lại app","expected_intent":"SMALLTALK"}
+{"id":"probe-224","question":"Mình thích cách bạn giải thích đó","expected_intent":"SMALLTALK"}
+{"id":"probe-225","question":"Ok hết thắc mắc rồi","expected_intent":"SMALLTALK"}
+{"id":"probe-226","question":"Bạn còn đó để mình hỏi tiếp không","expected_intent":"SMALLTALK"}
+{"id":"probe-227","question":"Cám ơn vì đã chịu khó nghe mình nói","expected_intent":"SMALLTALK"}
+{"id":"probe-228","question":"Chúc cả nhà làm việc hiệu quả","expected_intent":"SMALLTALK"}
+{"id":"probe-229","question":"bye có dịp gặp tiếp ha","expected_intent":"SMALLTALK"}
+{"id":"probe-230","question":"Nghe mình alo một hai ba","expected_intent":"SMALLTALK"}
+{"id":"probe-231","question":"Hay quá đúng là cái mình cần","expected_intent":"SMALLTALK"}
+{"id":"probe-232","question":"Bồ nhiệt tình dữ cảm kích nha","expected_intent":"SMALLTALK"}
+{"id":"probe-233","question":"Xin chào từ một khách quen nè","expected_intent":"SMALLTALK"}
+{"id":"probe-234","question":"Có trả lời mình bằng tiếng Việt được chứ","expected_intent":"SMALLTALK"}
+{"id":"probe-235","question":"Bạn tự nhận mình là ai","expected_intent":"SMALLTALK"}
+{"id":"probe-236","question":"tư vấn vậy là quá đủ rồi nhen","expected_intent":"SMALLTALK"}
+{"id":"probe-237","question":"Mình sẽ nhắn lại sau nha giờ bận rồi","expected_intent":"SMALLTALK"}
+{"id":"probe-238","question":"Chúc bạn ngủ thật ngon","expected_intent":"SMALLTALK"}
+{"id":"probe-239","question":"Ủa bot nói chuyện được luôn ta","expected_intent":"SMALLTALK"}
+{"id":"probe-240","question":"thanks ad hẹn lần tới","expected_intent":"SMALLTALK"}
+{"id":"probe-241","question":"Mình mới tập dùng cho hỏi bạn có những khả năng gì","expected_intent":"SMALLTALK"}
+{"id":"probe-242","question":"Rất mừng lại được gặp bạn","expected_intent":"SMALLTALK"}
+{"id":"probe-243","question":"Cảm ơn đã đợi mình nãy giờ","expected_intent":"SMALLTALK"}
+{"id":"probe-244","question":"Được hen ưng câu trả lời này","expected_intent":"SMALLTALK"}
+{"id":"probe-245","question":"Mình quay về rồi tiếp tục nha","expected_intent":"SMALLTALK"}
+{"id":"probe-246","question":"Chào buổi sớm chúc bạn thật vui","expected_intent":"SMALLTALK"}
+{"id":"probe-247","question":"mình xin dừng trò chuyện ở đây","expected_intent":"SMALLTALK"}
+{"id":"probe-248","question":"Dạ vâng đã ghi nhận ạ","expected_intent":"SMALLTALK"}
+{"id":"probe-249","question":"Tạm thời mình chưa có gì cần giúp","expected_intent":"SMALLTALK"}
+{"id":"probe-250","question":"nói chuyện với bạn vui thật đó","expected_intent":"SMALLTALK"}
+{"id":"probe-251","question":"Bên nào đá với đội tuyển Việt Nam cuối tuần này","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-252","question":"Cho xin nhận định giải ngoại hạng Anh","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-253","question":"Trời sắp mưa lớn ở quận mười hả","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-254","question":"Nhiệt độ ở Sa Pa ngày mốt bao nhiêu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-255","question":"Bạn giải giùm mình đề thi đại số được hông","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-256","question":"soạn tin xin sếp cho nghỉ thứ hai tới","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-257","question":"Mật độ dân số của nước ta hiện nay là bao nhiêu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-258","question":"Đặt cho em vé coi phim tối thứ sáu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-259","question":"Tư vấn máy nghe nhạc chạy bộ tầm một triệu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-260","question":"Có bán thẻ cào điện thoại không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-261","question":"Tìm quán sửa xe máy mở khuya gần đây","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-262","question":"Tháng này nên mua vàng hay gửi tiết kiệm","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-263","question":"Dạy tui mấy câu chào tiếng Nhật đi","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-264","question":"Soạn hộ đoạn giới thiệu bản thân để đi phỏng vấn","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-265","question":"Bưu kiện quần áo bên chuyển phát của tôi tới kho nào rồi","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-266","question":"Tìm giày thể thao màu trắng giá rẻ","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-267","question":"đặt xe từ sân bay về khách sạn hộ tớ","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-268","question":"Mã đặt chỗ chuyến bay của tôi xem ở đâu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-269","question":"Bài tập về định luật bảo toàn năng lượng giải sao","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-270","question":"Cho ví dụ hàm đệ quy trong Python","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-271","question":"Viết hộ đoạn văn kể chuyến đi tham quan","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-272","question":"Khách sạn đặt qua ứng dụng du lịch có được hoàn tiền không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-273","question":"Giá xăng lần điều chỉnh mới nhất","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-274","question":"Muốn học đánh đàn thì bắt đầu bài gì","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-275","question":"Mèo nhà mình bị rụng lông vì sao nhỉ","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-276","question":"Cho mình kết quả xổ số miền Trung","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-277","question":"Bạn có biết khi nào trăng tròn không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-278","question":"Đơn hàng tai nghe bên sàn điện tử bị lỗi phải báo ai","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-279","question":"Cách nấu phở bò tại nhà cho người mới học bếp","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-280","question":"chỉ mình cách pha cà phê bằng phin ở nhà","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-281","question":"dịch thực đơn tiếng Hàn này qua tiếng Việt","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-282","question":"Làm giúp bài thơ về nỗi nhớ quê","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-283","question":"Mùa nào đi ngắm tuyết ở Hokkaido đẹp","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-284","question":"Tư vấn mua lại ô tô cũ dưới ba trăm triệu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-285","question":"Lịch cúp nước ở phường mình tuần sau","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-286","question":"Làm thế nào chỉnh độ sáng màn hình laptop","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-287","question":"Tổng đài nhà mạng làm việc tới mấy giờ","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-288","question":"Cho hỏi giá bitcoin một tuần qua lên hay xuống","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-289","question":"kể một mẩu chuyện cười về trường lớp","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-290","question":"Đơn xin chuyển trường có cần phụ huynh ký không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-291","question":"Shop có nhận giao hoa sinh nhật không","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-292","question":"Cách đăng ký thi bằng lái xe máy ở đâu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-293","question":"Nên xem phim gì trên mạng tối nay","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-294","question":"Viết giùm công thức excel tính số giờ tăng ca","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-295","question":"Đổi mười bảng Anh ra tiền Việt giúp","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-296","question":"Bao giờ tàu metro chạy chuyến đầu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-297","question":"Tạo lịch tập chạy năm cây số cho người mới","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-298","question":"Tư vấn đồ chơi cho bé mẫu giáo tầm hai trăm","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-299","question":"Học phí ngành công nghệ thông tin kỳ này bao nhiêu","expected_intent":"OUT_OF_SCOPE"}
+{"id":"probe-300","question":"Cho cái lịch bóng rổ hôm nay ở Mỹ","expected_intent":"OUT_OF_SCOPE"}

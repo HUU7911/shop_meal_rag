@@ -1,4 +1,5 @@
 """HỢP ĐỒNG PAYLOAD QDRANT (Member 03 ⇄ Member 02). Xem docs/CONTRACTS.md §3."""
+
 import hashlib
 import uuid
 from dataclasses import asdict, dataclass
@@ -7,11 +8,13 @@ from enum import StrEnum
 
 NAMESPACE = uuid.UUID("6f1d2c5e-8a4b-4f0e-9a52-0c7d3b1e5a11")
 
+
 class ContentType(StrEnum):
     FAQ = "FAQ"
     POLICY = "POLICY"
     PRODUCT = "PRODUCT"
     DOCUMENT = "DOCUMENT"
+
 
 # Các trường cần tạo payload index trong Qdrant
 INDEXED_FIELDS = {
@@ -23,7 +26,7 @@ INDEXED_FIELDS = {
 }
 
 
-def point_id(content_type: ContentType, source_id: str, chunk_index: int) -> str:
+def point_id(content_type: str, source_id: str, chunk_index: int) -> str:
     """ID ổn định -> upsert idempotent, xóa được theo (content_type, source_id)."""
     return str(uuid.uuid5(NAMESPACE, f"{content_type}:{source_id}:{chunk_index}"))
 
@@ -38,7 +41,7 @@ class ChunkPayload:
     document_id: str
     content_type: str
     title: str
-    text: str                      # giá/trạng thái sản phẩm KHÔNG được đưa vào text embed
+    text: str  # giá/trạng thái sản phẩm KHÔNG được đưa vào text embed
     chunk_index: int
     content_hash: str
     updated_at: str

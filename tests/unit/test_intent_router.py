@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-from app.rag.guardrails import Guardrails
-from app.rag.intent_router import IntentRouter
-from app.rag.query_processor import extract_filters
-from app.schemas.chat_schema import Intent
+from mb_01_api.app.schemas.chat_schema import Intent
+from mb_02_embedding.app.rag.guardrails import Guardrails
+from mb_02_embedding.app.rag.intent_router import IntentRouter
+from mb_02_embedding.app.rag.query_processor import extract_filters
 
 GOLDEN = Path(__file__).resolve().parents[2] / "mb_02_embedding" / "eval" / "golden_set.jsonl"
 router = IntentRouter()
@@ -35,7 +35,7 @@ def test_product_intents():
 
 
 def test_policy_words_not_confused_with_product():
-    assert route("phí giao hàng bao nhiêu") is Intent.FAQ_POLICY        # 'giao' không khớp 'gia'
+    assert route("phí giao hàng bao nhiêu") is Intent.FAQ_POLICY  # 'giao' không khớp 'gia'
     assert route("thanh toan khi nhan hang duoc ko") is Intent.FAQ_POLICY
 
 
@@ -46,15 +46,19 @@ def test_generic_word_san_pham_does_not_hijack_policy_questions():
 
 
 def test_order_how_to_phrases_and_offtopic_before_product():
-    assert route("dat mon online kieu gi") is Intent.FAQ_POLICY            # "mon" không được kéo sang sản phẩm
-    assert route("Giá bitcoin hôm nay") is Intent.OUT_OF_SCOPE              # "giá" không phải hỏi giá món
+    assert (
+        route("dat mon online kieu gi") is Intent.FAQ_POLICY
+    )  # "mon" không được kéo sang sản phẩm
+    assert route("Giá bitcoin hôm nay") is Intent.OUT_OF_SCOPE  # "giá" không phải hỏi giá món
     assert route("Cho mình hỏi đơn hàng của mình giao tới đâu rồi") is Intent.ORDER_STATUS
 
 
 def test_promotions_are_policy_not_product_price():
-    assert route("Có mã giảm giá hay khuyến mãi gì không?") is Intent.FAQ_POLICY      # "giá" trong "giảm giá"
+    assert (
+        route("Có mã giảm giá hay khuyến mãi gì không?") is Intent.FAQ_POLICY
+    )  # "giá" trong "giảm giá"
     assert route("co voucher khong") is Intent.FAQ_POLICY
-    assert route("Cơm gà xối mỡ giá bao nhiêu") is Intent.PRODUCT_DETAIL              # hỏi giá món vẫn đúng
+    assert route("Cơm gà xối mỡ giá bao nhiêu") is Intent.PRODUCT_DETAIL  # hỏi giá món vẫn đúng
 
 
 def test_smalltalk_and_out_of_scope():
@@ -64,20 +68,24 @@ def test_smalltalk_and_out_of_scope():
     assert route("tao la ai") is Intent.SMALLTALK
     assert route("Viết email xin nghỉ phép") is Intent.OUT_OF_SCOPE
     assert route("Hôm nay thời tiết thế nào?") is Intent.OUT_OF_SCOPE
-    assert route("một câu hỏi lạ không rõ chủ đề") is Intent.FAQ_POLICY   # mặc định: để retrieval quyết định
+    assert (
+        route("một câu hỏi lạ không rõ chủ đề") is Intent.FAQ_POLICY
+    )  # mặc định: để retrieval quyết định
 
 
 async def test_golden_set_intents_via_guardrail_queryprocessor_and_router():
     """Cùng đường đi với `eval --mode intent` (có lịch sử, nối câu nối tiếp theo luật)."""
-    from app.rag.query_processor import QueryProcessor
-    from app.rag.types import HistoryTurn
+    from mb_02_embedding.app.rag.query_processor import QueryProcessor
+    from mb_02_embedding.app.rag.types import HistoryTurn
 
     guard, qp, wrong = Guardrails(), QueryProcessor(None), []
     for line in GOLDEN.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         try:
             question = guard.check_input(row["question"])
-            pq = await qp.process(question, [HistoryTurn(h["role"], h["content"]) for h in row.get("history", [])])
+            pq = await qp.process(
+                question, [HistoryTurn(h["role"], h["content"]) for h in row.get("history", [])]
+            )
             got = router.route(pq.standalone, pq.filters)
         except Exception:
             got = Intent.OUT_OF_SCOPE

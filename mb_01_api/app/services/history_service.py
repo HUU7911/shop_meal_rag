@@ -2,38 +2,40 @@
 
 Cắt lịch sử theo token budget (HISTORY_MAX_TOKENS), ưu tiên giữ các lượt mới nhất.
 
-Cache: Redis list `chat:history:{conversation_id}` (JSON {role, content}), write-through KHI KEY ĐÃ TỒN TẠI
-(nếu chưa có key mà chỉ đẩy 2 message mới vào thì cache sẽ thiếu các message cũ). Redis lỗi -> bỏ qua cache,
-đọc thẳng MySQL (docs/ARCHITECTURE.md §5).
+Redis lưu các lượt gần nhất theo thứ tự trong MySQL. Khi nhiều worker cập nhật cùng lúc,
+đối chiếu ID tin nhắn cuối để phát hiện bản cache cũ. Redis lỗi thì đọc thẳng MySQL.
 """
+
 import json
 import logging
 from collections.abc import Callable
 from datetime import datetime, timedelta
 
-from app.core.ids import new_id
-from app.db.models.chat import ChatMessage
-from app.db.types import utcnow
-from app.db.unit_of_work import UnitOfWorkFactory
-from app.schemas.chat_schema import Intent, SourceItem
-from app.schemas.history_schema import ConversationHistoryResponse, MessageItem, Role
-from app.services.chat_mapper import trace_to_dict
-from app.services.conversation_service import get_owned_conversation
-from app.services.history_trim import trim_history
-try:
-    from mb_02_embedding.app.rag.utils import estimate_tokens
-except ImportError:
-    from app.rag.utils import estimate_tokens
+from mb_01_api.app.core.ids import new_id
+from mb_01_api.app.db.models.chat import ChatMessage
+from mb_01_api.app.db.types import utcnow
+from mb_01_api.app.db.unit_of_work import UnitOfWorkFactory
+from mb_01_api.app.schemas.chat_schema import Intent, SourceItem
+from mb_01_api.app.schemas.history_schema import ConversationHistoryResponse, MessageItem, Role
+from mb_01_api.app.services.chat_mapper import trace_to_dict
+from mb_01_api.app.services.conversation_service import get_owned_conversation
+from mb_01_api.app.services.history_trim import trim_history
+from mb_02_embedding.app.rag.utils import estimate_tokens
 
 log = logging.getLogger("app.services.history")
 
 CACHE_TTL_SECONDS = 3600
 TITLE_MAX_CHARS = 60
+TICK = timedelta(microseconds=1)
 
 
 def derive_title(text: str) -> str:
     one_line = " ".join(text.split())
-    return one_line if len(one_line) <= TITLE_MAX_CHARS else one_line[: TITLE_MAX_CHARS - 1].rstrip() + "…"
+    return (
+        one_line
+        if len(one_line) <= TITLE_MAX_CHARS
+        else one_line[: TITLE_MAX_CHARS - 1].rstrip() + "…"
+    )
 
 
 def _cache_key(conversation_id: str) -> str:
@@ -52,7 +54,7 @@ class HistoryService:
     ):
         self._uow = uow_factory
         self._redis = redis
-        self.max_messages = max_turns * 2          # 1 lượt = 1 câu hỏi + 1 câu trả lời
+        self.max_messages = max_turns * 2  # 1 lượt = 1 câu hỏi + 1 câu trả lời
         self.max_tokens = max_tokens
         self._count_tokens = count_tokens
 
@@ -62,16 +64,27 @@ class HistoryService:
             return None
         try:
             raw = await self._redis.lrange(_cache_key(conversation_id), 0, -1)
-            return [json.loads(x) for x in raw] if raw else None
+            if not raw:
+                return None
+            cached = [json.loads(x) for x in raw]
+            async with self._uow() as uow:
+                latest_id = await uow.messages.latest_id(conversation_id)
+            if not latest_id or cached[-1].get("id") != latest_id:
+                return None
+            return [{"role": m["role"], "content": m["content"]} for m in cached]
         except Exception:  # noqa: BLE001
             log.warning("Đọc cache lịch sử lỗi, dùng MySQL", exc_info=True)
             return None
 
-    async def _cache_replace(self, conversation_id: str, messages: list[dict]) -> None:
+    async def _cache_replace(
+        self, conversation_id: str, messages: list[dict], *, warm_only: bool = False
+    ) -> None:
         if self._redis is None or not messages:
             return
         key = _cache_key(conversation_id)
         try:
+            if warm_only and not await self._redis.exists(key):
+                return
             pipe = self._redis.pipeline(transaction=True)
             pipe.delete(key)
             pipe.rpush(key, *[json.dumps(m, ensure_ascii=False) for m in messages])
@@ -79,22 +92,6 @@ class HistoryService:
             await pipe.execute()
         except Exception:  # noqa: BLE001
             log.warning("Ghi cache lịch sử lỗi", exc_info=True)
-
-    async def _cache_append(self, conversation_id: str, messages: list[dict]) -> None:
-        if self._redis is None:
-            return
-        key = _cache_key(conversation_id)
-        try:
-            if not await self._redis.exists(key):
-                return                                    # cache nguội: lần đọc sau nạp lại từ MySQL
-            pipe = self._redis.pipeline(transaction=True)
-            pipe.rpush(key, *[json.dumps(m, ensure_ascii=False) for m in messages])
-            pipe.ltrim(key, -self.max_messages, -1)
-            pipe.expire(key, CACHE_TTL_SECONDS)
-            await pipe.execute()
-        except Exception:  # noqa: BLE001
-            log.warning("Cập nhật cache lịch sử lỗi, xóa cache để tránh lệch", exc_info=True)
-            await self._cache_drop(conversation_id)
 
     async def _cache_drop(self, conversation_id: str) -> None:
         if self._redis is None:
@@ -111,8 +108,9 @@ class HistoryService:
         if messages is None:
             async with self._uow() as uow:
                 rows = await uow.messages.list_recent(conversation_id, self.max_messages)
+                snapshot = [_cache_item(m) for m in rows]
                 messages = [{"role": m.role, "content": m.content} for m in rows]
-            await self._cache_replace(conversation_id, messages)
+            await self._cache_replace(conversation_id, snapshot)
         return trim_history(
             messages,
             max_messages=self.max_messages,
@@ -131,28 +129,44 @@ class HistoryService:
     ) -> str:
         """Lưu cặp message, trả `message_id` của câu trả lời. Lưu cả sources và trace.
 
-        `user_at` = thời điểm nhận câu hỏi; câu trả lời luôn có created_at SAU câu hỏi để thứ tự ổn định.
+        Nếu thời điểm nhận câu hỏi trùng hoặc sớm hơn lượt đã ghi, xếp cả cặp ngay sau
+        lượt đó. Mỗi tin nhắn cách nhau ít nhất một micro-giây, khớp MySQL DATETIME(6).
         """
         user_at = user_at or utcnow()
-        assistant_at = max(utcnow(), user_at + timedelta(microseconds=1))
         user_msg = ChatMessage(
-            id=new_id("m"), conversation_id=conversation_id, role=Role.USER.value,
-            content=user_text, request_id=request_id, created_at=user_at,
+            id=new_id("m"),
+            conversation_id=conversation_id,
+            role=Role.USER.value,
+            content=user_text,
+            request_id=request_id,
+            created_at=user_at,
         )
         assistant_msg = ChatMessage(
-            id=new_id("m"), conversation_id=conversation_id, role=Role.ASSISTANT.value,
-            content=result.answer, intent=result.intent.value,
+            id=new_id("m"),
+            conversation_id=conversation_id,
+            role=Role.ASSISTANT.value,
+            content=result.answer,
+            intent=result.intent.value,
             sources=[s.model_dump(by_alias=True, mode="json") for s in result.sources],
             trace={**trace_to_dict(result.trace), "fallback_reason": result.fallback_reason},
-            request_id=request_id, created_at=assistant_at,
+            request_id=request_id,
         )
         async with self._uow() as uow:
-            await uow.messages.add_many([user_msg, assistant_msg])
+            # UPDATE khóa dòng hội thoại đến khi commit, kể cả khi chưa có tin nhắn nào.
+            # Đọc sau khi lấy khóa để các worker cùng dùng thứ tự ghi trong MySQL.
             await uow.conversations.touch(conversation_id, title=derive_title(user_text))
-        await self._cache_append(conversation_id, [
-            {"role": user_msg.role, "content": user_msg.content},
-            {"role": assistant_msg.role, "content": assistant_msg.content},
-        ])
+            limit = max(1, self.max_messages - 2) if self._redis is not None else 1
+            previous = await uow.messages.list_recent(conversation_id, limit)
+            if previous:
+                user_msg.created_at = max(user_at, previous[-1].created_at + TICK)
+            assistant_msg.created_at = max(utcnow(), user_msg.created_at + TICK)
+            await uow.messages.add_many([user_msg, assistant_msg])
+            # Ghi nguyên cửa sổ để các worker cập nhật Redis trái thứ tự không trộn các lượt.
+            snapshot = [_cache_item(m) for m in [*previous, user_msg, assistant_msg]]
+        if self.max_messages > 0:
+            await self._cache_replace(
+                conversation_id, snapshot[-self.max_messages :], warm_only=True
+            )
         return assistant_msg.id
 
     async def get_history(
@@ -165,7 +179,11 @@ class HistoryService:
             )
             items = [_to_message_item(m) for m in rows]
         return ConversationHistoryResponse(
-            conversation_id=conversation_id, messages=items, page=page, page_size=page_size, total=total
+            conversation_id=conversation_id,
+            messages=items,
+            page=page,
+            page_size=page_size,
+            total=total,
         )
 
     async def delete_history(self, *, user_id: str | None, conversation_id: str) -> None:
@@ -173,6 +191,10 @@ class HistoryService:
             await get_owned_conversation(uow.conversations, user_id, conversation_id)
             await uow.conversations.soft_delete(conversation_id)
         await self._cache_drop(conversation_id)
+
+
+def _cache_item(m: ChatMessage) -> dict:
+    return {"id": m.id, "role": m.role, "content": m.content}
 
 
 def _to_message_item(m: ChatMessage) -> MessageItem:
@@ -184,9 +206,13 @@ def _to_message_item(m: ChatMessage) -> MessageItem:
     for raw in m.sources or []:
         try:
             sources.append(SourceItem.model_validate(raw))
-        except ValueError:       # dữ liệu cũ sai định dạng không được làm hỏng cả lịch sử
+        except ValueError:  # dữ liệu cũ sai định dạng không được làm hỏng cả lịch sử
             log.warning("Bỏ qua source không hợp lệ ở message %s", m.id)
     return MessageItem(
-        message_id=m.id, role=Role(m.role), content=m.content, intent=intent,
-        sources=sources, created_at=m.created_at,
+        message_id=m.id,
+        role=Role(m.role),
+        content=m.content,
+        intent=intent,
+        sources=sources,
+        created_at=m.created_at,
     )

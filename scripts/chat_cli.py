@@ -1,14 +1,15 @@
 """Chat thử với RAGEngine ngay trên dòng lệnh (không cần API/Member 01).
 
     python -m scripts.chat_cli                  # khách (guest), dữ liệu sản phẩm/đơn hàng GIẢ
-    python -m scripts.chat_cli --login          # giả lập người dùng đã đăng nhập (tra được đơn #123)
+    python -m scripts.chat_cli --login          # giả lập đăng nhập để tra đơn #123
     python -m scripts.chat_cli --debug --stream # xem trace; phát token theo thời gian thực
-    python -m scripts.chat_cli --real-clients   # dùng ProductClient/OrderClient thật (khi Member 01 xong)
+    python -m scripts.chat_cli --real-clients   # dùng ProductClient/OrderClient thật
 
 Lệnh trong phiên: /reset (xóa lịch sử hội thoại)  /debug (bật/tắt trace)  /quit
 Cần: Qdrant đã seed (`make seed`), LLM đã cấu hình trong .env. Để thử luồng sản phẩm:
 `python -m scripts.seed_faq --with-demo-products`.
 """
+
 import argparse
 import asyncio
 import sys
@@ -27,22 +28,43 @@ def render(result: RAGResult, *, debug: bool, show_answer: bool = True) -> str:
     if show_answer:
         lines += [result.answer]
     if result.sources:
-        lines += ["", "Nguồn:"] + [f"  - [{s.type.value}] {s.title} ({s.id})"
-                                    + (f" -> {s.url}" if s.url else "")
-                                    + (f"  điểm={s.score}" if s.score is not None else "") for s in result.sources]
+        lines += ["", "Nguồn:"] + [
+            f"  - [{s.type.value}] {s.title} ({s.id})"
+            + (f" -> {s.url}" if s.url else "")
+            + (f"  điểm={s.score}" if s.score is not None else "")
+            for s in result.sources
+        ]
     if debug:
         t = result.trace
-        lines += ["", "--- debug ---",
-                  f"intent: {result.intent.value}   fallback: {result.fallback_reason}",
-                  f"câu hỏi độc lập: {t.standalone_question}   bộ lọc: {t.filters}",
-                  "chunk: " + (", ".join(f"{r.document_id}(score={r.score:.3f}"
-                                         + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
-                                         + ")" for r in t.retrieved) or "-"),
-                  "bị loại (dưới ngưỡng): " + (", ".join(f"{r.document_id}(score={r.score:.3f}"
-                                                         + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
-                                                         + ")" for r in t.dropped) or "-"),
-                  f"tools: {t.tools_called or '-'}   model: {t.model}   prompt: {t.prompt_version}",
-                  f"thời gian (ms): {t.latency_ms}   token: vào={t.usage.prompt_tokens} ra={t.usage.completion_tokens}"]
+        lines += [
+            "",
+            "--- debug ---",
+            f"intent: {result.intent.value}   fallback: {result.fallback_reason}",
+            f"câu hỏi độc lập: {t.standalone_question}   bộ lọc: {t.filters}",
+            "chunk: "
+            + (
+                ", ".join(
+                    f"{r.document_id}(score={r.score:.3f}"
+                    + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
+                    + ")"
+                    for r in t.retrieved
+                )
+                or "-"
+            ),
+            "bị loại (dưới ngưỡng): "
+            + (
+                ", ".join(
+                    f"{r.document_id}(score={r.score:.3f}"
+                    + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
+                    + ")"
+                    for r in t.dropped
+                )
+                or "-"
+            ),
+            f"tools: {t.tools_called or '-'}   model: {t.model}   prompt: {t.prompt_version}",
+            f"thời gian (ms): {t.latency_ms}   token: vào={t.usage.prompt_tokens} "
+            f"ra={t.usage.completion_tokens}",
+        ]
     return "\n".join(lines)
 
 
@@ -51,22 +73,36 @@ async def run(args) -> int:
     if args.real_clients:
         from mb_01_api.app.integrations.order_client import OrderClient
         from mb_01_api.app.integrations.product_client import ProductClient
+
         products, orders = ProductClient(), OrderClient()
     else:
         from scripts.demo_data import DemoOrderClient, DemoProductClient
+
         orders = DemoOrderClient()
-        if args.demo_products or not Path(args.products_file).exists():
+        if args.demo_products or not await asyncio.to_thread(Path(args.products_file).exists):
             products = DemoProductClient()
-            print("(Đang dùng 4 sản phẩm GIẢ từ scripts/demo_data.py; đơn hàng cũng là dữ liệu giả)")
+            print(
+                "(Đang dùng 4 sản phẩm GIẢ từ scripts/demo_data.py; đơn hàng cũng là dữ liệu giả)"
+            )
         else:
             from mb_01_api.app.integrations.json_product_client import JsonProductClient
-            products = JsonProductClient(args.products_file)
-            print(f"(Sản phẩm đọc từ {args.products_file}; đơn hàng là dữ liệu GIẢ từ scripts/demo_data.py)")
+
+            products = await asyncio.to_thread(JsonProductClient, args.products_file)
+            print(
+                f"(Sản phẩm đọc từ {args.products_file}; "
+                "đơn hàng là dữ liệu GIẢ từ scripts/demo_data.py)"
+            )
 
     print("Đang nạp model (lần đầu có thể lâu)...")
     engine, close = await build_rag_engine(settings, products, orders)
-    user = RAGUser(user_id="demo-user", roles=("USER",), token="demo-token") if args.login else RAGUser(user_id=None)
-    print(f"Sẵn sàng. Bạn là {'người dùng đã đăng nhập' if args.login else 'khách (guest)'}. {HELP}\n")
+    user = (
+        RAGUser(user_id="demo-user", roles=("USER",), token="demo-token")
+        if args.login
+        else RAGUser(user_id=None)
+    )
+    print(
+        f"Sẵn sàng. Bạn là {'người dùng đã đăng nhập' if args.login else 'khách (guest)'}. {HELP}\n"
+    )
 
     history: list[HistoryTurn] = []
     debug = args.debug
@@ -90,8 +126,12 @@ async def run(args) -> int:
                 print(f"(debug = {debug})\n")
                 continue
 
-            request = RAGRequest(question, list(history[-settings.history_max_turns * 2:]), user,
-                                 uuid.uuid4().hex[:8])
+            request = RAGRequest(
+                question,
+                list(history[-settings.history_max_turns * 2 :]),
+                user,
+                uuid.uuid4().hex[:8],
+            )
             if args.stream:
                 print("Bot> ", end="", flush=True)
                 streamed, result = [], None
@@ -119,13 +159,21 @@ async def run(args) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--login", action="store_true")
     ap.add_argument("--stream", action="store_true")
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--real-clients", action="store_true")
-    ap.add_argument("--products-file", default="data/products/food.json", help="JSON sản phẩm (mặc định food.json)")
-    ap.add_argument("--demo-products", action="store_true", help="dùng 4 sản phẩm giả thay cho file")
+    ap.add_argument(
+        "--products-file",
+        default="data/products/food.json",
+        help="JSON sản phẩm (mặc định food.json)",
+    )
+    ap.add_argument(
+        "--demo-products", action="store_true", help="dùng 4 sản phẩm giả thay cho file"
+    )
     sys.exit(asyncio.run(run(ap.parse_args())))
 
 

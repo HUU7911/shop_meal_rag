@@ -1,16 +1,18 @@
-"""Unit of Work: một transaction ngắn, commit khi thoát khối `async with` thành công, rollback khi lỗi.
+"""Unit of Work: một transaction ngắn, commit khi thoát khối `async with` thành công, rollback
+khi lỗi.
 
 Service mở UoW cho TỪNG bước (không giữ transaction/connection trong lúc chờ RAG/LLM vài chục giây).
 Test thay bằng UoW giả có repository in-memory (xem tests/unit/fakes_db.py).
 """
+
 from collections.abc import Callable
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.db.repositories.conversation_repository import ConversationRepository
-from app.db.repositories.feedback_repository import FeedbackRepository
-from app.db.repositories.ingestion_repository import IngestionRepository
-from app.db.repositories.message_repository import MessageRepository
+from mb_01_api.app.db.repositories.conversation_repository import ConversationRepository
+from mb_01_api.app.db.repositories.feedback_repository import FeedbackRepository
+from mb_01_api.app.db.repositories.ingestion_repository import IngestionRepository
+from mb_01_api.app.db.repositories.message_repository import MessageRepository
 
 
 class UnitOfWork:

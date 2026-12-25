@@ -1,14 +1,16 @@
-"""Hợp đồng nội bộ Spring (chat-service) -> FastAPI (RAG). Đây là hợp đồng nội bộ duy nhất giữa hai dịch vụ (ghi chú trong file này).
+"""Hợp đồng nội bộ Spring (chat-service) -> FastAPI (RAG). Đây là hợp đồng nội bộ duy nhất giữa
+hai dịch vụ (ghi chú trong file này).
 
 Spring lo xác thực người dùng, lưu conversation/message và cắt lịch sử; FastAPI chỉ nhận
 {câu hỏi, lịch sử, thông tin user} và trả {câu trả lời, intent, nguồn, trace}.
 """
+
 from typing import Literal
 
 from pydantic import Field, field_validator
 
-from app.schemas.chat_schema import ChatMetadata, Intent, SourceItem
-from app.schemas.common_schema import CamelModel
+from mb_01_api.app.schemas.chat_schema import ChatMetadata, Intent, SourceItem
+from mb_01_api.app.schemas.common_schema import CamelModel
 
 MAX_HISTORY_TURNS = 40
 MAX_TURN_CHARS = 8000
@@ -16,6 +18,7 @@ MAX_TURN_CHARS = 8000
 
 class InternalUser(CamelModel):
     """Người hỏi, do Spring đã xác thực. `id` rỗng/null = khách."""
+
     id: str | None = Field(default=None, max_length=64)
     roles: list[str] = Field(default_factory=list, max_length=20)
     # JWT của người dùng, chỉ chuyển tiếp cho Order Service khi tra đơn hàng.
@@ -61,5 +64,6 @@ class InternalRagResponse(CamelModel):
     intent: Intent
     sources: list[SourceItem] = Field(default_factory=list)
     metadata: ChatMetadata = Field(default_factory=ChatMetadata)
-    # Dict thuần JSON (retrieved/dropped/latency...), Spring lưu cùng message để truy ngược khi có feedback.
+    # Dict thuần JSON (retrieved/dropped/latency...), Spring lưu cùng message để truy ngược khi
+    # có feedback.
     trace: dict = Field(default_factory=dict)

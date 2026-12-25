@@ -1,8 +1,8 @@
 """Dựng app FastAPI thật (router, middleware, handler lỗi) nhưng thay DB/Redis/RAG bằng bản giả.
 Không chạy lifespan (không cần MySQL/Redis/Qdrant)."""
+
 from fastapi.testclient import TestClient
 
-from app.core import config as _app_config            # cùng module nhưng import qua tên `app.*` -> cache riêng
 from mb_01_api.app.core.config import get_settings
 from mb_01_api.app.core.rate_limit import RateLimiter
 from mb_01_api.app.services.chat_service import ChatService
@@ -28,19 +28,28 @@ class Ctx:
         return PREFIX + path
 
 
-def build(monkeypatch, *, rag_engine=None, rate_limit: int = 100, max_len: int = 1000,
-          health=None, ingestion=None) -> Ctx:
+def build(
+    monkeypatch,
+    *,
+    rag_engine=None,
+    rate_limit: int = 100,
+    max_len: int = 1000,
+    health=None,
+    ingestion=None,
+) -> Ctx:
     env = {
-        "INTERNAL_API_KEY": INTERNAL_KEY, "MESSAGE_MAX_LENGTH": str(max_len),
-        "RATE_LIMIT_PER_MINUTE": str(rate_limit), "APP_ENV": "development", "TRUST_FORWARDED_FOR": "false",
+        "INTERNAL_API_KEY": INTERNAL_KEY,
+        "MESSAGE_MAX_LENGTH": str(max_len),
+        "RATE_LIMIT_PER_MINUTE": str(rate_limit),
+        "APP_ENV": "development",
+        "TRUST_FORWARDED_FOR": "false",
     }
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     get_settings.cache_clear()
-    _app_config.get_settings.cache_clear()           # xóa cả bản cache của `app.core.config` (router dùng bản này)
     settings = get_settings()
 
-    from app.main import create_app
+    from mb_01_api.app.main import create_app
 
     app = create_app()
     store = MemoryStore()
@@ -51,7 +60,9 @@ def build(monkeypatch, *, rag_engine=None, rate_limit: int = 100, max_len: int =
     rag = rag_engine or MockRAGEngine()
     services = Services(
         chat=ChatService(conversations=conversations, history=history, rag_engine=rag),
-        conversations=conversations, history=history, feedback=FeedbackService(uow),
+        conversations=conversations,
+        history=history,
+        feedback=FeedbackService(uow),
         health=health or HealthService(settings),
         ingestion=ingestion or IngestionService(uow, runner=_noop_runner),
         rate_limiter=RateLimiter(redis, settings.rate_limit_per_minute),

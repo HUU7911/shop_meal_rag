@@ -1,15 +1,13 @@
 """Làm sạch dữ liệu: bỏ HTML, chuẩn hóa Unicode NFC/khoảng trắng (dùng embedding.text_normalizer),
-loại bản ghi rỗng/trùng, kiểm tra trường bắt buộc. Bản ghi lỗi -> ghi log + bỏ qua, không dừng cả job.
+kiểm tra trường bắt buộc và trả về None cho bản ghi không hợp lệ.
 """
+
 import logging
 import re
 import unicodedata
 from typing import Any
 
-try:
-    from mb_02_embedding.app.embedding.text_normalizer import normalize_text
-except ImportError:
-    from app.embedding.text_normalizer import normalize_text
+from mb_02_embedding.app.embedding.text_normalizer import normalize_text
 
 log = logging.getLogger("app.ingestion.cleaner")
 

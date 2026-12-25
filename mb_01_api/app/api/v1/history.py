@@ -2,8 +2,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Response, status
 
-from app.core.dependencies import HistoryServiceDep
-from app.schemas.history_schema import ConversationHistoryResponse
+from mb_01_api.app.core.dependencies import HistoryServiceDep
+from mb_01_api.app.schemas.history_schema import ConversationHistoryResponse
 
 router = APIRouter()
 
@@ -14,12 +14,13 @@ router = APIRouter()
     response_model_by_alias=True,
 )
 async def get_history(
-        conversation_id: str,
-        service: HistoryServiceDep,
-        page: Annotated[int, Query(ge=1)] = 1,
-        page_size: Annotated[int, Query(ge=1, le=100, alias="pageSize")] = 50,
+    conversation_id: str,
+    service: HistoryServiceDep,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100, alias="pageSize")] = 50,
 ) -> ConversationHistoryResponse:
-    """Lấy lịch sử (cũ -> mới). Chỉ đọc được conversation không gắn với user nào (tạo qua endpoint công khai)."""
+    """Lấy lịch sử (cũ -> mới). Chỉ đọc được conversation không gắn với user nào (tạo qua
+    endpoint công khai)."""
     return await service.get_history(
         user_id=None, conversation_id=conversation_id, page=page, page_size=page_size
     )

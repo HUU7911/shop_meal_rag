@@ -1,11 +1,13 @@
 """Repository cho ingestion_runs (API /admin/ingestion/run). Registry tài liệu thuộc Member 03."""
-from datetime import datetime
 
-from sqlalchemy import select, update
+from datetime import datetime
+from typing import cast
+
+from sqlalchemy import CursorResult, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models.ingestion import IngestionRun
-from app.db.types import utcnow
+from mb_01_api.app.db.models.ingestion import IngestionRun
+from mb_01_api.app.db.types import utcnow
 
 
 class IngestionRepository:
@@ -53,7 +55,7 @@ class IngestionRepository:
             .where(IngestionRun.status == "RUNNING")
             .values(status="FAILED", finished_at=utcnow(), error=reason)
         )
-        return result.rowcount or 0
+        return cast(CursorResult, result).rowcount or 0
 
     async def latest(self, limit: int = 10) -> list[IngestionRun]:
         stmt = select(IngestionRun).order_by(IngestionRun.id.desc()).limit(limit)

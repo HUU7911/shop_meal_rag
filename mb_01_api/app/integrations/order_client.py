@@ -1,10 +1,11 @@
 """Client Order Service. LUÔN chuyển JWT của chính user; không tra đơn của người khác.
 
 GIẢ ĐỊNH VỀ API (chưa chốt - docs/CONTRACTS.md §5):
-  GET {ORDER_SERVICE_URL}/api/v1/order/orders/{id}   (Order Service tự kiểm tra đơn thuộc user trong JWT)
+  GET {ORDER_SERVICE_URL}/api/v1/order/orders/{id}   (Order Service kiểm tra chủ đơn qua JWT)
   GET {ORDER_SERVICE_URL}/api/v1/order/orders/me?size=N   (đơn của chính user, mới nhất trước)
 Không dùng service account. 403/404 -> None (không tiết lộ đơn của người khác có tồn tại hay không).
 """
+
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -12,9 +13,9 @@ from urllib.parse import quote
 
 import httpx
 
-from app.core.config import get_settings
-from app.integrations.http import ServiceHttpClient
-from app.integrations.product_client import _first, _unwrap_page
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.integrations.http import ServiceHttpClient
+from mb_01_api.app.integrations.product_client import _first, _unwrap_page
 
 ORDERS_PATH = "/api/v1/order/orders"
 MY_ORDERS_PATH = "/api/v1/order/orders/me"
@@ -35,7 +36,9 @@ def parse_order(raw: dict[str, Any]) -> OrderInfo | None:
     if oid is None:
         return None
     try:
-        total = float(_first(raw, "total", "totalPrice", "totalAmount", "total_amount", default=0) or 0)
+        total = float(
+            _first(raw, "total", "totalPrice", "totalAmount", "total_amount", default=0) or 0
+        )
     except (TypeError, ValueError):
         total = 0.0
     raw_items = _first(raw, "items", "orderItems", "orderDetails", "details", default=[]) or []
@@ -43,15 +46,19 @@ def parse_order(raw: dict[str, Any]) -> OrderInfo | None:
     for it in raw_items:
         if not isinstance(it, dict):
             continue
-        items.append({
-            "name": str(_first(it, "name", "productName", "product_name", default="?")),
-            "quantity": _first(it, "quantity", "qty", default=1),
-        })
+        items.append(
+            {
+                "name": str(_first(it, "name", "productName", "product_name", default="?")),
+                "quantity": _first(it, "quantity", "qty", default=1),
+            }
+        )
     return OrderInfo(
         order_id=str(oid),
         status=str(_first(raw, "status", "orderStatus", default="UNKNOWN")).upper(),
         total=total,
-        created_at=str(_first(raw, "created_at", "createdAt", "orderDate", "orderedAt", default="")),
+        created_at=str(
+            _first(raw, "created_at", "createdAt", "orderDate", "orderedAt", default="")
+        ),
         items=items,
     )
 

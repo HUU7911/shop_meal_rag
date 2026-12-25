@@ -1,5 +1,10 @@
-from app.rag.query_processor import QueryProcessor, extract_filters, looks_like_followup, to_vnd
-from app.rag.types import HistoryTurn
+from mb_02_embedding.app.rag.query_processor import (
+    QueryProcessor,
+    extract_filters,
+    looks_like_followup,
+    to_vnd,
+)
+from mb_02_embedding.app.rag.types import HistoryTurn
 from tests.unit.fakes import FakeLLM
 
 
@@ -7,20 +12,25 @@ def test_to_vnd():
     assert to_vnd("50", "k") == 50_000
     assert to_vnd("50.000", None) == 50_000
     assert to_vnd("1,5", "tr") == 1_500_000
-    assert to_vnd("50", None) == 50_000        # không đơn vị, < 1000 => nghìn
+    assert to_vnd("50", None) == 50_000  # không đơn vị, < 1000 => nghìn
     assert to_vnd("40", "nghin") == 40_000
 
 
 def test_price_filters():
-    assert extract_filters("món cơm dưới 50k") == {"max_price": 49_999}      # "dưới" loại mốc
+    assert extract_filters("món cơm dưới 50k") == {"max_price": 49_999}  # "dưới" loại mốc
     assert extract_filters("mon duoi 50.000đ") == {"max_price": 49_999}
     assert extract_filters("rẻ hơn 40 nghìn") == {"max_price": 39_999}
     assert extract_filters("tối đa 70k") == {"max_price": 70_000}
     assert extract_filters("trên 1,5tr") == {"min_price": 1_500_001}
-    assert extract_filters("tối thiểu 30k") == {"min_price": 30_000}       # "tối thiểu" gồm mốc
+    assert extract_filters("tối thiểu 30k") == {"min_price": 30_000}  # "tối thiểu" gồm mốc
     assert extract_filters("từ 30k đến 50k") == {"min_price": 30_000, "max_price": 50_000}
-    assert extract_filters("từ 30 đến 50k") == {"min_price": 30_000, "max_price": 50_000}   # đơn vị lan sang số đầu
-    assert extract_filters("tôi có 60k và muốn ăn thịt với cơm có những món gi") == {"max_price": 60_000}
+    assert extract_filters("từ 30 đến 50k") == {
+        "min_price": 30_000,
+        "max_price": 50_000,
+    }  # đơn vị lan sang số đầu
+    assert extract_filters("tôi có 60k và muốn ăn thịt với cơm có những món gi") == {
+        "max_price": 60_000
+    }
     assert extract_filters("ngân sách 75.000") == {"max_price": 75_000}
     assert extract_filters("có 2 món cơm") == {}
     assert extract_filters("cơm gà còn hàng không") == {}
@@ -74,7 +84,9 @@ async def test_without_llm_no_concatenation_for_greetings_or_standalone_question
     for question in ("Xin chào", "cảm ơn nhé", "Hủy đơn thế nào?", "Phí giao hàng bao nhiêu"):
         pq = await qp.process(question, HIST)
         assert pq.standalone == question and not pq.rewritten, question
-    assert (await qp.process("Còn món nào rẻ hơn?", [])).standalone == "Còn món nào rẻ hơn?"     # không có lịch sử
+    assert (
+        await qp.process("Còn món nào rẻ hơn?", [])
+    ).standalone == "Còn món nào rẻ hơn?"  # không có lịch sử
 
 
 async def test_carried_over_is_reported_only_when_a_previous_question_was_concatenated():
@@ -86,10 +98,15 @@ async def test_carried_over_is_reported_only_when_a_previous_question_was_concat
 
 
 def test_followup_cue_ignores_time_words_like_hom_nay():
-    from app.rag.query_processor import has_followup_cue
-    assert not has_followup_cue("Giá bitcoin hôm nay")                # "hôm nay" = today, không phải "này"
-    assert not has_followup_cue("Hôm nay có món gì?") and not has_followup_cue("Tuần này có khuyến mãi gì")
-    assert has_followup_cue("Món này còn hàng không?") and has_followup_cue("mon nay con hang khong")
+    from mb_02_embedding.app.rag.query_processor import has_followup_cue
+
+    assert not has_followup_cue("Giá bitcoin hôm nay")  # "hôm nay" = today, không phải "này"
+    assert not has_followup_cue("Hôm nay có món gì?") and not has_followup_cue(
+        "Tuần này có khuyến mãi gì"
+    )
+    assert has_followup_cue("Món này còn hàng không?") and has_followup_cue(
+        "mon nay con hang khong"
+    )
     assert has_followup_cue("Đơn đó giao chưa") and has_followup_cue("Còn món nào rẻ hơn?")
 
 
@@ -114,13 +131,18 @@ async def test_numbered_selection_resolves_without_llm_call():
 
 
 async def test_offtopic_question_is_never_glued_to_previous_context():
-    hist = [HistoryTurn("user", "Đơn #123 của tôi đang ở đâu?"), HistoryTurn("assistant", "Đơn đang được giao.")]
+    hist = [
+        HistoryTurn("user", "Đơn #123 của tôi đang ở đâu?"),
+        HistoryTurn("assistant", "Đơn đang được giao."),
+    ]
     for question in ("Giá bitcoin hôm nay", "Viết giúp mình đoạn code python này", "hello nay"):
         pq = await QueryProcessor(None).process(question, hist)
         assert pq.standalone == question and pq.carried_over is None, question
 
+
 def test_semantic_query_drops_price_and_filler_but_keeps_dish_words():
-    from app.rag.query_processor import semantic_query
+    from mb_02_embedding.app.rag.query_processor import semantic_query
+
     cases = {
         "Có trà đào nào dưới 50 nghìn không?": "trà đào",
         "bún bò huế giá bao nhiêu": "bún bò huế",
@@ -136,13 +158,15 @@ def test_semantic_query_drops_price_and_filler_but_keeps_dish_words():
 
 
 def test_semantic_query_never_returns_empty():
-    from app.rag.query_processor import semantic_query
+    from mb_02_embedding.app.rag.query_processor import semantic_query
+
     assert semantic_query("có không?") == "có không?"
     assert semantic_query("dưới 50k") == "dưới 50k"
 
 
 def test_semantic_query_keeps_ambiguous_words_that_belong_to_dish_names():
-    from app.rag.query_processor import semantic_query
+    from mb_02_embedding.app.rag.query_processor import semantic_query
+
     cases = {
         "Có rau muống xào tỏi nào dưới 50 nghìn không?": "rau muống xào tỏi",
         "Có bánh bao nào dưới 30k không?": "bánh bao",
@@ -161,7 +185,9 @@ def test_semantic_query_keeps_ambiguous_words_that_belong_to_dish_names():
 def test_semantic_query_never_damages_any_real_product_name():
     import json
     from pathlib import Path
-    from app.rag.query_processor import semantic_query
+
+    from mb_02_embedding.app.rag.query_processor import semantic_query
+
     food = Path(__file__).resolve().parents[2] / "data" / "products" / "food.json"
     for item in json.loads(food.read_text(encoding="utf-8")):
         name = item["name"]

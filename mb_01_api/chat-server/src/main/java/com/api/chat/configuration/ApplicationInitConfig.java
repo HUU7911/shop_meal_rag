@@ -10,12 +10,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.LocalDate;
 import java.util.HashSet;
 
 @Configuration
@@ -30,7 +30,8 @@ public class ApplicationInitConfig{
     static String ADMIN_USERNAME = "admin";
 
     @NonFinal
-    static String ADMIN_PASSWORD = "admin";
+    @Value("${ADMIN_PASSWORD:}")
+    String adminPassword;
 
     @Bean
     ApplicationRunner applicationRunner(UserRepository userRepository, RoleRepository roleRepository) {
@@ -50,17 +51,15 @@ public class ApplicationInitConfig{
                             .build()
                     ));
 
-            if (userRepository.findByUsername(ADMIN_USERNAME).isEmpty()) {
+            if (!adminPassword.isBlank() && userRepository.findByUsername(ADMIN_USERNAME).isEmpty()) {
                 var roles = new HashSet<Role>();
                 roles.add(roleAdmin);
 
                 User user = User.builder()
                         .username(ADMIN_USERNAME)
-                        .password(passwordEncoder.encode(ADMIN_PASSWORD))
-                        .firstName("tran")
-                        .lastName("huu")
-                        .email("trihuutran4@gmail.com")
-                        .birthday(LocalDate.of(2006, 4, 5))
+                        .password(passwordEncoder.encode(adminPassword))
+                        .firstName("Shop Meal")
+                        .lastName("Admin")
                         .roles(roles)
                         .build();
 

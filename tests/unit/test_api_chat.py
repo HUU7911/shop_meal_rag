@@ -1,9 +1,9 @@
 import json
 
-from app.rag.types import RAGEvent, RAGResult, RAGTrace
-from app.schemas.chat_schema import Intent, SourceItem, SourceType
-from app.services.mock_rag_engine import MockRAGEngine
-from app.db.models.chat import Conversation
+from mb_01_api.app.db.models.chat import Conversation
+from mb_01_api.app.schemas.chat_schema import Intent, SourceItem, SourceType
+from mb_01_api.app.services.mock_rag_engine import MockRAGEngine
+from mb_02_embedding.app.rag.types import RAGEvent, RAGResult, RAGTrace
 from tests.unit.api_helpers import build
 
 
@@ -22,7 +22,9 @@ class LeakyOrderRAG:
 
     async def invoke(self, request):
         src = SourceItem(type=SourceType.ORDER, id="123", title="Đơn #123")
-        return RAGResult("Đơn #123 đang được giao", Intent.ORDER_STATUS, [src], RAGTrace(model="x"), None)
+        return RAGResult(
+            "Đơn #123 đang được giao", Intent.ORDER_STATUS, [src], RAGTrace(model="x"), None
+        )
 
     async def stream(self, request):
         yield RAGEvent("done", await self.invoke(request))
@@ -59,7 +61,10 @@ def test_second_turn_reuses_conversation_and_sends_history_to_rag(monkeypatch):
     spy = SpyRAG()
     ctx = build(monkeypatch, rag_engine=spy)
     first = ctx.client.post(ctx.url("/chat"), json={"message": "Có được hủy đơn không?"}).json()
-    ctx.client.post(ctx.url("/chat"), json={"conversationId": first["conversationId"], "message": "Còn đổi địa chỉ?"})
+    ctx.client.post(
+        ctx.url("/chat"),
+        json={"conversationId": first["conversationId"], "message": "Còn đổi địa chỉ?"},
+    )
     assert [t.role for t in spy.requests[1].history] == ["user", "assistant"]
     assert spy.requests[1].history[0].content == "Có được hủy đơn không?"
     assert len(ctx.store.conversations) == 1
@@ -83,15 +88,22 @@ def test_public_chat_is_always_anonymous_and_never_forwards_a_token(monkeypatch)
     spy = SpyRAG()
     ctx = build(monkeypatch, rag_engine=spy)
     ctx.client.post(ctx.url("/chat"), json={"message": "Đơn hàng #123 đâu?"})
-    ctx.client.post(ctx.url("/chat"), json={"message": "Đơn hàng #123 đâu?"},
-                    headers={"Authorization": "Bearer eyJhbGciOi.payload.sig", "X-User-Id": "admin"})
-    assert all(r.user.is_guest and r.user.token is None and r.user.roles == () for r in spy.requests)
+    ctx.client.post(
+        ctx.url("/chat"),
+        json={"message": "Đơn hàng #123 đâu?"},
+        headers={"Authorization": "Bearer eyJhbGciOi.payload.sig", "X-User-Id": "admin"},
+    )
+    assert all(
+        r.user.is_guest and r.user.token is None and r.user.roles == () for r in spy.requests
+    )
 
 
 def test_authorization_header_is_ignored_not_rejected(monkeypatch):
     ctx = build(monkeypatch)
     for header in ("Bearer not-a-jwt", "Basic abc", "garbage"):
-        r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"}, headers={"Authorization": header})
+        r = ctx.client.post(
+            ctx.url("/chat"), json={"message": "hi"}, headers={"Authorization": header}
+        )
         assert r.status_code == 200
 
 
@@ -100,12 +112,14 @@ def test_message_length_and_blank_are_validated_with_standard_error_body(monkeyp
     too_long = ctx.client.post(ctx.url("/chat"), json={"message": "x" * 51})
     assert too_long.status_code == 422
     err = too_long.json()["error"]
-    assert err["code"] == "VALIDATION_ERROR" and err["requestId"] == too_long.headers["X-Request-ID"]
-    assert ctx.store.messages == []                                          # lượt không hợp lệ không được lưu
+    assert (
+        err["code"] == "VALIDATION_ERROR" and err["requestId"] == too_long.headers["X-Request-ID"]
+    )
+    assert ctx.store.messages == []  # lượt không hợp lệ không được lưu
     assert ctx.client.post(ctx.url("/chat"), json={"message": "x" * 50}).status_code == 200
     assert ctx.client.post(ctx.url("/chat"), json={"message": "   "}).status_code == 422
     assert ctx.client.post(ctx.url("/chat"), json={}).status_code == 422
-    assert len(ctx.store.messages) == 2                                      # chỉ lượt hợp lệ được lưu
+    assert len(ctx.store.messages) == 2  # chỉ lượt hợp lệ được lưu
 
 
 def test_validation_error_does_not_echo_user_input(monkeypatch):
@@ -116,7 +130,9 @@ def test_validation_error_does_not_echo_user_input(monkeypatch):
 
 def test_rate_limit_returns_429_with_retry_after(monkeypatch):
     ctx = build(monkeypatch, rate_limit=2)
-    codes = [ctx.client.post(ctx.url("/chat"), json={"message": "hi"}).status_code for _ in range(3)]
+    codes = [
+        ctx.client.post(ctx.url("/chat"), json={"message": "hi"}).status_code for _ in range(3)
+    ]
     assert codes == [200, 200, 429]
     r = ctx.client.post(ctx.url("/chat"), json={"message": "hi"})
     assert r.json()["error"]["code"] == "RATE_LIMITED" and int(r.headers["Retry-After"]) > 0
@@ -125,7 +141,11 @@ def test_rate_limit_returns_429_with_retry_after(monkeypatch):
 def test_unknown_route_uses_standard_error_body(monkeypatch):
     ctx = build(monkeypatch)
     r = ctx.client.get(ctx.url("/nope"))
-    assert r.status_code == 404 and r.json()["error"]["code"] == "NOT_FOUND" and r.json()["error"]["requestId"]
+    assert (
+        r.status_code == 404
+        and r.json()["error"]["code"] == "NOT_FOUND"
+        and r.json()["error"]["requestId"]
+    )
 
 
 def test_incoming_request_id_is_echoed_and_garbage_is_replaced(monkeypatch):
@@ -133,7 +153,10 @@ def test_incoming_request_id_is_echoed_and_garbage_is_replaced(monkeypatch):
     ok = ctx.client.get(ctx.url("/health"), headers={"X-Request-ID": "trace-123"})
     assert ok.headers["X-Request-ID"] == "trace-123"
     bad = ctx.client.get(ctx.url("/health"), headers={"X-Request-ID": "bad id\twith spaces!"})
-    assert bad.headers["X-Request-ID"] != "bad id\twith spaces!" and len(bad.headers["X-Request-ID"]) == 32
+    assert (
+        bad.headers["X-Request-ID"] != "bad id\twith spaces!"
+        and len(bad.headers["X-Request-ID"]) == 32
+    )
 
 
 def test_stream_emits_token_sources_done_and_persists_the_turn(monkeypatch):
@@ -160,7 +183,11 @@ def test_stream_failure_midway_emits_error_and_saves_nothing(monkeypatch):
 def test_stream_pre_flight_errors_are_real_http_statuses(monkeypatch):
     ctx = build(monkeypatch)
     ctx.store.conversations["c_owned"] = Conversation(id="c_owned", user_id="someone", title=None)
-    r = ctx.client.post(ctx.url("/chat/stream"), json={"conversationId": "c_owned", "message": "hi"})
-    assert r.status_code == 403                                  # conversation đã gắn với user thì khách không dùng được
-    r = ctx.client.post(ctx.url("/chat/stream"), json={"conversationId": "c_missing", "message": "hi"})
+    r = ctx.client.post(
+        ctx.url("/chat/stream"), json={"conversationId": "c_owned", "message": "hi"}
+    )
+    assert r.status_code == 403  # conversation đã gắn với user thì khách không dùng được
+    r = ctx.client.post(
+        ctx.url("/chat/stream"), json={"conversationId": "c_missing", "message": "hi"}
+    )
     assert r.status_code == 404

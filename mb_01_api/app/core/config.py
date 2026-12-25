@@ -1,10 +1,16 @@
 """Cấu hình ứng dụng. Tên biến khớp 1-1 với .env.example."""
+
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import quote
+
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL
+
 
 class Settings(BaseSettings):
+    intent_ml_enabled: bool = True
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     # App
@@ -16,10 +22,10 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
 
     # Bảo mật
-    # Python không xác thực JWT: Spring chat-server/Gateway lo việc đó và gọi /internal/rag/* kèm X-Internal-Key.
-    # Chỉ bật true khi chatbot KHÔNG thể truy cập trực tiếp từ ngoài Gateway (để tin X-Forwarded-For khi rate limit).
+    # Spring/Gateway xác thực JWT rồi gọi /internal/rag/* kèm X-Internal-Key.
+    # Chỉ tin X-Forwarded-For khi mọi request bắt buộc đi qua Gateway.
     trust_forwarded_for: bool = False
-    internal_api_key: SecretStr = SecretStr("")     # bảo vệ /internal/rag/* và /admin/*
+    internal_api_key: SecretStr = SecretStr("")  # bảo vệ /internal/rag/* và /admin/*
 
     # MySQL
     mysql_host: str = "localhost"
@@ -27,6 +33,7 @@ class Settings(BaseSettings):
     mysql_database: str = "shop_meal_chatbot"
     mysql_user: str = "rag_user"
     mysql_password: SecretStr = SecretStr("")
+    mysql_ssl_ca: str = ""
 
     # Redis
     redis_host: str = "localhost"
@@ -46,12 +53,12 @@ class Settings(BaseSettings):
     embedding_device: str = "cpu"
     rerank_enabled: bool = True
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
-    rerank_device: str = ""                   # "" = dùng EMBEDDING_DEVICE
+    rerank_device: str = ""  # "" = dùng EMBEDDING_DEVICE
     rerank_max_length: int = 512
-    rerank_candidates: int = 0                # 0 = rerank toàn bộ top_k
+    rerank_candidates: int = 0  # 0 = rerank toàn bộ top_k
 
     # RAG
-    rag_enabled: bool = False                 # bật khi Qdrant/LLM/model đã sẵn sàng
+    rag_enabled: bool = False  # bật khi Qdrant/LLM/model đã sẵn sàng
     context_max_tokens: int = 1800
     support_contact: str = "bộ phận chăm sóc khách hàng của Shop Meal"
 
@@ -93,17 +100,21 @@ class Settings(BaseSettings):
     kafka_bootstrap_servers: str = ""
 
     @property
-    def mysql_url(self) -> str:
-        pw = self.mysql_password.get_secret_value()
-        return (
-            f"mysql+asyncmy://{self.mysql_user}:{pw}@{self.mysql_host}:{self.mysql_port}"
-            f"/{self.mysql_database}?charset=utf8mb4"
+    def mysql_url(self) -> URL:
+        return URL.create(
+            "mysql+asyncmy",
+            username=self.mysql_user,
+            password=self.mysql_password.get_secret_value(),
+            host=self.mysql_host,
+            port=self.mysql_port,
+            database=self.mysql_database,
+            query={"charset": "utf8mb4"},
         )
 
     @property
     def redis_url(self) -> str:
         pw = self.redis_password.get_secret_value()
-        auth = f":{pw}@" if pw else ""
+        auth = f":{quote(pw, safe='')}@" if pw else ""
         return f"redis://{auth}{self.redis_host}:{self.redis_port}/{self.redis_db}"
 
     @property
@@ -116,7 +127,7 @@ _PLACEHOLDER_PREFIX = "change"
 
 def validate_production_settings(settings: Settings) -> None:
     """Từ chối khởi động production với cấu hình bảo mật yếu (docs/SECURITY.md)."""
-    from app.core.errors import ConfigurationError
+    from mb_01_api.app.core.errors import ConfigurationError
 
     if settings.app_env.lower() != "production":
         return

@@ -1,6 +1,6 @@
-from app.core.errors import GuardrailBlocked
-from app.rag import messages
-from app.rag.guardrails import Guardrails, mask_pii
+from mb_01_api.app.core.errors import GuardrailBlocked
+from mb_02_embedding.app.rag import messages
+from mb_02_embedding.app.rag.guardrails import Guardrails, mask_pii
 
 g = Guardrails(max_length=100)
 
@@ -35,14 +35,20 @@ def test_output_blocks_prompt_leak_and_empty():
 def test_output_blocks_unsupported_negative_allergen_claim():
     out = g.check_output("Món này không chứa đậu phộng.", context_text="Cơm gà giòn, dưa leo.")
     assert out.fallback_reason == "UNSAFE_OUTPUT"
-    ok = g.check_output("Món này không chứa đậu phộng.", context_text="Thành phần: gà, gạo. Không chứa đậu phộng.")
+    ok = g.check_output(
+        "Món này không chứa đậu phộng.", context_text="Thành phần: gà, gạo. Không chứa đậu phộng."
+    )
     assert ok.fallback_reason is None and messages.ALLERGY_NOTE in ok.answer
 
 
 def test_output_adds_allergy_note_once():
-    out = g.check_output("Món này có thành phần gồm gà và gạo.", context_text="gà, gạo", question="thành phần?")
+    out = g.check_output(
+        "Món này có thành phần gồm gà và gạo.", context_text="gà, gạo", question="thành phần?"
+    )
     assert out.answer.count(messages.ALLERGY_NOTE) == 1
-    plain = g.check_output("Bạn có thể hủy đơn khi chưa xác nhận.", context_text="...", question="hủy đơn?")
+    plain = g.check_output(
+        "Bạn có thể hủy đơn khi chưa xác nhận.", context_text="...", question="hủy đơn?"
+    )
     assert messages.ALLERGY_NOTE not in plain.answer
 
 
@@ -52,9 +58,24 @@ def test_mask_pii():
 
 
 def test_negative_claim_has_no_false_positive_on_cua_or_no_info_phrases():
-    # "của" (possessive) KHÔNG được nhầm với "cua" (crab); câu "không có thông tin" không phải khẳng định thành phần
-    assert g.check_output("Mình không có thông tin của món này.", context_text="").fallback_reason is None
-    assert g.check_output("Hiện không có thông tin về tôm ở món này.", context_text="").fallback_reason is None
-    assert g.check_output("Món này không chứa cua.", context_text="gà, gạo").fallback_reason == "UNSAFE_OUTPUT"
+    # Phân biệt từ sở hữu "của" với món "cua".
+    # Câu "không có thông tin" không khẳng định thành phần.
+    assert (
+        g.check_output("Mình không có thông tin của món này.", context_text="").fallback_reason
+        is None
+    )
+    assert (
+        g.check_output("Hiện không có thông tin về tôm ở món này.", context_text="").fallback_reason
+        is None
+    )
+    assert (
+        g.check_output("Món này không chứa cua.", context_text="gà, gạo").fallback_reason
+        == "UNSAFE_OUTPUT"
+    )
     # Context khẳng định CÓ đậu phộng thì KHÔNG được phép cho qua phát ngôn "không chứa đậu phộng"
-    assert g.check_output("Món này không chứa đậu phộng.", context_text="Thành phần: gà, đậu phộng.").fallback_reason == "UNSAFE_OUTPUT"
+    assert (
+        g.check_output(
+            "Món này không chứa đậu phộng.", context_text="Thành phần: gà, đậu phộng."
+        ).fallback_reason
+        == "UNSAFE_OUTPUT"
+    )

@@ -17,6 +17,15 @@ export interface PageResponse<T> {
 export type MessageRole = 'USER' | 'ASSISTANT' | 'SYSTEM'
 export type MessageStatus = 'PENDING' | 'COMPLETED' | 'FAILED'
 
+export interface ChatSource {
+  type: string
+  id: string
+  title: string
+  snippet?: string | null
+  url?: string | null
+  score?: number | null
+}
+
 export interface ChatMessage {
   id: string
   conversationId: string
@@ -24,6 +33,7 @@ export interface ChatMessage {
   content: string
   status: MessageStatus
   createdDate: string
+  sources?: ChatSource[] | null
 }
 
 export interface Conversation {

@@ -1,14 +1,12 @@
 from datetime import datetime
-from typing import Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
-T = TypeVar("T")
-
 
 class CamelModel(BaseModel):
     """Mọi schema API dùng camelCase ra ngoài, snake_case trong code."""
+
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
 
@@ -27,7 +25,7 @@ class PaginationRequest(CamelModel):
     page_size: int = Field(20, ge=1, le=100)
 
 
-class Page(CamelModel, Generic[T]):
+class Page[T](CamelModel):
     items: list[T]
     page: int
     page_size: int

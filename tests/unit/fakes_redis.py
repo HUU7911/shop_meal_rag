@@ -9,6 +9,7 @@ class FakePipeline:
         def record(*args):
             self.ops.append((name, args))
             return self
+
         return record
 
     async def execute(self):
@@ -53,14 +54,14 @@ class FakeRedis:
         n = len(lst)
         start = max(n + start, 0) if start < 0 else start
         stop = n + stop if stop < 0 else stop
-        self.data[key] = lst[start: stop + 1]
+        self.data[key] = lst[start : stop + 1]
         return True
 
     # --- lệnh gọi trực tiếp (async) ---
     async def lrange(self, key, start, stop):
         self._check()
         lst = list(self.data.get(key, []))
-        return lst if stop == -1 else lst[start: stop + 1]
+        return lst if stop == -1 else lst[start : stop + 1]
 
     async def exists(self, key):
         self._check()

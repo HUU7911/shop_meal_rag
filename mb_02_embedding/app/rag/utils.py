@@ -1,10 +1,12 @@
 """Tiện ích dùng chung trong rag: bỏ dấu, ước lượng token, đo thời gian, trích mã đơn."""
+
 import re
 import time
 import unicodedata
 from contextlib import contextmanager
 
 from mb_02_embedding.app.rag.types import Hit, RAGTrace
+
 
 def strip_accents(text: str) -> str:
     """Chữ thường, bỏ dấu tiếng Việt (đ -> d). Dùng để SO KHỚP luật, không dùng để embed."""
@@ -25,7 +27,8 @@ def has_phrase(stripped_text: str, phrases: list[str] | tuple[str, ...]) -> bool
 
 
 def estimate_tokens(text: str) -> int:
-    """Ước lượng thô cho tiếng Việt (~3 ký tự/token). Đủ cho ngân sách context; không dùng để tính tiền."""
+    """Ước lượng thô cho tiếng Việt (~3 ký tự/token). Đủ cho ngân sách context; không dùng để
+    tính tiền."""
     return max(1, len(text) // 3)
 
 
@@ -46,7 +49,9 @@ def timed(trace: RAGTrace, name: str):
     try:
         yield
     finally:
-        trace.latency_ms[name] = trace.latency_ms.get(name, 0) + int((time.perf_counter() - start) * 1000)
+        trace.latency_ms[name] = trace.latency_ms.get(name, 0) + int(
+            (time.perf_counter() - start) * 1000
+        )
 
 
 # Mã đơn dạng số (>= 3 chữ số). TODO: đổi nếu Order Service dùng mã chữ-số.
@@ -58,12 +63,15 @@ def extract_order_id(text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def apply_score_threshold(hits: list[Hit], threshold: float, *, drop_unscored_rrf: bool) -> tuple[list[Hit], list[Hit]]:
+def apply_score_threshold(
+    hits: list[Hit], threshold: float, *, drop_unscored_rrf: bool
+) -> tuple[list[Hit], list[Hit]]:
     """Tách (giữ, loại) theo ngưỡng. Dùng chung cho RAGEngine và eval để số đo khớp hành vi thật.
 
     * có rerank_score  -> so với ngưỡng
     * điểm cosine      -> so với ngưỡng
-    * điểm RRF (không rerank): không có ngưỡng tuyệt đối. Chế độ có LLM thì giữ (LLM tự từ chối nếu lạc đề);
+    * điểm RRF (không rerank): không có ngưỡng tuyệt đối. Chế độ có LLM thì giữ (LLM tự từ chối
+    nếu lạc đề);
       chế độ KHÔNG LLM thì loại (`drop_unscored_rrf=True`) vì không còn gì để chặn nội dung lạc đề.
     """
     kept: list[Hit] = []

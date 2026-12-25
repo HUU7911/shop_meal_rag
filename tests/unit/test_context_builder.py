@@ -1,26 +1,31 @@
-from app.rag.context_builder import ContextBuilder
-from app.rag.types import ToolResult
-from app.schemas.chat_schema import SourceType
+from mb_01_api.app.schemas.chat_schema import SourceType
+from mb_02_embedding.app.rag.context_builder import ContextBuilder
+from mb_02_embedding.app.rag.types import ToolResult
 from tests.unit.fakes import faq_hit
 
 cb = ContextBuilder()
 
 
 def tool(ok=True, found=True, text="Cơm gà — giá 45.000đ"):
-    return ToolResult("product_detail", SourceType.PRODUCT, "p1", "Cơm gà", text, ok=ok, found=found)
+    return ToolResult(
+        "product_detail", SourceType.PRODUCT, "p1", "Cơm gà", text, ok=ok, found=found
+    )
 
 
 def test_tool_results_come_first_and_have_sources():
     built = cb.build([faq_hit()], [tool()], 1000)
     assert built.text.startswith("[1] (Dữ liệu trực tiếp)") and "[2] (POLICY)" in built.text
-    assert {(s.type, s.id) for s in built.sources} == {(SourceType.PRODUCT, "p1"), (SourceType.POLICY, "cancellation")}
+    assert {(s.type, s.id) for s in built.sources} == {
+        (SourceType.PRODUCT, "p1"),
+        (SourceType.POLICY, "cancellation"),
+    }
     assert built.has_context
 
 
 def test_dedup_chunks_and_single_source_per_document():
     a, b = faq_hit(score=0.5), faq_hit(score=0.9, text="Nội dung khác.")
     built = cb.build([a, faq_hit(score=0.5), b], [], 1000)
-    assert built.text.count("(POLICY)") == 2            # bản trùng bị loại
+    assert built.text.count("(POLICY)") == 2  # bản trùng bị loại
     assert len(built.sources) == 1 and built.sources[0].score == 0.9
 
 
@@ -46,10 +51,12 @@ def test_tool_source_keeps_url_when_chunk_of_same_product_has_higher_score():
     chunk = faq_hit(doc="p1", content_type="PRODUCT", score=0.9)
     built = cb.build([chunk], [tool()], 1000)
     (source,) = [s for s in built.sources if s.id == "p1"]
-    assert source.title == "Cơm gà" and source.score == 0.9      # thông tin của tool, điểm của chunk
+    assert source.title == "Cơm gà" and source.score == 0.9  # thông tin của tool, điểm của chunk
 
 
 def test_tool_url_is_preserved():
-    t = ToolResult("product_detail", SourceType.PRODUCT, "p1", "Cơm gà", "giá 45.000đ", url="/products/p1")
+    t = ToolResult(
+        "product_detail", SourceType.PRODUCT, "p1", "Cơm gà", "giá 45.000đ", url="/products/p1"
+    )
     built = cb.build([faq_hit(doc="p1", content_type="PRODUCT", score=0.9)], [t], 1000)
     assert built.sources[0].url == "/products/p1"

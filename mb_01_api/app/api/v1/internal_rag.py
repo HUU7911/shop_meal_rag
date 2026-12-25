@@ -1,20 +1,22 @@
 """Endpoint NỘI BỘ cho Spring chat-service. Không dành cho frontend, không dùng JWT người dùng.
 
-Bảo vệ bằng X-Internal-Key (so khớp hằng thời gian). Chưa cấu hình INTERNAL_API_KEY thì từ chối tất cả.
+Bảo vệ bằng X-Internal-Key (so khớp hằng thời gian). Chưa cấu hình INTERNAL_API_KEY thì từ chối
+tất cả.
 Triển khai: chỉ bind localhost / mạng nội bộ, không public ra ngoài (xem docs/SECURITY.md).
 """
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import StreamingResponse
 
-from app.api.sse import SSE_HEADERS, encode_sse
-from app.core.config import get_settings
-from app.core.dependencies import get_rag_engine
-from app.core.errors import AuthenticationError, ValidationFailed
-from app.core.security import is_valid_internal_key
-from app.schemas.internal_rag_schema import InternalRagRequest, InternalRagResponse
-from app.services.internal_rag_service import InternalRagService
+from mb_01_api.app.api.sse import SSE_HEADERS, encode_sse
+from mb_01_api.app.core.config import get_settings
+from mb_01_api.app.core.dependencies import get_rag_engine
+from mb_01_api.app.core.errors import AuthenticationError, ValidationFailed
+from mb_01_api.app.core.security import is_valid_internal_key
+from mb_01_api.app.schemas.internal_rag_schema import InternalRagRequest, InternalRagResponse
+from mb_01_api.app.services.internal_rag_service import InternalRagService
 
 
 async def require_internal_key(
@@ -46,7 +48,10 @@ async def answer(body: InternalRagRequest, request: Request) -> InternalRagRespo
 
 @router.post("/stream")
 async def stream(body: InternalRagRequest, request: Request):
-    """SSE: token, sources, done, error (cùng định dạng /chat/stream, nhưng `done` là InternalRagResponse)."""
+    """SSE: token, sources, done, error (cùng định dạng /chat/stream, nhưng `done` là
+    InternalRagResponse)."""
     _validate_length(body)
     events = _service(request).stream(body)
-    return StreamingResponse(encode_sse(events), media_type="text/event-stream", headers=SSE_HEADERS)
+    return StreamingResponse(
+        encode_sse(events), media_type="text/event-stream", headers=SSE_HEADERS
+    )

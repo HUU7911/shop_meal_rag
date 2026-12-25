@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shop Meal · So sánh mô hình</title>
+    <style>body{font:17px/1.6 system-ui;color:#122841;background:#edf2f5;margin:3vw auto;padding:0 3vw;max-width:1100px}
+    header,section,details{background:white;margin:16px 0;border-radius:12px;overflow:auto}
+    header,section{padding:22px 30px}header{border-top:6px solid #007667}summary{cursor:pointer;padding:16px 24px;font-weight:600}
+    h1,h2{line-height:1.2;margin:10px 0}b,small,a{color:#006958}a{display:inline-block;margin-right:14px}
+    img{width:100%;display:block;border-radius:12px;margin:14px 0}table{width:100%;border-collapse:collapse;white-space:nowrap}
+    td,th{border-bottom:1px solid #dae1ec;padding:9px;text-align:right}td:first-child,th:first-child{text-align:left}
+    @media print{body{background:white}img,section{break-inside:avoid}}</style><header><small>SHOP MEAL · THỰC NGHIỆM TRÊN VALIDATION</small>
+    <h1>Linear SVM đạt Macro-F1 93.82%</h1>
+    <p>Huấn luyện trên 23480 câu. Mô hình chọn theo Macro-F1 dự đoán sai 186/2,943 câu.
+    Lỗi phổ biến nhất là nhận <b>PRODUCT_SEARCH</b> thành <b>PRODUCT_DETAIL</b> (77 câu).</p>
+    <p>Dữ liệu tổng hợp theo mẫu. Tập test được giữ riêng. Kết quả chưa đo chất lượng trên hội thoại thực tế.</p>
+    <a href="errors.csv">Câu sai</a><a href="model_comparison.csv">So sánh CSV</a>
+    <a href="per_class.csv">Chi tiết nhãn</a><a href="learning_curve.csv">Đường học</a>
+    <a href="metrics.json">JSON</a></header><img src="comparison.png" alt="So sánh sáu phương pháp">
+    <section><h2>Chỉ số validation</h2><table><tr><th>Phương pháp</th><th>Accuracy</th>
+    <th>Precision</th><th>Recall</th><th>Macro-F1</th><th>Weighted-F1</th><th>MB</th></tr><tr><td>Linear SVM</td><td>93.68%</td><td>94.50%</td><td>93.72%</td><td>93.82%</td><td>93.56%</td><td>0.71</td></tr><tr><td>Logistic Regression</td><td>92.29%</td><td>93.72%</td><td>92.58%</td><td>92.69%</td><td>92.13%</td><td>0.53</td></tr><tr><td>Naive Bayes</td><td>90.66%</td><td>92.40%</td><td>91.04%</td><td>91.35%</td><td>90.58%</td><td>0.57</td></tr><tr><td>Random Forest</td><td>79.75%</td><td>82.57%</td><td>82.45%</td><td>81.90%</td><td>79.81%</td><td>6.72</td></tr><tr><td>KNN + MiniLM</td><td>74.79%</td><td>75.69%</td><td>76.39%</td><td>75.60%</td><td>74.57%</td><td>33.42</td></tr><tr><td>Bộ luật</td><td>35.27%</td><td>59.01%</td><td>30.20%</td><td>26.94%</td><td>29.02%</td><td>—</td></tr></table><p>Precision và Recall lấy trung bình đều giữa các nhãn. Dung lượng chỉ tính tệp joblib.
+    KNN cần thêm MiniLM. Bộ luật dùng câu gốc cùng ID. Các mô hình học dùng câu đã xử lý.</p></section>
+    <img src="per_class.png" alt="Precision và recall"><section><h2>Ma trận nhầm lẫn</h2><details open><summary>Linear SVM</summary><img src="confusion_SVM.png" alt="Ma trận SVM"></details><details ><summary>Logistic Regression</summary><img src="confusion_Logistic.png" alt="Ma trận Logistic"></details><details ><summary>Naive Bayes</summary><img src="confusion_NB.png" alt="Ma trận NB"></details><details ><summary>Random Forest</summary><img src="confusion_Forest.png" alt="Ma trận Forest"></details><details ><summary>KNN + MiniLM</summary><img src="confusion_KNN.png" alt="Ma trận KNN"></details><details ><summary>Bộ luật</summary><img src="confusion_Rules.png" alt="Ma trận Rules"></details></section><img src="learning_curve.png" alt="Đường học"><img src="timing.png" alt="Thời gian">
+    <section><h2>Cách đọc thời gian</h2><p>Mỗi hàng tính cả khâu tạo đặc trưng. Với MiniLM, số đo bao gồm tải mô hình cục bộ
+    và truyền dữ liệu Docker cho từng tập. Mỗi lô được chia cho số câu để tính trung bình.
+    Không dùng các số này làm độ trễ của một yêu cầu trực tiếp. Không tính thời gian lưu mô hình.</p></section></html>

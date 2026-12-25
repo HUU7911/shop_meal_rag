@@ -4,6 +4,7 @@ Viết bằng ASGI thuần (không dùng BaseHTTPMiddleware) để SSE streaming
 contextvar request_id còn hiệu lực trong suốt thời gian stream, và thời gian đo là
 thời gian của TOÀN BỘ response (kể cả stream), không chỉ tới lúc có header.
 """
+
 import logging
 import re
 import time
@@ -12,7 +13,7 @@ import uuid
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.core.logging import request_id_ctx
+from mb_01_api.app.core.logging import request_id_ctx
 
 log = logging.getLogger("app.http")
 

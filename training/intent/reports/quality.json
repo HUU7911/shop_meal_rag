@@ -1,0 +1,133 @@
+{
+  "raw": {
+    "n": 30000,
+    "mean": 10.8,
+    "median": 11.0,
+    "p95": 15,
+    "min": 1,
+    "max": 20,
+    "chars_mean": 45.63,
+    "unaccented": 6077,
+    "shorthand": 2441,
+    "masked": 936
+  },
+  "kept": 29352,
+  "templates": 600,
+  "excluded": {
+    "duplicate": 648
+  },
+  "raw_unique": 30000,
+  "normalized_unique": 29352,
+  "cross_split_groups": 0,
+  "conflicts": 0,
+  "near": {
+    "validation": 4,
+    "test": 7
+  },
+  "different_label": 0,
+  "review": 1207,
+  "splits": {
+    "train": 23480,
+    "validation": 2943,
+    "test": 2929
+  },
+  "labels": {
+    "FAQ_POLICY": {
+      "n": 6298,
+      "mean": 12.23,
+      "median": 12.0,
+      "p95": 16,
+      "min": 5,
+      "max": 20,
+      "chars_mean": 52.06,
+      "unaccented": 1294,
+      "shorthand": 519,
+      "masked": 0,
+      "train": 5019,
+      "validation": 643,
+      "test": 636
+    },
+    "PRODUCT_SEARCH": {
+      "n": 5959,
+      "mean": 10.82,
+      "median": 11,
+      "p95": 14,
+      "min": 5,
+      "max": 18,
+      "chars_mean": 45.2,
+      "unaccented": 1174,
+      "shorthand": 375,
+      "masked": 0,
+      "train": 4766,
+      "validation": 595,
+      "test": 598
+    },
+    "PRODUCT_DETAIL": {
+      "n": 5661,
+      "mean": 11.29,
+      "median": 11,
+      "p95": 15,
+      "min": 4,
+      "max": 20,
+      "chars_mean": 48.27,
+      "unaccented": 1226,
+      "shorthand": 442,
+      "masked": 0,
+      "train": 4533,
+      "validation": 565,
+      "test": 563
+    },
+    "ORDER_STATUS": {
+      "n": 4388,
+      "mean": 11.99,
+      "median": 12.0,
+      "p95": 16,
+      "min": 5,
+      "max": 19,
+      "chars_mean": 51.16,
+      "unaccented": 874,
+      "shorthand": 422,
+      "masked": 906,
+      "train": 3514,
+      "validation": 438,
+      "test": 436
+    },
+    "SMALLTALK": {
+      "n": 3180,
+      "mean": 7.4,
+      "median": 7.0,
+      "p95": 10,
+      "min": 1,
+      "max": 13,
+      "chars_mean": 29.98,
+      "unaccented": 646,
+      "shorthand": 215,
+      "masked": 0,
+      "train": 2551,
+      "validation": 317,
+      "test": 312
+    },
+    "OUT_OF_SCOPE": {
+      "n": 3866,
+      "mean": 9.15,
+      "median": 9.0,
+      "p95": 13,
+      "min": 4,
+      "max": 17,
+      "chars_mean": 38.46,
+      "unaccented": 789,
+      "shorthand": 135,
+      "masked": 0,
+      "train": 3097,
+      "validation": 385,
+      "test": 384
+    }
+  },
+  "histogram": {
+    "1–5": 557,
+    "6–10": 12570,
+    "11–15": 15220,
+    "16–20": 1005,
+    "21+": 0
+  }
+}

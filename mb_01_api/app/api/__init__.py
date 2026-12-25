@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1 import admin, chat, conversations, feedback, health, history, internal_rag
+from mb_01_api.app.api.v1 import admin, chat, conversations, feedback, health, history, internal_rag
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])

@@ -2,9 +2,9 @@ spring:
   application:
     name: chat-server
   datasource:
-    url: ${MYSQL_URL:jdbc:mysql://localhost:3307/shop_meal_chat_server?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
-    username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD}
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3308/shop_meal_chat_server?sslMode=REQUIRED}
+    username: ${CHAT_MYSQL_USER:chat_user}
+    password: ${CHAT_MYSQL_PASSWORD:${MYSQL_PASSWORD:}}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     open-in-view: false
@@ -20,7 +20,7 @@ server:
     context-path: /api/v1/chat
 
 jwt:
-  signerKey: ${SIGNER_KEY:dev-local-jwt-secret-key-at-least-32-chars-long}
+  signerKey: ${SIGNER_KEY}
   valid-duration: ${VALID:60}
   refreshable-duration: ${REFRESHABLE:3600}
 
@@ -28,11 +28,11 @@ app:
   config:
     client-id: ${CLIENT_ID:}
     client-secret: ${CLIENT_SECRET:}
-    redirect-url: ${REDIRECT_URL:}
+    redirect-url: ${REDIRECT_URL:http://localhost:5173/authenticate}
 
 chatbot:
   base-url: ${CHATBOT_BASE_URL:http://localhost:8000/api/v1/chatbot}
-  internal-key: ${CHATBOT_INTERNAL_KEY:${INTERNAL_API_KEY:change_internal_key}}
+  internal-key: ${CHATBOT_INTERNAL_KEY:${INTERNAL_API_KEY:}}
   connect-timeout: 3s
   read-timeout: 60s
   history-max-turns: 6

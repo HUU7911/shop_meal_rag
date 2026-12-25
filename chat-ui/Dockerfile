@@ -5,7 +5,7 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --no-fund --no-audit
 
 # Biến VITE_* được "đóng gói" vào bundle lúc build,
 # nên phải truyền bằng build args (không đọc lúc runtime được).
@@ -16,11 +16,13 @@ ENV VITE_API_URL=$VITE_API_URL \
     VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID \
     VITE_GOOGLE_REDIRECT_URI=$VITE_GOOGLE_REDIRECT_URI
 
-COPY . .
+COPY index.html tsconfig.json vite.config.ts ./
+COPY src ./src
+COPY public ./public
 RUN npm run build
 
 # ---------- Stage 2: serve ----------
-FROM nginx:1.27-alpine
+FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

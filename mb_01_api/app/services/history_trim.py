@@ -1,4 +1,5 @@
-"""Cắt lịch sử theo ngân sách (HISTORY_MAX_TURNS / HISTORY_MAX_TOKENS). Hàm thuần, không phụ thuộc I/O."""
+"""Cắt lịch sử theo HISTORY_MAX_TURNS và HISTORY_MAX_TOKENS. Hàm thuần, không phụ thuộc I/O."""
+
 from collections.abc import Callable
 
 
@@ -11,7 +12,7 @@ def trim_history(
 ) -> list[dict]:
     """`messages` theo thứ tự cũ -> mới, mỗi phần tử {"role", "content"}.
 
-    * giữ tối đa `max_messages` message mới nhất và tổng token <= `max_tokens` (ưu tiên lượt mới nhất)
+    * giữ tối đa `max_messages` tin nhắn mới nhất và tổng token <= `max_tokens`
     * message mới nhất mà một mình đã vượt ngân sách -> cắt bớt nội dung thay vì bỏ (giữ ngữ cảnh
       cho câu hỏi nối tiếp)
     * kết quả luôn bắt đầu bằng message của `user` (không để câu trả lời mồ côi ở đầu)

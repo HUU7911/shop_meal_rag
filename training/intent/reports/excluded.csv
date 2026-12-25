@@ -1,0 +1,649 @@
+﻿reason,reference,id,split,expected_intent,question,text
+duplicate,intent-00002,intent-05699,train,ORDER_STATUS,mã đơn 12834 còn cách nhà mik bao xa?,mã đơn order_id còn cách nhà mình bao xa?
+duplicate,intent-00037,intent-02586,train,OUT_OF_SCOPE,quán có bán máy lạnh không?,quán có bán máy lạnh không?
+duplicate,intent-00070,intent-08139,train,FAQ_POLICY,"Cho mik hỏi, đổi số điện thoại nhận hàng lúc bếp đang làm thế nào?","cho mình hỏi, đổi số điện thoại nhận hàng lúc bếp đang làm thế nào?"
+duplicate,intent-00118,intent-07577,train,SMALLTALK,Có ai trực ko bot ơi,có ai trực không bot ơi
+duplicate,intent-00129,intent-08613,train,ORDER_STATUS,Đơn tối nay của anh đã có người nhận giao chưa,đơn tối nay của anh đã có người nhận giao chưa
+duplicate,intent-00219,intent-08244,train,FAQ_POLICY,Bên mình có chia sẻ số điện thoại cho đối tác không?,bên mình có chia sẻ số điện thoại cho đối tác không?
+duplicate,intent-00339,intent-07178,train,OUT_OF_SCOPE,đặt vé máy bay đi Hà Nội v ạ,đặt vé máy bay đi hà nội vậy ạ
+duplicate,intent-00367,intent-03934,train,FAQ_POLICY,muốn sửa ghi chú khi tài xế đang tới có được không,muốn sửa ghi chú khi tài xế đang tới có được không
+duplicate,intent-00442,intent-04313,train,FAQ_POLICY,Giao tới Huế mất tầm bao lâu v ạ?,giao tới huế mất tầm bao lâu vậy ạ?
+duplicate,intent-00446,intent-01173,train,FAQ_POLICY,Muon sua ghi chu khi don da xac nhan co duoc khong?,muon sua ghi chu khi don da xac nhan co duoc khong?
+duplicate,intent-00493,intent-06299,train,FAQ_POLICY,đặt 4 hộp giao nhiều địa chỉ đc chứ?,đặt 4 hộp giao nhiều địa chỉ được chứ?
+duplicate,intent-00575,intent-08898,train,SMALLTALK,"Bồ ơi, mình chỉ ghé chào thôi","bồ ơi, mình chỉ ghé chào thôi"
+duplicate,intent-00656,intent-04440,train,FAQ_POLICY,"xin hoi, dat ban toi nay can coc bao nhieu?","xin hoi, dat ban toi nay can coc bao nhieu?"
+duplicate,intent-00664,intent-09945,train,FAQ_POLICY,"Alo shop, đặt trên website Shop Meal có cần đăng ký không","alo shop, đặt trên website shop meal có cần đăng ký không"
+duplicate,intent-00692,intent-06082,train,ORDER_STATUS,Xem giờ đến dự kiến của đơn vừa rồi vậy ạ?,xem giờ đến dự kiến của đơn vừa rồi vậy ạ?
+duplicate,intent-00734,intent-01597,train,ORDER_STATUS,Đơn hàng 16314 đã được xác nhận ch?,đơn hàng order_id đã được xác nhận chưa?
+duplicate,intent-00734,intent-05126,train,ORDER_STATUS,đơn hàng 15874 đã đc xác nhận ch,đơn hàng order_id đã được xác nhận chưa
+duplicate,intent-00941,intent-01050,train,FAQ_POLICY,Nếu giao thiếu món thì có được hoàn tiền không vậy ạ?,nếu giao thiếu món thì có được hoàn tiền không vậy ạ?
+duplicate,intent-00974,intent-08132,train,FAQ_POLICY,Bo bot mon sau khi da tra tien co mat phi khong,bo bot mon sau khi da tra tien co mat phi khong
+duplicate,intent-00986,intent-09983,train,SMALLTALK,Minh chi ghe chao thoi ad oi,minh chi ghe chao thoi ad oi
+duplicate,intent-00995,intent-09928,train,SMALLTALK,"chi oi, dang lam gi do","chi oi, dang lam gi do"
+duplicate,intent-01029,intent-05656,train,PRODUCT_DETAIL,Hủ tiếu nam vang có nhiều đường không?,hủ tiếu nam vang có nhiều đường không?
+duplicate,intent-01144,intent-01294,train,FAQ_POLICY,đã trả bằng thẻ ngân hàng mà đơn không tạo thì xử lý sao,đã trả bằng thẻ ngân hàng mà đơn không tạo thì xử lý sao
+duplicate,intent-01145,intent-04657,train,FAQ_POLICY,tôi có quyền yêu cầu xóa dữ liệu tài khoản ko?,tôi có quyền yêu cầu xóa dữ liệu tài khoản không?
+duplicate,intent-01148,intent-07763,train,PRODUCT_SEARCH,muốn đổi vị cho trưa mai có gì hay?,muốn đổi vị cho trưa mai có gì hay?
+duplicate,intent-01304,intent-04234,train,FAQ_POLICY,Quy định bồi thường nếu hộp bị vỡ vậy ạ,quy định bồi thường nếu hộp bị vỡ vậy ạ
+duplicate,intent-01332,intent-03829,train,OUT_OF_SCOPE,Đặt xe khách đi Bình Thạnh v ạ,đặt xe khách đi bình thạnh vậy ạ
+duplicate,intent-01333,intent-01940,train,FAQ_POLICY,Nếu quán gửi sai món thì có được hoàn tiền không,nếu quán gửi sai món thì có được hoàn tiền không
+duplicate,intent-01406,intent-07809,train,FAQ_POLICY,"quán ơi, hủy tiệc trước 12 ngày có đc trả cọc","quán ơi, hủy tiệc trước 12 ngày có được trả cọc"
+duplicate,intent-01558,intent-04562,train,SMALLTALK,"Hihi, đang làm gì đó","hihi, đang làm gì đó"
+duplicate,intent-01679,intent-02465,train,FAQ_POLICY,đơn tối thiểu ở Biên Hòa là bao nhiêu nha,đơn tối thiểu ở biên hòa là bao nhiêu nha
+duplicate,intent-01693,intent-07394,train,FAQ_POLICY,"mình hỏi chút, bên mình có chia sẻ thông tin cá nhân cho đối tác ko?","mình hỏi chút, bên mình có chia sẻ thông tin cá nhân cho đối tác không?"
+duplicate,intent-01701,intent-05457,train,FAQ_POLICY,có thể hẹn giao trưa nay ko,có thể hẹn giao trưa nay không
+duplicate,intent-01710,intent-07673,train,SMALLTALK,Mik rõ ý r,mình rõ ý rồi
+duplicate,intent-01765,intent-03489,train,ORDER_STATUS,mình chờ đơn khách vừa đặt lâu rồi còn bao lâu nữa,mình chờ đơn khách vừa đặt lâu rồi còn bao lâu nữa
+duplicate,intent-01825,intent-04178,train,ORDER_STATUS,Shipper đã lấy đơn cơm của mình chưa v ạ,shipper đã lấy đơn cơm của mình chưa vậy ạ
+duplicate,intent-01861,intent-06252,train,SMALLTALK,mik đi đây,mình đi đây
+duplicate,intent-01862,intent-02929,train,ORDER_STATUS,đơn khách vừa đặt tới cổng ch,đơn khách vừa đặt tới cổng chưa
+duplicate,intent-01888,intent-07773,train,ORDER_STATUS,tình hình đơn tôi vừa đặt thế nào r,tình hình đơn tôi vừa đặt thế nào rồi
+duplicate,intent-01905,intent-06157,train,FAQ_POLICY,"bên mik ơi, đặt bàn tối thứ bảy cần cọc bao nhiêu","bên mình ơi, đặt bàn tối thứ bảy cần cọc bao nhiêu"
+duplicate,intent-02102,intent-09379,train,PRODUCT_SEARCH,55k thì mua được những món nào vậy ạ,55k thì mua được những món nào vậy ạ
+duplicate,intent-02132,intent-03839,train,ORDER_STATUS,muốn bít kết quả giao đơn gần nhất của mik ạ?,muốn biết kết quả giao đơn gần nhất của mình ạ?
+duplicate,intent-02172,intent-06490,train,SMALLTALK,"B chatbot ơi, mình quay lại r","b chatbot ơi, mình quay lại rồi"
+duplicate,intent-02284,intent-02574,train,PRODUCT_DETAIL,Quan co lam che khuc bach theo yeu cau khong,quan co lam che khuc bach theo yeu cau khong
+duplicate,intent-02374,intent-07845,train,FAQ_POLICY,đặt bàn tối thứ bảy cần cọc bao nhiêu?,đặt bàn tối thứ bảy cần cọc bao nhiêu?
+duplicate,intent-02386,intent-05495,train,SMALLTALK,Được rồi cảm ơn cả nhà ơi,được rồi cảm ơn cả nhà ơi
+duplicate,intent-02457,intent-06770,train,FAQ_POLICY,cach dang xuat khoi website shop meal vay a,cach dang xuat khoi website shop meal vay a
+duplicate,intent-02578,intent-05827,train,FAQ_POLICY,Nếu giao thiếu món thì có đc hoàn tiền không,nếu giao thiếu món thì có được hoàn tiền không
+duplicate,intent-02681,intent-07222,train,FAQ_POLICY,"Anh ơi, có chấp nhận thanh toán bằng thẻ ngân hàng ko?","anh ơi, có chấp nhận thanh toán bằng thẻ ngân hàng không?"
+duplicate,intent-03081,intent-06957,train,ORDER_STATUS,đơn của tôi còn cách nhà mik bao xa,đơn của tôi còn cách nhà mình bao xa
+duplicate,intent-03104,intent-09777,train,SMALLTALK,"shop ơi, có ai trực ko","shop ơi, có ai trực không"
+duplicate,intent-03128,intent-08624,train,SMALLTALK,"ad ơi, mik đi đây","ad ơi, mình đi đây"
+duplicate,intent-03153,intent-09301,train,SMALLTALK,được r cám ơn bạn bên shop ơi,được rồi cám ơn bạn bên shop ơi
+duplicate,intent-03176,intent-08467,train,FAQ_POLICY,có thể hẹn giao thứ sáu không,có thể hẹn giao thứ sáu không
+duplicate,intent-03195,intent-06884,train,SMALLTALK,Co ai truc khong chi oi,co ai truc khong chi oi
+duplicate,intent-03292,intent-03907,train,PRODUCT_DETAIL,Há cảo hấp ăn có ngấy ko,há cảo hấp ăn có ngấy không
+duplicate,intent-03404,intent-08590,train,PRODUCT_SEARCH,"Chào shop, có suất ăn nào đúng 80k ko?","chào shop, có suất ăn nào đúng 80k không?"
+duplicate,intent-03459,intent-06933,train,FAQ_POLICY,Đặt 13 hộp giao nhiều địa chỉ đc chứ,đặt 13 hộp giao nhiều địa chỉ được chứ
+duplicate,intent-03538,intent-07014,train,SMALLTALK,được rồi cảm ơn bồ ơi,được rồi cảm ơn bồ ơi
+duplicate,intent-03616,intent-06297,train,ORDER_STATUS,Đơn hàng 17714 đã có người nhận giao ch,đơn hàng order_id đã có người nhận giao chưa
+duplicate,intent-03703,intent-04558,train,FAQ_POLICY,Bỏ bớt món sau khi quán đã nhận đơn có mất phí ko,bỏ bớt món sau khi quán đã nhận đơn có mất phí không
+duplicate,intent-03804,intent-07297,train,PRODUCT_SEARCH,thực đơn khuya gồm những j,thực đơn khuya gồm những gì
+duplicate,intent-03835,intent-06934,train,SMALLTALK,"trợ lý ảo ơi, đang làm j đó","trợ lý ảo ơi, đang làm gì đó"
+duplicate,intent-03864,intent-09180,train,FAQ_POLICY,đã trả bằng ZaloPay mà đơn không tạo thì xử lý sao?,đã trả bằng zalopay mà đơn không tạo thì xử lý sao?
+duplicate,intent-03936,intent-08863,train,ORDER_STATUS,bếp nhận đơn sáng nay của chị chưa v?,bếp nhận đơn sáng nay của chị chưa vậy?
+duplicate,intent-04044,intent-07905,train,SMALLTALK,có nghe mik nói ko trợ lý ơi,có nghe mình nói không trợ lý ơi
+duplicate,intent-04180,intent-08575,train,SMALLTALK,"Ad ơi, bạn có ở đây ko","ad ơi, bạn có ở đây không"
+duplicate,intent-04208,intent-05504,train,FAQ_POLICY,Muốn sửa ghi chú khi đã trả tiền có được không,muốn sửa ghi chú khi đã trả tiền có được không
+duplicate,intent-04693,intent-07566,train,PRODUCT_SEARCH,Đang thèm đồ không cay có món nào không,đang thèm đồ không cay có món nào không
+duplicate,intent-04706,intent-06680,train,FAQ_POLICY,Hủy bàn trước 14 tiếng có bị phạt ko nha,hủy bàn trước 14 tiếng có bị phạt không nha
+duplicate,intent-04844,intent-08833,train,ORDER_STATUS,Kiểm tra xem đơn #11657 đã nấu xong ch,kiểm tra xem đơn order_id đã nấu xong chưa
+duplicate,intent-04939,intent-06000,train,ORDER_STATUS,Đơn cơm của mik tới cổng ch ạ,đơn cơm của mình tới cổng chưa ạ
+duplicate,intent-05252,intent-07476,train,FAQ_POLICY,Đặt 2 hộp giao nhiều địa chỉ đc chứ,đặt 2 hộp giao nhiều địa chỉ được chứ
+duplicate,intent-05432,intent-05663,train,ORDER_STATUS,Đơn #18518 có bị kẹt ở bếp không,đơn order_id có bị kẹt ở bếp không
+duplicate,intent-05451,intent-06323,train,ORDER_STATUS,đơn gần nhất của mình đang đứng ở trạng thái j v ạ,đơn gần nhất của mình đang đứng ở trạng thái gì vậy ạ
+duplicate,intent-05465,intent-09493,train,PRODUCT_DETAIL,Bún chả hà nội đc chấm mấy sao,bún chả hà nội được chấm mấy sao
+duplicate,intent-06106,intent-06149,train,FAQ_POLICY,đơn tối thiểu ở Cầu Giấy là bn vậy ạ,đơn tối thiểu ở cầu giấy là bao nhiêu vậy ạ
+duplicate,intent-06406,intent-09234,train,FAQ_POLICY,"bên mình ơi, muốn sửa ghi chú khi đơn đã xác nhận có được ko","bên mình ơi, muốn sửa ghi chú khi đơn đã xác nhận có được không"
+duplicate,intent-07009,intent-07113,train,SMALLTALK,ban lam duoc nhung gi ca nha oi,ban lam duoc nhung gi ca nha oi
+duplicate,intent-07099,intent-08903,train,FAQ_POLICY,"Cho mik hỏi, lỡ bị trừ hai lần qua ZaloPay thì báo ai","cho mình hỏi, lỡ bị trừ hai lần qua zalopay thì báo ai"
+duplicate,intent-07101,intent-08913,train,SMALLTALK,"à, mình rõ ý rồi","à, mình rõ ý rồi"
+duplicate,intent-07160,intent-08858,train,FAQ_POLICY,Toi co quyen yeu cau xoa email khong,toi co quyen yeu cau xoa email khong
+duplicate,intent-07233,intent-09633,train,FAQ_POLICY,"anh ơi, muốn sửa ghi chú khi đã bấm đặt có đc không?","anh ơi, muốn sửa ghi chú khi đã bấm đặt có được không?"
+duplicate,intent-07306,intent-07910,train,SMALLTALK,"bạn thân ơi, bạn làm được những j","bạn thân ơi, bạn làm được những gì"
+duplicate,intent-07471,intent-09970,train,OUT_OF_SCOPE,giá máy giặt hôm nay bao nhiêu?,giá máy giặt hôm nay bao nhiêu?
+duplicate,intent-07501,intent-07521,train,ORDER_STATUS,Tra trạng thái hiện tại của đơn bên mình?,tra trạng thái hiện tại của đơn bên mình?
+duplicate,intent-08230,intent-09600,train,ORDER_STATUS,"Ad ơi, đơn hàng 13911 còn cách nhà mình bao xa","ad ơi, đơn hàng order_id còn cách nhà mình bao xa"
+duplicate,intent-08324,intent-09526,train,FAQ_POLICY,Có chấp nhận thanh toán bằng thẻ tín dụng ko ạ,có chấp nhận thanh toán bằng thẻ tín dụng không ạ
+duplicate,intent-08355,intent-08627,train,PRODUCT_SEARCH,"Cho em hỏi, có j ăn nhẹ cho xế chiều không","cho em hỏi, có gì ăn nhẹ cho xế chiều không"
+duplicate,intent-08472,intent-08537,train,SMALLTALK,"team Shop Meal ơi, chatbot này tên gì","team shop meal ơi, chatbot này tên gì"
+duplicate,intent-08504,intent-09196,train,ORDER_STATUS,"ê bot, kiểm tra xem đơn #14851 đã nấu xong ch","ê bot, kiểm tra xem đơn order_id đã nấu xong chưa"
+duplicate,intent-08661,intent-08810,train,SMALLTALK,"Shop Meal ơi, chatbot này tên j","shop meal ơi, chatbot này tên gì"
+duplicate,intent-08891,intent-09880,train,FAQ_POLICY,Có thể hẹn giao cuối tuần không nha,có thể hẹn giao cuối tuần không nha
+duplicate,intent-09723,intent-09944,train,FAQ_POLICY,Muốn sửa ghi chú khi đã bấm đặt có được không nha,muốn sửa ghi chú khi đã bấm đặt có được không nha
+duplicate,intent-10015,intent-19794,train,FAQ_POLICY,Hướng dẫn đặt lại đơn cũ bằng trang web của quán v ạ,hướng dẫn đặt lại đơn cũ bằng trang web của quán vậy ạ
+duplicate,intent-10034,intent-20103,train,FAQ_POLICY,"xin hỏi, gửi tiền boa qua thẻ tín dụng cho tài xế đc ko?","xin hỏi, gửi tiền boa qua thẻ tín dụng cho tài xế được không?"
+duplicate,intent-10034,intent-28182,train,FAQ_POLICY,"xin hỏi, gửi tiền boa qua thẻ tín dụng cho tài xế đc không","xin hỏi, gửi tiền boa qua thẻ tín dụng cho tài xế được không"
+duplicate,intent-10051,intent-29027,train,FAQ_POLICY,Dat hom nay hen toi nay lay tai quay duoc khong?,dat hom nay hen toi nay lay tai quay duoc khong?
+duplicate,intent-10058,intent-19358,train,FAQ_POLICY,"anh ơi, dùng thẻ ATM có phát sinh phụ phí không","anh ơi, dùng thẻ atm có phát sinh phụ phí không"
+duplicate,intent-10123,intent-23105,train,SMALLTALK,"Ồ, mik chưa cần hỏi j cả","ồ, mình chưa cần hỏi gì cả"
+duplicate,intent-10134,intent-19448,train,ORDER_STATUS,Đơn sáng nay của chị tới sảnh chưa để mình xuống,đơn sáng nay của chị tới sảnh chưa để mình xuống
+duplicate,intent-10170,intent-22854,train,SMALLTALK,"Shop ơi, dạo này thế nào rồi","shop ơi, dạo này thế nào rồi"
+duplicate,intent-10199,intent-15257,train,ORDER_STATUS,em đang đợi dưới nhà xem đơn #19506 tới gần chưa ạ,em đang đợi dưới nhà xem đơn order_id tới gần chưa ạ
+duplicate,intent-10232,intent-25123,train,SMALLTALK,rat vui duoc noi chuyen lan nua tro ly oi,rat vui duoc noi chuyen lan nua tro ly oi
+duplicate,intent-10237,intent-22187,train,FAQ_POLICY,"Minh hoi chut, thoi han doi soat khi tra bang zalopay la may ngay?","minh hoi chut, thoi han doi soat khi tra bang zalopay la may ngay?"
+duplicate,intent-10287,intent-27394,train,OUT_OF_SCOPE,"bên mik ơi, lịch diễn ca nhạc ở Biên Hòa tuần này?","bên mình ơi, lịch diễn ca nhạc ở biên hòa tuần này?"
+duplicate,intent-10332,intent-11824,train,OUT_OF_SCOPE,Gia ve tau toi binh thanh bao nhieu?,gia ve tau toi binh thanh bao nhieu?
+duplicate,intent-10345,intent-17430,train,FAQ_POLICY,"cho em hỏi, khi bếp đang làm có được nhập thêm mã ưu đãi","cho em hỏi, khi bếp đang làm có được nhập thêm mã ưu đãi"
+duplicate,intent-10353,intent-26340,train,FAQ_POLICY,Cần thao tác gì trên app để tải hóa đơn vậy ạ?,cần thao tác gì trên app để tải hóa đơn vậy ạ?
+duplicate,intent-10353,intent-28870,train,FAQ_POLICY,Cần thao tác gì trên app để tải hóa đơn v ạ?,cần thao tác gì trên app để tải hóa đơn vậy ạ?
+duplicate,intent-10382,intent-23637,train,FAQ_POLICY,"bạn ơi, bếp quên ghi chú thì có cần giữ hóa đơn ko?","bạn ơi, bếp quên ghi chú thì có cần giữ hóa đơn không?"
+duplicate,intent-10444,intent-23605,train,PRODUCT_SEARCH,Mình muốn ăn ít đường với ngân sách 100 nghìn thì chọn gì?,mình muốn ăn ít đường với ngân sách 100 nghìn thì chọn gì?
+duplicate,intent-10455,intent-24753,train,PRODUCT_DETAIL,Giá của cá basa kho đã tính cả phần ăn kèm chưa nhỉ?,giá của cá basa kho đã tính cả phần ăn kèm chưa nhỉ?
+duplicate,intent-10463,intent-12678,train,ORDER_STATUS,đơn khách vừa đặt xuất phát đc bao lâu rồi nhỉ,đơn khách vừa đặt xuất phát được bao lâu rồi nhỉ
+duplicate,intent-10470,intent-26717,train,FAQ_POLICY,mik muốn bổ sung đũa khi bếp đang làm thì báo bằng cách nào,mình muốn bổ sung đũa khi bếp đang làm thì báo bằng cách nào
+duplicate,intent-10545,intent-26765,train,FAQ_POLICY,đồ ăn nguội thì có cần giữ hóa đơn ko nha?,đồ ăn nguội thì có cần giữ hóa đơn không nha?
+duplicate,intent-10549,intent-24572,train,SMALLTALK,"Trợ lý ảo ơi, còn nghe thấy mình không","trợ lý ảo ơi, còn nghe thấy mình không"
+duplicate,intent-10568,intent-11922,train,FAQ_POLICY,"mik hỏi chút, dùng thẻ ATM đc tích điểm như tiền mặt chứ","mình hỏi chút, dùng thẻ atm được tích điểm như tiền mặt chứ"
+duplicate,intent-10587,intent-26755,train,FAQ_POLICY,co the lui gio nhan sau khi tai xe dang toi khong?,co the lui gio nhan sau khi tai xe dang toi khong?
+duplicate,intent-10599,intent-27741,train,FAQ_POLICY,"Bên mình ơi, đổi từ 9 người xuống còn một người có mất cọc không","bên mình ơi, đổi từ 9 người xuống còn một người có mất cọc không"
+duplicate,intent-10647,intent-11555,train,FAQ_POLICY,Cần thao tác j trên ứng dụng di động để tải hóa đơn nha,cần thao tác gì trên ứng dụng di động để tải hóa đơn nha
+duplicate,intent-10671,intent-28575,train,FAQ_POLICY,Dùng ví điện tử rồi muốn đổi sang tiền mặt có được không nha,dùng ví điện tử rồi muốn đổi sang tiền mặt có được không nha
+duplicate,intent-10674,intent-10974,train,PRODUCT_SEARCH,có món nào rẻ hơn món vừa xem không,có món nào rẻ hơn món vừa xem không
+duplicate,intent-10724,intent-24081,train,ORDER_STATUS,mình thấy app đứng hình kiểm tra đơn gần nhất của mình giùm,mình thấy app đứng hình kiểm tra đơn gần nhất của mình giùm
+duplicate,intent-10725,intent-25407,train,FAQ_POLICY,đã báo shipper giao trễ thì bao giờ có phản hồi,đã báo shipper giao trễ thì bao giờ có phản hồi
+duplicate,intent-10744,intent-16927,train,PRODUCT_SEARCH,lấy ba gợi ý món xào ko trùng nhau v ạ?,lấy ba gợi ý món xào không trùng nhau vậy ạ?
+duplicate,intent-10759,intent-29237,train,FAQ_POLICY,Tới quán ở Đà Lạt lấy đồ thì đỗ xe ở đâu vậy ạ,tới quán ở đà lạt lấy đồ thì đỗ xe ở đâu vậy ạ
+duplicate,intent-10769,intent-16381,train,FAQ_POLICY,Mon bi do thi co can giu hoa don khong,mon bi do thi co can giu hoa don khong
+duplicate,intent-10783,intent-14636,train,FAQ_POLICY,thay người nhận lúc đơn đã xác nhận cần báo ai vậy ạ,thay người nhận lúc đơn đã xác nhận cần báo ai vậy ạ
+duplicate,intent-10801,intent-18702,train,SMALLTALK,còn nghe thấy mình không bạn chatbot ơi,còn nghe thấy mình không bạn chatbot ơi
+duplicate,intent-10802,intent-29692,train,SMALLTALK,"bạn ơi, mình chưa biết gọi thế nào","bạn ơi, mình chưa biết gọi thế nào"
+duplicate,intent-10819,intent-17761,train,FAQ_POLICY,"Quán ơi, tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy được không","quán ơi, tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy được không"
+duplicate,intent-10873,intent-18922,train,ORDER_STATUS,Bên shop kiểm tra đơn hàng 19079 có bị sót ko?,bên shop kiểm tra đơn hàng order_id có bị sót không?
+duplicate,intent-10889,intent-28624,train,FAQ_POLICY,Đơn 35 nghìn có đc dùng điểm tích lũy không?,đơn 35 nghìn có được dùng điểm tích lũy không?
+duplicate,intent-10898,intent-28741,train,ORDER_STATUS,cho bít giờ thực tế giao xong đơn tối nay của anh?,cho biết giờ thực tế giao xong đơn tối nay của anh?
+duplicate,intent-10962,intent-29032,train,FAQ_POLICY,Mình muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào nhỉ?,mình muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào nhỉ?
+duplicate,intent-10985,intent-25496,train,OUT_OF_SCOPE,Giá vé tàu tới Đà Lạt bn?,giá vé tàu tới đà lạt bao nhiêu?
+duplicate,intent-10989,intent-25985,train,ORDER_STATUS,Đơn hàng của em đã đc đánh dấu hoàn tất ch,đơn hàng của em đã được đánh dấu hoàn tất chưa
+duplicate,intent-10995,intent-24542,train,ORDER_STATUS,có tin mới gì từ người giao đơn vừa rồi không,có tin mới gì từ người giao đơn vừa rồi không
+duplicate,intent-11090,intent-19501,train,ORDER_STATUS,Đơn tối nay của anh có đang đợi tài xế tới lấy ko?,đơn tối nay của anh có đang đợi tài xế tới lấy không?
+duplicate,intent-11105,intent-22288,train,FAQ_POLICY,Bên giao hàng có xem đc dữ liệu tài khoản không?,bên giao hàng có xem được dữ liệu tài khoản không?
+duplicate,intent-11158,intent-24829,train,FAQ_POLICY,mik muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào,mình muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào
+duplicate,intent-11217,intent-21211,train,PRODUCT_DETAIL,có thể yêu cầu để riêng sốt của sữa chua trái cây ko,có thể yêu cầu để riêng sốt của sữa chua trái cây không
+duplicate,intent-11251,intent-23174,train,FAQ_POLICY,có cần gửi ảnh khi món có mùi lạ v ạ,có cần gửi ảnh khi món có mùi lạ vậy ạ
+duplicate,intent-11281,intent-28400,train,FAQ_POLICY,Dùng thẻ ATM có phát sinh phụ phí không vậy ạ?,dùng thẻ atm có phát sinh phụ phí không vậy ạ?
+duplicate,intent-11292,intent-12520,train,FAQ_POLICY,"Cho em hoi, ben quan 1 co nhan giao thu sau khong","cho em hoi, ben quan 1 co nhan giao thu sau khong"
+duplicate,intent-11296,intent-16999,train,ORDER_STATUS,đơn hàng 11867 đã có xác nhận nhận tiền chưa?,đơn hàng order_id đã có xác nhận nhận tiền chưa?
+duplicate,intent-11307,intent-21321,train,FAQ_POLICY,"Bạn cho mình hỏi, đặt hôm nay hẹn trưa mai lấy tại quầy đc ko","bạn cho mình hỏi, đặt hôm nay hẹn trưa mai lấy tại quầy được không"
+duplicate,intent-11314,intent-11399,train,FAQ_POLICY,Đặt hôm nay hẹn trưa nay lấy tại quầy đc không,đặt hôm nay hẹn trưa nay lấy tại quầy được không
+duplicate,intent-11314,intent-28546,train,FAQ_POLICY,Đặt hôm nay hẹn trưa nay lấy tại quầy được ko,đặt hôm nay hẹn trưa nay lấy tại quầy được không
+duplicate,intent-11321,intent-28022,train,FAQ_POLICY,khi bếp đang làm có được nhập thêm mã ưu đãi?,khi bếp đang làm có được nhập thêm mã ưu đãi?
+duplicate,intent-11349,intent-21969,train,ORDER_STATUS,Don toi nay cua anh toi sanh chua de minh xuong,don toi nay cua anh toi sanh chua de minh xuong
+duplicate,intent-11353,intent-24802,train,FAQ_POLICY,"Xin hỏi, món bị đổ thì có cần giữ hóa đơn ko","xin hỏi, món bị đổ thì có cần giữ hóa đơn không"
+duplicate,intent-11370,intent-11806,train,SMALLTALK,trợ lý này hỗ trợ đc những việc nào trợ lý ảo ơi,trợ lý này hỗ trợ được những việc nào trợ lý ảo ơi
+duplicate,intent-11383,intent-26897,train,OUT_OF_SCOPE,"Cho mik hỏi, cách vệ sinh loa bluetooth ở nhà","cho mình hỏi, cách vệ sinh loa bluetooth ở nhà"
+duplicate,intent-11503,intent-16498,train,FAQ_POLICY,"Mình hỏi chút, có tính thêm phí đóng hộp cho đơn 35 nghìn không?","mình hỏi chút, có tính thêm phí đóng hộp cho đơn 35 nghìn không?"
+duplicate,intent-11529,intent-16173,train,FAQ_POLICY,"Chào bạn, có được tách đơn trả một phần bằng ví điện tử không?","chào bạn, có được tách đơn trả một phần bằng ví điện tử không?"
+duplicate,intent-11533,intent-29937,train,SMALLTALK,"Chị ơi, là người trực hay hệ thống tự động v","chị ơi, là người trực hay hệ thống tự động vậy"
+duplicate,intent-11534,intent-19173,train,FAQ_POLICY,Khi tài xế đang tới có được nhập thêm mã ưu đãi,khi tài xế đang tới có được nhập thêm mã ưu đãi
+duplicate,intent-11570,intent-19565,train,FAQ_POLICY,Co duoc tach don tra mot phan bang momo khong nhi?,co duoc tach don tra mot phan bang momo khong nhi?
+duplicate,intent-11586,intent-15521,train,ORDER_STATUS,"xin hỏi, mình muốn kiểm tra xem đơn hàng 15706 có bị từ chối ko","xin hỏi, mình muốn kiểm tra xem đơn hàng order_id có bị từ chối không"
+duplicate,intent-11612,intent-26212,train,PRODUCT_DETAIL,cà phê sữa đá có được đóng hộp riêng ko,cà phê sữa đá có được đóng hộp riêng không
+duplicate,intent-11616,intent-22957,train,FAQ_POLICY,Dat hom nay hen thu sau lay tai quay duoc khong?,dat hom nay hen thu sau lay tai quay duoc khong?
+duplicate,intent-11628,intent-24742,train,OUT_OF_SCOPE,Dân số Vũng Tàu khoảng bn,dân số vũng tàu khoảng bao nhiêu
+duplicate,intent-11631,intent-12529,train,SMALLTALK,Hôm nay có vui không bot ơi,hôm nay có vui không bot ơi
+duplicate,intent-11650,intent-14728,train,FAQ_POLICY,dùng thẻ ngân hàng có phát sinh phụ phí ko?,dùng thẻ ngân hàng có phát sinh phụ phí không?
+duplicate,intent-11666,intent-13279,train,FAQ_POLICY,da tra tien thi co doi tu giao tan noi sang tu lay duoc khong,da tra tien thi co doi tu giao tan noi sang tu lay duoc khong
+duplicate,intent-11692,intent-23297,train,FAQ_POLICY,Hóa đơn 40k xin xuất VAT sau đc chứ,hóa đơn 40k xin xuất vat sau được chứ
+duplicate,intent-11695,intent-22935,train,PRODUCT_DETAIL,Nếu chỉ gọi đúng bánh mì thịt nướng thì bn tiền ạ,nếu chỉ gọi đúng bánh mì thịt nướng thì bao nhiêu tiền ạ
+duplicate,intent-11733,intent-24450,train,PRODUCT_DETAIL,nếu chỉ gọi đúng canh bí đỏ thịt bằm thì bn tiền,nếu chỉ gọi đúng canh bí đỏ thịt bằm thì bao nhiêu tiền
+duplicate,intent-11741,intent-12687,train,FAQ_POLICY,"alo shop, gửi tiền boa qua thẻ tín dụng cho tài xế đc ko","alo shop, gửi tiền boa qua thẻ tín dụng cho tài xế được không"
+duplicate,intent-11809,intent-14001,train,ORDER_STATUS,don ben minh co con kip gio hen khong?,don ben minh co con kip gio hen khong?
+duplicate,intent-11828,intent-21977,train,PRODUCT_DETAIL,Có thể yêu cầu để riêng sốt của cơm rang dưa bò ko ạ,có thể yêu cầu để riêng sốt của cơm rang dưa bò không ạ
+duplicate,intent-11833,intent-24353,train,ORDER_STATUS,có ai nhận chuyến đơn #12657 ch,có ai nhận chuyến đơn order_id chưa
+duplicate,intent-11840,intent-16282,train,ORDER_STATUS,Đơn cơm của mik đã có xác nhận nhận tiền ch,đơn cơm của mình đã có xác nhận nhận tiền chưa
+duplicate,intent-11843,intent-23285,train,FAQ_POLICY,cần thao tác gì trên điện thoại để tải hóa đơn nhỉ?,cần thao tác gì trên điện thoại để tải hóa đơn nhỉ?
+duplicate,intent-11871,intent-22703,train,FAQ_POLICY,"Ê bot, khi tài xế đang tới có đc nhập thêm mã ưu đãi","ê bot, khi tài xế đang tới có được nhập thêm mã ưu đãi"
+duplicate,intent-11876,intent-27314,train,FAQ_POLICY,"ad ơi, khi tài xế đang tới có đc nhập thêm mã ưu đãi","ad ơi, khi tài xế đang tới có được nhập thêm mã ưu đãi"
+duplicate,intent-11956,intent-22130,train,FAQ_POLICY,có đc tách đơn trả một phần bằng ví điện tử không v ạ,có được tách đơn trả một phần bằng ví điện tử không vậy ạ
+duplicate,intent-12020,intent-22504,train,FAQ_POLICY,"shop cho hỏi, dùng MoMo có phát sinh phụ phí không","shop cho hỏi, dùng momo có phát sinh phụ phí không"
+duplicate,intent-12024,intent-26454,train,PRODUCT_DETAIL,món mì ý sốt bò bằm ăn lúc nguội có ngon ko nhỉ,món mì ý sốt bò bằm ăn lúc nguội có ngon không nhỉ
+duplicate,intent-12029,intent-17506,train,FAQ_POLICY,"Shop cho hỏi, mik muốn bổ sung đũa khi bếp đang làm thì báo bằng cách nào?","shop cho hỏi, mình muốn bổ sung đũa khi bếp đang làm thì báo bằng cách nào?"
+duplicate,intent-12073,intent-20028,train,FAQ_POLICY,có được tách đơn trả một phần bằng MoMo không vậy ạ,có được tách đơn trả một phần bằng momo không vậy ạ
+duplicate,intent-12073,intent-20722,train,FAQ_POLICY,có đc tách đơn trả một phần bằng MoMo ko v ạ,có được tách đơn trả một phần bằng momo không vậy ạ
+duplicate,intent-12109,intent-20980,train,FAQ_POLICY,Mon bi do thi gui khieu nai trong may tieng vay a,mon bi do thi gui khieu nai trong may tieng vay a
+duplicate,intent-12120,intent-12693,train,SMALLTALK,Mik xin phép kết thúc ở đây bạn hiền ơi,mình xin phép kết thúc ở đây bạn hiền ơi
+duplicate,intent-12162,intent-28843,train,SMALLTALK,"Ad ơi, mình mới dùng lần đầu xin chào","ad ơi, mình mới dùng lần đầu xin chào"
+duplicate,intent-12165,intent-23257,train,PRODUCT_SEARCH,Lấy ba gợi ý phở không trùng nhau?,lấy ba gợi ý phở không trùng nhau?
+duplicate,intent-12197,intent-19487,train,FAQ_POLICY,Thay nguoi nhan luc quan da nhan don can bao ai vay a,thay nguoi nhan luc quan da nhan don can bao ai vay a
+duplicate,intent-12203,intent-18110,train,FAQ_POLICY,hóa đơn 90k xin xuất VAT sau được chứ,hóa đơn 90k xin xuất vat sau được chứ
+duplicate,intent-12209,intent-16819,train,FAQ_POLICY,ben giao hang co xem duoc thong tin ca nhan khong nha,ben giao hang co xem duoc thong tin ca nhan khong nha
+duplicate,intent-12258,intent-19084,train,FAQ_POLICY,bên giao hàng có xem đc số điện thoại ko,bên giao hàng có xem được số điện thoại không
+duplicate,intent-12307,intent-24411,train,SMALLTALK,Co the tro chuyen bang giong noi khong ca nha oi,co the tro chuyen bang giong noi khong ca nha oi
+duplicate,intent-12409,intent-23996,train,OUT_OF_SCOPE,dan so hoi an khoang bao nhieu?,dan so hoi an khoang bao nhieu?
+duplicate,intent-12412,intent-12864,train,OUT_OF_SCOPE,"cho mik hỏi, nguồn tài liệu tự học xác suất ở đâu","cho mình hỏi, nguồn tài liệu tự học xác suất ở đâu"
+duplicate,intent-12508,intent-25049,train,ORDER_STATUS,Bên shop kiểm tra đơn của mik có bị sót ko v ạ?,bên shop kiểm tra đơn của mình có bị sót không vậy ạ?
+duplicate,intent-12526,intent-14913,train,FAQ_POLICY,mình muốn bổ sung đũa khi đã bấm đặt thì báo bằng cách nào ạ?,mình muốn bổ sung đũa khi đã bấm đặt thì báo bằng cách nào ạ?
+duplicate,intent-12575,intent-26545,train,FAQ_POLICY,"Shop cho hỏi, bên Cầu Giấy có nhận tổ chức sinh nhật không?","shop cho hỏi, bên cầu giấy có nhận tổ chức sinh nhật không?"
+duplicate,intent-12660,intent-17636,train,SMALLTALK,vẫn là mik đây bạn bên shop ơi,vẫn là mình đây bạn bên shop ơi
+duplicate,intent-12701,intent-19334,train,SMALLTALK,"hihi, dạo này thế nào r","hihi, dạo này thế nào rồi"
+duplicate,intent-12715,intent-20684,train,SMALLTALK,ok v là đủ trợ lý ơi,ok vậy là đủ trợ lý ơi
+duplicate,intent-12767,intent-21344,train,FAQ_POLICY,có thể lùi giờ nhận sau khi đơn đã xác nhận ko?,có thể lùi giờ nhận sau khi đơn đã xác nhận không?
+duplicate,intent-12796,intent-17096,train,PRODUCT_SEARCH,Trong các loại món gà món nào được đánh giá cao nhỉ,trong các loại món gà món nào được đánh giá cao nhỉ
+duplicate,intent-12854,intent-20966,train,PRODUCT_SEARCH,Lay ba goi y do uong khong trung nhau,lay ba goi y do uong khong trung nhau
+duplicate,intent-12888,intent-24643,train,FAQ_POLICY,lam cach nao tai ban sao lich su chat vay a?,lam cach nao tai ban sao lich su chat vay a?
+duplicate,intent-12914,intent-28131,train,FAQ_POLICY,da bao quan gui sai mon thi bao gio co phan hoi nhi,da bao quan gui sai mon thi bao gio co phan hoi nhi
+duplicate,intent-12941,intent-23041,train,ORDER_STATUS,Có tin mới j từ người giao đơn khách vừa đặt không?,có tin mới gì từ người giao đơn khách vừa đặt không?
+duplicate,intent-12962,intent-21861,train,FAQ_POLICY,thời hạn đối soát khi trả bằng thẻ Visa là mấy ngày v ạ,thời hạn đối soát khi trả bằng thẻ visa là mấy ngày vậy ạ
+duplicate,intent-13007,intent-15249,train,SMALLTALK,da nhan tin nhan cua minh chua bot oi,da nhan tin nhan cua minh chua bot oi
+duplicate,intent-13102,intent-16488,train,ORDER_STATUS,Kiểm tra lý do chậm của đơn mình đặt lúc nãy,kiểm tra lý do chậm của đơn mình đặt lúc nãy
+duplicate,intent-13107,intent-18230,train,PRODUCT_SEARCH,lấy ba gợi ý trà sữa không trùng nhau,lấy ba gợi ý trà sữa không trùng nhau
+duplicate,intent-13146,intent-27349,train,FAQ_POLICY,Có đc tách đơn trả một phần bằng thẻ ATM ko nhỉ,có được tách đơn trả một phần bằng thẻ atm không nhỉ
+duplicate,intent-13158,intent-16747,train,FAQ_POLICY,Hộp bị vỡ thì có cần giữ hóa đơn ko?,hộp bị vỡ thì có cần giữ hóa đơn không?
+duplicate,intent-13165,intent-27444,train,SMALLTALK,Đã nhận tin nhắn của mình ch bạn chatbot ơi,đã nhận tin nhắn của mình chưa bạn chatbot ơi
+duplicate,intent-13167,intent-29400,train,ORDER_STATUS,Đơn trưa nay của tôi có đang đợi tài xế tới lấy ko vậy ạ?,đơn trưa nay của tôi có đang đợi tài xế tới lấy không vậy ạ?
+duplicate,intent-13182,intent-28178,train,FAQ_POLICY,Có tính thêm phí đóng hộp cho đơn 95k không,có tính thêm phí đóng hộp cho đơn 95k không
+duplicate,intent-13261,intent-23417,train,FAQ_POLICY,"Quán ơi, cần thao tác gì trên app để tải hóa đơn","quán ơi, cần thao tác gì trên app để tải hóa đơn"
+duplicate,intent-13332,intent-17930,train,FAQ_POLICY,Có thể lùi giờ nhận sau khi bếp đang làm ko?,có thể lùi giờ nhận sau khi bếp đang làm không?
+duplicate,intent-13339,intent-18665,train,FAQ_POLICY,có đc tách đơn trả một phần bằng thẻ ATM ko?,có được tách đơn trả một phần bằng thẻ atm không?
+duplicate,intent-13339,intent-24768,train,FAQ_POLICY,Có được tách đơn trả một phần bằng thẻ ATM không,có được tách đơn trả một phần bằng thẻ atm không
+duplicate,intent-13368,intent-25648,train,FAQ_POLICY,"anh ơi, có đc tách đơn trả một phần bằng thẻ tín dụng ko?","anh ơi, có được tách đơn trả một phần bằng thẻ tín dụng không?"
+duplicate,intent-13473,intent-13784,train,ORDER_STATUS,Đơn tôi vừa đặt đã có xác nhận nhận tiền ch?,đơn tôi vừa đặt đã có xác nhận nhận tiền chưa?
+duplicate,intent-13510,intent-15764,train,FAQ_POLICY,Đặt qua điện thoại lỡ chọn nhầm địa chỉ sửa thế nào v ạ?,đặt qua điện thoại lỡ chọn nhầm địa chỉ sửa thế nào vậy ạ?
+duplicate,intent-13513,intent-16998,train,ORDER_STATUS,quán vừa báo đổi giờ xem lại giờ đến của đơn hàng 14464 v ạ,quán vừa báo đổi giờ xem lại giờ đến của đơn hàng order_id vậy ạ
+duplicate,intent-13557,intent-15752,train,FAQ_POLICY,Dung the ngan hang roi muon doi sang tien mat co duoc khong?,dung the ngan hang roi muon doi sang tien mat co duoc khong?
+duplicate,intent-13557,intent-23102,train,FAQ_POLICY,Dùng thẻ ngân hàng r muốn đổi sang tiền mặt có được không,dùng thẻ ngân hàng rồi muốn đổi sang tiền mặt có được không
+duplicate,intent-13593,intent-19390,train,FAQ_POLICY,"Cho em hoi, dung the ngan hang roi muon doi sang tien mat co duoc khong","cho em hoi, dung the ngan hang roi muon doi sang tien mat co duoc khong"
+duplicate,intent-13596,intent-13808,train,FAQ_POLICY,"Xin hỏi, bên Hà Nội có nhận tổ chức sinh nhật ko","xin hỏi, bên hà nội có nhận tổ chức sinh nhật không"
+duplicate,intent-13618,intent-13723,train,ORDER_STATUS,cho bít giờ thực tế giao xong đơn của mình ạ?,cho biết giờ thực tế giao xong đơn của mình ạ?
+duplicate,intent-13635,intent-29474,train,ORDER_STATUS,Đơn hàng 14364 đã được đánh dấu hoàn tất chưa?,đơn hàng order_id đã được đánh dấu hoàn tất chưa?
+duplicate,intent-13650,intent-20087,train,ORDER_STATUS,Tới giờ hẹn rồi sao chưa thấy đơn tối nay của anh?,tới giờ hẹn rồi sao chưa thấy đơn tối nay của anh?
+duplicate,intent-13674,intent-22371,train,FAQ_POLICY,"Bên mình ơi, gửi tiền boa qua thẻ ngân hàng cho tài xế được không?","bên mình ơi, gửi tiền boa qua thẻ ngân hàng cho tài xế được không?"
+duplicate,intent-13728,intent-14610,train,SMALLTALK,Mình mới dùng lần đầu xin chào team Shop Meal ơi,mình mới dùng lần đầu xin chào team shop meal ơi
+duplicate,intent-13765,intent-27777,train,SMALLTALK,trợ lý này hỗ trợ đc những việc nào,trợ lý này hỗ trợ được những việc nào
+duplicate,intent-13767,intent-20380,train,FAQ_POLICY,món có mùi lạ thì có cần giữ hóa đơn ko?,món có mùi lạ thì có cần giữ hóa đơn không?
+duplicate,intent-13776,intent-22699,train,FAQ_POLICY,Dùng ZaloPay đc tích điểm như tiền mặt chứ,dùng zalopay được tích điểm như tiền mặt chứ
+duplicate,intent-13785,intent-24116,train,FAQ_POLICY,"chi oi, da bao shipper giao tre thi bao gio co phan hoi?","chi oi, da bao shipper giao tre thi bao gio co phan hoi?"
+duplicate,intent-13788,intent-27616,train,FAQ_POLICY,"Bên mình ơi, có thể yêu cầu ẩn thông tin cá nhân sau giao dịch chứ","bên mình ơi, có thể yêu cầu ẩn thông tin cá nhân sau giao dịch chứ"
+duplicate,intent-13800,intent-17417,train,ORDER_STATUS,"Xin hỏi, tới giờ hẹn rồi sao ch thấy đơn trưa nay của tôi?","xin hỏi, tới giờ hẹn rồi sao chưa thấy đơn trưa nay của tôi?"
+duplicate,intent-13874,intent-27373,train,FAQ_POLICY,"ad ơi, cần thao tác gì trên app để tải hóa đơn","ad ơi, cần thao tác gì trên app để tải hóa đơn"
+duplicate,intent-13928,intent-26106,train,FAQ_POLICY,"Chào bạn, quán đã nhận đơn thì có đổi từ giao tận nơi sang tự lấy được ko?","chào bạn, quán đã nhận đơn thì có đổi từ giao tận nơi sang tự lấy được không?"
+duplicate,intent-13959,intent-14621,train,PRODUCT_SEARCH,"bên mik ơi, bán chạy nhất nhóm món chay là món nào?","bên mình ơi, bán chạy nhất nhóm món chay là món nào?"
+duplicate,intent-13980,intent-20534,train,SMALLTALK,Mình thấy hữu ích lắm trợ lý ảo ơi,mình thấy hữu ích lắm trợ lý ảo ơi
+duplicate,intent-14028,intent-16609,train,FAQ_POLICY,Có đc tách đơn trả một phần bằng thẻ tín dụng không?,có được tách đơn trả một phần bằng thẻ tín dụng không?
+duplicate,intent-14035,intent-22018,train,PRODUCT_DETAIL,Có thể yêu cầu để riêng sốt của sữa chua trái cây ko vậy ạ,có thể yêu cầu để riêng sốt của sữa chua trái cây không vậy ạ
+duplicate,intent-14062,intent-14068,train,FAQ_POLICY,Đã báo hộp bị vỡ thì baoh có phản hồi nha?,đã báo hộp bị vỡ thì bao giờ có phản hồi nha?
+duplicate,intent-14072,intent-24373,train,FAQ_POLICY,"minh hoi chut, khi quan da nhan don co duoc nhap them ma uu dai?","minh hoi chut, khi quan da nhan don co duoc nhap them ma uu dai?"
+duplicate,intent-14135,intent-28965,train,FAQ_POLICY,Gui tien boa qua the tin dung cho tai xe duoc khong nhi,gui tien boa qua the tin dung cho tai xe duoc khong nhi
+duplicate,intent-14164,intent-21578,train,SMALLTALK,"cậu ơi, mik phải đi rồi","cậu ơi, mình phải đi rồi"
+duplicate,intent-14225,intent-29515,train,FAQ_POLICY,Dung the atm roi muon doi sang tien mat co duoc khong,dung the atm roi muon doi sang tien mat co duoc khong
+duplicate,intent-14240,intent-17787,train,FAQ_POLICY,mik muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào?,mình muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào?
+duplicate,intent-14271,intent-21021,train,SMALLTALK,minh moi dung lan dau xin chao tro ly ao oi,minh moi dung lan dau xin chao tro ly ao oi
+duplicate,intent-14288,intent-24685,train,SMALLTALK,"Bạn bên shop ơi, đã nhận tin nhắn của mình ch","bạn bên shop ơi, đã nhận tin nhắn của mình chưa"
+duplicate,intent-14355,intent-23958,train,FAQ_POLICY,dùng ví điện tử rồi muốn đổi sang tiền mặt có đc ko v ạ,dùng ví điện tử rồi muốn đổi sang tiền mặt có được không vậy ạ
+duplicate,intent-14378,intent-22232,train,FAQ_POLICY,Quán có sao lưu thông tin cá nhân khi khóa tài khoản ko,quán có sao lưu thông tin cá nhân khi khóa tài khoản không
+duplicate,intent-14446,intent-22780,train,FAQ_POLICY,Cần thao tác j trên điện thoại để tải hóa đơn v ạ?,cần thao tác gì trên điện thoại để tải hóa đơn vậy ạ?
+duplicate,intent-14455,intent-29097,train,FAQ_POLICY,có đc tách đơn trả một phần bằng thẻ Visa ko nhỉ?,có được tách đơn trả một phần bằng thẻ visa không nhỉ?
+duplicate,intent-14458,intent-18472,train,FAQ_POLICY,"chào bạn, bên giao hàng có xem đc email ko?","chào bạn, bên giao hàng có xem được email không?"
+duplicate,intent-14468,intent-26788,train,FAQ_POLICY,Quán cho ghép 6 bàn để tổ chức tiệc ko vậy ạ?,quán cho ghép 6 bàn để tổ chức tiệc không vậy ạ?
+duplicate,intent-14498,intent-25295,train,SMALLTALK,Mình xin phép off đây bạn bên shop ơi,mình xin phép off đây bạn bên shop ơi
+duplicate,intent-14513,intent-20277,train,ORDER_STATUS,"chị ơi, bên bếp báo còn bao lâu mới xong đơn bên mik","chị ơi, bên bếp báo còn bao lâu mới xong đơn bên mình"
+duplicate,intent-14548,intent-17047,train,FAQ_POLICY,Đã báo đồ ăn nguội thì baoh có phản hồi?,đã báo đồ ăn nguội thì bao giờ có phản hồi?
+duplicate,intent-14594,intent-19268,train,FAQ_POLICY,Gửi tiền boa qua MoMo cho tài xế được không?,gửi tiền boa qua momo cho tài xế được không?
+duplicate,intent-14594,intent-26889,train,FAQ_POLICY,gửi tiền boa qua MoMo cho tài xế đc không,gửi tiền boa qua momo cho tài xế được không
+duplicate,intent-14601,intent-28862,train,ORDER_STATUS,Quán vừa báo đổi giờ xem lại giờ đến của đơn của tớ v ạ,quán vừa báo đổi giờ xem lại giờ đến của đơn của tớ vậy ạ
+duplicate,intent-14613,intent-28239,train,ORDER_STATUS,có ai nhận chuyến đơn mang về của mình chưa,có ai nhận chuyến đơn mang về của mình chưa
+duplicate,intent-14630,intent-19955,train,SMALLTALK,"shop ơi, mik thấy hữu ích lắm","shop ơi, mình thấy hữu ích lắm"
+duplicate,intent-14665,intent-25016,train,FAQ_POLICY,Bên giao hàng có xem được lịch sử chat ko v ạ?,bên giao hàng có xem được lịch sử chat không vậy ạ?
+duplicate,intent-14671,intent-22583,train,SMALLTALK,"Trợ lý ơi, mình mới dùng lần đầu xin chào","trợ lý ơi, mình mới dùng lần đầu xin chào"
+duplicate,intent-14705,intent-16086,train,FAQ_POLICY,"Chị ơi, quán cho ghép 13 bàn để tổ chức tiệc không","chị ơi, quán cho ghép 13 bàn để tổ chức tiệc không"
+duplicate,intent-14714,intent-16174,train,ORDER_STATUS,mik thấy app đứng hình kiểm tra đơn của tôi giùm?,mình thấy app đứng hình kiểm tra đơn của tôi giùm?
+duplicate,intent-14732,intent-20940,train,FAQ_POLICY,dùng thẻ ATM đc tích điểm như tiền mặt chứ,dùng thẻ atm được tích điểm như tiền mặt chứ
+duplicate,intent-14752,intent-23578,train,SMALLTALK,"Bạn bên shop ơi, mình ch biết gọi thế nào","bạn bên shop ơi, mình chưa biết gọi thế nào"
+duplicate,intent-14755,intent-21545,train,FAQ_POLICY,dùng chuyển khoản rồi muốn đổi sang tiền mặt có được không ạ,dùng chuyển khoản rồi muốn đổi sang tiền mặt có được không ạ
+duplicate,intent-14833,intent-20138,train,ORDER_STATUS,Tra xem có ai ký nhận đơn cơm của mình chưa,tra xem có ai ký nhận đơn cơm của mình chưa
+duplicate,intent-14833,intent-23365,train,ORDER_STATUS,Tra xem có ai ký nhận đơn cơm của mik chưa,tra xem có ai ký nhận đơn cơm của mình chưa
+duplicate,intent-14891,intent-25228,train,ORDER_STATUS,Có tin mới gì từ người giao đơn của tớ không,có tin mới gì từ người giao đơn của tớ không
+duplicate,intent-14901,intent-28383,train,PRODUCT_SEARCH,tôi muốn ăn giàu đạm ngoài cơm còn gì nữa,tôi muốn ăn giàu đạm ngoài cơm còn gì nữa
+duplicate,intent-14919,intent-20789,train,PRODUCT_SEARCH,cho vài lựa chọn món cơm dễ mang đi xa v ạ?,cho vài lựa chọn món cơm dễ mang đi xa vậy ạ?
+duplicate,intent-14945,intent-23067,train,PRODUCT_DETAIL,Cho biết nguồn gốc nguyên liệu làm tôm rang muối?,cho biết nguồn gốc nguyên liệu làm tôm rang muối?
+duplicate,intent-14962,intent-28105,train,SMALLTALK,Dạo này thế nào r anh ơi,dạo này thế nào rồi anh ơi
+duplicate,intent-14987,intent-28085,train,ORDER_STATUS,đơn vừa rồi đi được nửa đường chưa,đơn vừa rồi đi được nửa đường chưa
+duplicate,intent-14999,intent-26221,train,FAQ_POLICY,Đã báo giao thiếu món thì bao giờ có phản hồi,đã báo giao thiếu món thì bao giờ có phản hồi
+duplicate,intent-15063,intent-23501,train,FAQ_POLICY,cần thao tác gì trên website Shop Meal để tải hóa đơn nha,cần thao tác gì trên website shop meal để tải hóa đơn nha
+duplicate,intent-15152,intent-18940,train,PRODUCT_SEARCH,Tôi muốn ăn ko cay ngoài cơm còn j nữa ạ,tôi muốn ăn không cay ngoài cơm còn gì nữa ạ
+duplicate,intent-15158,intent-18612,train,FAQ_POLICY,Dùng thẻ Visa được tích điểm như tiền mặt chứ,dùng thẻ visa được tích điểm như tiền mặt chứ
+duplicate,intent-15207,intent-17777,train,FAQ_POLICY,Bên giao hàng có xem đc số điện thoại ko ạ,bên giao hàng có xem được số điện thoại không ạ
+duplicate,intent-15237,intent-20572,train,FAQ_POLICY,Dùng thẻ ngân hàng r muốn đổi sang tiền mặt có đc không nha?,dùng thẻ ngân hàng rồi muốn đổi sang tiền mặt có được không nha?
+duplicate,intent-15431,intent-22433,train,FAQ_POLICY,Mình muốn bổ sung đũa khi đơn đã xác nhận thì báo bằng cách nào vậy ạ?,mình muốn bổ sung đũa khi đơn đã xác nhận thì báo bằng cách nào vậy ạ?
+duplicate,intent-15432,intent-19011,train,FAQ_POLICY,"bên mình ơi, đã trừ tiền ví điện tử mà đơn báo lỗi thì liên hệ bộ phận nào","bên mình ơi, đã trừ tiền ví điện tử mà đơn báo lỗi thì liên hệ bộ phận nào"
+duplicate,intent-15449,intent-22054,train,SMALLTALK,mik ch biết gọi thế nào em ơi,mình chưa biết gọi thế nào em ơi
+duplicate,intent-15459,intent-21789,train,FAQ_POLICY,Quán có sao lưu email khi khóa tài khoản ko?,quán có sao lưu email khi khóa tài khoản không?
+duplicate,intent-15471,intent-18756,train,OUT_OF_SCOPE,"Cho mik hỏi, viết CV bằng tiếng Pháp?","cho mình hỏi, viết cv bằng tiếng pháp?"
+duplicate,intent-15488,intent-22649,train,ORDER_STATUS,đơn bên mik còn phải đợi thêm mấy chuyến,đơn bên mình còn phải đợi thêm mấy chuyến
+duplicate,intent-15558,intent-17168,train,FAQ_POLICY,"chị ơi, dùng thẻ ATM đc tích điểm như tiền mặt chứ","chị ơi, dùng thẻ atm được tích điểm như tiền mặt chứ"
+duplicate,intent-15583,intent-27606,train,FAQ_POLICY,bên Vũng Tàu có nhận giao thứ sáu ko?,bên vũng tàu có nhận giao thứ sáu không?
+duplicate,intent-15696,intent-29619,train,FAQ_POLICY,"xin hoi, dung the ngan hang co phat sinh phu phi khong?","xin hoi, dung the ngan hang co phat sinh phu phi khong?"
+duplicate,intent-15715,intent-19617,train,ORDER_STATUS,đơn bên mình tới sảnh ch để mình xuống?,đơn bên mình tới sảnh chưa để mình xuống?
+duplicate,intent-15740,intent-20839,train,FAQ_POLICY,Có thể lùi giờ nhận sau khi quán đã nhận đơn không nhỉ,có thể lùi giờ nhận sau khi quán đã nhận đơn không nhỉ
+duplicate,intent-15747,intent-20149,train,OUT_OF_SCOPE,Giá vé tàu tới Thủ Đức bn nha?,giá vé tàu tới thủ đức bao nhiêu nha?
+duplicate,intent-15755,intent-18276,train,FAQ_POLICY,Gửi tiền boa qua thẻ ngân hàng cho tài xế được không vậy ạ?,gửi tiền boa qua thẻ ngân hàng cho tài xế được không vậy ạ?
+duplicate,intent-15791,intent-16752,train,FAQ_POLICY,Mik muốn bổ sung đũa khi đơn đã xác nhận thì báo bằng cách nào ạ?,mình muốn bổ sung đũa khi đơn đã xác nhận thì báo bằng cách nào ạ?
+duplicate,intent-15846,intent-24094,train,FAQ_POLICY,Làm cách nào tải bản sao thông tin cá nhân vậy ạ,làm cách nào tải bản sao thông tin cá nhân vậy ạ
+duplicate,intent-15945,intent-19337,train,FAQ_POLICY,don da xac nhan thi co doi tu giao tan noi sang tu lay duoc khong nha,don da xac nhan thi co doi tu giao tan noi sang tu lay duoc khong nha
+duplicate,intent-15967,intent-16809,train,PRODUCT_DETAIL,giá của chè đậu xanh đã tính cả phần ăn kèm ch v ạ,giá của chè đậu xanh đã tính cả phần ăn kèm chưa vậy ạ
+duplicate,intent-15978,intent-23564,train,FAQ_POLICY,Giao thieu mon thi co can giu hoa don khong vay a,giao thieu mon thi co can giu hoa don khong vay a
+duplicate,intent-16048,intent-26150,train,PRODUCT_DETAIL,Mình cần đọc nhận xét khách đã thử bánh canh cua?,mình cần đọc nhận xét khách đã thử bánh canh cua?
+duplicate,intent-16053,intent-20670,train,FAQ_POLICY,"Quán ơi, đặt hôm nay hẹn tối thứ bảy lấy tại quầy đc không","quán ơi, đặt hôm nay hẹn tối thứ bảy lấy tại quầy được không"
+duplicate,intent-16076,intent-22335,train,ORDER_STATUS,"Cho mik hỏi, có ai nhận chuyến đơn #18012 ch?","cho mình hỏi, có ai nhận chuyến đơn order_id chưa?"
+duplicate,intent-16083,intent-25856,train,FAQ_POLICY,"alo shop, dùng thẻ Visa r muốn đổi sang tiền mặt có đc không","alo shop, dùng thẻ visa rồi muốn đổi sang tiền mặt có được không"
+duplicate,intent-16123,intent-16791,train,FAQ_POLICY,"xin hỏi, dùng thẻ Visa có phát sinh phụ phí ko","xin hỏi, dùng thẻ visa có phát sinh phụ phí không"
+duplicate,intent-16172,intent-18750,train,SMALLTALK,"Em oi, minh chua biet goi the nao","em oi, minh chua biet goi the nao"
+duplicate,intent-16180,intent-27377,train,ORDER_STATUS,"cho tớ hỏi, bên shop kiểm tra mã đơn 12853 có bị sót ko?","cho tớ hỏi, bên shop kiểm tra mã đơn order_id có bị sót không?"
+duplicate,intent-16247,intent-27527,train,SMALLTALK,Mình chưa cần hỏi gì cả ad ơi,mình chưa cần hỏi gì cả ad ơi
+duplicate,intent-16290,intent-23125,train,PRODUCT_DETAIL,Có thể yêu cầu để riêng sốt của salad ức gà ko,có thể yêu cầu để riêng sốt của salad ức gà không
+duplicate,intent-16300,intent-20588,train,OUT_OF_SCOPE,viết CV bằng tiếng Ý v ạ,viết cv bằng tiếng ý vậy ạ
+duplicate,intent-16337,intent-19543,train,ORDER_STATUS,"Anh ơi, thời điểm cập nhật cuối của đơn của mình là lúc nào","anh ơi, thời điểm cập nhật cuối của đơn của mình là lúc nào"
+duplicate,intent-16343,intent-17060,train,FAQ_POLICY,Khi đã bấm đặt có được nhập thêm mã ưu đãi nhỉ,khi đã bấm đặt có được nhập thêm mã ưu đãi nhỉ
+duplicate,intent-16354,intent-20864,train,FAQ_POLICY,Co the lui gio nhan sau khi da bam dat khong,co the lui gio nhan sau khi da bam dat khong
+duplicate,intent-16371,intent-20448,train,SMALLTALK,"ừ, mik thấy hữu ích lắm","ừ, mình thấy hữu ích lắm"
+duplicate,intent-16456,intent-28270,train,FAQ_POLICY,dùng ví điện tử được tích điểm như tiền mặt chứ,dùng ví điện tử được tích điểm như tiền mặt chứ
+duplicate,intent-16460,intent-24868,train,FAQ_POLICY,Đã bấm đặt thì có đổi từ giao tận nơi sang tự lấy đc không ạ,đã bấm đặt thì có đổi từ giao tận nơi sang tự lấy được không ạ
+duplicate,intent-16505,intent-27468,train,FAQ_POLICY,bên giao hàng có xem được lịch sử chat không,bên giao hàng có xem được lịch sử chat không
+duplicate,intent-16551,intent-20252,train,OUT_OF_SCOPE,Giá vé tàu tới Hải Phòng bao nhiêu nha,giá vé tàu tới hải phòng bao nhiêu nha
+duplicate,intent-16569,intent-17549,train,FAQ_POLICY,Bên giao hàng có xem được thông tin cá nhân không,bên giao hàng có xem được thông tin cá nhân không
+duplicate,intent-16569,intent-22921,train,FAQ_POLICY,bên giao hàng có xem đc thông tin cá nhân không?,bên giao hàng có xem được thông tin cá nhân không?
+duplicate,intent-16572,intent-26754,train,FAQ_POLICY,bên giao hàng có xem đc dữ liệu tài khoản ko ạ?,bên giao hàng có xem được dữ liệu tài khoản không ạ?
+duplicate,intent-16586,intent-23166,train,FAQ_POLICY,"bên mình ơi, quán có sao lưu dữ liệu tài khoản khi khóa tài khoản ko","bên mình ơi, quán có sao lưu dữ liệu tài khoản khi khóa tài khoản không"
+duplicate,intent-16637,intent-16945,train,FAQ_POLICY,Ben giao hang co xem duoc so dien thoai khong vay a?,ben giao hang co xem duoc so dien thoai khong vay a?
+duplicate,intent-16637,intent-26471,train,FAQ_POLICY,bên giao hàng có xem đc số điện thoại không vậy ạ,bên giao hàng có xem được số điện thoại không vậy ạ
+duplicate,intent-16648,intent-26789,train,SMALLTALK,Mình có thể hỏi những chủ đề j trợ lý ơi,mình có thể hỏi những chủ đề gì trợ lý ơi
+duplicate,intent-16687,intent-17589,train,FAQ_POLICY,"Anh ơi, bên Bình Thạnh có nhận tổ chức sinh nhật không","anh ơi, bên bình thạnh có nhận tổ chức sinh nhật không"
+duplicate,intent-16703,intent-20444,train,SMALLTALK,"Em oi, con nghe thay minh khong","em oi, con nghe thay minh khong"
+duplicate,intent-16773,intent-20246,train,PRODUCT_SEARCH,có món nào rẻ hơn mì ý sốt bò bằm không nhỉ?,có món nào rẻ hơn mì ý sốt bò bằm không nhỉ?
+duplicate,intent-16775,intent-16806,train,ORDER_STATUS,Em đang đợi dưới nhà xem đơn tôi vừa đặt tới gần ch nhỉ,em đang đợi dưới nhà xem đơn tôi vừa đặt tới gần chưa nhỉ
+duplicate,intent-16795,intent-29478,train,ORDER_STATUS,Đơn của tôi đi đc nửa đường chưa?,đơn của tôi đi được nửa đường chưa?
+duplicate,intent-16805,intent-19571,train,SMALLTALK,Mình quay lại hỏi sau bồ ơi,mình quay lại hỏi sau bồ ơi
+duplicate,intent-16874,intent-25143,train,SMALLTALK,là người trực hay hệ thống tự động vậy team Shop Meal ơi,là người trực hay hệ thống tự động vậy team shop meal ơi
+duplicate,intent-16889,intent-29037,train,FAQ_POLICY,cần thao tác gì trên ứng dụng di động để tải hóa đơn?,cần thao tác gì trên ứng dụng di động để tải hóa đơn?
+duplicate,intent-16891,intent-20930,train,PRODUCT_SEARCH,lay ba goi y mon chay khong trung nhau,lay ba goi y mon chay khong trung nhau
+duplicate,intent-16901,intent-25563,train,FAQ_POLICY,Can thao tac gi tren web de tai hoa don,can thao tac gi tren web de tai hoa don
+duplicate,intent-17077,intent-20524,train,FAQ_POLICY,có được tách đơn trả một phần bằng thẻ tín dụng không nhỉ,có được tách đơn trả một phần bằng thẻ tín dụng không nhỉ
+duplicate,intent-17077,intent-24698,train,FAQ_POLICY,có đc tách đơn trả một phần bằng thẻ tín dụng không nhỉ,có được tách đơn trả một phần bằng thẻ tín dụng không nhỉ
+duplicate,intent-17092,intent-19901,train,FAQ_POLICY,dùng ví điện tử r muốn đổi sang tiền mặt có đc ko?,dùng ví điện tử rồi muốn đổi sang tiền mặt có được không?
+duplicate,intent-17286,intent-17778,train,FAQ_POLICY,mình muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào vậy ạ?,mình muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào vậy ạ?
+duplicate,intent-17314,intent-28823,train,PRODUCT_SEARCH,"Ad ơi, tôi muốn ăn ít đường ngoài cơm còn j nữa?","ad ơi, tôi muốn ăn ít đường ngoài cơm còn gì nữa?"
+duplicate,intent-17386,intent-23387,train,SMALLTALK,trợ lý này hỗ trợ được những việc nào bạn chatbot ơi,trợ lý này hỗ trợ được những việc nào bạn chatbot ơi
+duplicate,intent-17437,intent-28433,train,FAQ_POLICY,bên giao hàng có xem được địa chỉ giao hàng không,bên giao hàng có xem được địa chỉ giao hàng không
+duplicate,intent-17437,intent-29621,train,FAQ_POLICY,bên giao hàng có xem đc địa chỉ giao hàng ko?,bên giao hàng có xem được địa chỉ giao hàng không?
+duplicate,intent-17449,intent-29352,train,ORDER_STATUS,Đơn của tớ đã đc đánh dấu hoàn tất ch,đơn của tớ đã được đánh dấu hoàn tất chưa
+duplicate,intent-17588,intent-27257,train,FAQ_POLICY,"Quán ơi, đã báo shipper giao trễ thì bao giờ có phản hồi","quán ơi, đã báo shipper giao trễ thì bao giờ có phản hồi"
+duplicate,intent-17601,intent-25993,train,PRODUCT_SEARCH,Món nào nhiều rau cho bữa sáng v ạ?,món nào nhiều rau cho bữa sáng vậy ạ?
+duplicate,intent-17610,intent-19546,train,FAQ_POLICY,đặt qua web lỡ chọn nhầm địa chỉ sửa thế nào v ạ,đặt qua web lỡ chọn nhầm địa chỉ sửa thế nào vậy ạ
+duplicate,intent-17628,intent-19581,train,FAQ_POLICY,"bên mik ơi, quán có sao lưu thông tin cá nhân khi khóa tài khoản không","bên mình ơi, quán có sao lưu thông tin cá nhân khi khóa tài khoản không"
+duplicate,intent-17657,intent-19683,train,PRODUCT_DETAIL,Cho biết nguồn gốc nguyên liệu làm rau muống xào tỏi?,cho biết nguồn gốc nguyên liệu làm rau muống xào tỏi?
+duplicate,intent-17690,intent-19519,train,PRODUCT_SEARCH,Trong các loại món nước món nào đc đánh giá cao,trong các loại món nước món nào được đánh giá cao
+duplicate,intent-17698,intent-21763,train,ORDER_STATUS,Đơn mang về của mình đã được phân tài xế mới chưa,đơn mang về của mình đã được phân tài xế mới chưa
+duplicate,intent-17762,intent-26624,train,FAQ_POLICY,bên Đà Nẵng có nhận giao tối nay không v ạ,bên đà nẵng có nhận giao tối nay không vậy ạ
+duplicate,intent-17807,intent-28427,train,FAQ_POLICY,Có thể lùi giờ nhận sau khi quán đã nhận đơn không?,có thể lùi giờ nhận sau khi quán đã nhận đơn không?
+duplicate,intent-17815,intent-28370,train,SMALLTALK,hôm nay có vui không bạn chatbot ơi,hôm nay có vui không bạn chatbot ơi
+duplicate,intent-17871,intent-26841,train,SMALLTALK,Mình xác nhận là đã hiểu trợ lý ảo ơi,mình xác nhận là đã hiểu trợ lý ảo ơi
+duplicate,intent-17876,intent-23018,train,SMALLTALK,"Shop ơi, mình đang nghe đây","shop ơi, mình đang nghe đây"
+duplicate,intent-17937,intent-27309,train,ORDER_STATUS,Mình muốn kiểm tra xem đơn cơm của mình có bị từ chối không?,mình muốn kiểm tra xem đơn cơm của mình có bị từ chối không?
+duplicate,intent-17946,intent-20493,train,FAQ_POLICY,mình muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào ạ?,mình muốn bổ sung đũa khi tài xế đang tới thì báo bằng cách nào ạ?
+duplicate,intent-17955,intent-24699,train,FAQ_POLICY,"mình hỏi chút, bên Nha Trang có nhận tổ chức sinh nhật không?","mình hỏi chút, bên nha trang có nhận tổ chức sinh nhật không?"
+duplicate,intent-17989,intent-24440,train,PRODUCT_SEARCH,"Bên mình ơi, hôm nay có những suất đồ ăn vặt nào làm nhanh?","bên mình ơi, hôm nay có những suất đồ ăn vặt nào làm nhanh?"
+duplicate,intent-18030,intent-26210,train,SMALLTALK,trợ lý này hỗ trợ được những việc nào cậu ơi,trợ lý này hỗ trợ được những việc nào cậu ơi
+duplicate,intent-18133,intent-25712,train,FAQ_POLICY,Đã báo món bị đổ thì bao giờ có phản hồi v ạ,đã báo món bị đổ thì bao giờ có phản hồi vậy ạ
+duplicate,intent-18143,intent-27388,train,ORDER_STATUS,đơn sáng nay của chị có còn kịp giờ hẹn ko,đơn sáng nay của chị có còn kịp giờ hẹn không
+duplicate,intent-18153,intent-26388,train,SMALLTALK,Minh vua online lai team shop meal oi,minh vua online lai team shop meal oi
+duplicate,intent-18222,intent-26060,train,ORDER_STATUS,Tới giờ hẹn rồi sao chưa thấy đơn của tôi,tới giờ hẹn rồi sao chưa thấy đơn của tôi
+duplicate,intent-18245,intent-21655,train,ORDER_STATUS,Mã đơn 17003 đã chuyển qua khâu đóng hộp ch ạ,mã đơn order_id đã chuyển qua khâu đóng hộp chưa ạ
+duplicate,intent-18307,intent-26307,train,FAQ_POLICY,"mình hỏi chút, dùng thẻ Visa được tích điểm như tiền mặt chứ","mình hỏi chút, dùng thẻ visa được tích điểm như tiền mặt chứ"
+duplicate,intent-18313,intent-22299,train,PRODUCT_DETAIL,Bánh canh cua có nguyên liệu từ sữa ko nhỉ,bánh canh cua có nguyên liệu từ sữa không nhỉ
+duplicate,intent-18356,intent-18479,train,FAQ_POLICY,"chao shop, khi da tra tien co duoc nhap them ma uu dai","chao shop, khi da tra tien co duoc nhap them ma uu dai"
+duplicate,intent-18408,intent-27260,train,FAQ_POLICY,"xin hỏi, dùng chuyển khoản đc tích điểm như tiền mặt chứ","xin hỏi, dùng chuyển khoản được tích điểm như tiền mặt chứ"
+duplicate,intent-18452,intent-29045,train,PRODUCT_SEARCH,Có gì ít béo để ăn vào lúc sáng mai?,có gì ít béo để ăn vào lúc sáng mai?
+duplicate,intent-18460,intent-22464,train,ORDER_STATUS,Có tin mới gì từ người giao đơn hàng 14767 không nha?,có tin mới gì từ người giao đơn hàng order_id không nha?
+duplicate,intent-18461,intent-29306,train,SMALLTALK,"Shop Meal ơi, mik ghé qua chúc ngày mới vui vẻ","shop meal ơi, mình ghé qua chúc ngày mới vui vẻ"
+duplicate,intent-18491,intent-28974,train,PRODUCT_SEARCH,Lấy ba gợi ý món tráng miệng không trùng nhau v ạ,lấy ba gợi ý món tráng miệng không trùng nhau vậy ạ
+duplicate,intent-18502,intent-19198,train,ORDER_STATUS,đơn vừa chốt có bị trả về quán không nha,đơn vừa chốt có bị trả về quán không nha
+duplicate,intent-18553,intent-29445,train,OUT_OF_SCOPE,giá vé tàu tới Đà Nẵng bn,giá vé tàu tới đà nẵng bao nhiêu
+duplicate,intent-18575,intent-26359,train,ORDER_STATUS,Đơn gần nhất của mình đang cách điểm nhận mấy km,đơn gần nhất của mình đang cách điểm nhận mấy km
+duplicate,intent-18651,intent-29930,train,PRODUCT_SEARCH,Lấy ba gợi ý trà sữa ko trùng nhau nha?,lấy ba gợi ý trà sữa không trùng nhau nha?
+duplicate,intent-18703,intent-25521,train,SMALLTALK,"Ồ, mình đang nghe đây","ồ, mình đang nghe đây"
+duplicate,intent-18719,intent-28303,train,FAQ_POLICY,Khi quán đã nhận đơn có đc nhập thêm mã ưu đãi,khi quán đã nhận đơn có được nhập thêm mã ưu đãi
+duplicate,intent-18738,intent-23355,train,SMALLTALK,Mik xin phép off đây bot ơi,mình xin phép off đây bot ơi
+duplicate,intent-18815,intent-29656,train,SMALLTALK,Có thể trò chuyện bằng giọng nói không,có thể trò chuyện bằng giọng nói không
+duplicate,intent-18816,intent-18879,train,FAQ_POLICY,Bên Đà Nẵng có nhận tổ chức sinh nhật không nha?,bên đà nẵng có nhận tổ chức sinh nhật không nha?
+duplicate,intent-18939,intent-22237,train,FAQ_POLICY,đơn đã xác nhận thì có đổi từ giao tận nơi sang tự lấy đc ko,đơn đã xác nhận thì có đổi từ giao tận nơi sang tự lấy được không
+duplicate,intent-18951,intent-26295,train,SMALLTALK,"anh ơi, có thể trò chuyện bằng giọng nói ko","anh ơi, có thể trò chuyện bằng giọng nói không"
+duplicate,intent-18954,intent-29251,train,FAQ_POLICY,Mình muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào ạ,mình muốn bổ sung đũa khi đã trả tiền thì báo bằng cách nào ạ
+duplicate,intent-18996,intent-29039,train,SMALLTALK,Đúng ý mình rồi cả nhà ơi,đúng ý mình rồi cả nhà ơi
+duplicate,intent-19040,intent-23058,train,FAQ_POLICY,Hướng dẫn đặt lại đơn cũ bằng điện thoại v ạ?,hướng dẫn đặt lại đơn cũ bằng điện thoại vậy ạ?
+duplicate,intent-19085,intent-21307,train,PRODUCT_SEARCH,mình muốn ăn không cay với ngân sách 60.000 đồng thì chọn gì?,mình muốn ăn không cay với ngân sách 60.000 đồng thì chọn gì?
+duplicate,intent-19174,intent-22797,train,FAQ_POLICY,"Bên mình ơi, tới quán ở Hội An lấy đồ thì đỗ xe ở đâu","bên mình ơi, tới quán ở hội an lấy đồ thì đỗ xe ở đâu"
+duplicate,intent-19273,intent-29405,train,FAQ_POLICY,Đã báo món bị đổ thì bao giờ có phản hồi?,đã báo món bị đổ thì bao giờ có phản hồi?
+duplicate,intent-19435,intent-19915,train,FAQ_POLICY,Tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy đc không?,tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy được không?
+duplicate,intent-19443,intent-29351,train,ORDER_STATUS,em đang đợi dưới nhà xem đơn mik đặt lúc nãy tới gần ch?,em đang đợi dưới nhà xem đơn mình đặt lúc nãy tới gần chưa?
+duplicate,intent-19457,intent-24432,train,FAQ_POLICY,Làm cách nào tải bản sao dữ liệu tài khoản v ạ?,làm cách nào tải bản sao dữ liệu tài khoản vậy ạ?
+duplicate,intent-19481,intent-26733,train,FAQ_POLICY,gửi tiền boa qua thẻ Visa cho tài xế được không,gửi tiền boa qua thẻ visa cho tài xế được không
+duplicate,intent-19525,intent-23055,train,OUT_OF_SCOPE,"Bên mình ơi, nguồn tài liệu tự học hình học ở đâu?","bên mình ơi, nguồn tài liệu tự học hình học ở đâu?"
+duplicate,intent-19555,intent-22278,train,FAQ_POLICY,Món có mùi lạ thì có cần giữ hóa đơn không vậy ạ?,món có mùi lạ thì có cần giữ hóa đơn không vậy ạ?
+duplicate,intent-19582,intent-25243,train,FAQ_POLICY,"Quán ơi, quán đã nhận đơn thì có đổi từ giao tận nơi sang tự lấy được không?","quán ơi, quán đã nhận đơn thì có đổi từ giao tận nơi sang tự lấy được không?"
+duplicate,intent-19621,intent-22072,train,FAQ_POLICY,Đặt hôm nay hẹn sáng chủ nhật lấy tại quầy được ko,đặt hôm nay hẹn sáng chủ nhật lấy tại quầy được không
+duplicate,intent-19650,intent-23533,train,SMALLTALK,mik xác nhận là đã hiểu trợ lý ơi,mình xác nhận là đã hiểu trợ lý ơi
+duplicate,intent-19719,intent-20609,train,SMALLTALK,Mik phải đi rồi bạn thân ơi,mình phải đi rồi bạn thân ơi
+duplicate,intent-19720,intent-29713,train,FAQ_POLICY,Có đc tách đơn trả một phần bằng ví điện tử không?,có được tách đơn trả một phần bằng ví điện tử không?
+duplicate,intent-19850,intent-28113,train,FAQ_POLICY,"Ê bot, khi đơn đã xác nhận có đc nhập thêm mã ưu đãi","ê bot, khi đơn đã xác nhận có được nhập thêm mã ưu đãi"
+duplicate,intent-19963,intent-20435,train,ORDER_STATUS,Mik thấy app đứng hình kiểm tra đơn mik đặt lúc nãy giùm,mình thấy app đứng hình kiểm tra đơn mình đặt lúc nãy giùm
+duplicate,intent-19997,intent-21957,train,FAQ_POLICY,có được tách đơn trả một phần bằng ZaloPay ko?,có được tách đơn trả một phần bằng zalopay không?
+duplicate,intent-20024,intent-22286,train,SMALLTALK,"bot ơi, mình hỏi tên đc không","bot ơi, mình hỏi tên được không"
+duplicate,intent-20025,intent-23990,train,SMALLTALK,Mình xin phép chào cả nhóm em ơi,mình xin phép chào cả nhóm em ơi
+duplicate,intent-20083,intent-23478,train,OUT_OF_SCOPE,giá vé tàu tới Hải Phòng bao nhiêu nhỉ,giá vé tàu tới hải phòng bao nhiêu nhỉ
+duplicate,intent-20091,intent-20311,train,FAQ_POLICY,"Xin hoi, gui tien boa qua vi dien tu cho tai xe duoc khong","xin hoi, gui tien boa qua vi dien tu cho tai xe duoc khong"
+duplicate,intent-20125,intent-21653,train,PRODUCT_DETAIL,An mot phan ca basa kho nap bao nhieu nang luong,an mot phan ca basa kho nap bao nhieu nang luong
+duplicate,intent-20236,intent-21726,train,PRODUCT_DETAIL,Huong vi chinh cua banh canh gio heo la gi?,huong vi chinh cua banh canh gio heo la gi?
+duplicate,intent-20300,intent-23942,train,FAQ_POLICY,"anh ơi, bên giao hàng có xem được email ko","anh ơi, bên giao hàng có xem được email không"
+duplicate,intent-20398,intent-25009,train,FAQ_POLICY,ben bien hoa co nhan giao trua mai khong a,ben bien hoa co nhan giao trua mai khong a
+duplicate,intent-20419,intent-21490,train,OUT_OF_SCOPE,Chấm bài kiểm tra lập trình v ạ?,chấm bài kiểm tra lập trình vậy ạ?
+duplicate,intent-20451,intent-20880,train,FAQ_POLICY,quán có sao lưu số điện thoại khi khóa tài khoản ko?,quán có sao lưu số điện thoại khi khóa tài khoản không?
+duplicate,intent-20481,intent-29314,train,FAQ_POLICY,Gửi tiền boa qua ZaloPay cho tài xế đc ko,gửi tiền boa qua zalopay cho tài xế được không
+duplicate,intent-20646,intent-24338,train,FAQ_POLICY,Bên Thủ Đức có nhận tổ chức sinh nhật ko,bên thủ đức có nhận tổ chức sinh nhật không
+duplicate,intent-20671,intent-27061,train,SMALLTALK,Mik xin phép chào cả nhóm bot ơi,mình xin phép chào cả nhóm bot ơi
+duplicate,intent-20683,intent-29895,train,FAQ_POLICY,Đã báo quán gửi sai món thì bao giờ có phản hồi,đã báo quán gửi sai món thì bao giờ có phản hồi
+duplicate,intent-20729,intent-26117,train,ORDER_STATUS,"Cho mik hỏi, bên bếp báo còn bao lâu mới xong đơn vừa r","cho mình hỏi, bên bếp báo còn bao lâu mới xong đơn vừa rồi"
+duplicate,intent-20743,intent-25599,train,ORDER_STATUS,Đơn vừa rồi đã được phân tài xế mới chưa ạ,đơn vừa rồi đã được phân tài xế mới chưa ạ
+duplicate,intent-20838,intent-24711,train,FAQ_POLICY,"Chào b, dùng chuyển khoản rồi muốn đổi sang tiền mặt có đc ko","chào b, dùng chuyển khoản rồi muốn đổi sang tiền mặt có được không"
+duplicate,intent-20931,intent-26808,train,FAQ_POLICY,Dùng chuyển khoản được tích điểm như tiền mặt chứ,dùng chuyển khoản được tích điểm như tiền mặt chứ
+duplicate,intent-20939,intent-29606,train,FAQ_POLICY,"bên mình ơi, đã báo hộp bị vỡ thì baoh có phản hồi","bên mình ơi, đã báo hộp bị vỡ thì bao giờ có phản hồi"
+duplicate,intent-21003,intent-27457,train,SMALLTALK,Dạo này thế nào r bạn ơi,dạo này thế nào rồi bạn ơi
+duplicate,intent-21068,intent-28892,train,FAQ_POLICY,Quan gui sai mon thi co can giu hoa don khong nhi,quan gui sai mon thi co can giu hoa don khong nhi
+duplicate,intent-21112,intent-25125,train,FAQ_POLICY,"Mình hỏi chút, đã báo shipper giao trễ thì bao giờ có phản hồi?","mình hỏi chút, đã báo shipper giao trễ thì bao giờ có phản hồi?"
+duplicate,intent-21113,intent-23242,train,FAQ_POLICY,"Alo shop, bếp quên ghi chú thì có cần giữ hóa đơn không","alo shop, bếp quên ghi chú thì có cần giữ hóa đơn không"
+duplicate,intent-21137,intent-29423,train,PRODUCT_DETAIL,Xíu mại sốt cà có vị ngọt nhiều ko nhỉ,xíu mại sốt cà có vị ngọt nhiều không nhỉ
+duplicate,intent-21217,intent-24857,train,ORDER_STATUS,Cho biết giờ thực tế giao xong đơn bên mik nha,cho biết giờ thực tế giao xong đơn bên mình nha
+duplicate,intent-21359,intent-23505,train,FAQ_POLICY,"Xin hỏi, có đc tách đơn trả một phần bằng ví điện tử không","xin hỏi, có được tách đơn trả một phần bằng ví điện tử không"
+duplicate,intent-21367,intent-22226,train,FAQ_POLICY,quan co sao luu lich su chat khi khoa tai khoan khong?,quan co sao luu lich su chat khi khoa tai khoan khong?
+duplicate,intent-21472,intent-27538,train,FAQ_POLICY,"mình hỏi chút, bếp quên ghi chú thì có cần giữ hóa đơn không?","mình hỏi chút, bếp quên ghi chú thì có cần giữ hóa đơn không?"
+duplicate,intent-21497,intent-27746,train,FAQ_POLICY,"Bạn cho mik hỏi, tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy đc ko","bạn cho mình hỏi, tài xế đang tới thì có đổi từ giao tận nơi sang tự lấy được không"
+duplicate,intent-21602,intent-25503,train,PRODUCT_SEARCH,mik kiêng bột mì tìm giúp mấy món thay thế,mình kiêng bột mì tìm giúp mấy món thay thế
+duplicate,intent-21656,intent-28029,train,OUT_OF_SCOPE,giá vé tàu tới Biên Hòa bao nhiêu,giá vé tàu tới biên hòa bao nhiêu
+duplicate,intent-21659,intent-27783,train,FAQ_POLICY,Dùng MoMo đc tích điểm như tiền mặt chứ,dùng momo được tích điểm như tiền mặt chứ
+duplicate,intent-21832,intent-28685,train,PRODUCT_SEARCH,"Chào shop, lấy ba gợi ý món tráng miệng không trùng nhau?","chào shop, lấy ba gợi ý món tráng miệng không trùng nhau?"
+duplicate,intent-21887,intent-25828,train,FAQ_POLICY,"bạn ơi, có đc tách đơn trả một phần bằng thẻ ngân hàng ko?","bạn ơi, có được tách đơn trả một phần bằng thẻ ngân hàng không?"
+duplicate,intent-21902,intent-25042,train,SMALLTALK,"Shop Meal ơi, mik xin lỗi vì làm phiền","shop meal ơi, mình xin lỗi vì làm phiền"
+duplicate,intent-21942,intent-26302,train,FAQ_POLICY,"alo shop, dùng ví điện tử rồi muốn đổi sang tiền mặt có đc ko","alo shop, dùng ví điện tử rồi muốn đổi sang tiền mặt có được không"
+duplicate,intent-21975,intent-29781,train,PRODUCT_DETAIL,thay anh banh mi thit nuong ngon qua ben trong co gi a?,thay anh banh mi thit nuong ngon qua ben trong co gi a?
+duplicate,intent-22059,intent-25319,train,ORDER_STATUS,Mã đơn 12128 có bị trả về quán không,mã đơn order_id có bị trả về quán không
+duplicate,intent-22060,intent-28506,train,PRODUCT_SEARCH,"cho mik hỏi, tôi muốn ăn giàu đạm ngoài cơm còn gì nữa","cho mình hỏi, tôi muốn ăn giàu đạm ngoài cơm còn gì nữa"
+duplicate,intent-22075,intent-26511,train,ORDER_STATUS,"ê bot, bên shop kiểm tra đơn hàng của em có bị sót không?","ê bot, bên shop kiểm tra đơn hàng của em có bị sót không?"
+duplicate,intent-22209,intent-25559,train,FAQ_POLICY,"mik hỏi chút, có thể yêu cầu ẩn lịch sử chat sau giao dịch chứ?","mình hỏi chút, có thể yêu cầu ẩn lịch sử chat sau giao dịch chứ?"
+duplicate,intent-22257,intent-27165,train,FAQ_POLICY,Dùng thẻ Visa rồi muốn đổi sang tiền mặt có đc không?,dùng thẻ visa rồi muốn đổi sang tiền mặt có được không?
+duplicate,intent-22276,intent-29964,train,ORDER_STATUS,"quan oi, don ben minh dang cach diem nhan may km?","quan oi, don ben minh dang cach diem nhan may km?"
+duplicate,intent-22312,intent-29609,train,FAQ_POLICY,mình muốn bổ sung đũa khi đã bấm đặt thì báo bằng cách nào,mình muốn bổ sung đũa khi đã bấm đặt thì báo bằng cách nào
+duplicate,intent-22393,intent-27817,train,PRODUCT_SEARCH,tôi muốn ăn cay nhẹ ngoài cơm còn gì nữa vậy ạ?,tôi muốn ăn cay nhẹ ngoài cơm còn gì nữa vậy ạ?
+duplicate,intent-22441,intent-25636,train,FAQ_POLICY,"Quán ơi, dùng chuyển khoản r muốn đổi sang tiền mặt có đc không?","quán ơi, dùng chuyển khoản rồi muốn đổi sang tiền mặt có được không?"
+duplicate,intent-22441,intent-26708,train,FAQ_POLICY,"quán ơi, dùng chuyển khoản rồi muốn đổi sang tiền mặt có đc ko","quán ơi, dùng chuyển khoản rồi muốn đổi sang tiền mặt có được không"
+duplicate,intent-22482,intent-27778,train,SMALLTALK,Mik có thể hỏi những chủ đề j em ơi,mình có thể hỏi những chủ đề gì em ơi
+duplicate,intent-22531,intent-29029,train,SMALLTALK,"shop oi, van la minh day","shop oi, van la minh day"
+duplicate,intent-22641,intent-24650,train,FAQ_POLICY,Bếp đang làm thì có đổi từ giao tận nơi sang tự lấy đc không nha,bếp đang làm thì có đổi từ giao tận nơi sang tự lấy được không nha
+duplicate,intent-22705,intent-28075,train,FAQ_POLICY,Đặt hôm nay hẹn tối nay lấy tại quầy được không nha,đặt hôm nay hẹn tối nay lấy tại quầy được không nha
+duplicate,intent-22762,intent-25788,train,FAQ_POLICY,Mua 11 suất có giao chung một chuyến không nha?,mua 11 suất có giao chung một chuyến không nha?
+duplicate,intent-22793,intent-29951,train,SMALLTALK,đúng ý mik r bồ ơi,đúng ý mình rồi bồ ơi
+duplicate,intent-22883,intent-27284,train,SMALLTALK,"Ừ, mik vừa online lại","ừ, mình vừa online lại"
+duplicate,intent-22898,intent-24924,train,FAQ_POLICY,"Mình hỏi chút, đã báo đồ ăn nguội thì bao giờ có phản hồi","mình hỏi chút, đã báo đồ ăn nguội thì bao giờ có phản hồi"
+duplicate,intent-22911,intent-26983,train,FAQ_POLICY,Đặt hôm nay hẹn cuối tuần lấy tại quầy được không,đặt hôm nay hẹn cuối tuần lấy tại quầy được không
+duplicate,intent-22976,intent-25390,train,PRODUCT_DETAIL,Giá trên menu của canh chua cá đã gồm hộp chưa nha,giá trên menu của canh chua cá đã gồm hộp chưa nha
+duplicate,intent-23172,intent-26702,train,PRODUCT_SEARCH,trong các loại trà sữa món nào được đánh giá cao,trong các loại trà sữa món nào được đánh giá cao
+duplicate,intent-23208,intent-24901,train,SMALLTALK,Mik xin phép kết thúc ở đây,mình xin phép kết thúc ở đây
+duplicate,intent-23272,intent-27976,train,PRODUCT_SEARCH,"Bên mik ơi, cho xem đồ uống mới thêm tuần này","bên mình ơi, cho xem đồ uống mới thêm tuần này"
+duplicate,intent-23381,intent-28691,train,SMALLTALK,"Cậu ơi, mình muốn gửi lời cảm ơn","cậu ơi, mình muốn gửi lời cảm ơn"
+duplicate,intent-23385,intent-29687,train,FAQ_POLICY,Dung the ngan hang duoc tich diem nhu tien mat chu?,dung the ngan hang duoc tich diem nhu tien mat chu?
+duplicate,intent-23408,intent-25674,train,FAQ_POLICY,Quan da nhan don thi co doi tu giao tan noi sang tu lay duoc khong?,quan da nhan don thi co doi tu giao tan noi sang tu lay duoc khong?
+duplicate,intent-23443,intent-27154,train,FAQ_POLICY,đơn 35k có đc dùng điểm tích lũy ko,đơn 35k có được dùng điểm tích lũy không
+duplicate,intent-23443,intent-27805,train,FAQ_POLICY,đơn 35k có đc dùng điểm tích lũy không?,đơn 35k có được dùng điểm tích lũy không?
+duplicate,intent-23489,intent-23849,train,FAQ_POLICY,"Anh ơi, đặt hôm nay hẹn trưa nay lấy tại quầy được ko?","anh ơi, đặt hôm nay hẹn trưa nay lấy tại quầy được không?"
+duplicate,intent-23504,intent-28156,train,FAQ_POLICY,đặt hôm nay hẹn cuối tuần lấy tại quầy đc ko v ạ,đặt hôm nay hẹn cuối tuần lấy tại quầy được không vậy ạ
+duplicate,intent-23519,intent-25240,train,FAQ_POLICY,"Mik hỏi chút, có phải trả thêm tiền nếu hẹn giờ thứ sáu","mình hỏi chút, có phải trả thêm tiền nếu hẹn giờ thứ sáu"
+duplicate,intent-23541,intent-23653,train,FAQ_POLICY,Co the lui gio nhan sau khi da tra tien khong a,co the lui gio nhan sau khi da tra tien khong a
+duplicate,intent-23575,intent-26044,train,OUT_OF_SCOPE,Dàn ý thuyết trình về biển cả vậy ạ,dàn ý thuyết trình về biển cả vậy ạ
+duplicate,intent-23632,intent-25111,train,FAQ_POLICY,Ben hoi an co nhan to chuc sinh nhat khong?,ben hoi an co nhan to chuc sinh nhat khong?
+duplicate,intent-23737,intent-24291,train,PRODUCT_DETAIL,Cho mik xin hình phần lớn của cà phê sữa đá ạ,cho mình xin hình phần lớn của cà phê sữa đá ạ
+duplicate,intent-23738,intent-27297,train,FAQ_POLICY,Khi đơn đã xác nhận có được nhập thêm mã ưu đãi?,khi đơn đã xác nhận có được nhập thêm mã ưu đãi?
+duplicate,intent-23757,intent-29060,train,OUT_OF_SCOPE,dân số Bình Thạnh khoảng bn nha,dân số bình thạnh khoảng bao nhiêu nha
+duplicate,intent-23840,intent-28060,train,ORDER_STATUS,"Alo shop, có tin mới j từ người giao đơn cơm của mik ko?","alo shop, có tin mới gì từ người giao đơn cơm của mình không?"
+duplicate,intent-23917,intent-24691,train,FAQ_POLICY,dùng chuyển khoản có phát sinh phụ phí không nha,dùng chuyển khoản có phát sinh phụ phí không nha
+duplicate,intent-23928,intent-26037,train,ORDER_STATUS,mình thấy app đứng hình kiểm tra đơn vừa chốt giùm nhỉ,mình thấy app đứng hình kiểm tra đơn vừa chốt giùm nhỉ
+duplicate,intent-23976,intent-26371,train,FAQ_POLICY,"Anh ơi, quán có sao lưu lịch sử chat khi khóa tài khoản không","anh ơi, quán có sao lưu lịch sử chat khi khóa tài khoản không"
+duplicate,intent-23999,intent-27902,train,FAQ_POLICY,Dùng ví điện tử có phát sinh phụ phí không,dùng ví điện tử có phát sinh phụ phí không
+duplicate,intent-24197,intent-28571,train,ORDER_STATUS,Đơn hàng 16770 xuất phát đc bao lâu r nha,đơn hàng order_id xuất phát được bao lâu rồi nha
+duplicate,intent-24302,intent-28517,train,FAQ_POLICY,"cho tớ hỏi, khi bếp đang làm có đc nhập thêm mã ưu đãi","cho tớ hỏi, khi bếp đang làm có được nhập thêm mã ưu đãi"
+duplicate,intent-24342,intent-24813,train,ORDER_STATUS,Tra xem có ai ký nhận đơn bên em ch?,tra xem có ai ký nhận đơn bên em chưa?
+duplicate,intent-24607,intent-27278,train,FAQ_POLICY,Cần thao tác j trên điện thoại để tải hóa đơn?,cần thao tác gì trên điện thoại để tải hóa đơn?
+duplicate,intent-24788,intent-29491,train,FAQ_POLICY,có được tách đơn trả một phần bằng thẻ ngân hàng không?,có được tách đơn trả một phần bằng thẻ ngân hàng không?
+duplicate,intent-24811,intent-29660,train,ORDER_STATUS,Mik muốn kiểm tra xem đơn của tôi có bị từ chối không?,mình muốn kiểm tra xem đơn của tôi có bị từ chối không?
+duplicate,intent-24886,intent-25814,train,SMALLTALK,đc gặp lại vui ghê,được gặp lại vui ghê
+duplicate,intent-24906,intent-28769,train,PRODUCT_DETAIL,cá basa kho có đc đóng hộp riêng ko,cá basa kho có được đóng hộp riêng không
+duplicate,intent-24941,intent-29053,train,FAQ_POLICY,Quán có sao lưu địa chỉ giao hàng khi khóa tài khoản không,quán có sao lưu địa chỉ giao hàng khi khóa tài khoản không
+duplicate,intent-25107,intent-29120,train,FAQ_POLICY,gửi tiền boa qua thẻ tín dụng cho tài xế được ko,gửi tiền boa qua thẻ tín dụng cho tài xế được không
+duplicate,intent-25110,intent-26772,train,SMALLTALK,"trợ lý ơi, nhắn thử xem có ai không","trợ lý ơi, nhắn thử xem có ai không"
+duplicate,intent-25470,intent-26408,train,ORDER_STATUS,tới giờ hẹn rồi sao chưa thấy đơn bên mình?,tới giờ hẹn rồi sao chưa thấy đơn bên mình?
+duplicate,intent-25522,intent-25726,train,FAQ_POLICY,Khi đã trả tiền có được nhập thêm mã ưu đãi,khi đã trả tiền có được nhập thêm mã ưu đãi
+duplicate,intent-25554,intent-26296,train,FAQ_POLICY,gửi tiền boa qua chuyển khoản cho tài xế được không,gửi tiền boa qua chuyển khoản cho tài xế được không
+duplicate,intent-25554,intent-29383,train,FAQ_POLICY,Gửi tiền boa qua chuyển khoản cho tài xế đc ko,gửi tiền boa qua chuyển khoản cho tài xế được không
+duplicate,intent-25664,intent-28623,train,FAQ_POLICY,Đơn 90.000 đồng có được dùng điểm tích lũy không?,đơn 90.000 đồng có được dùng điểm tích lũy không?
+duplicate,intent-25734,intent-28703,train,SMALLTALK,"bạn chatbot ơi, còn nghe thấy mik ko","bạn chatbot ơi, còn nghe thấy mình không"
+duplicate,intent-25903,intent-27478,train,PRODUCT_DETAIL,Cho biết kích thước suất tiêu chuẩn của cháo gà,cho biết kích thước suất tiêu chuẩn của cháo gà
+duplicate,intent-26032,intent-29500,train,FAQ_POLICY,gửi tiền boa qua MoMo cho tài xế được không nhỉ,gửi tiền boa qua momo cho tài xế được không nhỉ
+duplicate,intent-26082,intent-28615,train,ORDER_STATUS,đơn #19622 đã được đánh dấu hoàn tất chưa,đơn order_id đã được đánh dấu hoàn tất chưa
+duplicate,intent-26109,intent-27631,train,OUT_OF_SCOPE,Dân số Hà Nội khoảng bao nhiêu?,dân số hà nội khoảng bao nhiêu?
+duplicate,intent-26319,intent-29063,train,SMALLTALK,Là người trực hay hệ thống tự động v Shop Meal ơi,là người trực hay hệ thống tự động vậy shop meal ơi
+duplicate,intent-26481,intent-29127,train,ORDER_STATUS,Bên bếp báo còn bao lâu mới xong đơn của tôi v ạ?,bên bếp báo còn bao lâu mới xong đơn của tôi vậy ạ?
+duplicate,intent-27479,intent-28705,train,PRODUCT_DETAIL,món mì quảng ăn lúc nguội có ngon ko,món mì quảng ăn lúc nguội có ngon không
+duplicate,intent-27728,intent-28657,train,FAQ_POLICY,Đặt tiệc 6 suất có cho mang bánh sinh nhật ngoài vào ko ạ?,đặt tiệc 6 suất có cho mang bánh sinh nhật ngoài vào không ạ?
+duplicate,intent-28518,intent-29552,train,SMALLTALK,"Cả nhà ơi, mình chưa cần hỏi j cả","cả nhà ơi, mình chưa cần hỏi gì cả"
+duplicate,intent-28600,intent-29495,train,SMALLTALK,"Quán ơi, mình muốn gửi lời cảm ơn","quán ơi, mình muốn gửi lời cảm ơn"
+duplicate,intent-28781,intent-29178,train,PRODUCT_SEARCH,Tôi muốn ăn cay nhẹ ngoài cơm còn gì nữa nhỉ?,tôi muốn ăn cay nhẹ ngoài cơm còn gì nữa nhỉ?
+duplicate,intent-28944,intent-29640,train,FAQ_POLICY,Cần thao tác j trên website Shop Meal để tải hóa đơn?,cần thao tác gì trên website shop meal để tải hóa đơn?
+duplicate,intent-29440,intent-29646,train,ORDER_STATUS,đơn hàng 15809 đã đc phân tài xế mới chưa,đơn hàng order_id đã được phân tài xế mới chưa
+duplicate,intent-00344,intent-02326,validation,PRODUCT_SEARCH,Quán có bao nhiêu loại đồ uống?,quán có bao nhiêu loại đồ uống?
+duplicate,intent-00755,intent-02221,validation,ORDER_STATUS,Đơn của tớ vừa đổi sang trạng thái j?,đơn của tớ vừa đổi sang trạng thái gì?
+duplicate,intent-01570,intent-05346,validation,PRODUCT_DETAIL,bún măng vịt có dùng phụ gia ko,bún măng vịt có dùng phụ gia không
+duplicate,intent-02268,intent-09654,validation,PRODUCT_SEARCH,Trong menu có gì không chứa bột mì,trong menu có gì không chứa bột mì
+duplicate,intent-02271,intent-04849,validation,FAQ_POLICY,nhà xa 2 cây số quán có giao tới ko v ạ?,nhà xa 2 cây số quán có giao tới không vậy ạ?
+duplicate,intent-02456,intent-04155,validation,OUT_OF_SCOPE,lập trình trò chơi bằng Java vậy ạ,lập trình trò chơi bằng java vậy ạ
+duplicate,intent-03308,intent-08294,validation,OUT_OF_SCOPE,Viết bài luận về hóa hữu cơ vậy ạ?,viết bài luận về hóa hữu cơ vậy ạ?
+duplicate,intent-03686,intent-09699,validation,SMALLTALK,"Bồ ơi, rất vui đc làm quen","bồ ơi, rất vui được làm quen"
+duplicate,intent-03971,intent-04377,validation,FAQ_POLICY,nhà xa 15 cây số quán có giao tới không nhỉ,nhà xa 15 cây số quán có giao tới không nhỉ
+duplicate,intent-05073,intent-07569,validation,FAQ_POLICY,"Cho mik hỏi, cách đánh giá món trên trang web của quán?","cho mình hỏi, cách đánh giá món trên trang web của quán?"
+duplicate,intent-10161,intent-14733,validation,SMALLTALK,rất vui vì được trò chuyện quán ơi,rất vui vì được trò chuyện quán ơi
+duplicate,intent-10188,intent-11652,validation,FAQ_POLICY,"Chào bạn, ở Đà Nẵng có giao tới sảnh chung cư ko?","chào bạn, ở đà nẵng có giao tới sảnh chung cư không?"
+duplicate,intent-10982,intent-22774,validation,SMALLTALK,"Bồ ơi, mik chỉ thử gửi tin thôi","bồ ơi, mình chỉ thử gửi tin thôi"
+duplicate,intent-11531,intent-23538,validation,SMALLTALK,"trợ lý ảo ơi, mình hiểu cách làm rồi","trợ lý ảo ơi, mình hiểu cách làm rồi"
+duplicate,intent-11598,intent-18053,validation,OUT_OF_SCOPE,phi gui xe thang o da nang la bao nhieu,phi gui xe thang o da nang la bao nhieu
+duplicate,intent-12003,intent-18112,validation,SMALLTALK,"b thân ơi, mình nghe rõ r","b thân ơi, mình nghe rõ rồi"
+duplicate,intent-12540,intent-27562,validation,FAQ_POLICY,Ở Biên Hòa có giao tới sảnh chung cư ko?,ở biên hòa có giao tới sảnh chung cư không?
+duplicate,intent-12846,intent-29448,validation,ORDER_STATUS,đơn #27186 đã bàn giao cho anh ship ch ạ,đơn order_id đã bàn giao cho anh ship chưa ạ
+duplicate,intent-12928,intent-20227,validation,SMALLTALK,"Anh ơi, mik chỉ thử gửi tin thôi","anh ơi, mình chỉ thử gửi tin thôi"
+duplicate,intent-13238,intent-29033,validation,ORDER_STATUS,đơn bên mình vẫn ở cửa hàng hay đi rồi,đơn bên mình vẫn ở cửa hàng hay đi rồi
+duplicate,intent-13602,intent-29296,validation,FAQ_POLICY,đổi ngôn ngữ trên trang web của quán đc chứ?,đổi ngôn ngữ trên trang web của quán được chứ?
+duplicate,intent-13633,intent-21104,validation,SMALLTALK,Mình hiểu cách làm rồi cả nhà ơi,mình hiểu cách làm rồi cả nhà ơi
+duplicate,intent-14358,intent-24486,validation,SMALLTALK,Mik nghe rõ r Shop Meal ơi,mình nghe rõ rồi shop meal ơi
+duplicate,intent-14370,intent-17028,validation,PRODUCT_DETAIL,che khuc bach co phai mon theo mua khong a,che khuc bach co phai mon theo mua khong a
+duplicate,intent-14417,intent-20121,validation,ORDER_STATUS,Don minh dat luc nay hien co trong he thong chu,don minh dat luc nay hien co trong he thong chu
+duplicate,intent-14605,intent-20799,validation,PRODUCT_DETAIL,Khoai tây chiên có phải món theo mùa không,khoai tây chiên có phải món theo mùa không
+duplicate,intent-14986,intent-24772,validation,ORDER_STATUS,đơn cơm của mình đã bàn giao cho anh ship chưa?,đơn cơm của mình đã bàn giao cho anh ship chưa?
+duplicate,intent-15782,intent-23440,validation,PRODUCT_DETAIL,một suất sườn nướng bbq gồm bn chất béo ạ?,một suất sườn nướng bbq gồm bao nhiêu chất béo ạ?
+duplicate,intent-15863,intent-24356,validation,OUT_OF_SCOPE,Thue xe may o binh thanh can giay to gi,thue xe may o binh thanh can giay to gi
+duplicate,intent-16303,intent-25813,validation,FAQ_POLICY,Ở Biên Hòa có giao tới sảnh chung cư không ạ?,ở biên hòa có giao tới sảnh chung cư không ạ?
+duplicate,intent-16584,intent-26195,validation,SMALLTALK,"Cả nhà ơi, mik ổn r","cả nhà ơi, mình ổn rồi"
+duplicate,intent-16602,intent-29505,validation,ORDER_STATUS,đơn của tôi đã bàn giao cho anh ship ch?,đơn của tôi đã bàn giao cho anh ship chưa?
+duplicate,intent-16836,intent-28414,validation,SMALLTALK,"Quán ơi, mình ổn rồi","quán ơi, mình ổn rồi"
+duplicate,intent-17206,intent-24193,validation,SMALLTALK,"Ồ, mình nghe rõ rồi","ồ, mình nghe rõ rồi"
+duplicate,intent-17691,intent-23829,validation,ORDER_STATUS,đơn cơm của mik hiện có trong hệ thống chứ,đơn cơm của mình hiện có trong hệ thống chứ
+duplicate,intent-17938,intent-22456,validation,PRODUCT_DETAIL,Salad ức gà có phải món theo mùa ko,salad ức gà có phải món theo mùa không
+duplicate,intent-18321,intent-26811,validation,FAQ_POLICY,ở Đà Lạt có giao tới sảnh chung cư ko vậy ạ,ở đà lạt có giao tới sảnh chung cư không vậy ạ
+duplicate,intent-18407,intent-28157,validation,FAQ_POLICY,ở Đà Nẵng có giao tới sảnh chung cư không nha,ở đà nẵng có giao tới sảnh chung cư không nha
+duplicate,intent-18573,intent-25352,validation,ORDER_STATUS,đơn vừa rồi hiện có trong hệ thống chứ,đơn vừa rồi hiện có trong hệ thống chứ
+duplicate,intent-19034,intent-25971,validation,FAQ_POLICY,đổi ngôn ngữ trên website Shop Meal được chứ?,đổi ngôn ngữ trên website shop meal được chứ?
+duplicate,intent-19564,intent-29325,validation,ORDER_STATUS,"ad oi, don ben minh van o cua hang hay di roi?","ad oi, don ben minh van o cua hang hay di roi?"
+duplicate,intent-20245,intent-22663,validation,FAQ_POLICY,ở Hà Nội có giao tới sảnh chung cư không v ạ?,ở hà nội có giao tới sảnh chung cư không vậy ạ?
+duplicate,intent-20688,intent-28949,validation,FAQ_POLICY,o vung tau co giao toi sanh chung cu khong a,o vung tau co giao toi sanh chung cu khong a
+duplicate,intent-21045,intent-28450,validation,FAQ_POLICY,ở Nha Trang có giao tới sảnh chung cư ko ạ,ở nha trang có giao tới sảnh chung cư không ạ
+duplicate,intent-21188,intent-21270,validation,FAQ_POLICY,Đổi ngôn ngữ trên điện thoại đc chứ,đổi ngôn ngữ trên điện thoại được chứ
+duplicate,intent-21541,intent-22301,validation,OUT_OF_SCOPE,thuê xe máy ở Thủ Đức cần giấy tờ j,thuê xe máy ở thủ đức cần giấy tờ gì
+duplicate,intent-21866,intent-29061,validation,ORDER_STATUS,đơn #22819 vẫn ở cửa hàng hay đi rồi?,đơn order_id vẫn ở cửa hàng hay đi rồi?
+duplicate,intent-23155,intent-25771,validation,SMALLTALK,"Hihi, mình hiểu cách làm rồi","hihi, mình hiểu cách làm rồi"
+duplicate,intent-23657,intent-29968,validation,SMALLTALK,"Em ơi, có biệt danh gì không","em ơi, có biệt danh gì không"
+duplicate,intent-23984,intent-28439,validation,FAQ_POLICY,Báo sự cố bếp quên ghi chú ở mục nào trên web vậy ạ?,báo sự cố bếp quên ghi chú ở mục nào trên web vậy ạ?
+duplicate,intent-24034,intent-28081,validation,ORDER_STATUS,đơn bên mik đã bàn giao cho anh ship ch,đơn bên mình đã bàn giao cho anh ship chưa
+duplicate,intent-24352,intent-28878,validation,FAQ_POLICY,Đổi ngôn ngữ trên ứng dụng di động được chứ?,đổi ngôn ngữ trên ứng dụng di động được chứ?
+duplicate,intent-25162,intent-26569,validation,FAQ_POLICY,"Cho mình hỏi, đổi ngôn ngữ trên website Shop Meal được chứ","cho mình hỏi, đổi ngôn ngữ trên website shop meal được chứ"
+duplicate,intent-25913,intent-29568,validation,PRODUCT_SEARCH,Cần bữa tối nay đủ no không có ớt,cần bữa tối nay đủ no không có ớt
+duplicate,intent-25999,intent-26749,validation,PRODUCT_SEARCH,tìm món chay mang về cho hai người vậy ạ,tìm món chay mang về cho hai người vậy ạ
+duplicate,intent-26289,intent-26874,validation,ORDER_STATUS,Đơn của mik hiện có trong hệ thống chứ?,đơn của mình hiện có trong hệ thống chứ?
+duplicate,intent-26535,intent-28740,validation,PRODUCT_SEARCH,có trà sữa nào hợp người dị ứng cá ko?,có trà sữa nào hợp người dị ứng cá không?
+duplicate,intent-00587,intent-06436,test,FAQ_POLICY,xóa tài khoản qua điện thoại đc chứ,xóa tài khoản qua điện thoại được chứ
+duplicate,intent-01043,intent-02893,test,SMALLTALK,"Em ơi, lâu r mới gặp","em ơi, lâu rồi mới gặp"
+duplicate,intent-01476,intent-03959,test,FAQ_POLICY,Đặt tiệc cho 6 người có xuất hóa đơn đỏ ko,đặt tiệc cho 6 người có xuất hóa đơn đỏ không
+duplicate,intent-01485,intent-02690,test,ORDER_STATUS,Đơn mang về của mình có bị trễ ko?,đơn mang về của mình có bị trễ không?
+duplicate,intent-01561,intent-07649,test,FAQ_POLICY,"Mik hỏi chút, xóa tài khoản qua website Shop Meal được chứ","mình hỏi chút, xóa tài khoản qua website shop meal được chứ"
+duplicate,intent-02537,intent-09435,test,FAQ_POLICY,đặt tiệc cho 11 người có xuất hóa đơn đỏ ko,đặt tiệc cho 11 người có xuất hóa đơn đỏ không
+duplicate,intent-02950,intent-08121,test,PRODUCT_SEARCH,Mik dị ứng đậu nành nên chọn món nào,mình dị ứng đậu nành nên chọn món nào
+duplicate,intent-03641,intent-04385,test,FAQ_POLICY,Khi bếp đang làm có thêm món đc nữa ko nha,khi bếp đang làm có thêm món được nữa không nha
+duplicate,intent-05165,intent-05590,test,ORDER_STATUS,baoh mình nhận được mã đơn 35092?,bao giờ mình nhận được mã đơn order_id?
+duplicate,intent-05236,intent-06647,test,FAQ_POLICY,"Bên mình ơi, xem chương trình khuyến mãi trên app thế nào","bên mình ơi, xem chương trình khuyến mãi trên app thế nào"
+duplicate,intent-06115,intent-09259,test,FAQ_POLICY,Khi quán đã nhận đơn có thêm món được nữa không vậy ạ?,khi quán đã nhận đơn có thêm món được nữa không vậy ạ?
+duplicate,intent-06320,intent-08202,test,FAQ_POLICY,Khi quán đã nhận đơn có thêm món đc nữa không?,khi quán đã nhận đơn có thêm món được nữa không?
+duplicate,intent-08547,intent-09869,test,FAQ_POLICY,Khi đã trả tiền có thêm món đc nữa ko?,khi đã trả tiền có thêm món được nữa không?
+duplicate,intent-10088,intent-22913,test,FAQ_POLICY,Shop có dùng lịch sử chat để gửi quảng cáo ko nha?,shop có dùng lịch sử chat để gửi quảng cáo không nha?
+duplicate,intent-10098,intent-26336,test,FAQ_POLICY,Phí giao hàng tới Bình Thạnh có thay đổi lúc mưa không nhỉ,phí giao hàng tới bình thạnh có thay đổi lúc mưa không nhỉ
+duplicate,intent-10115,intent-18373,test,FAQ_POLICY,shop co dung so dien thoai de gui quang cao khong?,shop co dung so dien thoai de gui quang cao khong?
+duplicate,intent-10615,intent-24170,test,SMALLTALK,"Bồ ơi, có thể giới thiệu vài chức năng không","bồ ơi, có thể giới thiệu vài chức năng không"
+duplicate,intent-10722,intent-12740,test,PRODUCT_DETAIL,Nem rán hiện còn bn phần lớn,nem rán hiện còn bao nhiêu phần lớn
+duplicate,intent-10869,intent-15982,test,PRODUCT_DETAIL,Giá phần nhỏ của salad ức gà là bao nhiêu vậy ạ,giá phần nhỏ của salad ức gà là bao nhiêu vậy ạ
+duplicate,intent-11609,intent-21214,test,PRODUCT_DETAIL,Tôm rang muối hiện còn bao nhiêu phần lớn,tôm rang muối hiện còn bao nhiêu phần lớn
+duplicate,intent-11671,intent-21007,test,SMALLTALK,mik nắm được rồi không cần giải thích thêm bạn ơi,mình nắm được rồi không cần giải thích thêm bạn ơi
+duplicate,intent-11697,intent-25321,test,SMALLTALK,"bồ ơi, có sẵn sàng trò chuyện không","bồ ơi, có sẵn sàng trò chuyện không"
+duplicate,intent-11925,intent-21374,test,ORDER_STATUS,Đơn hàng 37265 đã được gán cho bếp nào?,đơn hàng order_id đã được gán cho bếp nào?
+duplicate,intent-12238,intent-16259,test,ORDER_STATUS,đơn của tôi có bị giao nhầm chỗ không,đơn của tôi có bị giao nhầm chỗ không
+duplicate,intent-12587,intent-28761,test,PRODUCT_DETAIL,trà đào cam sả hiện còn bao nhiêu phần lớn,trà đào cam sả hiện còn bao nhiêu phần lớn
+duplicate,intent-12624,intent-16597,test,ORDER_STATUS,Tài xế mang đơn tôi vừa đặt đã tới khu mik chưa ạ?,tài xế mang đơn tôi vừa đặt đã tới khu mình chưa ạ?
+duplicate,intent-12673,intent-18260,test,SMALLTALK,mình nắm được rồi không cần giải thích thêm,mình nắm được rồi không cần giải thích thêm
+duplicate,intent-12886,intent-27310,test,PRODUCT_DETAIL,hỏi giá cà phê sữa đá ch tính phí giao nha?,hỏi giá cà phê sữa đá chưa tính phí giao nha?
+duplicate,intent-12902,intent-27019,test,SMALLTALK,đang nói chuyện với bot phải không trợ lý ơi,đang nói chuyện với bot phải không trợ lý ơi
+duplicate,intent-12979,intent-26753,test,SMALLTALK,"tro ly oi, minh nam duoc roi khong can giai thich them","tro ly oi, minh nam duoc roi khong can giai thich them"
+duplicate,intent-13194,intent-14147,test,FAQ_POLICY,Shop có dùng email để gửi quảng cáo không nhỉ,shop có dùng email để gửi quảng cáo không nhỉ
+duplicate,intent-13317,intent-20733,test,SMALLTALK,Cảm ơn đã nhắc mik shop ơi,cảm ơn đã nhắc mình shop ơi
+duplicate,intent-13427,intent-27450,test,SMALLTALK,có thể giới thiệu vài chức năng không cậu ơi,có thể giới thiệu vài chức năng không cậu ơi
+duplicate,intent-13662,intent-15187,test,FAQ_POLICY,Phí giao hàng tới Thủ Đức có thay đổi lúc mưa ko,phí giao hàng tới thủ đức có thay đổi lúc mưa không
+duplicate,intent-13849,intent-26115,test,SMALLTALK,"bot ơi, mik nắm đc r ko cần giải thích thêm","bot ơi, mình nắm được rồi không cần giải thích thêm"
+duplicate,intent-13893,intent-14666,test,FAQ_POLICY,Phí giao hàng tới Nha Trang có thay đổi lúc mưa ko,phí giao hàng tới nha trang có thay đổi lúc mưa không
+duplicate,intent-14177,intent-14959,test,PRODUCT_SEARCH,Đổi sang đồ ăn vặt thì nên chọn món j,đổi sang đồ ăn vặt thì nên chọn món gì
+duplicate,intent-14202,intent-16126,test,FAQ_POLICY,muốn giữ chỗ ở Vũng Tàu cho trưa mai cần thủ tục j,muốn giữ chỗ ở vũng tàu cho trưa mai cần thủ tục gì
+duplicate,intent-14980,intent-22573,test,SMALLTALK,có thể giới thiệu vài chức năng không bot ơi,có thể giới thiệu vài chức năng không bot ơi
+duplicate,intent-15418,intent-24495,test,FAQ_POLICY,Phí giao hàng tới quận 1 có thay đổi lúc mưa ko nhỉ?,phí giao hàng tới quận 1 có thay đổi lúc mưa không nhỉ?
+duplicate,intent-16104,intent-27617,test,ORDER_STATUS,tai xe mang don vua chot da toi khu minh chua,tai xe mang don vua chot da toi khu minh chua
+duplicate,intent-16347,intent-27281,test,FAQ_POLICY,shop có dùng thông tin cá nhân để gửi quảng cáo không,shop có dùng thông tin cá nhân để gửi quảng cáo không
+duplicate,intent-16402,intent-27909,test,SMALLTALK,"chị ơi, có thể giới thiệu vài chức năng ko","chị ơi, có thể giới thiệu vài chức năng không"
+duplicate,intent-16605,intent-26382,test,FAQ_POLICY,Shop có dùng địa chỉ giao hàng để gửi quảng cáo không vậy ạ,shop có dùng địa chỉ giao hàng để gửi quảng cáo không vậy ạ
+duplicate,intent-16653,intent-24594,test,ORDER_STATUS,"Cho em hỏi, tài xế mang đơn #37887 đã tới khu mình chưa?","cho em hỏi, tài xế mang đơn order_id đã tới khu mình chưa?"
+duplicate,intent-16753,intent-25281,test,SMALLTALK,có sẵn sàng trò chuyện ko anh ơi,có sẵn sàng trò chuyện không anh ơi
+duplicate,intent-16754,intent-21419,test,OUT_OF_SCOPE,Co viec lam ban thoi gian o cau giay khong?,co viec lam ban thoi gian o cau giay khong?
+duplicate,intent-16950,intent-22767,test,SMALLTALK,"bạn nhỏ ơi, cảm ơn đã nhắc mình","bạn nhỏ ơi, cảm ơn đã nhắc mình"
+duplicate,intent-17312,intent-18896,test,OUT_OF_SCOPE,có việc làm bán thời gian ở Bình Thạnh không v ạ,có việc làm bán thời gian ở bình thạnh không vậy ạ
+duplicate,intent-17586,intent-27012,test,ORDER_STATUS,"Cho minh hoi, tai xe mang don toi vua dat da toi khu minh chua","cho minh hoi, tai xe mang don toi vua dat da toi khu minh chua"
+duplicate,intent-18114,intent-18215,test,OUT_OF_SCOPE,có việc làm bán thời gian ở Thủ Đức không?,có việc làm bán thời gian ở thủ đức không?
+duplicate,intent-18531,intent-21787,test,SMALLTALK,Rất vui vì đc hỗ trợ quán ơi,rất vui vì được hỗ trợ quán ơi
+duplicate,intent-19113,intent-22429,test,OUT_OF_SCOPE,Có việc làm bán thời gian ở Đà Nẵng không?,có việc làm bán thời gian ở đà nẵng không?
+duplicate,intent-19196,intent-21140,test,ORDER_STATUS,tài xế mang đơn sáng nay của chị đã tới khu mình ch ạ,tài xế mang đơn sáng nay của chị đã tới khu mình chưa ạ
+duplicate,intent-19426,intent-29599,test,FAQ_POLICY,phí giao hàng tới Cầu Giấy có thay đổi lúc mưa ko,phí giao hàng tới cầu giấy có thay đổi lúc mưa không
+duplicate,intent-19757,intent-25880,test,OUT_OF_SCOPE,có việc làm bán thời gian ở quận 1 không?,có việc làm bán thời gian ở quận 1 không?
+duplicate,intent-20161,intent-26255,test,ORDER_STATUS,đơn gần nhất của mình đã đc gán cho bếp nào ạ,đơn gần nhất của mình đã được gán cho bếp nào ạ
+duplicate,intent-20701,intent-23576,test,OUT_OF_SCOPE,Tìm mã giảm giá cho xe đạp trên sàn điện máy v ạ?,tìm mã giảm giá cho xe đạp trên sàn điện máy vậy ạ?
+duplicate,intent-20895,intent-24917,test,FAQ_POLICY,muốn giữ chỗ ở Hội An cho trưa nay cần thủ tục j,muốn giữ chỗ ở hội an cho trưa nay cần thủ tục gì
+duplicate,intent-21615,intent-23798,test,PRODUCT_DETAIL,Hỏi giá xíu mại sốt cà chưa tính phí giao v ạ?,hỏi giá xíu mại sốt cà chưa tính phí giao vậy ạ?
+duplicate,intent-22554,intent-27956,test,FAQ_POLICY,Shop có dùng lịch sử chat để gửi quảng cáo không nhỉ,shop có dùng lịch sử chat để gửi quảng cáo không nhỉ
+duplicate,intent-22821,intent-24281,test,FAQ_POLICY,shop có dùng địa chỉ giao hàng để gửi quảng cáo không,shop có dùng địa chỉ giao hàng để gửi quảng cáo không
+duplicate,intent-22968,intent-26214,test,SMALLTALK,đang nói chuyện với bot phải ko anh ơi,đang nói chuyện với bot phải không anh ơi
+duplicate,intent-23431,intent-26913,test,PRODUCT_DETAIL,"bạn cho mình hỏi, giá phần nhỏ của phở gà là bao nhiêu","bạn cho mình hỏi, giá phần nhỏ của phở gà là bao nhiêu"
+duplicate,intent-23439,intent-28632,test,ORDER_STATUS,đơn vừa rồi có bị giao nhầm chỗ không,đơn vừa rồi có bị giao nhầm chỗ không
+duplicate,intent-23807,intent-27962,test,SMALLTALK,cảm ơn đã nhắc mình quán ơi,cảm ơn đã nhắc mình quán ơi
+duplicate,intent-24233,intent-29887,test,ORDER_STATUS,đơn của mình có bị giao nhầm chỗ ko nha,đơn của mình có bị giao nhầm chỗ không nha
+duplicate,intent-24370,intent-29597,test,FAQ_POLICY,muốn giữ chỗ ở quận 1 cho thứ sáu cần thủ tục gì ạ?,muốn giữ chỗ ở quận 1 cho thứ sáu cần thủ tục gì ạ?
+duplicate,intent-24381,intent-28241,test,SMALLTALK,Có sẵn sàng trò chuyện ko,có sẵn sàng trò chuyện không
+duplicate,intent-27415,intent-27500,test,ORDER_STATUS,"Quan oi, ma don 31277 da duoc gan cho bep nao","quan oi, ma don order_id da duoc gan cho bep nao"
+duplicate,intent-28666,intent-29716,test,ORDER_STATUS,"Ê bot, bản đồ báo lỗi nên mình muốn hỏi vị trí đơn hàng 38609","ê bot, bản đồ báo lỗi nên mình muốn hỏi vị trí đơn hàng order_id"

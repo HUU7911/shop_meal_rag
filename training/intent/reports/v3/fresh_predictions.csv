@@ -1,0 +1,37 @@
+﻿id,question,expected,predicted,confidence,clarify
+FAQ_POLICY0,Khách mang bình cá nhân tới mua nước có được bớt tiền không,FAQ_POLICY,FAQ_POLICY,0.9044882671322328,False
+FAQ_POLICY1,Phải làm gì nếu shipper thu dư tiền lẻ,FAQ_POLICY,FAQ_POLICY,0.981887641989523,False
+FAQ_POLICY2,Đổi người lấy đồ sau khi quán đóng gói được chứ,FAQ_POLICY,FAQ_POLICY,0.9122739438437047,False
+FAQ_POLICY3,Tôi cần bản sao phiếu thu điện tử xin ở đâu,FAQ_POLICY,FAQ_POLICY,0.7971887835013513,False
+FAQ_POLICY4,Điểm đổi món hết hạn vào cuối năm à,FAQ_POLICY,PRODUCT_DETAIL,0.8054615577918111,False
+FAQ_POLICY5,Có thể đặt trước suất trưa cho cả tuần không,FAQ_POLICY,FAQ_POLICY,0.9511301483194393,False
+ORDER_STATUS0,Bếp đã cho phần ăn mình đặt lên xe chưa vậy,ORDER_STATUS,ORDER_STATUS,0.948641267762505,False
+ORDER_STATUS1,Mình chờ ở cổng phụ có ai đang tới giao chưa,ORDER_STATUS,ORDER_STATUS,0.7941589983798808,False
+ORDER_STATUS2,Kiểm tra giùm đơn #82432 vì quá giờ dự kiến,ORDER_STATUS,ORDER_STATUS,0.981159259041732,False
+ORDER_STATUS3,Đã mười phút kể từ khi xe rời quán anh ấy tới đâu rồi,ORDER_STATUS,ORDER_STATUS,0.5243844804121787,False
+ORDER_STATUS4,Đơn gần nhất của tui có bị giao thất bại không,ORDER_STATUS,ORDER_STATUS,0.9304077441102775,False
+ORDER_STATUS5,Quán đang làm đến món cuối trong đơn em chưa,ORDER_STATUS,ORDER_STATUS,0.9455374678613429,False
+PRODUCT_DETAIL0,Bánh cuốn nhân nấm có rắc hành phi sẵn không,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9318291432732192,False
+PRODUCT_DETAIL1,Phần bún đậu đặc biệt giá hiện giờ nhiêu,PRODUCT_DETAIL,PRODUCT_DETAIL,0.968318659604739,False
+PRODUCT_DETAIL2,Trà nhài bên mình dùng mật ong hay siro,PRODUCT_DETAIL,PRODUCT_DETAIL,0.5421274211607033,False
+PRODUCT_DETAIL3,Bò né một phần được mấy lát bò,PRODUCT_DETAIL,PRODUCT_DETAIL,0.9864608438307652,False
+PRODUCT_DETAIL4,Cho hỏi món đậu hấp sốt cay còn bán hôm nay chứ,PRODUCT_DETAIL,PRODUCT_DETAIL,0.7921490625020036,False
+PRODUCT_DETAIL5,Vỏ bánh gối làm từ bột gì vậy,PRODUCT_DETAIL,PRODUCT_DETAIL,0.964165372029927,False
+PRODUCT_SEARCH0,Tụi nhỏ sợ cay thì nên gọi mấy phần nào,PRODUCT_SEARCH,PRODUCT_SEARCH,0.9739635605378208,False
+PRODUCT_SEARCH1,Muốn đổi món khỏi ăn cơm trưa nay có gì hay,PRODUCT_SEARCH,PRODUCT_SEARCH,0.9850184495182842,False
+PRODUCT_SEARCH2,Cho vài loại thức uống không caffeine,PRODUCT_SEARCH,PRODUCT_SEARCH,0.8835230509143613,False
+PRODUCT_SEARCH3,Đồ gì ăn bằng tay cho tiện đi đường,PRODUCT_SEARCH,PRODUCT_SEARCH,0.8388391793654332,False
+PRODUCT_SEARCH4,Có món nước nào không có hành phi không,PRODUCT_SEARCH,PRODUCT_SEARCH,0.7538278631561555,False
+PRODUCT_SEARCH5,Mỗi bạn góp ba mươi nghìn thì năm đứa ăn gì,PRODUCT_SEARCH,PRODUCT_SEARCH,0.9702355977707646,False
+SMALLTALK0,Chào bạn bên kia màn hình,SMALLTALK,SMALLTALK,0.586308524901722,False
+SMALLTALK1,Để bữa khác hỏi thêm nha cám ơn,SMALLTALK,SMALLTALK,0.7451228558993366,False
+SMALLTALK2,Rất vui vì có bạn hỗ trợ hôm nay,SMALLTALK,SMALLTALK,0.9844670623914794,False
+SMALLTALK3,Bot ơi còn thức không đó,SMALLTALK,SMALLTALK,0.8258600446981612,False
+SMALLTALK4,Bạn có tên thân mật để mình gọi không,SMALLTALK,SMALLTALK,0.9220904862890518,False
+SMALLTALK5,Thôi mình đi làm đây gặp lại sau,SMALLTALK,SMALLTALK,0.9931586428970351,False
+OUT_OF_SCOPE0,Kiểm tra tiền phạt nguội xe của tôi ở đâu,OUT_OF_SCOPE,ORDER_STATUS,0.5479156333948676,False
+OUT_OF_SCOPE1,Tìm giúp cái ghế xoay dưới một triệu,OUT_OF_SCOPE,PRODUCT_SEARCH,0.8111866963201388,False
+OUT_OF_SCOPE2,Tàu cao tốc ra đảo có bị hoãn sáng nay không,OUT_OF_SCOPE,OUT_OF_SCOPE,0.8802628603526718,False
+OUT_OF_SCOPE3,Mã vận đơn cái tủ lạnh tra cứu chỗ nào,OUT_OF_SCOPE,OUT_OF_SCOPE,0.6221025165998234,False
+OUT_OF_SCOPE4,Lịch chiếu trận bán kết cầu lông tối nay,OUT_OF_SCOPE,OUT_OF_SCOPE,0.9748941643343051,False
+OUT_OF_SCOPE5,Máy in bị kẹt giấy phải tháo chỗ nào,OUT_OF_SCOPE,OUT_OF_SCOPE,0.9420781366382935,False

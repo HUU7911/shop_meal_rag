@@ -1,0 +1,12 @@
+﻿score,mismatch,id,split,expected_intent,question,text,train_id,train_label,train_text
+92.0,False,intent-14554,validation,SMALLTALK,"Trợ lý ảo ơi, mình ổn rồi","trợ lý ảo ơi, mình ổn rồi",intent-09597,SMALLTALK,"Trợ lý ảo ơi, mình rõ ý rồi"
+92.0,False,intent-18219,validation,SMALLTALK,"Shop meal oi, minh on roi","shop meal oi, minh on roi",intent-08687,SMALLTALK,"Shop Meal ơi, mình rõ ý rồi"
+92.0,False,intent-07368,test,ORDER_STATUS,"Chào shop, đơn mik đặt lúc nãy có bị trễ không?","chào shop, đơn mình đặt lúc nãy có bị trễ không?",intent-13548,ORDER_STATUS,"Chao shop, don minh dat luc nay co bi tra ve quan khong"
+91.111,False,intent-06742,test,ORDER_STATUS,"Chào shop, đơn hàng 32995 có bị trễ không","chào shop, đơn hàng order_id có bị trễ không",intent-03322,ORDER_STATUS,"Chao shop, don hang 14533 co bi huy roi khong"
+91.111,False,intent-08691,test,ORDER_STATUS,"cho minh hoi, don ben minh co bi tre khong","cho minh hoi, don ben minh co bi tre khong",intent-24733,ORDER_STATUS,"cho mình hỏi, đơn bên mình có bị trả về quán không"
+91.111,False,intent-09281,test,ORDER_STATUS,đơn gần nhất của mik có bị trễ ko nhỉ?,đơn gần nhất của mình có bị trễ không nhỉ?,intent-10919,ORDER_STATUS,Đơn gần nhất của mình có bị trả về quán không nhỉ
+90.909,False,intent-14642,validation,SMALLTALK,"Trợ lý ơi, mình ổn rồi","trợ lý ơi, mình ổn rồi",intent-04221,SMALLTALK,"Trợ lý ơi, mik rõ ý rồi"
+90.909,False,intent-09729,test,ORDER_STATUS,"mình hỏi chút, đơn của tôi có bị trễ không","mình hỏi chút, đơn của tôi có bị trễ không",intent-03295,ORDER_STATUS,"mình hỏi chút, đơn của tôi có bị kẹt ở bếp không?"
+90.476,False,intent-06444,test,ORDER_STATUS,"Alo shop, đơn tôi vừa đặt có bị trễ không","alo shop, đơn tôi vừa đặt có bị trễ không",intent-05068,ORDER_STATUS,"alo shop, đơn tôi vừa đặt có bị hủy r không?"
+90.0,False,intent-16836,validation,SMALLTALK,"Quán ơi, mik ổn r","quán ơi, mình ổn rồi",intent-00392,SMALLTALK,"quán ơi, mình rõ ý rồi"
+90.0,False,intent-01360,test,ORDER_STATUS,Don trua nay cua toi co bi tre khong?,don trua nay cua toi co bi tre khong?,intent-27505,ORDER_STATUS,đơn trưa nay của tôi có bị trả về quán không

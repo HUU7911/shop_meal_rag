@@ -1,4 +1,3 @@
-
 """Hệ thống exception thuần Python để các module dùng chung."""
 
 

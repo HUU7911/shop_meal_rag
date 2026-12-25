@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shop Meal · Chất lượng dữ liệu</title>
+    <style>body{font:16px/1.55 system-ui;color:#152f40;background:#f1f5f5;margin:auto;
+    max-width:1080px;padding:4vw}section{background:white;border-radius:14px;padding:22px;
+    margin:18px 0;overflow:auto}h1,h2{line-height:1.22;margin:8px 0 16px}
+    small,a{color:#006c65}table{border-collapse:collapse;width:100%}td,th{padding:9px;
+    border-bottom:1px solid #dfebea;text-align:left}b{color:#006c65}
+    i{display:block;height:12px;background:#12847d;border-radius:3px}
+    .chart{display:grid;grid-template-columns:150px 1fr 66px;align-items:center;
+    gap:10px;font-size:14px}a{margin-right:16px}</style>
+    <small>SHOP MEAL / INTENT CLASSIFICATION</small><h1>Chất lượng dữ liệu tiếng Việt</h1><section><b>30,000 câu gốc · 600 mẫu · 29,352 câu sau lọc</b>
+    <p>Đã tách 648 dòng. Có 0 nhóm trùng giữa các tập
+    và 0 nhóm khác nhãn sau chuẩn hóa. Các nhóm này có thể giao nhau.</p>
+    <p>Trong dữ liệu gốc, 6077 câu chỉ dùng ASCII, 2441 câu có từ viết tắt
+    thuộc từ điển và 936 câu được thay mã đơn bằng order_id.</p></section>
+    <section><h2>Phân bố sau lọc</h2><div class="chart"><span>FAQ_POLICY</span><i style="width:100.0%"></i><b>6298</b><span>PRODUCT_SEARCH</span><i style="width:94.61733883772627%"></i><b>5959</b><span>PRODUCT_DETAIL</span><i style="width:89.88567799301366%"></i><b>5661</b><span>ORDER_STATUS</span><i style="width:69.67291203556685%"></i><b>4388</b><span>SMALLTALK</span><i style="width:50.49221975230232%"></i><b>3180</b><span>OUT_OF_SCOPE</span><i style="width:61.38456652905684%"></i><b>3866</b></div><table><tr><th>Nhãn</th><th>Train</th><th>Validation</th>
+    <th>Test</th><th>Trung vị</th><th>P95</th><th>Từ phổ biến trong train</th></tr><tr><td>FAQ_POLICY</td><td>5019</td><td>643</td><td>636</td><td>12.0</td><td>16</td><td>đơn, giao, nhận, đặt, tiền, đã, cách, trên, qua, bằng, sao, báo</td></tr><tr><td>PRODUCT_SEARCH</td><td>4766</td><td>595</td><td>598</td><td>11</td><td>14</td><td>món, ăn, chọn, mon, giá, tìm, ít, nghìn, đồng, vài, nên, ý</td></tr><tr><td>PRODUCT_DETAIL</td><td>4533</td><td>565</td><td>563</td><td>11</td><td>15</td><td>bao, phần, nhiêu, bánh, xem, cơm, gà, món, bún, bò, giá, còn</td></tr><tr><td>ORDER_STATUS</td><td>3514</td><td>438</td><td>436</td><td>12.0</td><td>16</td><td>đơn, chưa, order_id, don, xem, vừa, đã, đang, tra, giao, đặt, nhận</td></tr><tr><td>SMALLTALK</td><td>2551</td><td>317</td><td>312</td><td>7.0</td><td>10</td><td>chào, vui, lý, trợ, meal, ơn, xin, lại, cảm, chúc, rồi, đây</td></tr><tr><td>OUT_OF_SCOPE</td><td>3097</td><td>385</td><td>384</td><td>9.0</td><td>13</td><td>máy, về, tiếng, học, tìm, viết, bao, trong, lịch, điện, sao, nhà</td></tr></table><p>Độ dài tính theo đơn vị cách nhau bằng khoảng trắng. P95 là mốc bao phủ
+    ít nhất 95% câu. Từ phổ biến tính theo số câu chứa từ sau khi bỏ một số từ đệm.</p></section>
+    <section><h2>Độ dài câu sau lọc</h2><div class="chart"><span>1–5</span><i style="width:3.659658344283837%"></i><b>557</b><span>6–10</span><i style="width:82.58869908015768%"></i><b>12570</b><span>11–15</span><i style="width:100.0%"></i><b>15220</b><span>16–20</span><i style="width:6.603153745072273%"></i><b>1005</b><span>21+</span><i style="width:0.0%"></i><b>0</b></div></section><section><h2>Câu cần xem lại</h2>
+    <p>4 câu validation và 7 câu test có câu train gần nhất
+    đạt ít nhất 90/100 theo RapidFuzz ratio trên văn bản bỏ dấu. Trong đó 0
+    cặp khác nhãn. Giữ các câu này để rà soát vì độ giống ký tự không xác định được ý định.</p>
+    <p>1207 câu được gắn cờ theo quy tắc về ngữ cảnh, phạm vi hoặc cách kết hợp từ.
+    Cờ là gợi ý kiểm tra, không phải kết luận sai nhãn. Toàn bộ dữ liệu được sinh theo mẫu,
+    nên cần kiểm thử thêm trên hội thoại độc lập.</p>
+    <a href="excluded.csv">Dòng đã tách</a><a href="near.csv">Cặp gần trùng</a>
+    <a href="review.csv">Câu cần duyệt</a><a href="quality.json">Số liệu</a></section></html>

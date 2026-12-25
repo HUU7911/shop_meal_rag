@@ -1,20 +1,20 @@
 """Kích hoạt ingestion từ API admin (POST /admin/ingestion/run).
 
-Chạy bằng TIẾN TRÌNH CON (`python -m app.ingestion.cli <mode>`) thay vì gọi pipeline trong tiến trình API:
-embedding là CPU-bound, chạy cùng event loop sẽ làm đứng toàn bộ API chat. Đổi lại tốn thêm RAM khi
-tiến trình con nạp model embedding. Chỉ cho phép MỘT lượt chạy tại một thời điểm (409 nếu đang chạy).
+Chạy CLI trong tiến trình con để việc tạo embedding không chặn vòng lặp sự kiện của API.
+Tiến trình con cần thêm RAM để nạp model. Chỉ cho phép một lượt chạy tại một thời điểm
+và trả HTTP 409 khi có lượt đang chạy.
 """
+
 import ast
 import asyncio
-import importlib.util
 import logging
 import os
 import sys
 from collections.abc import Awaitable, Callable
 
-from app.core.errors import ConflictError, NotFoundError
-from app.db.unit_of_work import UnitOfWorkFactory
-from app.schemas.ingestion_schema import IngestionRunResponse
+from mb_01_api.app.core.errors import ConflictError, NotFoundError
+from mb_01_api.app.db.unit_of_work import UnitOfWorkFactory
+from mb_01_api.app.schemas.ingestion_schema import IngestionRunResponse
 
 log = logging.getLogger("app.services.ingestion")
 
@@ -25,15 +25,14 @@ STAT_KEYS = ("added", "updated", "deleted", "skipped")
 
 async def subprocess_runner(mode: str) -> dict:
     """Chạy CLI ingestion, trả dict kết quả (dòng cuối stdout) hoặc {} nếu không đọc được."""
-    cli_module = (
-        "mb_03_ingestion.app.ingestion.cli"
-        if importlib.util.find_spec("mb_03_ingestion.app.ingestion.cli")
-        else "app.ingestion.cli"
-    )
     env = {**os.environ, "INGESTION_MANAGED_RUN": "1"}
     proc = await asyncio.create_subprocess_exec(
-        sys.executable, "-m", cli_module, mode,
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        sys.executable,
+        "-m",
+        "mb_03_ingestion.app.ingestion.cli",
+        mode,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT,
         env=env,
     )
     try:
@@ -63,9 +62,11 @@ class IngestionService:
         self._task: asyncio.Task | None = None
 
     async def recover(self) -> int:
-        """Gọi khi khởi động: lượt còn RUNNING là của tiến trình trước đã chết -> đánh dấu FAILED."""
+        """Khi khởi động, đánh dấu FAILED cho lượt RUNNING của tiến trình trước."""
         async with self._uow() as uow:
-            return await uow.ingestion.fail_stale_runs("Tiến trình API khởi động lại khi đang chạy.")
+            return await uow.ingestion.fail_stale_runs(
+                "Tiến trình API khởi động lại khi đang chạy."
+            )
 
     async def start(self, mode: str) -> IngestionRunResponse:
         if self._lock.locked():
@@ -110,9 +111,16 @@ class IngestionService:
             if run is None:
                 raise NotFoundError("Không tìm thấy lượt ingestion.")
             return IngestionRunResponse(
-                run_id=run.id, mode=run.mode, status=run.status, started_at=run.started_at,
-                finished_at=run.finished_at, added=run.added or 0, updated=run.updated or 0,
-                deleted=run.deleted or 0, skipped=run.skipped or 0, error=run.error,
+                run_id=run.id,
+                mode=run.mode,
+                status=run.status,
+                started_at=run.started_at,
+                finished_at=run.finished_at,
+                added=run.added or 0,
+                updated=run.updated or 0,
+                deleted=run.deleted or 0,
+                skipped=run.skipped or 0,
+                error=run.error,
             )
 
     async def aclose(self) -> None:

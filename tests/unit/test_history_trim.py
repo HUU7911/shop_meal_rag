@@ -1,8 +1,8 @@
-from app.services.history_trim import trim_history
+from mb_01_api.app.services.history_trim import trim_history
 
 
 def tok(text: str) -> int:
-    return len(text)          # 1 ký tự = 1 token cho dễ tính
+    return len(text)  # 1 ký tự = 1 token cho dễ tính
 
 
 def msgs(*pairs):

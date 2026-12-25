@@ -3,6 +3,7 @@
 Revision ID: 0002_auth
 Revises: 0001_init
 """
+
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import mysql
@@ -14,7 +15,9 @@ depends_on = None
 
 
 def _dt6() -> sa.types.TypeEngine:
-    return sa.DateTime().with_variant(mysql.DATETIME(fsp=6), "mysql")     # khớp app.db.types.UTCDateTime
+    return sa.DateTime().with_variant(
+        mysql.DATETIME(fsp=6), "mysql"
+    )  # khớp app.db.types.UTCDateTime
 
 
 def upgrade() -> None:
@@ -54,8 +57,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_refresh_family", table_name="refresh_tokens")
-    op.drop_index("ix_refresh_user", table_name="refresh_tokens")
     op.drop_table("refresh_tokens")
-    op.drop_index("ix_users_email", table_name="users")
     op.drop_table("users")

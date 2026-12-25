@@ -1,7 +1,7 @@
 import pytest
 
-from app.core.errors import RateLimited
-from app.core.rate_limit import RateLimiter
+from mb_01_api.app.core.errors import RateLimited
+from mb_01_api.app.core.rate_limit import RateLimiter
 
 
 class FakePipeline:
@@ -37,7 +37,7 @@ class FakeRedis:
 
 
 async def test_allows_up_to_limit_then_blocks_with_retry_after():
-    limiter = RateLimiter(FakeRedis(), 2, clock=lambda: 1_000_000 + 10)   # giây thứ 10 của phút
+    limiter = RateLimiter(FakeRedis(), 2, clock=lambda: 1_000_000 + 10)  # giây thứ 10 của phút
     await limiter.check("u:1")
     await limiter.check("u:1")
     with pytest.raises(RateLimited) as exc:
@@ -51,10 +51,10 @@ async def test_identities_are_independent_and_window_resets():
     redis = FakeRedis()
     limiter = RateLimiter(redis, 1, clock=lambda: now[0])
     await limiter.check("u:1")
-    await limiter.check("u:2")                 # khác identity: không bị ảnh hưởng
+    await limiter.check("u:2")  # khác identity: không bị ảnh hưởng
     with pytest.raises(RateLimited):
         await limiter.check("u:1")
-    now[0] += 60                               # sang phút mới
+    now[0] += 60  # sang phút mới
     await limiter.check("u:1")
 
 
@@ -67,7 +67,7 @@ async def test_every_counter_gets_a_ttl():
 async def test_fail_open_when_redis_down():
     limiter = RateLimiter(FakeRedis(fail=True), 1)
     for _ in range(5):
-        await limiter.check("u:1")             # không raise
+        await limiter.check("u:1")  # không raise
 
 
 async def test_disabled_when_limit_zero_or_no_redis():

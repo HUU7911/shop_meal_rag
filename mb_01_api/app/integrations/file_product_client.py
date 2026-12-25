@@ -1,14 +1,14 @@
-"""Nguồn sản phẩm cố định từ file (mặc định data/products/food.json) – thay cho Product Service.
+"""Đọc sản phẩm từ tệp theo giao diện ProductClient (get, search, iter_all, aclose).
 
-Cùng giao diện với `ProductClient` (get / search / iter_all / aclose) nên `rag.tools` và `ingestion`
-dùng được mà không phải sửa. File được nạp lại tự động khi nội dung thay đổi (so sánh mtime), nên chỉnh
-food.json xong KHÔNG cần khởi động lại API; riêng dữ liệu trong Qdrant thì cần `make ingest-full`/`ingest-inc`.
+API nạp lại food.json khi thời gian sửa đổi thay đổi. Chạy make ingest-full hoặc
+make ingest-inc để đồng bộ nội dung mới vào Qdrant.
 
-Định dạng chấp nhận: mảng JSON, {"products": [...]}, hoặc JSONL (mỗi dòng một sản phẩm; đuôi .jsonl).
-Trường: product_id, name, description, category, product_type, price, status, url
-(đúng như data/products/food.json). Sản phẩm HIDDEN/OUT_OF_STOCK vẫn được trả về kèm trạng thái, giống
-hành vi mong đợi của `rag.tools` ("ẩn/hết hàng vẫn trả để nói đúng thực tế").
+Chấp nhận mảng JSON, {"products": [...]}, hoặc JSONL (mỗi dòng một sản phẩm).
+Các trường theo data/products/food.json gồm product_id, name, description, category,
+product_type, price, status và url. search() loại món HIDDEN trước khi phân trang.
+get() và iter_all() giữ nguyên danh mục để tra cứu trạng thái và lập chỉ mục.
 """
+
 import json
 import logging
 import math
@@ -17,8 +17,8 @@ import unicodedata
 from collections.abc import AsyncIterator
 from pathlib import Path
 
-from app.core.errors import UpstreamUnavailableError
-from app.integrations.product_client import ProductInfo, parse_product
+from mb_01_api.app.core.errors import UpstreamUnavailableError
+from mb_01_api.app.integrations.product_client import ProductInfo, parse_product
 
 log = logging.getLogger("app.integrations.file_products")
 
@@ -40,8 +40,10 @@ def _read_records(path: Path) -> list[dict]:
         return [json.loads(line) for line in raw.splitlines() if line.strip()]
     data = json.loads(raw)
     if isinstance(data, dict):
-        data = data.get("products") or data.get("items") or data.get("content") or []
-    return list(data)
+        data = next((data[k] for k in ("products", "items", "content") if k in data), None)
+    if not isinstance(data, list):
+        raise ValueError("Expected a product array")
+    return data
 
 
 class FileProductClient:
@@ -51,7 +53,9 @@ class FileProductClient:
         self._mtime_ns: int | None = None
         self._items: list[ProductInfo] = []
         self._by_id: dict[str, ProductInfo] = {}
-        self._folded: dict[str, tuple[str, str, str, str]] = {}    # id -> (name, type, category, description)
+        self._folded: dict[
+            str, tuple[str, str, str, str]
+        ] = {}  # id -> (name, type, category, description)
 
     # ---------------- nạp dữ liệu ----------------
     def _ensure_loaded(self) -> None:
@@ -63,22 +67,32 @@ class FileProductClient:
             return
         try:
             records = _read_records(self._path)
-        except (OSError, ValueError) as exc:        # JSONDecodeError là ValueError
-            raise UpstreamUnavailableError(f"File sản phẩm không hợp lệ: {self._path} ({exc})") from exc
+        except (OSError, ValueError) as exc:  # JSONDecodeError là ValueError
+            raise UpstreamUnavailableError(
+                f"File sản phẩm không hợp lệ: {self._path} ({exc})"
+            ) from exc
 
         by_id: dict[str, ProductInfo] = {}
         for rec in records:
             info = parse_product(rec) if isinstance(rec, dict) else None
-            if info is None:
-                log.warning("Bỏ qua bản ghi sản phẩm không có id trong %s", self._path.name)
-                continue
+            if info is None or not info.name:
+                raise UpstreamUnavailableError(
+                    f"Sản phẩm thiếu id hoặc tên trong {self._path.name}"
+                )
             if info.product_id in by_id:
-                log.warning("Trùng product_id %s trong %s, lấy bản ghi sau", info.product_id, self._path.name)
+                raise UpstreamUnavailableError(
+                    f"Trùng product_id {info.product_id} trong {self._path.name}"
+                )
             by_id[info.product_id] = info
         self._by_id = by_id
         self._items = list(by_id.values())
         self._folded = {
-            i.product_id: (fold(i.name), fold(i.product_type), fold(i.category), fold(i.description))
+            i.product_id: (
+                fold(i.name),
+                fold(i.product_type),
+                fold(i.category),
+                fold(i.description),
+            )
             for i in self._items
         }
         self._mtime_ns = mtime
@@ -122,6 +136,8 @@ class FileProductClient:
 
         scored: list[tuple[int, int, ProductInfo]] = []
         for index, info in enumerate(self._items):
+            if info.status.strip().upper() == "HIDDEN":
+                continue
             if max_price is not None and info.price > max_price:
                 continue
             if min_price is not None and info.price < min_price:
@@ -133,7 +149,9 @@ class FileProductClient:
             if tokens:
                 hit = 0
                 for t in tokens:
-                    weight = 3 if t in name else 2 if (t in ptype or t in cat) else 1 if t in desc else 0
+                    weight = (
+                        3 if t in name else 2 if (t in ptype or t in cat) else 1 if t in desc else 0
+                    )
                     if weight:
                         hit += 1
                         score += weight
@@ -145,7 +163,7 @@ class FileProductClient:
         total = len(scored)
         size = max(size, 1)
         start = (max(page, 1) - 1) * size
-        return [info for _, _, info in scored[start:start + size]], total
+        return [info for _, _, info in scored[start : start + size]], total
 
     async def iter_all(self, page_size: int = 100) -> AsyncIterator[ProductInfo]:
         self._ensure_loaded()

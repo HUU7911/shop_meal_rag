@@ -1,28 +1,20 @@
 """Chạy ingestion: load -> clean -> plan (registry) -> chunk -> embed -> upsert -> switch alias.
-Idempotent: chạy lại nhiều lần không tạo dữ liệu trùng. Một tài liệu lỗi không làm hỏng cả job.
+Nạp lại không tạo dữ liệu trùng. Không xuất bản dữ liệu nếu nguồn không đầy đủ.
 """
+
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
-import sys
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
-try:
-    from app.core.config import Settings, get_settings
-except ImportError:
-    _MB01_DIR = Path(__file__).resolve().parents[3] / "mb_01_api"
-    if _MB01_DIR.is_dir() and str(_MB01_DIR) not in sys.path:
-        sys.path.append(str(_MB01_DIR))
-    try:
-        from app.core.config import Settings, get_settings
-    except ImportError:
-        from mb_01_api.app.core.config import Settings, get_settings
+from mb_01_api.app.core.config import Settings, get_settings
+from mb_01_api.app.db.session import create_engine_and_sessionmaker
 
 from .chunking import chunk_document, chunk_faq, chunk_policy, chunk_product
 from .cleaner import clean_record
@@ -46,45 +38,19 @@ class _PreparedDoc:
     chunks: list[ChunkPayload]
 
 
-def _ensure_mb01_path() -> None:
-    mb01_dir = Path(__file__).resolve().parents[3] / "mb_01_api"
-    if mb01_dir.is_dir() and str(mb01_dir) not in sys.path:
-        sys.path.append(str(mb01_dir))
-
-
 @asynccontextmanager
 async def _open_registry(provided: IngestionRegistry | None):
     if provided is not None:
         yield provided, provided.session
         return
 
-    _ensure_mb01_path()
-    engine = None
+    # Publishing without a writable registry would make future incremental plans stale.
+    engine, session_factory = create_engine_and_sessionmaker()
     try:
-        from sqlalchemy import text
-        from sqlalchemy.exc import InterfaceError, OperationalError
-        try:
-            from app.db.session import create_engine_and_sessionmaker
-        except ImportError:
-            from mb_01_api.app.db.session import create_engine_and_sessionmaker
-    except ImportError:
-        log.warning("Chưa cài sqlalchemy/asyncmy hoặc thiếu db.session, chạy không có MySQL registry")
-        yield IngestionRegistry(session=None), None
-        return
-
-    try:
-        engine, session_factory = create_engine_and_sessionmaker()
         async with session_factory() as session:
-            try:
-                await session.execute(text("SELECT 1"))
-            except (OSError, OperationalError, InterfaceError) as exc:
-                log.warning("Không kết nối được MySQL registry (%s), fallback sang session=None", exc)
-                yield IngestionRegistry(session=None), None
-                return
             yield IngestionRegistry(session=session), session
     finally:
-        if engine is not None:
-            await engine.dispose()
+        await engine.dispose()
 
 
 def _document_hash(chunks: list[ChunkPayload]) -> str:
@@ -105,23 +71,31 @@ def _prepare_records(
 ) -> tuple[dict[str, _PreparedDoc], int]:
     active: dict[str, _PreparedDoc] = {}
     errors = 0
+    seen = set()
     for record in raw_records:
         try:
+            if not isinstance(record, dict) or record.get(id_field) is None:
+                errors += 1
+                continue
             cleaned = clean_record(record)
             if not cleaned:
                 errors += 1
                 continue
             source_id = str(cleaned[id_field])
+            if source_id in seen:
+                log.error("Trùng source_id '%s' (%s)", source_id, content_type)
+                errors += 1
+                continue
+            seen.add(source_id)
             if not cleaned.get("enabled", True):
-                active.pop(source_id, None)
                 continue
             chunks = chunker(cleaned)
             if not chunks:
-                log.warning("Tài liệu %s (%s) không tạo được chunk nào, bỏ qua", source_id, content_type)
+                log.warning(
+                    "Tài liệu %s (%s) không tạo được chunk nào, bỏ qua", source_id, content_type
+                )
                 errors += 1
                 continue
-            if source_id in active:
-                log.warning("Trùng source_id '%s' (%s), giữ bản ghi sau", source_id, content_type)
             version = str(cleaned["version"]) if cleaned.get("version") is not None else None
             active[source_id] = _PreparedDoc(
                 content_type=content_type.value,
@@ -136,12 +110,18 @@ def _prepare_records(
     return active, errors
 
 
-async def _run_verify(indexer: Indexer, registry: IngestionRegistry, settings: Settings) -> dict[str, Any]:
+async def _run_verify(
+    indexer: Indexer, registry: IngestionRegistry, settings: Settings
+) -> dict[str, Any]:
     active_alias = await indexer.get_alias_target()
-    collection = active_alias or f"{settings.qdrant_collection}_v1"
+    if active_alias is None:
+        return {"status": "error", "message": "Chưa có alias Qdrant đang hoạt động"}
+    collection = active_alias
     try:
         count = await indexer.count_points(collection)
         meta = await indexer.get_meta(collection)
+        if not meta:
+            raise RuntimeError("Thiếu metadata của collection hiện tại")
         registry_active = await registry.count_active()
         return {
             "status": "ok",
@@ -176,16 +156,20 @@ async def run(
 
     settings = settings or get_settings()
     owns_indexer = indexer is None
-    indexer = indexer or Indexer(settings=settings)
     owns_product_loader = product_loader is None
 
     if record_run is None:
-        should_record_run = os.environ.get("INGESTION_MANAGED_RUN", "").lower() not in {"1", "true", "yes"}
+        should_record_run = os.environ.get("INGESTION_MANAGED_RUN", "").lower() not in {
+            "1",
+            "true",
+            "yes",
+        }
     else:
         should_record_run = record_run
 
     async with _open_registry(registry) as (reg, session):
         if mode == "verify":
+            indexer = indexer or Indexer(settings=settings)
             try:
                 return await _run_verify(indexer, reg, settings)
             finally:
@@ -194,19 +178,29 @@ async def run(
 
         run_id = await reg.start_run(mode) if should_record_run else None
         stats = {"added": 0, "updated": 0, "deleted": 0, "skipped": 0}
+        indexer = indexer or Indexer(settings=settings)
         product_loader = product_loader or ProductLoader()
 
         try:
             # 1. Load raw records
             log.info("Bắt đầu nạp dữ liệu (mode=%s)...", mode)
-            faq_raw = (faq_loader or FAQLoader()).load()
-            policy_raw = (policy_loader or PolicyLoader()).load()
-            document_raw = (document_loader or DocumentLoader()).load()
+            faq_raw = await asyncio.to_thread((faq_loader or FAQLoader()).load)
+            policy_raw = await asyncio.to_thread((policy_loader or PolicyLoader()).load)
+            document_raw = await asyncio.to_thread((document_loader or DocumentLoader()).load)
             product_raw = await product_loader.load_all()
             product_error = getattr(product_loader, "last_error", None)
 
-            if product_error is not None and mode == "full" and not isinstance(product_error, NotImplementedError):
-                raise RuntimeError(f"Không thể nạp sản phẩm khi chạy full reindex: {product_error}")
+            if product_error is not None:
+                if mode == "full":
+                    raise RuntimeError(
+                        "Không thể nạp sản phẩm khi chạy full reindex"
+                    ) from product_error
+                # A partial snapshot must never be published as an authoritative collection.
+                error = "Thiếu dữ liệu sản phẩm. Giữ nguyên phiên bản hiện tại."
+                log.error(error)
+                if should_record_run and run_id is not None:
+                    await reg.finish_run(run_id, stats, error=error)
+                return {"status": "error", "mode": mode, "message": error, **stats}
 
             # 2. Clean, normalize & prepare chunks + document hashes
             faq_docs, faq_errors = _prepare_records(
@@ -224,105 +218,99 @@ async def run(
                 id_field="document_id",
                 chunker=lambda rec: chunk_document(rec["content"], rec),
             )
-            include_products = product_error is None
-            if include_products:
-                product_docs, product_errors = _prepare_records(
-                    product_raw, content_type=ContentType.PRODUCT, id_field="product_id", chunker=chunk_product
+            product_docs, product_errors = _prepare_records(
+                product_raw,
+                content_type=ContentType.PRODUCT,
+                id_field="product_id",
+                chunker=chunk_product,
+            )
+            invalid = faq_errors + policy_errors + document_errors + product_errors
+            if invalid:
+                raise ValueError(
+                    f"Có {invalid} bản ghi không hợp lệ. Dừng trước khi cập nhật Qdrant."
                 )
-            else:
-                product_docs, product_errors = {}, 0
-                if not isinstance(product_error, NotImplementedError):
-                    log.error(
-                        "Bỏ qua đồng bộ PRODUCT ở chế độ incremental do lỗi nguồn sản phẩm: %s",
-                        product_error,
-                    )
 
-            # 3. Xác định collection đích theo mode
-            if mode == "full":
-                kb_version = await indexer.next_version()
-                target_collection = await indexer.ensure_collection(kb_version)
-                collection_is_new = True
-            else:
-                active_col = await indexer.get_alias_target()
-                if active_col and await indexer.client.collection_exists(active_col):
-                    target_collection = active_col
-                    kb_version = indexer.extract_version(target_collection) or "v1"
-                    collection_is_new = False
-                else:
-                    kb_version = await indexer.next_version()
-                    target_collection = await indexer.ensure_collection(kb_version)
-                    collection_is_new = True
-
-            # 4. Lập kế hoạch đồng bộ từ Registry (ADD / UPDATE / DELETE / SKIP)
-            sources: list[tuple[str, dict[str, _PreparedDoc]]] = [
+            # A missing ID means deletion only after validating the entire snapshot.
+            sources = [
                 (ContentType.FAQ.value, faq_docs),
                 (ContentType.POLICY.value, policy_docs),
                 (ContentType.DOCUMENT.value, document_docs),
+                (ContentType.PRODUCT.value, product_docs),
             ]
-            if include_products:
-                sources.append((ContentType.PRODUCT.value, product_docs))
-
+            active = await indexer.get_alias_target()
+            if active and not await indexer.client.collection_exists(active):
+                active = None
+            reuse_vectors = mode == "incremental" and active is not None
+            if reuse_vectors and active:
+                meta = await indexer.get_meta(active)
+                if (
+                    not meta
+                    or meta.get("embedding_model") != settings.embedding_model
+                    or (meta.get("embedding_dim") != settings.embedding_dim)
+                ):
+                    raise ValueError("Embedding không khớp. Hãy chạy ingestion full.")
             docs_to_save: list[_PreparedDoc] = []
             chunks_to_upsert: list[ChunkPayload] = []
-            delete_before_upsert: list[tuple[str, str]] = []
+            copy_ids: list[str] = []
             docs_to_delete: list[tuple[str, str]] = []
-
             for content_type, doc_map in sources:
                 plan = await reg.plan(content_type, {sid: d.doc_hash for sid, d in doc_map.items()})
                 stats["added"] += len(plan["add"])
                 stats["updated"] += len(plan["update"])
                 stats["deleted"] += len(plan["delete"])
                 stats["skipped"] += len(plan["skip"])
+                docs_to_delete.extend((content_type, sid) for sid in plan["delete"])
+                docs_to_save.extend(doc_map.values())
+                unchanged = set(plan["skip"]) if reuse_vectors else set()
+                for sid, doc in doc_map.items():
+                    if sid in unchanged:
+                        copy_ids.extend(chunk.chunk_id for chunk in doc.chunks)
+                    else:
+                        chunks_to_upsert.extend(doc.chunks)
 
-                for sid in plan["delete"]:
-                    docs_to_delete.append((content_type, sid))
-
-                if mode == "full":
-                    selected_ids = plan["add"] + plan["update"] + plan["skip"]
-                else:
-                    selected_ids = plan["add"] + plan["update"] + (plan["skip"] if collection_is_new else [])
-                    if not collection_is_new:
-                        delete_before_upsert.extend((content_type, sid) for sid in plan["update"])
-
-                for sid in selected_ids:
-                    doc = doc_map[sid]
-                    docs_to_save.append(doc)
-                    chunks_to_upsert.extend(doc.chunks)
+            publish = not reuse_vectors or bool(chunks_to_upsert or docs_to_delete)
+            if publish:
+                kb_version = await indexer.next_version()
+                target_collection = await indexer.ensure_collection(kb_version, exclusive=True)
+            else:
+                assert active is not None
+                target_collection = active
+                kb_version = indexer.extract_version(active) or "v1"
+                docs_to_save.clear()
 
             log.info(
-                "Kế hoạch ingestion (mode=%s, collection=%s): add=%d, update=%d, delete=%d, skip=%d, chunks=%d",
-                mode, target_collection, stats["added"], stats["updated"],
-                stats["deleted"], stats["skipped"], len(chunks_to_upsert),
+                "Ingestion %s %s add=%d update=%d delete=%d skip=%d chunks=%d",
+                mode,
+                target_collection,
+                stats["added"],
+                stats["updated"],
+                stats["deleted"],
+                stats["skipped"],
+                len(chunks_to_upsert),
             )
 
-            # 5. Cập nhật Qdrant
+            # Build a complete collection off the read path. Stable IDs let us copy
+            # unchanged vectors without embedding again. Old or disabled chunks are omitted.
             upserted_count = 0
-            if chunks_to_upsert:
-                upserted_count = await indexer.upsert(
-                    target_collection,
-                    chunks_to_upsert,
-                    kb_version=kb_version,
-                    delete_before_upsert=delete_before_upsert,
-                )
-            elif collection_is_new:
-                await indexer.upsert_meta(target_collection, kb_version)
-                upserted_count = 1
-
-            if mode == "full":
-                actual_count = await indexer.count_points(target_collection)
-                if actual_count < len(chunks_to_upsert):
-                    raise RuntimeError(
-                        f"Collection '{target_collection}' thiếu điểm sau upsert ({actual_count} < {len(chunks_to_upsert)})"
+            if publish:
+                if copy_ids:
+                    assert active is not None
+                    await indexer.copy_points(active, target_collection, copy_ids)
+                if chunks_to_upsert:
+                    upserted_count = await indexer.upsert(
+                        target_collection, chunks_to_upsert, kb_version=kb_version
                     )
-                await indexer.switch_alias(settings.qdrant_collection, target_collection)
-            else:
-                if not collection_is_new:
-                    for content_type, sid in docs_to_delete:
-                        await indexer.delete_document(target_collection, content_type, sid)
                 else:
-                    await indexer.switch_alias(settings.qdrant_collection, target_collection)
+                    await indexer.upsert_meta(target_collection, kb_version)
+                    upserted_count = 1
+                expected = len(copy_ids) + len(chunks_to_upsert) + 1  # include META
+                actual = await indexer.count_points(target_collection)
+                if actual != expected:
+                    raise RuntimeError(
+                        f"Collection {target_collection} có {actual}/{expected} điểm"
+                    )
 
-            # 6. Cập nhật Registry trong MySQL sau khi Qdrant đã thành công
+            # Flush SQL constraints before publishing. Keep the previous collection for rollback.
             for content_type, sid in docs_to_delete:
                 await reg.mark_deleted(content_type, sid, commit=False)
             for doc in docs_to_save:
@@ -335,7 +323,19 @@ async def run(
                     kb_version=kb_version,
                     commit=False,
                 )
-            await reg.commit()
+            if session is not None:
+                await session.flush()
+            if publish:
+                if await indexer.get_alias_target() != active:
+                    raise RuntimeError("Phiên bản Qdrant đã thay đổi trong khi nạp dữ liệu")
+            try:
+                if publish:
+                    await indexer.switch_alias(settings.qdrant_collection, target_collection)
+                await reg.commit()
+            except Exception:
+                if publish and await indexer.get_alias_target() == target_collection:
+                    await indexer.switch_alias(settings.qdrant_collection, active)
+                raise
 
             if should_record_run and run_id is not None:
                 await reg.finish_run(run_id, stats)
@@ -351,9 +351,10 @@ async def run(
                 "policy_documents": len(policy_docs),
                 "document_documents": len(document_docs),
                 "product_documents": len(product_docs),
-                "skipped_invalid_records": faq_errors + policy_errors + document_errors + product_errors,
+                "skipped_invalid_records": invalid,
+                "copied_points": len(copy_ids) if publish else 0,
                 "total_chunks_indexed": len(chunks_to_upsert),
-                "total_points_upserted": upserted_count,
+                "total_points_upserted": upserted_count + (len(copy_ids) if publish else 0),
             }
             log.info("Ingestion hoàn thành: %s", result)
             return result
