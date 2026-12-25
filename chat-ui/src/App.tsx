@@ -21,38 +21,32 @@ const DashboardPage = lazy(() => import('./pages/admin/DashboardPage').then(m =>
 
 export default function App() {
   return (
-    <Suspense fallback={<div role="status">Đang tải…</div>}>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path={GOOGLE_CALLBACK} element={<GoogleCallbackPage />} />
+      <Suspense fallback={<div className="flex h-dvh items-center justify-center bg-[#080f22] text-white">Đang tải...</div>}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path={GOOGLE_CALLBACK} element={<GoogleCallbackPage />} />
 
-        <Route element={<RequireAuth />}>
-          <Route path="/chat/:conversationId?" element={<ChatPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route
-            path="/admin"
-            element={
-              <RequireAdmin>
-                <AdminLayout />
-              </RequireAdmin>
-            }
-          >
-            <Route index element={<Navigate to="users" replace />} />
-            <Route path="users" element={<UsersPage />} />
-            <Route path="roles" element={<RolesPage />} />
-            <Route path="permissions" element={<PermissionsPage />} />
-            <Route path="feedback" element={<FeedbackPage />} />
-            <Route path="ingestion" element={<IngestionPage />} />
-            <Route path="rag-test" element={<RagTestPage />} />
-            <Route path="faq" element={<FaqPage />} />
-            <Route path="dashboard" element={<DashboardPage />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/chat/:conversationId?" element={<ChatPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+
+            <Route path="/admin" element={<RequireAdmin><AdminLayout /></RequireAdmin>}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<DashboardPage />} />
+              <Route path="users" element={<UsersPage />} />
+              <Route path="roles" element={<RolesPage />} />
+              <Route path="permissions" element={<PermissionsPage />} />
+              <Route path="feedback" element={<FeedbackPage />} />
+              <Route path="ingestion" element={<IngestionPage />} />
+              <Route path="rag-test" element={<RagTestPage />} />
+              <Route path="faq" element={<FaqPage />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route path="*" element={<Navigate to="/chat" replace />} />
-      </Routes>
-    </Suspense>
+          <Route path="*" element={<Navigate to="/chat" replace />} />
+        </Routes>
+      </Suspense>
   )
 }
