@@ -4,8 +4,6 @@ Shop Meal RAG là chatbot tiếng Việt hỗ trợ khách hàng tra cứu thôn
 
 Chatbot có thể hỗ trợ tra cứu câu hỏi thường gặp, chính sách, thực đơn và thông tin đơn hàng khi dịch vụ tương ứng được cấu hình. Người dùng tương tác qua giao diện web và có thể xem lại lịch sử trò chuyện.
 
-> **Chế độ mặc định:** hệ thống truy xuất dữ liệu nhưng tạo câu trả lời bằng trích đoạn và mẫu câu, không cần khóa API LLM. Để sử dụng đầy đủ bước sinh câu trả lời bằng LLM dựa trên ngữ cảnh truy xuất, bật `LLM_ENABLED=true` và cấu hình nhà cung cấp mô hình.
-
 ## Chức năng
 
 - Trả lời câu hỏi về dịch vụ, đặt món, thanh toán và các chính sách từ dữ liệu của Shop Meal.
