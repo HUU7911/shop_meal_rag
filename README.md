@@ -1,23 +1,10 @@
 # Shop Meal RAG Chatbot
 
-Chatbot tiếng Việt hỗ trợ khách hàng Shop Meal bằng cách tìm thông tin trong kho tri thức và sử dụng nội dung tìm được để trả lời. Dự án triển khai quy trình **Retrieval-Augmented Generation (RAG)**, kết hợp tìm kiếm ngữ nghĩa với khả năng sử dụng mô hình ngôn ngữ lớn (LLM).
+Shop Meal RAG là chatbot tiếng Việt hỗ trợ khách hàng tra cứu thông tin về món ăn, đặt hàng và chính sách. Dự án tích hợp **mô hình embedding** để tìm dữ liệu liên quan trong kho tri thức, đồng thời có thể kết nối **mô hình ngôn ngữ lớn (LLM)** để tạo câu trả lời dựa trên dữ liệu đó. Phương pháp kết hợp truy xuất dữ liệu và sinh câu trả lời này được gọi là **Retrieval-Augmented Generation (RAG)**.
 
 Chatbot có thể hỗ trợ tra cứu câu hỏi thường gặp, chính sách, thực đơn và thông tin đơn hàng khi dịch vụ tương ứng được cấu hình. Người dùng tương tác qua giao diện web và có thể xem lại lịch sử trò chuyện.
 
 > **Chế độ mặc định:** hệ thống truy xuất dữ liệu nhưng tạo câu trả lời bằng trích đoạn và mẫu câu, không cần khóa API LLM. Để sử dụng đầy đủ bước sinh câu trả lời bằng LLM dựa trên ngữ cảnh truy xuất, bật `LLM_ENABLED=true` và cấu hình nhà cung cấp mô hình.
-
-## Nội dung
-
-- [Chức năng](#chức-năng)
-- [Nguyên lý RAG](#nguyên-lý-rag)
-- [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
-- [Cấu trúc mã nguồn](#cấu-trúc-mã-nguồn)
-- [Cài đặt và chạy](#cài-đặt-và-chạy)
-- [Cấu hình chatbot](#cấu-hình-chatbot)
-- [Quản lý kho tri thức](#quản-lý-kho-tri-thức)
-- [Kiểm thử và phát triển](#kiểm-thử-và-phát-triển)
-- [Xử lý sự cố](#xử-lý-sự-cố)
-- [Tài liệu bổ sung](#tài-liệu-bổ-sung)
 
 ## Chức năng
 
@@ -59,7 +46,39 @@ Câu hỏi ──► Phân loại ──► Truy xuất dữ liệu liên quan �
 
 Cấu hình mẫu sử dụng `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` với vector 384 chiều. Có thể cấu hình mô hình embedding khác nếu cập nhật lại chỉ mục tương ứng.
 
+## Các mô hình tích hợp
+
+| Thành phần | Mô hình / cấu hình | Vai trò |
+| --- | --- | --- |
+| Embedding | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Chuyển câu hỏi và nội dung trong kho tri thức thành vector để tìm kiếm ngữ nghĩa. Được bật trong cấu hình mẫu và chạy trên CPU. |
+| Reranker | `BAAI/bge-reranker-v2-m3` | Tùy chọn chấm điểm và sắp xếp lại kết quả tìm kiếm; mặc định `RERANK_ENABLED=false`. |
+| LLM | Mô hình do người triển khai cấu hình qua API tương thích OpenAI | Tùy chọn sinh câu trả lời từ ngữ cảnh; mặc định `LLM_ENABLED=false`, chưa có tên mô hình hay khóa API. |
+
+Embedding là mô hình phục vụ **tìm kiếm**, không phải LLM sinh câu trả lời. Để chatbot gọi LLM, làm theo mục [bật mô hình ngôn ngữ](#bật-mô-hình-ngôn-ngữ-llm). Một số loại câu hỏi có thể được xử lý bằng công cụ hoặc câu trả lời có sẵn mà không gọi LLM.
+
 ## Kiến trúc hệ thống
+
+Sơ đồ dưới đây thể hiện đường đi chính của câu hỏi. Các câu về đơn hàng hoặc sản phẩm có thể được chuyển sang công cụ tương ứng; không phải mọi câu hỏi đều đi qua LLM.
+
+```mermaid
+flowchart TD
+    U[Người dùng] --> UI[Giao diện React]
+    UI --> S[Spring Boot: xác thực và hội thoại]
+    S --> API[FastAPI: xử lý chatbot]
+    API --> R[Phân loại yêu cầu]
+    R -->|FAQ, chính sách, sản phẩm| E[Embedding câu hỏi]
+    E --> Q[(Qdrant: tìm vector liên quan)]
+    D[Dữ liệu FAQ, chính sách, sản phẩm] --> I[Nạp dữ liệu và tạo embedding]
+    I --> Q
+    Q --> C[Chọn nội dung và tạo ngữ cảnh]
+    C --> G[LLM tùy chọn hoặc trích đoạn và mẫu câu]
+    R -->|Đơn hàng, sản phẩm| T[Công cụ dịch vụ tương ứng]
+    T -->|Kết quả công cụ| API
+    G --> API
+    API --> S
+    S --> UI
+    UI --> U
+```
 
 ```text
 Trình duyệt
@@ -198,6 +217,30 @@ Sửa `.env` ở thư mục gốc, sau đó chạy `docker compose up -d --build
 
 Product Service và Order Service không được Compose khởi chạy. Nếu chúng chạy trực tiếp trên Windows, dùng `host.docker.internal` từ bên trong container; trình duyệt vẫn dùng `localhost` để truy cập giao diện.
 
+### Bật mô hình ngôn ngữ (LLM)
+
+Sau khi chạy được cấu hình mặc định, mở `.env` ở thư mục gốc và chỉnh các dòng sau theo nhà cung cấp mô hình của bạn:
+
+```dotenv
+RAG_ENABLED=true
+LLM_ENABLED=true
+LLM_BASE_URL=https://dia-chi-api-tuong-thich/v1
+LLM_MODEL=ten-model-cua-ban
+LLM_API_KEY=khoa-api-cua-ban
+```
+
+Các giá trị trên là **ví dụ cần thay thế**, không phải thông tin đăng nhập hoạt động. `LLM_BASE_URL` là URL gốc của API tương thích OpenAI; ứng dụng tự thêm `/chat/completions`. Chọn mô hình và endpoint hỗ trợ định dạng yêu cầu mà ứng dụng sử dụng. Nếu nhà cung cấp yêu cầu khóa, tạo khóa theo hướng dẫn của họ, giữ kín và không đưa `.env` lên Git. Dịch vụ LLM bên ngoài có thể phát sinh chi phí.
+
+Áp dụng thay đổi và kiểm tra:
+
+```powershell
+docker compose up -d --build
+docker compose logs --tail 100 chatbot
+Invoke-RestMethod 'http://localhost:8000/api/v1/chatbot/health/ready'
+```
+
+Sau đó đăng nhập và gửi lại một câu hỏi về FAQ trên giao diện. Trạng thái sẵn sàng cho biết dịch vụ đã khởi động; để xác nhận kết nối LLM, cần kiểm tra phản hồi thực tế và log khi gửi câu hỏi. Nếu dịch vụ LLM chạy trên máy Windows, địa chỉ từ container thường dùng `host.docker.internal` thay cho `localhost`. Để quay lại chế độ không LLM, đặt `LLM_ENABLED=false` và chạy lại `docker compose up -d --build`.
+
 ## Quản lý kho tri thức
 
 Dữ liệu mẫu nằm trong [FAQ](data/faq/), [chính sách](data/policies/) và [thực đơn](data/products/food.json). Có thể bổ sung tài liệu theo hướng dẫn trong [ingestion](mb_03_ingestion/app/ingestion/README.md).
@@ -232,17 +275,6 @@ py -3.12 -m venv .venv
 - **Giao diện:** cần Node.js 22.13 trở lên. Trong `chat-ui/`, chạy `npm ci`, sau đó dùng `npm test`, `npm run lint` và `npm run build`.
 - **Spring Boot:** cần JDK 25. Trong `mb_01_api/chat-server/`, chạy `.\mvnw.cmd test`; kiểm thử sử dụng H2 trong bộ nhớ.
 - **Đánh giá và dữ liệu:** xem [tests](tests/README.md), [công cụ](scripts/README.md) và thư mục `training/`.
-
-## Xử lý sự cố
-
-| Hiện tượng | Cách kiểm tra |
-| --- | --- |
-| Không nhận diện `python` | Nếu đã cài Python Launcher, thử `py -3.12 scripts/init_env.py`. |
-| Thiếu biến cấu hình hoặc MySQL báo `Access denied` | Kiểm tra `.env`; với volume cũ, dùng lại mật khẩu đã tạo cơ sở dữ liệu. |
-| Cổng đã được sử dụng | Kiểm tra bằng `Get-NetTCPConnection -State Listen -LocalPort 5173`, thay `5173` bằng cổng được báo lỗi. |
-| `migrate` thoát với mã khác 0 | Xem `docker compose logs --tail 100 mysql migrate`. |
-| Chatbot chưa sẵn sàng hoặc trả `503` | Xem `docker compose logs --tail 100 chatbot qdrant`; kiểm tra MySQL, việc tải mô hình và chỉ mục Qdrant. |
-| Không mở được giao diện | Xem `docker compose ps -a` và `docker compose logs --tail 100 chat-server chat-db chat-ui`. Giao diện chờ các dịch vụ phụ thuộc sẵn sàng. |
 
 ## Tài liệu bổ sung
 
