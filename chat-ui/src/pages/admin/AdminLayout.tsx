@@ -61,6 +61,10 @@ export function AdminLayout() {
                 Thử nghiệm
                 <Tabs.Indicator />
               </Tabs.Tab>
+              <Tabs.Tab id="faq">
+                FAQ
+                <Tabs.Indicator />
+              </Tabs.Tab>
             </Tabs.List>
           </Tabs.ListContainer>
         </Tabs>

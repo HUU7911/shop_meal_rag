@@ -116,3 +116,22 @@ export const ragApi = {
   test: (question: string) =>
       request<RagTestResult>('/admin/rag/test', { method: 'POST', body: { question } }),
 }
+
+export interface Faq {
+  id: string
+  category: string
+  question: string
+  answer: string
+  keywords: string[]
+  enabled: boolean
+}
+
+export type FaqInput = Omit<Faq, 'id'>
+
+export const faqApi = {
+  list: () => request<Faq[]>('/admin/faq'),
+  create: (input: FaqInput) => request<Faq>('/admin/faq', { method: 'POST', body: input }),
+  update: (id: string, input: FaqInput) =>
+      request<Faq>(`/admin/faq/${seg(id)}`, { method: 'PUT', body: input }),
+  remove: (id: string) => request<Faq>(`/admin/faq/${seg(id)}`, { method: 'DELETE' }),
+}

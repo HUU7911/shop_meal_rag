@@ -31,7 +31,8 @@ public enum ErrorCode {
     INVALID_PAGINATION(1014, "Invalid pagination parameters", HttpStatus.BAD_REQUEST),
     ROLE_NOT_EXISTED(1015, "Role does not exist", HttpStatus.NOT_FOUND),
     MESSAGE_NOT_FOUND(1016, "feedback not found", HttpStatus.NOT_FOUND),
-    INGESTION_RUNNING(1017, "Ingestion is already running", HttpStatus.CONFLICT)
+    INGESTION_RUNNING(1017, "Ingestion is already running", HttpStatus.CONFLICT),
+    FAQ_NOT_FOUND(1018, "FAQ not found", HttpStatus.NOT_FOUND)
     ;
 
     int code;
