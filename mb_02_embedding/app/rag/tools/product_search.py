@@ -124,19 +124,26 @@ async def product_search(
             elif info is not None and _matches_filters(info, filters):
                 semantic.append(_to_result(info))
         results = semantic or results
-    if not results:
-        try:
-            items, _total = await client.search(
-                category=filters.get("category"),
-                min_price=filters.get("min_price"),
-                max_price=filters.get("max_price"),
-                page=1,
-                size=size,
+        if not results:
+            # "đồ ăn", "ăn chiều"...: không gợi ý đồ uống, ưu tiên món còn hàng
+            wants_food = bool(
+                re.search(r"\b(do an|mon an|an (sang|trua|chieu|toi))\b", strip_accents(keyword or ""))
             )
-            results = [_to_result(i) for i in items if _matches_filters(i, filters)]
-        except Exception:  # noqa: BLE001
-            log.warning("product_search: search lỗi", exc_info=True)
-            failed = True
+            try:
+                items, _total = await client.search(
+                    category=filters.get("category"),
+                    min_price=filters.get("min_price"),
+                    max_price=filters.get("max_price"),
+                    page=1,
+                    size=50 if wants_food else size,
+                )
+                if wants_food:
+                    items = [i for i in items if strip_accents(i.category or "") != "do uong"]
+                    items.sort(key=lambda i: i.status.strip().upper() == "OUT_OF_STOCK")
+                results = [_to_result(i) for i in items[:size] if _matches_filters(i, filters)]
+            except Exception:  # noqa: BLE001
+                log.warning("product_search: search lỗi", exc_info=True)
+                failed = True
     if not results and failed:
         return [
             ToolResult(

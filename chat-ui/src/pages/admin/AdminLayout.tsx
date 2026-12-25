@@ -57,6 +57,10 @@ export function AdminLayout() {
                 Lập chỉ mục
                 <Tabs.Indicator />
               </Tabs.Tab>
+              <Tabs.Tab id="rag-test">
+                Thử nghiệm
+                <Tabs.Indicator />
+              </Tabs.Tab>
             </Tabs.List>
           </Tabs.ListContainer>
         </Tabs>

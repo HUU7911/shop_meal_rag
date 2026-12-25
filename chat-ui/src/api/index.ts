@@ -103,3 +103,16 @@ export const ingestionApi = {
   run: (mode: IngestionRun['mode']) =>
       request<IngestionRun>('/admin/ingestion/run', { method: 'POST', query: { mode } }),
 }
+
+export interface RagTestResult {
+  answer: string
+  intent: string
+  sources: unknown
+  metadata?: { model?: string; retrievalCount?: number; fallback?: string }
+  trace: unknown
+}
+
+export const ragApi = {
+  test: (question: string) =>
+      request<RagTestResult>('/admin/rag/test', { method: 'POST', body: { question } }),
+}
