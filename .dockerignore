@@ -18,6 +18,8 @@ data/user
 **/.ruff_cache
 chat-ui
 mb_01_api/chat-server
+mb_01_api/chat-api
+mb_01_api/contract
 training/*
 !training/intent
 training/intent/*

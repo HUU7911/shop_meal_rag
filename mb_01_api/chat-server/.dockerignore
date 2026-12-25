@@ -1,5 +1,11 @@
+# Chỉ gửi vào build context những gì chat-server cần
 *
-!../../.mvn/
+!.mvn
+!mvnw
 !pom.xml
-!../../mvnw
-!src/
+!mb_01_api/contract/pom.xml
+!mb_01_api/contract/src
+!mb_01_api/chat-api/pom.xml
+!mb_01_api/chat-api/src
+!mb_01_api/chat-server/pom.xml
+!mb_01_api/chat-server/src

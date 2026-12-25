@@ -93,7 +93,9 @@ services:
       retries: 30
 
   chat-server:
-    build: ./mb_01_api/chat-server
+    build:
+      context: .
+      dockerfile: mb_01_api/chat-server/Dockerfile
     restart: unless-stopped
     networks: [shop-meal-rag-network]
     ports:
