@@ -66,3 +66,22 @@ export const feedbackApi = {
   send: (messageId: string, rating: 'POSITIVE' | 'NEGATIVE') =>
       request<void>(`/messages/${seg(messageId)}/feedback`, { method: 'POST', body: { rating } }),
 }
+
+export interface AdminFeedback {
+  id: string
+  comment?: string
+  question: string
+  answer: string
+  intent?: string
+  sources?: string
+  trace?: string
+  model?: string
+  fallbackReason?: string
+  latencyMs?: number
+}
+
+export const adminApi = {
+  feedback: () =>
+      request<PageResponse<AdminFeedback>>('/admin/feedback', { query: { size: 50 } }),
+  resolve: (id: string) => request<void>(`/admin/feedback/${seg(id)}/resolve`, { method: 'PATCH' }),
+}

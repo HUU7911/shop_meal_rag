@@ -5,12 +5,7 @@ import { KeyRound, Shield, ShieldCheck, Users } from 'lucide-react'
 export function AdminLayout() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-
-  const activeTab = pathname.includes('/admin/roles')
-    ? 'roles'
-    : pathname.includes('/admin/permissions')
-      ? 'permissions'
-      : 'users'
+  const activeTab = pathname.split('/')[2] || 'users'
 
   return (
     <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-6">
@@ -52,6 +47,10 @@ export function AdminLayout() {
               <Tabs.Tab id="permissions" className="gap-1.5">
                 <KeyRound className="h-4 w-4" />
                 Quyền
+                <Tabs.Indicator />
+              </Tabs.Tab>
+              <Tabs.Tab id="feedback">
+                Phản hồi
                 <Tabs.Indicator />
               </Tabs.Tab>
             </Tabs.List>
