@@ -89,9 +89,9 @@ public class AuthenticationService {
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
         var user = (request.getUsername().contains("@"))
                 ? userRepository.findByEmail(request.getUsername())
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTS))
+                    .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTS))
                 : userRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTS));
+                    .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTS));
 
         boolean authenticated = passwordEncoder.matches(request.getPassword(), user.getPassword());
 
@@ -129,7 +129,7 @@ public class AuthenticationService {
             roles.add(role);
 
             return userRepository.save(User.builder()
-                    .username(userInfo.getName())
+                    .username(email)
                     .password(passwordEncoder.encode(UUID.randomUUID().toString()))
                     .firstName(userInfo.getGivenName())
                     .lastName(userInfo.getFamilyName())

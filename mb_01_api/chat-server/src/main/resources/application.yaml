@@ -36,3 +36,10 @@ chatbot:
   connect-timeout: 3s
   read-timeout: 60s
   history-max-turns: 6
+
+logging:
+  level:
+    org.hibernate: WARN
+    org.hibernate.orm.connections.pooling: OFF
+    org.hibernate.SQL: OFF
+    org.hibernate.orm.jdbc.bind: OFF
