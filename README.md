@@ -58,6 +58,7 @@ Embedding là mô hình phục vụ **tìm kiếm**, không phải LLM sinh câu
 
 Sơ đồ dưới đây thể hiện đường đi chính của câu hỏi. Các câu về đơn hàng hoặc sản phẩm có thể được chuyển sang công cụ tương ứng; không phải mọi câu hỏi đều đi qua LLM.
 
+```text
 Trình duyệt
     │
     ▼
