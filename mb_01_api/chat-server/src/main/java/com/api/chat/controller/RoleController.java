@@ -1,6 +1,6 @@
 package com.api.chat.controller;
 
-import com.api.chat.dto.ApiResponse;
+import com.api.contract.common.ApiResponse;
 import com.api.chat.dto.request.RoleRequest;
 import com.api.chat.dto.response.RoleResponse;
 import com.api.chat.service.RoleService;

@@ -1,6 +1,6 @@
 package com.api.chat.controller;
 
-import com.api.chat.dto.ApiResponse;
+import com.api.contract.common.ApiResponse;
 import com.api.chat.dto.request.AuthenticationRequest;
 import com.api.chat.dto.request.IntrospectRequest;
 import com.api.chat.dto.request.LogoutRequest;

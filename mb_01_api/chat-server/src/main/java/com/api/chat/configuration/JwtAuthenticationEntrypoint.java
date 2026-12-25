@@ -1,7 +1,7 @@
 package com.api.chat.configuration;
 
-import com.api.chat.dto.ApiResponse;
-import com.api.chat.exception.ErrorCode;
+import com.api.contract.common.ApiResponse;
+import com.api.contract.exception.ErrorCode;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;

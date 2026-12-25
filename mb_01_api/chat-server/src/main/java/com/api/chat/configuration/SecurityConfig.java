@@ -1,6 +1,6 @@
 package com.api.chat.configuration;
 
-import com.api.chat.constant.RoleDefine;
+import com.api.contract.constant.RoleDefine;
 import lombok.experimental.NonFinal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;

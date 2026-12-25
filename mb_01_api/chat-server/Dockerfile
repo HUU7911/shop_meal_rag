@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /build
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+COPY ../../.mvn/ .mvn/
+COPY ../../mvnw pom.xml ./
 COPY src/ src/
 RUN --mount=type=cache,target=/root/.m2 sh ./mvnw -B -ntp -DskipTests package
 

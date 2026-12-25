@@ -1,13 +1,13 @@
 package com.api.chat.service;
 
-import com.api.chat.constant.RoleDefine;
+import com.api.contract.constant.RoleDefine;
 import com.api.chat.dto.request.UserCreationRequest;
 import com.api.chat.dto.request.UserUpdateRequest;
 import com.api.chat.dto.response.UserResponse;
 import com.api.chat.entity.Role;
 import com.api.chat.entity.User;
-import com.api.chat.exception.AppException;
-import com.api.chat.exception.ErrorCode;
+import com.api.contract.exception.AppException;
+import com.api.contract.exception.ErrorCode;
 import com.api.chat.mapper.UserMapper;
 import com.api.chat.repository.RoleRepository;
 import com.api.chat.repository.UserRepository;

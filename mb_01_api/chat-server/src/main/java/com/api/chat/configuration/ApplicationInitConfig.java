@@ -1,6 +1,6 @@
 package com.api.chat.configuration;
 
-import com.api.chat.constant.RoleDefine;
+import com.api.contract.constant.RoleDefine;
 import com.api.chat.entity.Role;
 import com.api.chat.entity.User;
 import com.api.chat.repository.RoleRepository;

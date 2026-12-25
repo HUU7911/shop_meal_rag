@@ -2,8 +2,8 @@ package com.api.chat.service;
 
 import com.api.chat.dto.request.RoleRequest;
 import com.api.chat.dto.response.RoleResponse;
-import com.api.chat.exception.AppException;
-import com.api.chat.exception.ErrorCode;
+import com.api.contract.exception.AppException;
+import com.api.contract.exception.ErrorCode;
 import com.api.chat.mapper.RoleMapper;
 import com.api.chat.repository.PermissionRepository;
 import com.api.chat.repository.RoleRepository;

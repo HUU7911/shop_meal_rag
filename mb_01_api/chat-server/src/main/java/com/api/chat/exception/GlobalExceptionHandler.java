@@ -1,6 +1,8 @@
 package com.api.chat.exception;
 
-import com.api.chat.dto.ApiResponse;
+import com.api.contract.common.ApiResponse;
+import com.api.contract.exception.AppException;
+import com.api.contract.exception.ErrorCode;
 import jakarta.validation.ConstraintViolation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

@@ -1,7 +1,7 @@
 package com.api.chat.mapper;
 
-import com.api.chat.constant.MessageRole;
-import com.api.chat.constant.MessageStatus;
+import com.api.contract.constant.MessageRole;
+import com.api.contract.constant.MessageStatus;
 import com.api.chat.dto.response.ChatMessageResponse.Source;
 import com.api.chat.entity.ChatMessage;
 import org.junit.jupiter.api.Test;
