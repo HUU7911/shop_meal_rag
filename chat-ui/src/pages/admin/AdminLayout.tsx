@@ -53,6 +53,10 @@ export function AdminLayout() {
                 Phản hồi
                 <Tabs.Indicator />
               </Tabs.Tab>
+              <Tabs.Tab id="ingestion">
+                Lập chỉ mục
+                <Tabs.Indicator />
+              </Tabs.Tab>
             </Tabs.List>
           </Tabs.ListContainer>
         </Tabs>

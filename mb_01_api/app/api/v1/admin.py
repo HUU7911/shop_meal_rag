@@ -42,3 +42,12 @@ async def run_ingestion(
 async def get_ingestion_run(run_id: int, service: IngestionServiceDep) -> IngestionRunResponse:
     """Xem trạng thái/thống kê một lượt ingestion."""
     return await service.get_run(run_id)
+
+@router.get(
+    "/ingestion/runs",
+    dependencies=[Depends(require_admin)],
+    response_model=list[IngestionRunResponse],
+    response_model_by_alias=True,
+)
+async def list_ingestion_runs(service: IngestionServiceDep) -> list[IngestionRunResponse]:
+    return await service.list_runs()

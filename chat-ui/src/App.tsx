@@ -14,6 +14,7 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage').then(m => ({ defaul
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })))
 const RegisterPage = lazy(() => import('./pages/RegisterPage').then(m => ({ default: m.RegisterPage })))
 const FeedbackPage = lazy(() => import('./pages/admin/FeedbackPage').then(m => ({ default: m.FeedbackPage })))
+const IngestionPage = lazy(() => import('./pages/admin/IngestionPage').then(m => ({ default: m.IngestionPage })))
 
 export default function App() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
             <Route path="roles" element={<RolesPage />} />
             <Route path="permissions" element={<PermissionsPage />} />
             <Route path="feedback" element={<FeedbackPage />} />
+            <Route path="ingestion" element={<IngestionPage />} />
           </Route>
         </Route>
 

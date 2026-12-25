@@ -30,7 +30,8 @@ public enum ErrorCode {
     AI_SERVICE_UNAVAILABLE(1013, "AI service unavailable", HttpStatus.SERVICE_UNAVAILABLE),
     INVALID_PAGINATION(1014, "Invalid pagination parameters", HttpStatus.BAD_REQUEST),
     ROLE_NOT_EXISTED(1015, "Role does not exist", HttpStatus.NOT_FOUND),
-    MESSAGE_NOT_FOUND(1016, "feedback not found", HttpStatus.NOT_FOUND)
+    MESSAGE_NOT_FOUND(1016, "feedback not found", HttpStatus.NOT_FOUND),
+    INGESTION_RUNNING(1017, "Ingestion is already running", HttpStatus.CONFLICT)
     ;
 
     int code;

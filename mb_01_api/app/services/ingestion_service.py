@@ -123,6 +123,26 @@ class IngestionService:
                 error=run.error,
             )
 
+
+    async def list_runs(self, limit: int = 20) -> list[IngestionRunResponse]:
+        async with self._uow() as uow:
+            runs = await uow.ingestion.latest(limit)
+            return [
+                IngestionRunResponse(
+                    run_id=r.id,
+                    mode=r.mode,
+                    status=r.status,
+                    started_at=r.started_at,
+                    finished_at=r.finished_at,
+                    added=r.added or 0,
+                    updated=r.updated or 0,
+                    deleted=r.deleted or 0,
+                    skipped=r.skipped or 0,
+                    error=r.error,
+                )
+                for r in runs
+            ]
+
     async def aclose(self) -> None:
         if self._task and not self._task.done():
             self._task.cancel()

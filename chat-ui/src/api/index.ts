@@ -85,3 +85,21 @@ export const adminApi = {
       request<PageResponse<AdminFeedback>>('/admin/feedback', { query: { size: 50 } }),
   resolve: (id: string) => request<void>(`/admin/feedback/${seg(id)}/resolve`, { method: 'PATCH' }),
 }
+
+export interface IngestionRun {
+  runId: number
+  mode: 'full' | 'incremental'
+  status: string
+  startedAt?: string
+  added: number
+  updated: number
+  deleted: number
+  skipped: number
+  error?: string | null
+}
+
+export const ingestionApi = {
+  list: () => request<IngestionRun[]>('/admin/ingestion/runs'),
+  run: (mode: IngestionRun['mode']) =>
+      request<IngestionRun>('/admin/ingestion/run', { method: 'POST', query: { mode } }),
+}
