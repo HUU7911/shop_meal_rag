@@ -37,4 +37,6 @@ public class User {
     Set<Role> roles;
 
     LocalDate createdAt;
+
+    Boolean locked;
 }

@@ -29,6 +29,23 @@ export function UsersPage() {
     }
   }
 
+  const setAccess = async (u: User, admin: boolean, locked: boolean) => {
+    const ok = await confirm({
+      title: 'Đổi quyền truy cập?',
+      message: `@${u.username}: ${admin ? 'quản trị viên' : 'người dùng'}, ${locked ? 'bị khóa' : 'hoạt động'}.`,
+      confirmLabel: 'Đồng ý',
+      danger: locked || admin,
+    })
+    if (!ok) return
+    try {
+      await userApi.setAccess(u.id, { admin, locked })
+      toast('Đã cập nhật.', 'success')
+      await reload()
+    } catch (e) {
+      toast(errorMessage(e), 'error')
+    }
+  }
+
   if (loading && !data) {
     return (
       <div className="flex items-center gap-2 py-8 text-sm text-[var(--muted)]">
@@ -77,15 +94,20 @@ export function UsersPage() {
                     </div>
                   </Table.Cell>
                   <Table.Cell className="text-right">
-                    <Button
-                      size="sm"
-                      variant="danger-soft"
-                      isDisabled={u.id === me?.id}
-                      onPress={() => void remove(u)}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Xóa
-                    </Button>
+                    <div className="flex justify-end gap-1">
+                      <Button size="sm" variant="secondary" isDisabled={u.id === me?.id}
+                              onPress={() => void setAccess(u, !u.roles.some((r) => r.name === 'ADMIN'), !!u.locked)}>
+                        {u.roles.some((r) => r.name === 'ADMIN') ? 'Gỡ admin' : 'Cấp admin'}
+                      </Button>
+                      <Button size="sm" variant="secondary" isDisabled={u.id === me?.id}
+                              onPress={() => void setAccess(u, u.roles.some((r) => r.name === 'ADMIN'), !u.locked)}>
+                        {u.locked ? 'Mở khóa' : 'Khóa'}
+                      </Button>
+                      <Button size="sm" variant="danger-soft" isDisabled={u.id === me?.id}
+                              onPress={() => void remove(u)}>
+                        Xóa
+                      </Button>
+                    </div>
                   </Table.Cell>
                 </Table.Row>
               ))}

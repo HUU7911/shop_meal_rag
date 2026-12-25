@@ -21,4 +21,5 @@ public class UserResponse {
     LocalDate birthday;
     String avatar;
     Set<Role> roles;
+    Boolean locked;
 }

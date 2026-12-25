@@ -70,6 +70,7 @@ export interface User {
   email: string | null
   birthday: string | null
   roles: Role[]
+  locked?: boolean | null
 }
 
 export interface AuthResult {

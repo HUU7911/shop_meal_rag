@@ -2,6 +2,8 @@ package com.api.chat.service;
 
 import com.api.chat.dto.request.RoleRequest;
 import com.api.chat.dto.response.RoleResponse;
+import com.api.chat.exception.AppException;
+import com.api.chat.exception.ErrorCode;
 import com.api.chat.mapper.RoleMapper;
 import com.api.chat.repository.PermissionRepository;
 import com.api.chat.repository.RoleRepository;
@@ -41,6 +43,9 @@ public class RoleService {
     }
 
     public void deleteRoleById(String role) {
+        if (role.equals("ADMIN") || role.equals("USER")) {
+            throw new AppException(ErrorCode.CANNOT_MODIFY_SELF);
+        }
         roleRepository.deleteById(role);
     }
 }

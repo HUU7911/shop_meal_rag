@@ -32,7 +32,9 @@ public enum ErrorCode {
     ROLE_NOT_EXISTED(1015, "Role does not exist", HttpStatus.NOT_FOUND),
     MESSAGE_NOT_FOUND(1016, "feedback not found", HttpStatus.NOT_FOUND),
     INGESTION_RUNNING(1017, "Ingestion is already running", HttpStatus.CONFLICT),
-    FAQ_NOT_FOUND(1018, "FAQ not found", HttpStatus.NOT_FOUND)
+    FAQ_NOT_FOUND(1018, "FAQ not found", HttpStatus.NOT_FOUND),
+    USER_LOCKED(1019, "Account is locked", HttpStatus.FORBIDDEN),
+    CANNOT_MODIFY_SELF(1020, "Cannot do this to your own account or a system role", HttpStatus.BAD_REQUEST)
     ;
 
     int code;

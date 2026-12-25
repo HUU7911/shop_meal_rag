@@ -228,6 +228,9 @@ public class AuthenticationService {
     }
 
     private String generateToken(User user) {
+        if (Boolean.TRUE.equals(user.getLocked())) {
+            throw new AppException(ErrorCode.USER_LOCKED);
+        }
 
         JWSHeader jwsHeader = new JWSHeader(JWSAlgorithm.HS256);
 

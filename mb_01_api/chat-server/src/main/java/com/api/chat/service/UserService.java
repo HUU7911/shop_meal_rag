@@ -95,6 +95,9 @@ public class UserService {
 
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteUserById(String id){
+        if (id.equals(SecurityContextHolder.getContext().getAuthentication().getName())) {
+            throw new AppException(ErrorCode.CANNOT_MODIFY_SELF);
+        }
         userRepository.deleteById(id);
     }
 

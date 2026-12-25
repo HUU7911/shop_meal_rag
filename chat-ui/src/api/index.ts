@@ -30,6 +30,8 @@ export const userApi = {
   updateMe: (input: ProfileInput) => request<User>('/users/update', { method: 'PUT', body: input }),
   list: () => request<User[]>('/users'),
   remove: (id: string) => request<void>(`/users/delete/${seg(id)}`, { method: 'DELETE' }),
+  setAccess: (id: string, input: { admin: boolean; locked: boolean }) =>
+      request<void>(`/admin/users/${seg(id)}/access`, { method: 'PUT', body: input }),
 }
 
 export const roleApi = {
