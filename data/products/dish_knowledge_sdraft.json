@@ -1,0 +1,1738 @@
+[
+  {
+	"ten_mon": "Trà đào cam sả",
+	"danh_muc": "Đồ uống",
+	"mo_ta": "Trà đào thơm kết hợp cam tươi và sả.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0321",
+		"phien_ban": "ít cay"
+	  },
+	  {
+		"product_id": "SM-0386",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0451",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Trà sữa trân châu",
+	"danh_muc": "Đồ uống",
+	"mo_ta": "Trà sữa béo thơm với trân châu dai.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0322",
+		"phien_ban": "ít cay"
+	  },
+	  {
+		"product_id": "SM-0387",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0452",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Nước ép cam",
+	"danh_muc": "Đồ uống",
+	"mo_ta": "Nước cam ép tươi, vị chua ngọt tự nhiên.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0323",
+		"phien_ban": "ít cay"
+	  },
+	  {
+		"product_id": "SM-0388",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0453",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Sinh tố bơ",
+	"danh_muc": "Đồ uống",
+	"mo_ta": "Bơ xay mịn cùng sữa và đá.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0324",
+		"phien_ban": "ít cay"
+	  },
+	  {
+		"product_id": "SM-0389",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0454",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cà phê sữa đá",
+	"danh_muc": "Đồ uống",
+	"mo_ta": "Cà phê pha phin đậm vị kết hợp sữa và đá.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0325",
+		"phien_ban": "ít cay"
+	  },
+	  {
+		"product_id": "SM-0390",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0455",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Phở bò",
+	"danh_muc": "Món nước",
+	"mo_ta": "Nước dùng ninh từ xương bò, bánh phở mềm, thịt bò và hành thơm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0326",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0391",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0456",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Phở gà",
+	"danh_muc": "Món nước",
+	"mo_ta": "Nước dùng gà thanh ngọt, bánh phở mềm, thịt gà xé và rau thơm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0327",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0392",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0457",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún bò Huế",
+	"danh_muc": "Món nước",
+	"mo_ta": "Bún sợi to ăn cùng nước dùng đậm đà, thịt bò, giò heo và sa tế.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "bò",
+	  "heo"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0328",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0393",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0458",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún riêu cua",
+	"danh_muc": "Món nước",
+	"mo_ta": "Nước dùng chua dịu từ cà chua, riêu cua, đậu phụ và rau sống.",
+	"di_ung_co_ghi": [
+	  "cua",
+	  "đậu nành"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0329",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0394",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0459",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún chả Hà Nội",
+	"danh_muc": "Món chính",
+	"mo_ta": "Bún tươi dùng với chả thịt nướng, nước mắm chua ngọt và rau sống.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "cá"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0330",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0395",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0460",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún thịt nướng",
+	"danh_muc": "Món chính",
+	"mo_ta": "Bún tươi ăn cùng thịt nướng, đồ chua, rau sống và nước mắm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "cá",
+	  "đậu phộng"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0331",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0396",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0461",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún cá",
+	"danh_muc": "Món nước",
+	"mo_ta": "Bún ăn với cá chiên hoặc cá hấp, nước dùng thanh và rau thì là.",
+	"di_ung_co_ghi": [
+	  "cá"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán",
+	  "hấp",
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0332",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0397",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0462",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún mắm",
+	"danh_muc": "Món nước",
+	"mo_ta": "Nước lèo mắm đặc trưng miền Tây, ăn cùng hải sản, thịt và rau.",
+	"di_ung_co_ghi": [
+	  "hải sản (chưa rõ loại)"
+	],
+	"di_ung_nghi_ngo": [
+	  "tôm",
+	  "mực/nhuyễn thể",
+	  "cá"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0333",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0398",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0463",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bún măng vịt",
+	"danh_muc": "Món nước",
+	"mo_ta": "Thịt vịt mềm, măng giòn và nước dùng thơm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "vịt"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0334",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0399",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0464",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Miến gà",
+	"danh_muc": "Món nước",
+	"mo_ta": "Miến dong trong, thịt gà xé, nước dùng gà và hành rau.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0335",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0400",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0465",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Hủ tiếu Nam Vang",
+	"danh_muc": "Món nước",
+	"mo_ta": "Hủ tiếu với tôm, thịt, trứng cút và nước dùng ngọt thanh.",
+	"di_ung_co_ghi": [
+	  "tôm",
+	  "trứng"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0336",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0401",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0466",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Mì Quảng",
+	"danh_muc": "Món chính",
+	"mo_ta": "Mì sợi vàng với tôm thịt, nước dùng sánh, bánh tráng và rau sống.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [
+	  "đậu phộng"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0337",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0402",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0467",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm tấm sườn",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cơm tấm ăn cùng sườn nướng, bì, chả trứng và nước mắm.",
+	"di_ung_co_ghi": [
+	  "trứng"
+	],
+	"di_ung_nghi_ngo": [
+	  "cá"
+	],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0338",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0403",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0468",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm gà xối mỡ",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cơm nóng ăn với đùi gà chiên giòn, dưa leo và nước sốt.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "đậu nành"
+	],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0339",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0404",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0469",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm chiên hải sản",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cơm rang tơi với tôm, mực, trứng và rau củ.",
+	"di_ung_co_ghi": [
+	  "tôm",
+	  "mực/nhuyễn thể",
+	  "hải sản (chưa rõ loại)",
+	  "trứng"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0340",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0405",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0470",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm bò lúc lắc",
+	"danh_muc": "Cơm",
+	"mo_ta": "Thịt bò áp chảo mềm, hành tây, ớt chuông và cơm trắng.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0341",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0406",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0471",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm cá kho tộ",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cá kho trong niêu với nước màu, tiêu và gia vị đậm đà.",
+	"di_ung_co_ghi": [
+	  "cá"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "kho/rim"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0342",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0407",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0472",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm sườn non rim",
+	"danh_muc": "Cơm",
+	"mo_ta": "Sườn non rim mặn ngọt ăn cùng cơm trắng và rau.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [
+	  "kho/rim"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0343",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0408",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0473",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm rang dưa bò",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cơm rang ăn cùng thịt bò xào dưa cải chua.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [
+	  "chiên/rán",
+	  "xào"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0344",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0409",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0474",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cơm gà Hội An",
+	"danh_muc": "Cơm",
+	"mo_ta": "Cơm nấu nước luộc gà, thịt gà xé, rau răm và hành phi.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0345",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0410",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0475",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh mì thịt nướng",
+	"danh_muc": "Ăn nhanh",
+	"mo_ta": "Bánh mì giòn kẹp thịt nướng, đồ chua, rau thơm và nước sốt.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "đậu nành",
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0346",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0411",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0476",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh mì chả lụa",
+	"danh_muc": "Ăn nhanh",
+	"mo_ta": "Bánh mì nóng kẹp chả lụa, pate, dưa leo và rau ngò.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0347",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0412",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0477",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh cuốn",
+	"danh_muc": "Ăn sáng",
+	"mo_ta": "Bánh cuốn mỏng mềm với nhân thịt, mộc nhĩ, hành phi và nước chấm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0348",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0413",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0478",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh xèo",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Bánh vàng giòn nhân tôm thịt, giá đỗ, dùng kèm rau và nước chấm.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0349",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0414",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0479",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Gỏi cuốn tôm thịt",
+	"danh_muc": "Khai vị",
+	"mo_ta": "Bánh tráng cuốn tôm, thịt, bún và rau sống, kèm nước chấm.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [
+	  "đậu phộng"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0350",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0415",
+		"phien_ban": "phần lớn"
+	  },
+	  {
+		"product_id": "SM-0480",
+		"phien_ban": "phần nhỏ"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Nem rán",
+	"danh_muc": "Khai vị",
+	"mo_ta": "Nem cuốn nhân thịt và rau củ, chiên vàng giòn.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0351",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0416",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Chả giò hải sản",
+	"danh_muc": "Khai vị",
+	"mo_ta": "Chả giò nhân hải sản và rau củ, lớp vỏ giòn rụm.",
+	"di_ung_co_ghi": [
+	  "hải sản (chưa rõ loại)"
+	],
+	"di_ung_nghi_ngo": [
+	  "mực/nhuyễn thể",
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0352",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0417",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cánh gà chiên nước mắm",
+	"danh_muc": "Món chính",
+	"mo_ta": "Cánh gà chiên vàng áo sốt nước mắm tỏi thơm.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "cá"
+	],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0353",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0418",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Gà nướng mật ong",
+	"danh_muc": "Món chính",
+	"mo_ta": "Gà ướp mật ong và gia vị, nướng thơm bên ngoài mềm bên trong.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0354",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0419",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Sườn nướng BBQ",
+	"danh_muc": "Món chính",
+	"mo_ta": "Sườn heo ướp sốt BBQ, nướng mềm và đậm vị.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "đậu nành"
+	],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0355",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0420",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Mực chiên giòn",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Mực tươi tẩm bột chiên giòn, dùng cùng sốt chấm.",
+	"di_ung_co_ghi": [
+	  "mực/nhuyễn thể"
+	],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0356",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0421",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Tôm rang muối",
+	"danh_muc": "Món chính",
+	"mo_ta": "Tôm rang với muối, sả và gia vị thơm.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0357",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0422",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cá basa kho",
+	"danh_muc": "Món chính",
+	"mo_ta": "Cá basa kho mềm với nước màu, tiêu và hành.",
+	"di_ung_co_ghi": [
+	  "cá"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "kho/rim"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0358",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0423",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Đậu hũ sốt cà",
+	"danh_muc": "Món chay",
+	"mo_ta": "Đậu hũ mềm nấu cùng sốt cà chua và hành lá.",
+	"di_ung_co_ghi": [
+	  "đậu nành"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": true,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0359",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0424",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Nấm xào thập cẩm",
+	"danh_muc": "Món chay",
+	"mo_ta": "Các loại nấm xào cùng rau củ, nêm gia vị thanh nhẹ.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "xào"
+	],
+	"xep_loai_chay": true,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0360",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0425",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Mì xào bò",
+	"danh_muc": "Món chính",
+	"mo_ta": "Mì xào với thịt bò, cải xanh và rau củ.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [
+	  "xào"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0361",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0426",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Mì Ý sốt bò bằm",
+	"danh_muc": "Món chính",
+	"mo_ta": "Mì Ý dùng cùng sốt cà chua thịt bò bằm và phô mai.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0362",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0427",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Pizza phô mai",
+	"danh_muc": "Ăn nhanh",
+	"mo_ta": "Đế bánh nướng phủ sốt cà chua và phô mai tan chảy.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "nướng"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0363",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0428",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Hamburger bò",
+	"danh_muc": "Ăn nhanh",
+	"mo_ta": "Bánh mì kẹp bò áp chảo, rau xà lách, cà chua và sốt.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [
+	  "bò"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0364",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0429",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Salad ức gà",
+	"danh_muc": "Món nhẹ",
+	"mo_ta": "Ức gà áp chảo ăn cùng rau xanh và sốt salad.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "trứng",
+	  "sữa"
+	],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0365",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0430",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Khoai tây chiên",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Khoai tây cắt que chiên vàng, giòn bên ngoài mềm bên trong.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0366",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0431",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cháo sườn",
+	"danh_muc": "Ăn sáng",
+	"mo_ta": "Cháo gạo ninh nhừ với sườn, ruốc và hành phi.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0367",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0432",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cháo gà",
+	"danh_muc": "Ăn sáng",
+	"mo_ta": "Cháo gạo nấu với nước dùng gà, thịt gà xé và hành.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "gà"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0368",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0433",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Súp cua",
+	"danh_muc": "Khai vị",
+	"mo_ta": "Súp sánh nóng với thịt cua, trứng và rau củ.",
+	"di_ung_co_ghi": [
+	  "cua",
+	  "trứng"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0369",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0434",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh canh cua",
+	"danh_muc": "Món nước",
+	"mo_ta": "Bánh canh sợi dai trong nước dùng cua, thêm chả và hành.",
+	"di_ung_co_ghi": [
+	  "cua"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0370",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0435",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh canh giò heo",
+	"danh_muc": "Món nước",
+	"mo_ta": "Bánh canh ăn với giò heo mềm và nước dùng đậm đà.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [
+	  "heo"
+	],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0371",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0436",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh bèo",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Bánh bèo mềm với tôm chấy, mỡ hành và nước mắm.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [
+	  "cá"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0372",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0437",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh bột lọc",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Bánh bột lọc dai trong với nhân tôm thịt và hành phi.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0373",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0438",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Bánh khọt",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Bánh nhỏ chiên giòn với tôm, nước cốt dừa và rau sống.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0374",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0439",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Cá viên chiên",
+	"danh_muc": "Ăn vặt",
+	"mo_ta": "Cá viên chiên nóng dùng cùng tương ớt và sốt.",
+	"di_ung_co_ghi": [
+	  "cá"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "chiên/rán"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0375",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0440",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Há cảo hấp",
+	"danh_muc": "Khai vị",
+	"mo_ta": "Há cảo vỏ mỏng nhân tôm thịt, hấp nóng.",
+	"di_ung_co_ghi": [
+	  "tôm"
+	],
+	"di_ung_nghi_ngo": [
+	  "trứng",
+	  "gluten/lúa mì"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "hấp"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0376",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0441",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Xíu mại sốt cà",
+	"danh_muc": "Món chính",
+	"mo_ta": "Viên thịt xíu mại mềm nấu trong sốt cà chua.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [
+	  "trứng"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0377",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0442",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Trứng cuộn",
+	"danh_muc": "Món ăn kèm",
+	"mo_ta": "Trứng đánh đều cuộn lớp mềm, nêm gia vị vừa ăn.",
+	"di_ung_co_ghi": [
+	  "trứng"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0378",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0443",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Rau muống xào tỏi",
+	"danh_muc": "Món ăn kèm",
+	"mo_ta": "Rau muống xào nhanh với tỏi thơm và gia vị.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "xào"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0379",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0444",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Canh chua cá",
+	"danh_muc": "Món ăn kèm",
+	"mo_ta": "Canh chua nấu cá với cà chua, dứa, me và rau thơm.",
+	"di_ung_co_ghi": [
+	  "cá"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0380",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0445",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Canh bí đỏ thịt bằm",
+	"danh_muc": "Món ăn kèm",
+	"mo_ta": "Bí đỏ nấu mềm cùng thịt bằm và hành ngò.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [
+	  "món nước"
+	],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0381",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0446",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Chè đậu xanh",
+	"danh_muc": "Tráng miệng",
+	"mo_ta": "Chè đậu xanh nấu mềm, vị ngọt dịu.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0382",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0447",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Chè khúc bạch",
+	"danh_muc": "Tráng miệng",
+	"mo_ta": "Chè khúc bạch mát lạnh với nhãn và hạnh nhân.",
+	"di_ung_co_ghi": [
+	  "hạt cây"
+	],
+	"di_ung_nghi_ngo": [
+	  "sữa"
+	],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0383",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0448",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Rau câu dừa",
+	"danh_muc": "Tráng miệng",
+	"mo_ta": "Rau câu vị dừa thanh mát, dùng lạnh.",
+	"di_ung_co_ghi": [],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0384",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0449",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  },
+  {
+	"ten_mon": "Sữa chua trái cây",
+	"danh_muc": "Tráng miệng",
+	"mo_ta": "Sữa chua mịn ăn cùng trái cây tươi theo mùa.",
+	"di_ung_co_ghi": [
+	  "sữa"
+	],
+	"di_ung_nghi_ngo": [],
+	"thit_co_ghi": [],
+	"che_bien": [],
+	"xep_loai_chay": false,
+	"bep_xac_nhan": false,
+	"bien_the": [
+	  {
+		"product_id": "SM-0385",
+		"phien_ban": "cay vừa"
+	  },
+	  {
+		"product_id": "SM-0450",
+		"phien_ban": "phần lớn"
+	  }
+	]
+  }
+]

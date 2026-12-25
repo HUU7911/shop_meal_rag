@@ -57,6 +57,7 @@ from mb_02_embedding.app.rag.types import (
     ToolResult,
 )
 from mb_02_embedding.app.rag.utils import apply_score_threshold, strip_accents, timed
+from mb_02_embedding.app.rag.tools.nutrition_search import nutrition_answer, parse_need
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)
@@ -189,6 +190,18 @@ class DefaultRAGEngine:
         if notice:
             prep.intent = Intent.PRODUCT_DETAIL
             prep.result = self._done(prep, notice, None)
+            return prep
+
+        if parse_need(question):
+            prep.intent = Intent.PRODUCT_SEARCH
+            answer = allergy_answer(question, request.history, contact, product_turn=True)
+            if not answer:
+                try:
+                    answer = await nutrition_answer(self.product_client, question)
+                except UpstreamUnavailableError:
+                    prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
+                    return prep
+            prep.result = self._done(prep, answer, None)
             return prep
 
         if indices := total_indices(question, request.history):

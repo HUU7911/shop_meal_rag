@@ -1,0 +1,5112 @@
+[
+  {
+    "product_id": "SM-0321",
+    "ten": "Trà đào cam sả ít cay",
+    "mon_goc": "Trà đào cam sả",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà đào thơm kết hợp cam tươi và sả",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 140,
+      "protein_g": 1,
+      "carbohydrates_g": 34,
+      "fat_g": 0,
+      "sodium_mg": 25,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0322",
+    "ten": "Trà sữa trân châu ít cay",
+    "mon_goc": "Trà sữa trân châu",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà sữa béo thơm với trân châu dai",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 5,
+      "carbohydrates_g": 55,
+      "fat_g": 10,
+      "sodium_mg": 120,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0323",
+    "ten": "Nước ép cam ít cay",
+    "mon_goc": "Nước ép cam",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Nước cam ép tươi, vị chua ngọt tự nhiên",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 115,
+      "protein_g": 2,
+      "carbohydrates_g": 26,
+      "fat_g": 0,
+      "sodium_mg": 5,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0324",
+    "ten": "Sinh tố bơ ít cay",
+    "mon_goc": "Sinh tố bơ",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Bơ xay mịn cùng sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 300,
+      "protein_g": 5,
+      "carbohydrates_g": 28,
+      "fat_g": 20,
+      "sodium_mg": 100,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0325",
+    "ten": "Cà phê sữa đá ít cay",
+    "mon_goc": "Cà phê sữa đá",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Cà phê pha phin đậm vị kết hợp sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 130,
+      "protein_g": 3,
+      "carbohydrates_g": 20,
+      "fat_g": 4,
+      "sodium_mg": 60,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0326",
+    "ten": "Phở bò cay vừa",
+    "mon_goc": "Phở bò",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng ninh từ xương bò, bánh phở mềm, thịt bò và hành thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 520,
+      "protein_g": 28,
+      "carbohydrates_g": 68,
+      "fat_g": 14,
+      "sodium_mg": 1050,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0327",
+    "ten": "Phở gà cay vừa",
+    "mon_goc": "Phở gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng gà thanh ngọt, bánh phở mềm, thịt gà xé và rau thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 450,
+      "protein_g": 30,
+      "carbohydrates_g": 65,
+      "fat_g": 8,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0328",
+    "ten": "Bún bò Huế cay vừa",
+    "mon_goc": "Bún bò Huế",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún sợi to ăn cùng nước dùng đậm đà, thịt bò, giò heo và sa tế",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò",
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 620,
+      "protein_g": 30,
+      "carbohydrates_g": 75,
+      "fat_g": 22,
+      "sodium_mg": 1450,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0329",
+    "ten": "Bún riêu cua cay vừa",
+    "mon_goc": "Bún riêu cua",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng chua dịu từ cà chua, riêu cua, đậu phụ và rau sống",
+    "di_ung_co_ghi": [
+      "cua",
+      "đậu nành"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 480,
+      "protein_g": 22,
+      "carbohydrates_g": 68,
+      "fat_g": 12,
+      "sodium_mg": 1250,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0330",
+    "ten": "Bún chả Hà Nội cay vừa",
+    "mon_goc": "Bún chả Hà Nội",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi dùng với chả thịt nướng, nước mắm chua ngọt và rau sống",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 30,
+      "carbohydrates_g": 85,
+      "fat_g": 20,
+      "sodium_mg": 1300,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0331",
+    "ten": "Bún thịt nướng cay vừa",
+    "mon_goc": "Bún thịt nướng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi ăn cùng thịt nướng, đồ chua, rau sống và nước mắm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 620,
+      "protein_g": 28,
+      "carbohydrates_g": 82,
+      "fat_g": 18,
+      "sodium_mg": 1150,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0332",
+    "ten": "Bún cá cay vừa",
+    "mon_goc": "Bún cá",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún ăn với cá chiên hoặc cá hấp, nước dùng thanh và rau thì là",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán",
+      "hấp",
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 470,
+      "protein_g": 25,
+      "carbohydrates_g": 70,
+      "fat_g": 10,
+      "sodium_mg": 1000,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0333",
+    "ten": "Bún mắm cay vừa",
+    "mon_goc": "Bún mắm",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước lèo mắm đặc trưng miền Tây, ăn cùng hải sản, thịt và rau",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "mực/nhuyễn thể",
+      "tôm"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 30,
+      "carbohydrates_g": 70,
+      "fat_g": 25,
+      "sodium_mg": 1800,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0334",
+    "ten": "Bún măng vịt cay vừa",
+    "mon_goc": "Bún măng vịt",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Thịt vịt mềm, măng giòn và nước dùng thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "vịt"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 560,
+      "protein_g": 28,
+      "carbohydrates_g": 70,
+      "fat_g": 16,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0335",
+    "ten": "Miến gà cay vừa",
+    "mon_goc": "Miến gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Miến dong trong, thịt gà xé, nước dùng gà và hành rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 420,
+      "protein_g": 28,
+      "carbohydrates_g": 62,
+      "fat_g": 8,
+      "sodium_mg": 900,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0336",
+    "ten": "Hủ tiếu Nam Vang cay vừa",
+    "mon_goc": "Hủ tiếu Nam Vang",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Hủ tiếu với tôm, thịt, trứng cút và nước dùng ngọt thanh",
+    "di_ung_co_ghi": [
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 500,
+      "protein_g": 25,
+      "carbohydrates_g": 72,
+      "fat_g": 12,
+      "sodium_mg": 1150,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0337",
+    "ten": "Mì Quảng cay vừa",
+    "mon_goc": "Mì Quảng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì sợi vàng với tôm thịt, nước dùng sánh, bánh tráng và rau sống",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 600,
+      "protein_g": 28,
+      "carbohydrates_g": 78,
+      "fat_g": 18,
+      "sodium_mg": 1150,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0338",
+    "ten": "Cơm tấm sườn cay vừa",
+    "mon_goc": "Cơm tấm sườn",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm tấm ăn cùng sườn nướng, bì, chả trứng và nước mắm",
+    "di_ung_co_ghi": [
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 760,
+      "protein_g": 32,
+      "carbohydrates_g": 90,
+      "fat_g": 28,
+      "sodium_mg": 1300,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0339",
+    "ten": "Cơm gà xối mỡ cay vừa",
+    "mon_goc": "Cơm gà xối mỡ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nóng ăn với đùi gà chiên giòn, dưa leo và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 820,
+      "protein_g": 32,
+      "carbohydrates_g": 90,
+      "fat_g": 35,
+      "sodium_mg": 1200,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0340",
+    "ten": "Cơm chiên hải sản cay vừa",
+    "mon_goc": "Cơm chiên hải sản",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang tơi với tôm, mực, trứng và rau củ",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)",
+      "mực/nhuyễn thể",
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 680,
+      "protein_g": 25,
+      "carbohydrates_g": 88,
+      "fat_g": 22,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0341",
+    "ten": "Cơm bò lúc lắc cay vừa",
+    "mon_goc": "Cơm bò lúc lắc",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Thịt bò áp chảo mềm, hành tây, ớt chuông và cơm trắng",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 32,
+      "carbohydrates_g": 78,
+      "fat_g": 20,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0342",
+    "ten": "Cơm cá kho tộ cay vừa",
+    "mon_goc": "Cơm cá kho tộ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cá kho trong niêu với nước màu, tiêu và gia vị đậm đà",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 620,
+      "protein_g": 28,
+      "carbohydrates_g": 82,
+      "fat_g": 16,
+      "sodium_mg": 1200,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0343",
+    "ten": "Cơm sườn non rim cay vừa",
+    "mon_goc": "Cơm sườn non rim",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Sườn non rim mặn ngọt ăn cùng cơm trắng và rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 700,
+      "protein_g": 30,
+      "carbohydrates_g": 82,
+      "fat_g": 24,
+      "sodium_mg": 1350,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0344",
+    "ten": "Cơm rang dưa bò cay vừa",
+    "mon_goc": "Cơm rang dưa bò",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang ăn cùng thịt bò xào dưa cải chua",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán",
+      "xào"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 680,
+      "protein_g": 25,
+      "carbohydrates_g": 88,
+      "fat_g": 20,
+      "sodium_mg": 1250,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0345",
+    "ten": "Cơm gà Hội An cay vừa",
+    "mon_goc": "Cơm gà Hội An",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nấu nước luộc gà, thịt gà xé, rau răm và hành phi",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 610,
+      "protein_g": 30,
+      "carbohydrates_g": 82,
+      "fat_g": 14,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0346",
+    "ten": "Bánh mì thịt nướng cay vừa",
+    "mon_goc": "Bánh mì thịt nướng",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì giòn kẹp thịt nướng, đồ chua, rau thơm và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 560,
+      "protein_g": 25,
+      "carbohydrates_g": 68,
+      "fat_g": 18,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0347",
+    "ten": "Bánh mì chả lụa cay vừa",
+    "mon_goc": "Bánh mì chả lụa",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì nóng kẹp chả lụa, pate, dưa leo và rau ngò",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 530,
+      "protein_g": 22,
+      "carbohydrates_g": 65,
+      "fat_g": 18,
+      "sodium_mg": 1250,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0348",
+    "ten": "Bánh cuốn cay vừa",
+    "mon_goc": "Bánh cuốn",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Bánh cuốn mỏng mềm với nhân thịt, mộc nhĩ, hành phi và nước chấm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 430,
+      "protein_g": 18,
+      "carbohydrates_g": 62,
+      "fat_g": 12,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0349",
+    "ten": "Bánh xèo cay vừa",
+    "mon_goc": "Bánh xèo",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh vàng giòn nhân tôm thịt, giá đỗ, dùng kèm rau và nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 520,
+      "protein_g": 18,
+      "carbohydrates_g": 55,
+      "fat_g": 25,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0350",
+    "ten": "Gỏi cuốn tôm thịt cay vừa",
+    "mon_goc": "Gỏi cuốn tôm thịt",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Bánh tráng cuốn tôm, thịt, bún và rau sống, kèm nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 300,
+      "protein_g": 18,
+      "carbohydrates_g": 42,
+      "fat_g": 6,
+      "sodium_mg": 650,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0351",
+    "ten": "Nem rán cay vừa",
+    "mon_goc": "Nem rán",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Nem cuốn nhân thịt và rau củ, chiên vàng giòn",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 420,
+      "protein_g": 14,
+      "carbohydrates_g": 38,
+      "fat_g": 24,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0352",
+    "ten": "Chả giò hải sản cay vừa",
+    "mon_goc": "Chả giò hải sản",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Chả giò nhân hải sản và rau củ, lớp vỏ giòn rụm",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "mực/nhuyễn thể"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 390,
+      "protein_g": 16,
+      "carbohydrates_g": 35,
+      "fat_g": 22,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0353",
+    "ten": "Cánh gà chiên nước mắm cay vừa",
+    "mon_goc": "Cánh gà chiên nước mắm",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Cánh gà chiên vàng áo sốt nước mắm tỏi thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 620,
+      "protein_g": 30,
+      "carbohydrates_g": 35,
+      "fat_g": 38,
+      "sodium_mg": 1150,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0354",
+    "ten": "Gà nướng mật ong cay vừa",
+    "mon_goc": "Gà nướng mật ong",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Gà ướp mật ong và gia vị, nướng thơm bên ngoài mềm bên trong",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 520,
+      "protein_g": 38,
+      "carbohydrates_g": 35,
+      "fat_g": 22,
+      "sodium_mg": 900,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0355",
+    "ten": "Sườn nướng BBQ cay vừa",
+    "mon_goc": "Sườn nướng BBQ",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Sườn heo ướp sốt BBQ, nướng mềm và đậm vị",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 32,
+      "carbohydrates_g": 38,
+      "fat_g": 38,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0356",
+    "ten": "Mực chiên giòn cay vừa",
+    "mon_goc": "Mực chiên giòn",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Mực tươi tẩm bột chiên giòn, dùng cùng sốt chấm",
+    "di_ung_co_ghi": [
+      "mực/nhuyễn thể"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 480,
+      "protein_g": 22,
+      "carbohydrates_g": 48,
+      "fat_g": 22,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0357",
+    "ten": "Tôm rang muối cay vừa",
+    "mon_goc": "Tôm rang muối",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Tôm rang với muối, sả và gia vị thơm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 28,
+      "carbohydrates_g": 8,
+      "fat_g": 20,
+      "sodium_mg": 1500,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0358",
+    "ten": "Cá basa kho cay vừa",
+    "mon_goc": "Cá basa kho",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Cá basa kho mềm với nước màu, tiêu và hành",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 420,
+      "protein_g": 28,
+      "carbohydrates_g": 48,
+      "fat_g": 14,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0359",
+    "ten": "Đậu hũ sốt cà cay vừa",
+    "mon_goc": "Đậu hũ sốt cà",
+    "danh_muc": "Món chay",
+    "mo_ta_nguon": "Đậu hũ mềm nấu cùng sốt cà chua và hành lá",
+    "di_ung_co_ghi": [
+      "đậu nành"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 280,
+      "protein_g": 15,
+      "carbohydrates_g": 22,
+      "fat_g": 14,
+      "sodium_mg": 650,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0360",
+    "ten": "Nấm xào thập cẩm cay vừa",
+    "mon_goc": "Nấm xào thập cẩm",
+    "danh_muc": "Món chay",
+    "mo_ta_nguon": "Các loại nấm xào cùng rau củ, nêm gia vị thanh nhẹ",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 240,
+      "protein_g": 9,
+      "carbohydrates_g": 22,
+      "fat_g": 14,
+      "sodium_mg": 650,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0361",
+    "ten": "Mì xào bò cay vừa",
+    "mon_goc": "Mì xào bò",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì xào với thịt bò, cải xanh và rau củ",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 28,
+      "carbohydrates_g": 78,
+      "fat_g": 22,
+      "sodium_mg": 1200,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0362",
+    "ten": "Mì Ý sốt bò bằm cay vừa",
+    "mon_goc": "Mì Ý sốt bò bằm",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì Ý dùng cùng sốt cà chua thịt bò bằm và phô mai",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 680,
+      "protein_g": 28,
+      "carbohydrates_g": 82,
+      "fat_g": 22,
+      "sodium_mg": 1050,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0363",
+    "ten": "Pizza phô mai cay vừa",
+    "mon_goc": "Pizza phô mai",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Đế bánh nướng phủ sốt cà chua và phô mai tan chảy",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 700,
+      "protein_g": 28,
+      "carbohydrates_g": 78,
+      "fat_g": 30,
+      "sodium_mg": 1350,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0364",
+    "ten": "Hamburger bò cay vừa",
+    "mon_goc": "Hamburger bò",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì kẹp bò áp chảo, rau xà lách, cà chua và sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 30,
+      "carbohydrates_g": 55,
+      "fat_g": 30,
+      "sodium_mg": 1200,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0365",
+    "ten": "Salad ức gà cay vừa",
+    "mon_goc": "Salad ức gà",
+    "danh_muc": "Món nhẹ",
+    "mo_ta_nguon": "Ức gà áp chảo ăn cùng rau xanh và sốt salad",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "sữa",
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 350,
+      "protein_g": 35,
+      "carbohydrates_g": 22,
+      "fat_g": 14,
+      "sodium_mg": 650,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0366",
+    "ten": "Khoai tây chiên cay vừa",
+    "mon_goc": "Khoai tây chiên",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Khoai tây cắt que chiên vàng, giòn bên ngoài mềm bên trong",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 430,
+      "protein_g": 6,
+      "carbohydrates_g": 55,
+      "fat_g": 22,
+      "sodium_mg": 500,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0367",
+    "ten": "Cháo sườn cay vừa",
+    "mon_goc": "Cháo sườn",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Cháo gạo ninh nhừ với sườn, ruốc và hành phi",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 380,
+      "protein_g": 18,
+      "carbohydrates_g": 48,
+      "fat_g": 12,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0368",
+    "ten": "Cháo gà cay vừa",
+    "mon_goc": "Cháo gà",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Cháo gạo nấu với nước dùng gà, thịt gà xé và hành",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 22,
+      "carbohydrates_g": 45,
+      "fat_g": 7,
+      "sodium_mg": 800,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0369",
+    "ten": "Súp cua cay vừa",
+    "mon_goc": "Súp cua",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Súp sánh nóng với thịt cua, trứng và rau củ",
+    "di_ung_co_ghi": [
+      "cua",
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 260,
+      "protein_g": 18,
+      "carbohydrates_g": 25,
+      "fat_g": 9,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0370",
+    "ten": "Bánh canh cua cay vừa",
+    "mon_goc": "Bánh canh cua",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bánh canh sợi dai trong nước dùng cua, thêm chả và hành",
+    "di_ung_co_ghi": [
+      "cua"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 520,
+      "protein_g": 24,
+      "carbohydrates_g": 68,
+      "fat_g": 16,
+      "sodium_mg": 1200,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0371",
+    "ten": "Bánh canh giò heo cay vừa",
+    "mon_goc": "Bánh canh giò heo",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bánh canh ăn với giò heo mềm và nước dùng đậm đà",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 650,
+      "protein_g": 25,
+      "carbohydrates_g": 72,
+      "fat_g": 25,
+      "sodium_mg": 1300,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0372",
+    "ten": "Bánh bèo cay vừa",
+    "mon_goc": "Bánh bèo",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh bèo mềm với tôm chấy, mỡ hành và nước mắm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 360,
+      "protein_g": 10,
+      "carbohydrates_g": 52,
+      "fat_g": 12,
+      "sodium_mg": 800,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0373",
+    "ten": "Bánh bột lọc cay vừa",
+    "mon_goc": "Bánh bột lọc",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh bột lọc dai trong với nhân tôm thịt và hành phi",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 390,
+      "protein_g": 12,
+      "carbohydrates_g": 58,
+      "fat_g": 12,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0374",
+    "ten": "Bánh khọt cay vừa",
+    "mon_goc": "Bánh khọt",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh nhỏ chiên giòn với tôm, nước cốt dừa và rau sống",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 460,
+      "protein_g": 14,
+      "carbohydrates_g": 42,
+      "fat_g": 26,
+      "sodium_mg": 850,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0375",
+    "ten": "Cá viên chiên cay vừa",
+    "mon_goc": "Cá viên chiên",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Cá viên chiên nóng dùng cùng tương ớt và sốt",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 420,
+      "protein_g": 14,
+      "carbohydrates_g": 42,
+      "fat_g": 22,
+      "sodium_mg": 1100,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0376",
+    "ten": "Há cảo hấp cay vừa",
+    "mon_goc": "Há cảo hấp",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Há cảo vỏ mỏng nhân tôm thịt, hấp nóng",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "hấp"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 300,
+      "protein_g": 14,
+      "carbohydrates_g": 38,
+      "fat_g": 9,
+      "sodium_mg": 650,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0377",
+    "ten": "Xíu mại sốt cà cay vừa",
+    "mon_goc": "Xíu mại sốt cà",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Viên thịt xíu mại mềm nấu trong sốt cà chua",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 380,
+      "protein_g": 20,
+      "carbohydrates_g": 28,
+      "fat_g": 20,
+      "sodium_mg": 950,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0378",
+    "ten": "Trứng cuộn cay vừa",
+    "mon_goc": "Trứng cuộn",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Trứng đánh đều cuộn lớp mềm, nêm gia vị vừa ăn",
+    "di_ung_co_ghi": [
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 220,
+      "protein_g": 14,
+      "carbohydrates_g": 4,
+      "fat_g": 16,
+      "sodium_mg": 450,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0379",
+    "ten": "Rau muống xào tỏi cay vừa",
+    "mon_goc": "Rau muống xào tỏi",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Rau muống xào nhanh với tỏi thơm và gia vị",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 130,
+      "protein_g": 4,
+      "carbohydrates_g": 10,
+      "fat_g": 8,
+      "sodium_mg": 500,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0380",
+    "ten": "Canh chua cá cay vừa",
+    "mon_goc": "Canh chua cá",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Canh chua nấu cá với cà chua, dứa, me và rau thơm",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 180,
+      "protein_g": 16,
+      "carbohydrates_g": 18,
+      "fat_g": 6,
+      "sodium_mg": 700,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0381",
+    "ten": "Canh bí đỏ thịt bằm cay vừa",
+    "mon_goc": "Canh bí đỏ thịt bằm",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Bí đỏ nấu mềm cùng thịt bằm và hành ngò",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Cay vừa",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 190,
+      "protein_g": 12,
+      "carbohydrates_g": 20,
+      "fat_g": 7,
+      "sodium_mg": 550,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0382",
+    "ten": "Chè đậu xanh cay vừa",
+    "mon_goc": "Chè đậu xanh",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Chè đậu xanh nấu mềm, vị ngọt dịu",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 280,
+      "protein_g": 8,
+      "carbohydrates_g": 48,
+      "fat_g": 7,
+      "sodium_mg": 120,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0383",
+    "ten": "Chè khúc bạch cay vừa",
+    "mon_goc": "Chè khúc bạch",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Chè khúc bạch mát lạnh với nhãn và hạnh nhân",
+    "di_ung_co_ghi": [
+      "hạt cây"
+    ],
+    "di_ung_can_xac_nhan": [
+      "sữa"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 300,
+      "protein_g": 6,
+      "carbohydrates_g": 38,
+      "fat_g": 14,
+      "sodium_mg": 100,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0384",
+    "ten": "Rau câu dừa cay vừa",
+    "mon_goc": "Rau câu dừa",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Rau câu vị dừa thanh mát, dùng lạnh",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 190,
+      "protein_g": 2,
+      "carbohydrates_g": 35,
+      "fat_g": 6,
+      "sodium_mg": 80,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0385",
+    "ten": "Sữa chua trái cây cay vừa",
+    "mon_goc": "Sữa chua trái cây",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Sữa chua mịn ăn cùng trái cây tươi theo mùa",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 180,
+      "protein_g": 6,
+      "carbohydrates_g": 30,
+      "fat_g": 4,
+      "sodium_mg": 90,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0386",
+    "ten": "Trà đào cam sả cay vừa",
+    "mon_goc": "Trà đào cam sả",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà đào thơm kết hợp cam tươi và sả",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 140,
+      "protein_g": 1,
+      "carbohydrates_g": 34,
+      "fat_g": 0,
+      "sodium_mg": 25,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0387",
+    "ten": "Trà sữa trân châu cay vừa",
+    "mon_goc": "Trà sữa trân châu",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà sữa béo thơm với trân châu dai",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 5,
+      "carbohydrates_g": 55,
+      "fat_g": 10,
+      "sodium_mg": 120,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0388",
+    "ten": "Nước ép cam cay vừa",
+    "mon_goc": "Nước ép cam",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Nước cam ép tươi, vị chua ngọt tự nhiên",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 115,
+      "protein_g": 2,
+      "carbohydrates_g": 26,
+      "fat_g": 0,
+      "sodium_mg": 5,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0389",
+    "ten": "Sinh tố bơ cay vừa",
+    "mon_goc": "Sinh tố bơ",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Bơ xay mịn cùng sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 300,
+      "protein_g": 5,
+      "carbohydrates_g": 28,
+      "fat_g": 20,
+      "sodium_mg": 100,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0390",
+    "ten": "Cà phê sữa đá cay vừa",
+    "mon_goc": "Cà phê sữa đá",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Cà phê pha phin đậm vị kết hợp sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "khẩu phần tiêu chuẩn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 130,
+      "protein_g": 3,
+      "carbohydrates_g": 20,
+      "fat_g": 4,
+      "sodium_mg": 60,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0391",
+    "ten": "Phở bò phần lớn",
+    "mon_goc": "Phở bò",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng ninh từ xương bò, bánh phở mềm, thịt bò và hành thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 614,
+      "protein_g": 33,
+      "carbohydrates_g": 80,
+      "fat_g": 17,
+      "sodium_mg": 1239,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0392",
+    "ten": "Phở gà phần lớn",
+    "mon_goc": "Phở gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng gà thanh ngọt, bánh phở mềm, thịt gà xé và rau thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 531,
+      "protein_g": 35,
+      "carbohydrates_g": 77,
+      "fat_g": 9,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0393",
+    "ten": "Bún bò Huế phần lớn",
+    "mon_goc": "Bún bò Huế",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún sợi to ăn cùng nước dùng đậm đà, thịt bò, giò heo và sa tế",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò",
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 732,
+      "protein_g": 35,
+      "carbohydrates_g": 88,
+      "fat_g": 26,
+      "sodium_mg": 1711,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0394",
+    "ten": "Bún riêu cua phần lớn",
+    "mon_goc": "Bún riêu cua",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng chua dịu từ cà chua, riêu cua, đậu phụ và rau sống",
+    "di_ung_co_ghi": [
+      "cua",
+      "đậu nành"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 566,
+      "protein_g": 26,
+      "carbohydrates_g": 80,
+      "fat_g": 14,
+      "sodium_mg": 1475,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0395",
+    "ten": "Bún chả Hà Nội phần lớn",
+    "mon_goc": "Bún chả Hà Nội",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi dùng với chả thịt nướng, nước mắm chua ngọt và rau sống",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 35,
+      "carbohydrates_g": 100,
+      "fat_g": 24,
+      "sodium_mg": 1534,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0396",
+    "ten": "Bún thịt nướng phần lớn",
+    "mon_goc": "Bún thịt nướng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi ăn cùng thịt nướng, đồ chua, rau sống và nước mắm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 732,
+      "protein_g": 33,
+      "carbohydrates_g": 97,
+      "fat_g": 21,
+      "sodium_mg": 1357,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0397",
+    "ten": "Bún cá phần lớn",
+    "mon_goc": "Bún cá",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún ăn với cá chiên hoặc cá hấp, nước dùng thanh và rau thì là",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán",
+      "hấp",
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 555,
+      "protein_g": 30,
+      "carbohydrates_g": 83,
+      "fat_g": 12,
+      "sodium_mg": 1180,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0398",
+    "ten": "Bún mắm phần lớn",
+    "mon_goc": "Bún mắm",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước lèo mắm đặc trưng miền Tây, ăn cùng hải sản, thịt và rau",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "mực/nhuyễn thể",
+      "tôm"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 35,
+      "carbohydrates_g": 83,
+      "fat_g": 30,
+      "sodium_mg": 2124,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0399",
+    "ten": "Bún măng vịt phần lớn",
+    "mon_goc": "Bún măng vịt",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Thịt vịt mềm, măng giòn và nước dùng thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "vịt"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 661,
+      "protein_g": 33,
+      "carbohydrates_g": 83,
+      "fat_g": 19,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0400",
+    "ten": "Miến gà phần lớn",
+    "mon_goc": "Miến gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Miến dong trong, thịt gà xé, nước dùng gà và hành rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 496,
+      "protein_g": 33,
+      "carbohydrates_g": 73,
+      "fat_g": 9,
+      "sodium_mg": 1062,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0401",
+    "ten": "Hủ tiếu Nam Vang phần lớn",
+    "mon_goc": "Hủ tiếu Nam Vang",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Hủ tiếu với tôm, thịt, trứng cút và nước dùng ngọt thanh",
+    "di_ung_co_ghi": [
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 590,
+      "protein_g": 30,
+      "carbohydrates_g": 85,
+      "fat_g": 14,
+      "sodium_mg": 1357,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0402",
+    "ten": "Mì Quảng phần lớn",
+    "mon_goc": "Mì Quảng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì sợi vàng với tôm thịt, nước dùng sánh, bánh tráng và rau sống",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 708,
+      "protein_g": 33,
+      "carbohydrates_g": 92,
+      "fat_g": 21,
+      "sodium_mg": 1357,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0403",
+    "ten": "Cơm tấm sườn phần lớn",
+    "mon_goc": "Cơm tấm sườn",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm tấm ăn cùng sườn nướng, bì, chả trứng và nước mắm",
+    "di_ung_co_ghi": [
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 897,
+      "protein_g": 38,
+      "carbohydrates_g": 106,
+      "fat_g": 33,
+      "sodium_mg": 1534,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0404",
+    "ten": "Cơm gà xối mỡ phần lớn",
+    "mon_goc": "Cơm gà xối mỡ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nóng ăn với đùi gà chiên giòn, dưa leo và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 968,
+      "protein_g": 38,
+      "carbohydrates_g": 106,
+      "fat_g": 41,
+      "sodium_mg": 1416,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0405",
+    "ten": "Cơm chiên hải sản phần lớn",
+    "mon_goc": "Cơm chiên hải sản",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang tơi với tôm, mực, trứng và rau củ",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)",
+      "mực/nhuyễn thể",
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 802,
+      "protein_g": 30,
+      "carbohydrates_g": 104,
+      "fat_g": 26,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0406",
+    "ten": "Cơm bò lúc lắc phần lớn",
+    "mon_goc": "Cơm bò lúc lắc",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Thịt bò áp chảo mềm, hành tây, ớt chuông và cơm trắng",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 38,
+      "carbohydrates_g": 92,
+      "fat_g": 24,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0407",
+    "ten": "Cơm cá kho tộ phần lớn",
+    "mon_goc": "Cơm cá kho tộ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cá kho trong niêu với nước màu, tiêu và gia vị đậm đà",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 732,
+      "protein_g": 33,
+      "carbohydrates_g": 97,
+      "fat_g": 19,
+      "sodium_mg": 1416,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0408",
+    "ten": "Cơm sườn non rim phần lớn",
+    "mon_goc": "Cơm sườn non rim",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Sườn non rim mặn ngọt ăn cùng cơm trắng và rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 826,
+      "protein_g": 35,
+      "carbohydrates_g": 97,
+      "fat_g": 28,
+      "sodium_mg": 1593,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0409",
+    "ten": "Cơm rang dưa bò phần lớn",
+    "mon_goc": "Cơm rang dưa bò",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang ăn cùng thịt bò xào dưa cải chua",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán",
+      "xào"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 802,
+      "protein_g": 30,
+      "carbohydrates_g": 104,
+      "fat_g": 24,
+      "sodium_mg": 1475,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0410",
+    "ten": "Cơm gà Hội An phần lớn",
+    "mon_goc": "Cơm gà Hội An",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nấu nước luộc gà, thịt gà xé, rau răm và hành phi",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 720,
+      "protein_g": 35,
+      "carbohydrates_g": 97,
+      "fat_g": 17,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0411",
+    "ten": "Bánh mì thịt nướng phần lớn",
+    "mon_goc": "Bánh mì thịt nướng",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì giòn kẹp thịt nướng, đồ chua, rau thơm và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 661,
+      "protein_g": 30,
+      "carbohydrates_g": 80,
+      "fat_g": 21,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0412",
+    "ten": "Bánh mì chả lụa phần lớn",
+    "mon_goc": "Bánh mì chả lụa",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì nóng kẹp chả lụa, pate, dưa leo và rau ngò",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 625,
+      "protein_g": 26,
+      "carbohydrates_g": 77,
+      "fat_g": 21,
+      "sodium_mg": 1475,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0413",
+    "ten": "Bánh cuốn phần lớn",
+    "mon_goc": "Bánh cuốn",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Bánh cuốn mỏng mềm với nhân thịt, mộc nhĩ, hành phi và nước chấm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 507,
+      "protein_g": 21,
+      "carbohydrates_g": 73,
+      "fat_g": 14,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0414",
+    "ten": "Bánh xèo phần lớn",
+    "mon_goc": "Bánh xèo",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh vàng giòn nhân tôm thịt, giá đỗ, dùng kèm rau và nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 614,
+      "protein_g": 21,
+      "carbohydrates_g": 65,
+      "fat_g": 30,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0415",
+    "ten": "Gỏi cuốn tôm thịt phần lớn",
+    "mon_goc": "Gỏi cuốn tôm thịt",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Bánh tráng cuốn tôm, thịt, bún và rau sống, kèm nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 354,
+      "protein_g": 21,
+      "carbohydrates_g": 50,
+      "fat_g": 7,
+      "sodium_mg": 767,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0416",
+    "ten": "Nem rán phần lớn",
+    "mon_goc": "Nem rán",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Nem cuốn nhân thịt và rau củ, chiên vàng giòn",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 496,
+      "protein_g": 17,
+      "carbohydrates_g": 45,
+      "fat_g": 28,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0417",
+    "ten": "Chả giò hải sản phần lớn",
+    "mon_goc": "Chả giò hải sản",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Chả giò nhân hải sản và rau củ, lớp vỏ giòn rụm",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "mực/nhuyễn thể"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 460,
+      "protein_g": 19,
+      "carbohydrates_g": 41,
+      "fat_g": 26,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0418",
+    "ten": "Cánh gà chiên nước mắm phần lớn",
+    "mon_goc": "Cánh gà chiên nước mắm",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Cánh gà chiên vàng áo sốt nước mắm tỏi thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 732,
+      "protein_g": 35,
+      "carbohydrates_g": 41,
+      "fat_g": 45,
+      "sodium_mg": 1357,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0419",
+    "ten": "Gà nướng mật ong phần lớn",
+    "mon_goc": "Gà nướng mật ong",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Gà ướp mật ong và gia vị, nướng thơm bên ngoài mềm bên trong",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 614,
+      "protein_g": 45,
+      "carbohydrates_g": 41,
+      "fat_g": 26,
+      "sodium_mg": 1062,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0420",
+    "ten": "Sườn nướng BBQ phần lớn",
+    "mon_goc": "Sườn nướng BBQ",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Sườn heo ướp sốt BBQ, nướng mềm và đậm vị",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 38,
+      "carbohydrates_g": 45,
+      "fat_g": 45,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0421",
+    "ten": "Mực chiên giòn phần lớn",
+    "mon_goc": "Mực chiên giòn",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Mực tươi tẩm bột chiên giòn, dùng cùng sốt chấm",
+    "di_ung_co_ghi": [
+      "mực/nhuyễn thể"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 566,
+      "protein_g": 26,
+      "carbohydrates_g": 57,
+      "fat_g": 26,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0422",
+    "ten": "Tôm rang muối phần lớn",
+    "mon_goc": "Tôm rang muối",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Tôm rang với muối, sả và gia vị thơm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 389,
+      "protein_g": 33,
+      "carbohydrates_g": 9,
+      "fat_g": 24,
+      "sodium_mg": 1770,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0423",
+    "ten": "Cá basa kho phần lớn",
+    "mon_goc": "Cá basa kho",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Cá basa kho mềm với nước màu, tiêu và hành",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 496,
+      "protein_g": 33,
+      "carbohydrates_g": 57,
+      "fat_g": 17,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0424",
+    "ten": "Đậu hũ sốt cà phần lớn",
+    "mon_goc": "Đậu hũ sốt cà",
+    "danh_muc": "Món chay",
+    "mo_ta_nguon": "Đậu hũ mềm nấu cùng sốt cà chua và hành lá",
+    "di_ung_co_ghi": [
+      "đậu nành"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 18,
+      "carbohydrates_g": 26,
+      "fat_g": 17,
+      "sodium_mg": 767,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0425",
+    "ten": "Nấm xào thập cẩm phần lớn",
+    "mon_goc": "Nấm xào thập cẩm",
+    "danh_muc": "Món chay",
+    "mo_ta_nguon": "Các loại nấm xào cùng rau củ, nêm gia vị thanh nhẹ",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 283,
+      "protein_g": 11,
+      "carbohydrates_g": 26,
+      "fat_g": 17,
+      "sodium_mg": 767,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0426",
+    "ten": "Mì xào bò phần lớn",
+    "mon_goc": "Mì xào bò",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì xào với thịt bò, cải xanh và rau củ",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 33,
+      "carbohydrates_g": 92,
+      "fat_g": 26,
+      "sodium_mg": 1416,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0427",
+    "ten": "Mì Ý sốt bò bằm phần lớn",
+    "mon_goc": "Mì Ý sốt bò bằm",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì Ý dùng cùng sốt cà chua thịt bò bằm và phô mai",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 802,
+      "protein_g": 33,
+      "carbohydrates_g": 97,
+      "fat_g": 26,
+      "sodium_mg": 1239,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0428",
+    "ten": "Pizza phô mai phần lớn",
+    "mon_goc": "Pizza phô mai",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Đế bánh nướng phủ sốt cà chua và phô mai tan chảy",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 826,
+      "protein_g": 33,
+      "carbohydrates_g": 92,
+      "fat_g": 35,
+      "sodium_mg": 1593,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0429",
+    "ten": "Hamburger bò phần lớn",
+    "mon_goc": "Hamburger bò",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì kẹp bò áp chảo, rau xà lách, cà chua và sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 35,
+      "carbohydrates_g": 65,
+      "fat_g": 35,
+      "sodium_mg": 1416,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0430",
+    "ten": "Salad ức gà phần lớn",
+    "mon_goc": "Salad ức gà",
+    "danh_muc": "Món nhẹ",
+    "mo_ta_nguon": "Ức gà áp chảo ăn cùng rau xanh và sốt salad",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "sữa",
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 413,
+      "protein_g": 41,
+      "carbohydrates_g": 26,
+      "fat_g": 17,
+      "sodium_mg": 767,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0431",
+    "ten": "Khoai tây chiên phần lớn",
+    "mon_goc": "Khoai tây chiên",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Khoai tây cắt que chiên vàng, giòn bên ngoài mềm bên trong",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 507,
+      "protein_g": 7,
+      "carbohydrates_g": 65,
+      "fat_g": 26,
+      "sodium_mg": 590,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0432",
+    "ten": "Cháo sườn phần lớn",
+    "mon_goc": "Cháo sườn",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Cháo gạo ninh nhừ với sườn, ruốc và hành phi",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 448,
+      "protein_g": 21,
+      "carbohydrates_g": 57,
+      "fat_g": 14,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0433",
+    "ten": "Cháo gà phần lớn",
+    "mon_goc": "Cháo gà",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Cháo gạo nấu với nước dùng gà, thịt gà xé và hành",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 389,
+      "protein_g": 26,
+      "carbohydrates_g": 53,
+      "fat_g": 8,
+      "sodium_mg": 944,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0434",
+    "ten": "Súp cua phần lớn",
+    "mon_goc": "Súp cua",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Súp sánh nóng với thịt cua, trứng và rau củ",
+    "di_ung_co_ghi": [
+      "cua",
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 307,
+      "protein_g": 21,
+      "carbohydrates_g": 30,
+      "fat_g": 11,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0435",
+    "ten": "Bánh canh cua phần lớn",
+    "mon_goc": "Bánh canh cua",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bánh canh sợi dai trong nước dùng cua, thêm chả và hành",
+    "di_ung_co_ghi": [
+      "cua"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 614,
+      "protein_g": 28,
+      "carbohydrates_g": 80,
+      "fat_g": 19,
+      "sodium_mg": 1416,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0436",
+    "ten": "Bánh canh giò heo phần lớn",
+    "mon_goc": "Bánh canh giò heo",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bánh canh ăn với giò heo mềm và nước dùng đậm đà",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 767,
+      "protein_g": 30,
+      "carbohydrates_g": 85,
+      "fat_g": 30,
+      "sodium_mg": 1534,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0437",
+    "ten": "Bánh bèo phần lớn",
+    "mon_goc": "Bánh bèo",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh bèo mềm với tôm chấy, mỡ hành và nước mắm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 425,
+      "protein_g": 12,
+      "carbohydrates_g": 61,
+      "fat_g": 14,
+      "sodium_mg": 944,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0438",
+    "ten": "Bánh bột lọc phần lớn",
+    "mon_goc": "Bánh bột lọc",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh bột lọc dai trong với nhân tôm thịt và hành phi",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 460,
+      "protein_g": 14,
+      "carbohydrates_g": 68,
+      "fat_g": 14,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0439",
+    "ten": "Bánh khọt phần lớn",
+    "mon_goc": "Bánh khọt",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh nhỏ chiên giòn với tôm, nước cốt dừa và rau sống",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 543,
+      "protein_g": 17,
+      "carbohydrates_g": 50,
+      "fat_g": 31,
+      "sodium_mg": 1003,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0440",
+    "ten": "Cá viên chiên phần lớn",
+    "mon_goc": "Cá viên chiên",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Cá viên chiên nóng dùng cùng tương ớt và sốt",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 496,
+      "protein_g": 17,
+      "carbohydrates_g": 50,
+      "fat_g": 26,
+      "sodium_mg": 1298,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0441",
+    "ten": "Há cảo hấp phần lớn",
+    "mon_goc": "Há cảo hấp",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Há cảo vỏ mỏng nhân tôm thịt, hấp nóng",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "hấp"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 354,
+      "protein_g": 17,
+      "carbohydrates_g": 45,
+      "fat_g": 11,
+      "sodium_mg": 767,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0442",
+    "ten": "Xíu mại sốt cà phần lớn",
+    "mon_goc": "Xíu mại sốt cà",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Viên thịt xíu mại mềm nấu trong sốt cà chua",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "trứng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 448,
+      "protein_g": 24,
+      "carbohydrates_g": 33,
+      "fat_g": 24,
+      "sodium_mg": 1121,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0443",
+    "ten": "Trứng cuộn phần lớn",
+    "mon_goc": "Trứng cuộn",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Trứng đánh đều cuộn lớp mềm, nêm gia vị vừa ăn",
+    "di_ung_co_ghi": [
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 260,
+      "protein_g": 17,
+      "carbohydrates_g": 5,
+      "fat_g": 19,
+      "sodium_mg": 531,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0444",
+    "ten": "Rau muống xào tỏi phần lớn",
+    "mon_goc": "Rau muống xào tỏi",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Rau muống xào nhanh với tỏi thơm và gia vị",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "xào"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 153,
+      "protein_g": 5,
+      "carbohydrates_g": 12,
+      "fat_g": 9,
+      "sodium_mg": 590,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0445",
+    "ten": "Canh chua cá phần lớn",
+    "mon_goc": "Canh chua cá",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Canh chua nấu cá với cà chua, dứa, me và rau thơm",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 212,
+      "protein_g": 19,
+      "carbohydrates_g": 21,
+      "fat_g": 7,
+      "sodium_mg": 826,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0446",
+    "ten": "Canh bí đỏ thịt bằm phần lớn",
+    "mon_goc": "Canh bí đỏ thịt bằm",
+    "danh_muc": "Món ăn kèm",
+    "mo_ta_nguon": "Bí đỏ nấu mềm cùng thịt bằm và hành ngò",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần lớn",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 224,
+      "protein_g": 14,
+      "carbohydrates_g": 24,
+      "fat_g": 8,
+      "sodium_mg": 649,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0447",
+    "ten": "Chè đậu xanh phần lớn",
+    "mon_goc": "Chè đậu xanh",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Chè đậu xanh nấu mềm, vị ngọt dịu",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 330,
+      "protein_g": 9,
+      "carbohydrates_g": 57,
+      "fat_g": 8,
+      "sodium_mg": 142,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0448",
+    "ten": "Chè khúc bạch phần lớn",
+    "mon_goc": "Chè khúc bạch",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Chè khúc bạch mát lạnh với nhãn và hạnh nhân",
+    "di_ung_co_ghi": [
+      "hạt cây"
+    ],
+    "di_ung_can_xac_nhan": [
+      "sữa"
+    ],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 354,
+      "protein_g": 7,
+      "carbohydrates_g": 45,
+      "fat_g": 17,
+      "sodium_mg": 118,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0449",
+    "ten": "Rau câu dừa phần lớn",
+    "mon_goc": "Rau câu dừa",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Rau câu vị dừa thanh mát, dùng lạnh",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 224,
+      "protein_g": 2,
+      "carbohydrates_g": 41,
+      "fat_g": 7,
+      "sodium_mg": 94,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0450",
+    "ten": "Sữa chua trái cây phần lớn",
+    "mon_goc": "Sữa chua trái cây",
+    "danh_muc": "Tráng miệng",
+    "mo_ta_nguon": "Sữa chua mịn ăn cùng trái cây tươi theo mùa",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 212,
+      "protein_g": 7,
+      "carbohydrates_g": 35,
+      "fat_g": 5,
+      "sodium_mg": 106,
+      "fiber_g_estimate": 2
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0451",
+    "ten": "Trà đào cam sả phần lớn",
+    "mon_goc": "Trà đào cam sả",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà đào thơm kết hợp cam tươi và sả",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 165,
+      "protein_g": 1,
+      "carbohydrates_g": 40,
+      "fat_g": 0,
+      "sodium_mg": 30,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0452",
+    "ten": "Trà sữa trân châu phần lớn",
+    "mon_goc": "Trà sữa trân châu",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Trà sữa béo thơm với trân châu dai",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 389,
+      "protein_g": 6,
+      "carbohydrates_g": 65,
+      "fat_g": 12,
+      "sodium_mg": 142,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0453",
+    "ten": "Nước ép cam phần lớn",
+    "mon_goc": "Nước ép cam",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Nước cam ép tươi, vị chua ngọt tự nhiên",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 136,
+      "protein_g": 2,
+      "carbohydrates_g": 31,
+      "fat_g": 0,
+      "sodium_mg": 6,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0454",
+    "ten": "Sinh tố bơ phần lớn",
+    "mon_goc": "Sinh tố bơ",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Bơ xay mịn cùng sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 354,
+      "protein_g": 6,
+      "carbohydrates_g": 33,
+      "fat_g": 24,
+      "sodium_mg": 118,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0455",
+    "ten": "Cà phê sữa đá phần lớn",
+    "mon_goc": "Cà phê sữa đá",
+    "danh_muc": "Đồ uống",
+    "mo_ta_nguon": "Cà phê pha phin đậm vị kết hợp sữa và đá",
+    "di_ung_co_ghi": [
+      "sữa"
+    ],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "can_xac_nhan",
+    "khau_phan": "phần lớn",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": null,
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 153,
+      "protein_g": 4,
+      "carbohydrates_g": 24,
+      "fat_g": 5,
+      "sodium_mg": 71,
+      "fiber_g_estimate": 1
+    },
+    "dip_an": [
+      "Bữa phụ",
+      "Dùng kèm bữa chính tùy nhu cầu"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0456",
+    "ten": "Phở bò phần nhỏ",
+    "mon_goc": "Phở bò",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng ninh từ xương bò, bánh phở mềm, thịt bò và hành thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 406,
+      "protein_g": 22,
+      "carbohydrates_g": 53,
+      "fat_g": 11,
+      "sodium_mg": 819,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0457",
+    "ten": "Phở gà phần nhỏ",
+    "mon_goc": "Phở gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng gà thanh ngọt, bánh phở mềm, thịt gà xé và rau thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 351,
+      "protein_g": 23,
+      "carbohydrates_g": 51,
+      "fat_g": 6,
+      "sodium_mg": 741,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0458",
+    "ten": "Bún bò Huế phần nhỏ",
+    "mon_goc": "Bún bò Huế",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún sợi to ăn cùng nước dùng đậm đà, thịt bò, giò heo và sa tế",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "bò",
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 484,
+      "protein_g": 23,
+      "carbohydrates_g": 58,
+      "fat_g": 17,
+      "sodium_mg": 1131,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0459",
+    "ten": "Bún riêu cua phần nhỏ",
+    "mon_goc": "Bún riêu cua",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước dùng chua dịu từ cà chua, riêu cua, đậu phụ và rau sống",
+    "di_ung_co_ghi": [
+      "cua",
+      "đậu nành"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 374,
+      "protein_g": 17,
+      "carbohydrates_g": 53,
+      "fat_g": 9,
+      "sodium_mg": 975,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0460",
+    "ten": "Bún chả Hà Nội phần nhỏ",
+    "mon_goc": "Bún chả Hà Nội",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi dùng với chả thịt nướng, nước mắm chua ngọt và rau sống",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 507,
+      "protein_g": 23,
+      "carbohydrates_g": 66,
+      "fat_g": 16,
+      "sodium_mg": 1014,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0461",
+    "ten": "Bún thịt nướng phần nhỏ",
+    "mon_goc": "Bún thịt nướng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Bún tươi ăn cùng thịt nướng, đồ chua, rau sống và nước mắm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 484,
+      "protein_g": 22,
+      "carbohydrates_g": 64,
+      "fat_g": 14,
+      "sodium_mg": 897,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0462",
+    "ten": "Bún cá phần nhỏ",
+    "mon_goc": "Bún cá",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Bún ăn với cá chiên hoặc cá hấp, nước dùng thanh và rau thì là",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "chiên/rán",
+      "hấp",
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 367,
+      "protein_g": 20,
+      "carbohydrates_g": 55,
+      "fat_g": 8,
+      "sodium_mg": 780,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0463",
+    "ten": "Bún mắm phần nhỏ",
+    "mon_goc": "Bún mắm",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Nước lèo mắm đặc trưng miền Tây, ăn cùng hải sản, thịt và rau",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "mực/nhuyễn thể",
+      "tôm"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 507,
+      "protein_g": 23,
+      "carbohydrates_g": 55,
+      "fat_g": 20,
+      "sodium_mg": 1404,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0464",
+    "ten": "Bún măng vịt phần nhỏ",
+    "mon_goc": "Bún măng vịt",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Thịt vịt mềm, măng giòn và nước dùng thơm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "vịt"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 437,
+      "protein_g": 22,
+      "carbohydrates_g": 55,
+      "fat_g": 12,
+      "sodium_mg": 858,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0465",
+    "ten": "Miến gà phần nhỏ",
+    "mon_goc": "Miến gà",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Miến dong trong, thịt gà xé, nước dùng gà và hành rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 328,
+      "protein_g": 22,
+      "carbohydrates_g": 48,
+      "fat_g": 6,
+      "sodium_mg": 702,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0466",
+    "ten": "Hủ tiếu Nam Vang phần nhỏ",
+    "mon_goc": "Hủ tiếu Nam Vang",
+    "danh_muc": "Món nước",
+    "mo_ta_nguon": "Hủ tiếu với tôm, thịt, trứng cút và nước dùng ngọt thanh",
+    "di_ung_co_ghi": [
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 390,
+      "protein_g": 20,
+      "carbohydrates_g": 56,
+      "fat_g": 9,
+      "sodium_mg": 897,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0467",
+    "ten": "Mì Quảng phần nhỏ",
+    "mon_goc": "Mì Quảng",
+    "danh_muc": "Món chính",
+    "mo_ta_nguon": "Mì sợi vàng với tôm thịt, nước dùng sánh, bánh tráng và rau sống",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "món nước"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 468,
+      "protein_g": 22,
+      "carbohydrates_g": 61,
+      "fat_g": 14,
+      "sodium_mg": 897,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0468",
+    "ten": "Cơm tấm sườn phần nhỏ",
+    "mon_goc": "Cơm tấm sườn",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm tấm ăn cùng sườn nướng, bì, chả trứng và nước mắm",
+    "di_ung_co_ghi": [
+      "trứng"
+    ],
+    "di_ung_can_xac_nhan": [
+      "cá",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 593,
+      "protein_g": 25,
+      "carbohydrates_g": 70,
+      "fat_g": 22,
+      "sodium_mg": 1014,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0469",
+    "ten": "Cơm gà xối mỡ phần nhỏ",
+    "mon_goc": "Cơm gà xối mỡ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nóng ăn với đùi gà chiên giòn, dưa leo và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 640,
+      "protein_g": 25,
+      "carbohydrates_g": 70,
+      "fat_g": 27,
+      "sodium_mg": 936,
+      "fiber_g_estimate": 5
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0470",
+    "ten": "Cơm chiên hải sản phần nhỏ",
+    "mon_goc": "Cơm chiên hải sản",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang tơi với tôm, mực, trứng và rau củ",
+    "di_ung_co_ghi": [
+      "hải sản (chưa rõ loại)",
+      "mực/nhuyễn thể",
+      "trứng",
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "chiên/rán"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 530,
+      "protein_g": 20,
+      "carbohydrates_g": 69,
+      "fat_g": 17,
+      "sodium_mg": 858,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0471",
+    "ten": "Cơm bò lúc lắc phần nhỏ",
+    "mon_goc": "Cơm bò lúc lắc",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Thịt bò áp chảo mềm, hành tây, ớt chuông và cơm trắng",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 507,
+      "protein_g": 25,
+      "carbohydrates_g": 61,
+      "fat_g": 16,
+      "sodium_mg": 741,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0472",
+    "ten": "Cơm cá kho tộ phần nhỏ",
+    "mon_goc": "Cơm cá kho tộ",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cá kho trong niêu với nước màu, tiêu và gia vị đậm đà",
+    "di_ung_co_ghi": [
+      "cá"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 484,
+      "protein_g": 22,
+      "carbohydrates_g": 64,
+      "fat_g": 12,
+      "sodium_mg": 936,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0473",
+    "ten": "Cơm sườn non rim phần nhỏ",
+    "mon_goc": "Cơm sườn non rim",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Sườn non rim mặn ngọt ăn cùng cơm trắng và rau",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "kho/rim"
+    ],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 546,
+      "protein_g": 23,
+      "carbohydrates_g": 64,
+      "fat_g": 19,
+      "sodium_mg": 1053,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0474",
+    "ten": "Cơm rang dưa bò phần nhỏ",
+    "mon_goc": "Cơm rang dưa bò",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm rang ăn cùng thịt bò xào dưa cải chua",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "chiên/rán",
+      "xào"
+    ],
+    "thit": [
+      "bò"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 530,
+      "protein_g": 20,
+      "carbohydrates_g": 69,
+      "fat_g": 16,
+      "sodium_mg": 975,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0475",
+    "ten": "Cơm gà Hội An phần nhỏ",
+    "mon_goc": "Cơm gà Hội An",
+    "danh_muc": "Cơm",
+    "mo_ta_nguon": "Cơm nấu nước luộc gà, thịt gà xé, rau răm và hành phi",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [
+      "gà"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 476,
+      "protein_g": 23,
+      "carbohydrates_g": 64,
+      "fat_g": 11,
+      "sodium_mg": 741,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0476",
+    "ten": "Bánh mì thịt nướng phần nhỏ",
+    "mon_goc": "Bánh mì thịt nướng",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì giòn kẹp thịt nướng, đồ chua, rau thơm và nước sốt",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "đậu nành"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [
+      "nướng"
+    ],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 437,
+      "protein_g": 20,
+      "carbohydrates_g": 53,
+      "fat_g": 14,
+      "sodium_mg": 858,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0477",
+    "ten": "Bánh mì chả lụa phần nhỏ",
+    "mon_goc": "Bánh mì chả lụa",
+    "danh_muc": "Ăn nhanh",
+    "mo_ta_nguon": "Bánh mì nóng kẹp chả lụa, pate, dưa leo và rau ngò",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [
+      "heo"
+    ],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 413,
+      "protein_g": 17,
+      "carbohydrates_g": 51,
+      "fat_g": 14,
+      "sodium_mg": 975,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0478",
+    "ten": "Bánh cuốn phần nhỏ",
+    "mon_goc": "Bánh cuốn",
+    "danh_muc": "Ăn sáng",
+    "mo_ta_nguon": "Bánh cuốn mỏng mềm với nhân thịt, mộc nhĩ, hành phi và nước chấm",
+    "di_ung_co_ghi": [],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 335,
+      "protein_g": 14,
+      "carbohydrates_g": 48,
+      "fat_g": 9,
+      "sodium_mg": 741,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Bữa chính",
+      "Bữa trưa hoặc tối"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0479",
+    "ten": "Bánh xèo phần nhỏ",
+    "mon_goc": "Bánh xèo",
+    "danh_muc": "Ăn vặt",
+    "mo_ta_nguon": "Bánh vàng giòn nhân tôm thịt, giá đỗ, dùng kèm rau và nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "gluten/lúa mì",
+      "hải sản/cá"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 406,
+      "protein_g": 14,
+      "carbohydrates_g": 43,
+      "fat_g": 20,
+      "sodium_mg": 663,
+      "fiber_g_estimate": 4
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  },
+  {
+    "product_id": "SM-0480",
+    "ten": "Gỏi cuốn tôm thịt phần nhỏ",
+    "mon_goc": "Gỏi cuốn tôm thịt",
+    "danh_muc": "Khai vị",
+    "mo_ta_nguon": "Bánh tráng cuốn tôm, thịt, bún và rau sống, kèm nước chấm",
+    "di_ung_co_ghi": [
+      "tôm"
+    ],
+    "di_ung_can_xac_nhan": [
+      "hải sản/cá",
+      "đậu phộng"
+    ],
+    "an_chay": "khong",
+    "khau_phan": "phần nhỏ",
+    "che_bien": [],
+    "thit": [],
+    "do_cay": "Không nêu mức cay; không tự suy đoán",
+    "dinh_duong_uoc_tinh": {
+      "calories_kcal": 234,
+      "protein_g": 14,
+      "carbohydrates_g": 33,
+      "fat_g": 5,
+      "sodium_mg": 507,
+      "fiber_g_estimate": 3
+    },
+    "dip_an": [
+      "Ăn nhẹ",
+      "Khai vị hoặc chia sẻ"
+    ],
+    "bep_xac_nhan": false
+  }
+]
