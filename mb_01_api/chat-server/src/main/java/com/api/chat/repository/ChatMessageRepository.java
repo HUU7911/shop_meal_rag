@@ -22,4 +22,6 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, String
     void deleteAllByConversationId(String conversationId);
     Optional<ChatMessage> findFirstByConversationIdAndRoleAndCreatedDateLessThanEqualOrderByCreatedDateDesc
             (String conversationId, MessageRole role, Instant createdDate);
+
+    List<ChatMessage> findAllByRoleAndCreatedDateGreaterThanEqual(MessageRole role, Instant from);
 }

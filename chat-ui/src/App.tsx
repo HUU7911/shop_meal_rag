@@ -17,6 +17,7 @@ const FeedbackPage = lazy(() => import('./pages/admin/FeedbackPage').then(m => (
 const IngestionPage = lazy(() => import('./pages/admin/IngestionPage').then(m => ({ default: m.IngestionPage })))
 const RagTestPage = lazy(() => import('./pages/admin/RagTestPage').then(m => ({ default: m.RagTestPage })))
 const FaqPage = lazy(() => import('./pages/admin/FaqPage').then(m => ({ default: m.FaqPage })))
+const DashboardPage = lazy(() => import('./pages/admin/DashboardPage').then(m => ({ default: m.DashboardPage })))
 
 export default function App() {
   return (
@@ -46,6 +47,7 @@ export default function App() {
             <Route path="ingestion" element={<IngestionPage />} />
             <Route path="rag-test" element={<RagTestPage />} />
             <Route path="faq" element={<FaqPage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
           </Route>
         </Route>
 

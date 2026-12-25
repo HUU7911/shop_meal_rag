@@ -34,6 +34,10 @@ export function AdminLayout() {
         >
           <Tabs.ListContainer>
             <Tabs.List aria-label="Mục quản trị">
+              <Tabs.Tab id="dashboard">
+                Tổng quan
+                <Tabs.Indicator />
+              </Tabs.Tab>
               <Tabs.Tab id="users" className="gap-1.5">
                 <Users className="h-4 w-4" />
                 Người dùng
