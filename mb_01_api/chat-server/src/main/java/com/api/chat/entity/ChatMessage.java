@@ -50,4 +50,22 @@ public class ChatMessage {
 
     @Column(name = "created_date", nullable = false)
     Instant createdDate;
+
+    @Column(length = 16_777_215)   // đủ lớn cho JSON trace
+    String trace;
+
+    @Column(length = 100)
+    String model;
+
+    @Column(name = "prompt_version", length = 64)
+    String promptVersion;
+
+    @Column(name = "retrieval_count")
+    Integer retrievalCount;
+
+    @Column(name = "fallback_reason", length = 255)
+    String fallbackReason;
+
+    @Column(name = "latency_ms")
+    Long latencyMs;
 }

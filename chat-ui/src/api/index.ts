@@ -61,3 +61,8 @@ export const chatApi = {
   send: (conversationId: string, message: string) =>
     request<ChatTurn>('/chat', { method: 'POST', body: { conversationId, message } }),
 }
+
+export const feedbackApi = {
+  send: (messageId: string, rating: 'POSITIVE' | 'NEGATIVE') =>
+      request<void>(`/messages/${seg(messageId)}/feedback`, { method: 'POST', body: { rating } }),
+}

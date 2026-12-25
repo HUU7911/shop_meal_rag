@@ -71,6 +71,8 @@ public class ChatService {
                 .createdDate(Instant.now())
                 .build());
 
+        long start = System.nanoTime();
+
         try {
             RagResponse rag = ragClient.answer(new RagRequest(
                     question, buildHistory(conversation.getId(), userMessage.getId()), currentUser()));
@@ -83,6 +85,14 @@ public class ChatService {
             assistantMessage.setIntent(rag.intent());
             assistantMessage.setSources(rag.sources() == null ? null : rag.sources().toString());
             assistantMessage.setStatus(MessageStatus.COMPLETED);
+            assistantMessage.setLatencyMs((System.nanoTime() - start) / 1_000_000);
+            assistantMessage.setTrace(rag.trace() == null ? null : rag.trace().toString());
+            if (rag.metadata() != null) {
+                assistantMessage.setModel(rag.metadata().model());
+                assistantMessage.setPromptVersion(rag.metadata().promptVersion());
+                assistantMessage.setRetrievalCount(rag.metadata().retrievalCount());
+                assistantMessage.setFallbackReason(rag.metadata().fallback());
+            }
             assistantMessage = chatMessageRepository.save(assistantMessage);
 
             conversation.setModifiedDate(Instant.now());
@@ -101,6 +111,8 @@ public class ChatService {
             log.warn("Gọi RAG thất bại (conversation={}): {}", conversation.getId(), e.toString());
             assistantMessage.setStatus(MessageStatus.FAILED);
             assistantMessage.setContent("");
+            assistantMessage.setLatencyMs((System.nanoTime() - start) / 1_000_000);
+            assistantMessage.setFallbackReason("RAG_UNAVAILABLE");
             chatMessageRepository.save(assistantMessage);
             throw new AppException(ErrorCode.AI_SERVICE_UNAVAILABLE);
         }
