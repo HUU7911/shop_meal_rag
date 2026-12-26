@@ -1,5 +1,4 @@
 import { Alert, Button, Card, Chip, Spinner, Table } from '@heroui/react'
-import { Trash2 } from 'lucide-react'
 import { userApi } from '../../api'
 import { useAuth } from '../../context/AuthContext'
 import { useUi } from '../../context/UiContext'
