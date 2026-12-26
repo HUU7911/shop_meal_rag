@@ -25,5 +25,17 @@ export default defineConfig({
       },
     },
   },
-  server: { port: 5173, strictPort: true },
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      '/api/v1/chat': {
+        target: 'http://localhost:8888',
+        configure: (proxy) => {
+          proxy.on('proxyReq', (req) => req.removeHeader('origin'))
+        },
+      },
+    },
+  },
 })

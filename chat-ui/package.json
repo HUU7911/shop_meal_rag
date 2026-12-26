@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src vite.config.ts --max-warnings=0",
-    "test": "node --experimental-strip-types --test tests/google.test.mjs tests/sources.test.mjs"
+    "test": "node --experimental-strip-types --test tests/google.test.mjs tests/sources.test.mjs tests/speech.test.mjs"
   },
   "dependencies": {
     "@heroui/react": "^3.2.9",
