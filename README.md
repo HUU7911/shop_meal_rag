@@ -251,7 +251,7 @@ py -3.12 -m venv .venv
 ```
 
 - **Giao diện:** cần Node.js 22.13 trở lên. Trong `chat-ui/`, chạy `npm ci`, sau đó dùng `npm test`, `npm run lint` và `npm run build`.
-- **Spring Boot:** cần JDK 25. Trong `mb_01_api/chat-server/`, chạy `.\mvnw.cmd test`; kiểm thử sử dụng H2 trong bộ nhớ.
+- **Spring Boot:** cần JDK 25. Tại thư mục gốc, chạy `.\mb_01_api\chat-server\mvnw.cmd -f pom.xml test`. Kiểm thử sử dụng H2 trong bộ nhớ.
 - **Đánh giá và dữ liệu:** xem [tests](tests/README.md), [công cụ](scripts/README.md) và thư mục `training/`.
 
 ## Tài liệu bổ sung

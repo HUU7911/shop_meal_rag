@@ -6,7 +6,7 @@ React chạy ở `http://localhost:5173`. Spring gọi FastAPI qua mạng nội 
 ## Chạy bằng Docker
 
 Dùng Compose ở thư mục gốc để dựng cả hệ thống. Nếu build riêng, chạy
-`docker build -t shop-meal-chat-server .` trong thư mục này. Image dùng JDK 25
+`docker build -f mb_01_api/chat-server/Dockerfile -t shop-meal-chat-server .` tại thư mục gốc. Image dùng JDK 25
 để đóng gói và JRE 25 để chạy. Truyền cấu hình lúc chạy container.
 
 ## Chạy trực tiếp
@@ -31,11 +31,18 @@ Kiểm tra thông tin MySQL của Spring nếu file gốc dùng tài khoản ri�
 Để xác minh danh tính máy chủ MySQL ở production, cấu hình truststore và
 `sslMode=VERIFY_IDENTITY`.
 
-Chạy `./mvnw spring-boot:run` trên Linux hoặc `.\mvnw.cmd spring-boot:run`
-trên Windows. Wrapper Windows ưu tiên `JAVA_25_HOME`, sau đó tìm
+Tại thư mục gốc, đóng gói các module rồi chạy JAR bằng JDK 25.
+
+```powershell
+.\mb_01_api\chat-server\mvnw.cmd -f pom.xml -DskipTests package
+java -jar mb_01_api/chat-server/target/chat-server.jar
+```
+
+Trên Linux, thay lệnh wrapper bằng `sh mb_01_api/chat-server/mvnw -f pom.xml -DskipTests package`.
+Wrapper Windows ưu tiên `JAVA_25_HOME`, sau đó tìm
 `%ProgramFiles%\Java\jdk-25` và cuối cùng dùng Java của môi trường hiện tại.
 Lựa chọn này chỉ áp dụng trong tiến trình wrapper.
 
 Gọi `GET /api/v1/chat/health/ready` để kiểm tra trạng thái phục vụ và quyền
 đọc bảng người dùng. Kiểm tra FastAPI riêng qua `GET /api/v1/chatbot/health/ready`.
-Lệnh `.\mvnw.cmd test` dùng H2 trong bộ nhớ và tự tạo schema kiểm thử.
+Lệnh `.\mb_01_api\chat-server\mvnw.cmd -f pom.xml test` tại thư mục gốc dùng H2 trong bộ nhớ và tự tạo schema kiểm thử.
