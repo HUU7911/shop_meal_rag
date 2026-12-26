@@ -182,6 +182,8 @@ services:
     volumes:
       - model_cache:/models
       - ./data:/app/data:ro
+      # Trang quản lý FAQ ghi trực tiếp vào đây; phần còn lại của data vẫn chỉ đọc.
+      - ./data/faq:/app/data/faq
     depends_on:
       migrate: { condition: service_completed_successfully }
       mysql: { condition: service_healthy }
