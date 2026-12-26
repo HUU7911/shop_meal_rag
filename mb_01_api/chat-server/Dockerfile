@@ -6,8 +6,8 @@
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /build
 
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+COPY mb_01_api/chat-server/.mvn/ .mvn/
+COPY mb_01_api/chat-server/mvnw pom.xml ./
 
 # Cần đủ POM của mọi module khai báo trong POM gốc
 COPY mb_01_api/contract/pom.xml    mb_01_api/contract/

@@ -1,0 +1,20 @@
+# Build context là thư mục gốc của repo.
+**
+!pom.xml
+!mb_01_api/
+!mb_01_api/contract/
+!mb_01_api/contract/pom.xml
+!mb_01_api/contract/src/
+!mb_01_api/contract/src/**
+!mb_01_api/chat-api/
+!mb_01_api/chat-api/pom.xml
+!mb_01_api/chat-api/src/
+!mb_01_api/chat-api/src/**
+!mb_01_api/chat-server/
+!mb_01_api/chat-server/.mvn/
+!mb_01_api/chat-server/.mvn/wrapper/
+!mb_01_api/chat-server/.mvn/wrapper/maven-wrapper.properties
+!mb_01_api/chat-server/mvnw
+!mb_01_api/chat-server/pom.xml
+!mb_01_api/chat-server/src/
+!mb_01_api/chat-server/src/**
