@@ -151,6 +151,8 @@ def test_semantic_query_drops_price_and_filler_but_keeps_dish_words():
         "cho mình xem món ăn vặt từ 30k đến 50k": "món ăn vặt",
         "Món cay tối đa 40.000đ": "Món cay",
         "Có món gì không": "món",
+        "Phở bò có những loại nào, giá sao?": "Phở bò",
+        "các loại trà đào giá sao": "trà đào",
         "tôi có 60k và muốn ăn thịt với cơm có những món gi": "ăn thịt cơm món",
     }
     for question, expected in cases.items():

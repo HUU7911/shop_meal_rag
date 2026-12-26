@@ -22,6 +22,30 @@ async def test_total(q):
     assert not llm.calls
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        "{i}. **{name} (cay vừa):** {price} - Còn hàng.",
+        "{i}. **{name} cay vừa**: {price}",
+        "{i}. {name} (cay vừa) ({price})",
+        "{i}. **{name} cay vừa** (Giá: {price})",
+    ],
+)
+async def test_total_reads_llm_formatted_list(line):
+    engine, llm = build(
+        products=FakeProductClient(
+            [product("a", "Canh bí đỏ cay vừa", 30000), product("b", "Phở bò cay vừa", 60000)]
+        )
+    )
+    answer = "\n".join(
+        line.format(i=i, name=name, price=price)
+        for i, name, price in [(1, "Canh bí đỏ", "30.000đ"), (2, "Phở bò", "60.000đ")]
+    )
+    history = [HistoryTurn("user", "gợi ý món"), HistoryTurn("assistant", answer)]
+    result = await engine.invoke(req("mua món 1 và 2 hết bao nhiêu tiền?", history=history))
+    assert "90.000đ" in result.answer and not llm.calls
+
+
 @pytest.mark.parametrize("q", ["tôi mua 1 và 2 thì hết bao nhiêu", "mua 1 và 9 hết bao nhiêu"])
 async def test_missing_list(q):
     engine, llm = build()

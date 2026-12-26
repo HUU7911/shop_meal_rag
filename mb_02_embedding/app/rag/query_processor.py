@@ -52,7 +52,7 @@ _MENU_BUDGET = re.compile(
     r"(?P<number>\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*"
     rf"(?P<unit>{_BUDGET_UNIT})"
     r"(?: (?:thoi|do lai|tro xuong|a|ha|nhi|nhe|co khong|khong|thi|voi|"
-    r"an (?:duoc )?gi|(?:co |mua |an )?mon (?:gi|nao)(?: khong)?))*"
+    r"(?:co |mua |an )(?:duoc )?(?:mon )?(?:gi|nao)(?: khong)?|mon (?:gi|nao)(?: khong)?))*"
 )
 
 
@@ -186,13 +186,17 @@ def _is_filler(plain: list[str], i: int) -> bool:
             token == "gia"
             and (
                 nxt is None
-                or nxt in {"bao", "nhieu", "tien", "nao"}  # khác "gia vị"
+                or nxt in {"bao", "nhieu", "tien", "nao", "sao"}  # khác "gia vị"
                 or ("bao", "nhieu") in pairwise(plain)
             )
         )  # "giá trà đào bao nhiêu"
         or (token == "bao" and nxt == "nhieu")  # khác "bánh bao"
         or (token == "nhieu" and i > 0 and plain[i - 1] == "bao")
         or (token in {"con", "het"} and nxt == "hang")  # "còn/hết hàng"
+        or (token == "sao" and (nxt is None or plain[i - 1 : i] == ["gia"]))  # "giá sao"
+        or (
+            token == "loai" and (nxt == "nao" or plain[i - 1 : i] in (["nhung"], ["cac"], ["may"]))
+        )  # "có những loại nào"
         or (token == "tim" and i == 0)
     )  # "tìm ..." đầu câu, khác "tim heo"
 
@@ -297,9 +301,11 @@ def _extract_numbered_items(history: list[HistoryTurn]) -> dict[int, str]:
         if not m:
             continue
         idx = int(m.group(1))
-        raw = m.group(2).strip()
-        # Cắt phần giá/trạng thái phía sau dấu '-', '—', ':' hoặc '**' nếu có
-        name = re.split(r"\s+[—\-–]\s+|:\s+", raw, maxsplit=1)[0].strip(" *•`")
+        raw = re.sub(r"[*`]", "", m.group(2))
+        # Cắt phần giá/trạng thái phía sau dấu '-', '—', ':' hoặc "(giá ...", "(41.000đ)"
+        name = re.split(r"\s+[—\-–]\s+|:|\(\s*(?:giá\b|\d)", raw, maxsplit=1, flags=re.I)[0]
+        # LLM hay viết "Phở bò (phần lớn)" trong khi thực đơn ghi "Phở bò phần lớn"
+        name = " ".join(re.sub(r"[()]", " ", name).split()).strip(" •")
         if name and idx not in items:
             items[idx] = name
     return items

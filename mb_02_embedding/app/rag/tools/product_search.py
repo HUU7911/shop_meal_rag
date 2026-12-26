@@ -39,6 +39,17 @@ def _to_result(info) -> ToolResult:
     )
 
 
+def _dish_keyword(keyword: str) -> str:
+    words = keyword.split()
+    if len(words) < 2 or strip_accents(words[0]) != "mon":
+        return keyword
+    if strip_accents(words[1]) != "an":
+        return " ".join(words[1:])
+    if len(words) > 2 and strip_accents(words[2]) != "vat":
+        return " ".join(words[2:])
+    return keyword
+
+
 async def budget_search(client, dish: str, maximum: int, size: int = 5) -> list[ToolResult]:
     """Lọc trước khi lấy top món, kể cả khi trang đầu chỉ có đồ uống hoặc món hết."""
     found = {}
@@ -90,6 +101,7 @@ async def product_search(
     failed = False
     # Prefer a complete dish name over approximate semantic matches.
     if keyword:
+        keyword = _dish_keyword(keyword)
         phrase = strip_accents(keyword)
         try:
             matches, _ = await client.search(
@@ -124,26 +136,26 @@ async def product_search(
             elif info is not None and _matches_filters(info, filters):
                 semantic.append(_to_result(info))
         results = semantic or results
-        if not results:
-            # "đồ ăn", "ăn chiều"...: không gợi ý đồ uống, ưu tiên món còn hàng
-            wants_food = bool(
-                re.search(r"\b(do an|mon an|an (sang|trua|chieu|toi))\b", strip_accents(keyword or ""))
+    wants_food = bool(
+        re.fullmatch(r"do an|mon an|an (sang|trua|chieu|toi)", strip_accents(keyword or "").strip())
+    )
+    # Chỉ bỏ từ khóa khi khách hỏi chung về thực đơn hoặc một bữa ăn.
+    if not results and (not keyword or wants_food):
+        try:
+            items, _total = await client.search(
+                category=filters.get("category"),
+                min_price=filters.get("min_price"),
+                max_price=filters.get("max_price"),
+                page=1,
+                size=50 if wants_food else size,
             )
-            try:
-                items, _total = await client.search(
-                    category=filters.get("category"),
-                    min_price=filters.get("min_price"),
-                    max_price=filters.get("max_price"),
-                    page=1,
-                    size=50 if wants_food else size,
-                )
-                if wants_food:
-                    items = [i for i in items if strip_accents(i.category or "") != "do uong"]
-                    items.sort(key=lambda i: i.status.strip().upper() == "OUT_OF_STOCK")
-                results = [_to_result(i) for i in items[:size] if _matches_filters(i, filters)]
-            except Exception:  # noqa: BLE001
-                log.warning("product_search: search lỗi", exc_info=True)
-                failed = True
+            if wants_food:
+                items = [i for i in items if strip_accents(i.category or "") != "do uong"]
+                items.sort(key=lambda i: i.status.strip().upper() == "OUT_OF_STOCK")
+            results = [_to_result(i) for i in items[:size] if _matches_filters(i, filters)]
+        except Exception:  # noqa: BLE001
+            log.warning("product_search: search lỗi", exc_info=True)
+            failed = True
     if not results and failed:
         return [
             ToolResult(

@@ -16,6 +16,8 @@ from tests.unit.test_rag_engine import build, req
         "còn đúng 50 nghìn",
         "ví còn 50.000đ",
         "50k ăn được gì?",
+        "tôi có 50k thì ăn được món gì?",
+        "có 50k mua được món nào không?",
         "50k đổ lại",
         "không có cơm 50k à",
         "cơm 50k có không",

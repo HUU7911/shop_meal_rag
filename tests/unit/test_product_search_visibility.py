@@ -45,6 +45,27 @@ async def test_hidden_excluded_across_all_search_paths(keyword, ids):
     assert [result.ref_id for result in results] == ["b"]
 
 
+@pytest.mark.parametrize("ids", [[], ["missing-id"]])
+@pytest.mark.parametrize("keyword", ["sushi", "món sushi", "món ăn sushi"])
+async def test_unknown_dish_does_not_suggest_unrelated_items(ids, keyword):
+    drink = ProductInfo("b", "Trà cam", "", "Đồ uống", "", 35000, "AVAILABLE")
+    client = AsyncMock()
+    client.search.side_effect = [([], 0), ([drink], 1)]
+    client.get.return_value = None
+    assert await product_search(client, keyword=keyword, product_ids=ids, filters={}) == []
+    assert client.search.await_count == 1
+    assert client.search.await_args.kwargs["keyword"] == "sushi"
+
+
+async def test_general_meal_search_can_suggest_food_without_retrieval_hits():
+    drink = ProductInfo("a", "Trà cam", "", "Đồ uống", "", 35000, "AVAILABLE")
+    meal = ProductInfo("b", "Cơm gà", "", "Cơm", "", 40000, "AVAILABLE")
+    client = AsyncMock()
+    client.search.side_effect = [([], 0), ([drink, meal], 2)]
+    results = await product_search(client, keyword="ăn trưa", product_ids=[], filters={})
+    assert [result.ref_id for result in results] == ["b"]
+
+
 async def test_all_hidden_has_no_recommendations():
     hidden = ProductInfo("a", "Trà đào", "", "", "", 30000, "HIDDEN")
     client = AsyncMock()
