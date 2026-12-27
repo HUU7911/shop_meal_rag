@@ -22,9 +22,9 @@ from itertools import pairwise
 
 from mb_02_embedding.app.embedding.text_normalizer import normalize_text
 from mb_02_embedding.app.rag.intent_router import GREETING, OFF_TOPIC
+from mb_02_embedding.app.rag.spoken_numbers import normalize_spoken_prices
 from mb_02_embedding.app.rag.types import HistoryTurn
 from mb_02_embedding.app.rag.utils import extract_order_id, has_phrase, strip_accents
-from mb_02_embedding.app.rag.spoken_numbers import normalize_spoken_prices
 
 log = logging.getLogger("app.rag.query")
 
@@ -48,13 +48,14 @@ _BUDGET = re.compile(
 # Chỉ áp dụng cho câu ngân sách độc lập. Không nhận số đơn, phí ship hay mã giảm giá.
 _MENU_BUDGET = re.compile(
     r"(?:(?:toi|minh|em|vi|vi toi|vi minh) )?(?:chi )?"
-    r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam |khoang |(?:voi )?(?:muc |tam )?gia )?(?:dung )?"
+    r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam |khoang |"
+    r"(?:voi )?(?:muc |tam )?gia )?(?:dung )?"
     r"(?:(?:mon )?(?P<dish>com(?: ga| bo| tam)?|bun|pho|chao|banh mi|tra sua|do uong) )?"
     r"(?P<strict>duoi )?"
     r"(?P<number>\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*"
-    rf"(?:(?P<unit>{_BUDGET_UNIT})|(?<=\.\d{{3}}))"
+    rf"(?:(?P<unit>{_BUDGET_UNIT})|(?<=\.\d{{3}}))"  # "50.000" không cần đơn vị
     r"(?: (?:thoi|do lai|tro xuong|a|ha|nhi|nhe|co khong|khong|thi|voi|"
-    r"an (?:duoc )?gi|(?:co |mua |an )?mon (?:gi|nao)(?: khong)?))*"
+    r"(?:co |mua |an )(?:duoc )?(?:mon )?(?:gi|nao)(?: khong)?|mon (?:gi|nao)(?: khong)?))*"
 )
 
 
@@ -181,22 +182,26 @@ def _is_filler(plain: list[str], i: int) -> bool:
     if token in _FILLER:
         return True
     return (
-        (token == "khong" and nxt is None)  # "...không?" cuối câu, khác "món không cay"
-        or (
-            token == "toi" and nxt in {"co", "muon", "can", "thich"}
-        )  # "tôi có/muốn..." (giữ "cho tôi xem", "xào tỏi")
-        or (
-            token == "gia"
-            and (
-                nxt is None
-                or nxt in {"bao", "nhieu", "tien", "nao"}  # khác "gia vị"
-                or ("bao", "nhieu") in pairwise(plain)
-            )
-        )  # "giá trà đào bao nhiêu"
-        or (token == "bao" and nxt == "nhieu")  # khác "bánh bao"
-        or (token == "nhieu" and i > 0 and plain[i - 1] == "bao")
-        or (token in {"con", "het"} and nxt == "hang")  # "còn/hết hàng"
-        or (token == "tim" and i == 0)
+            (token == "khong" and nxt is None)  # "...không?" cuối câu, khác "món không cay"
+            or (
+                    token == "toi" and nxt in {"co", "muon", "can", "thich"}
+            )  # "tôi có/muốn..." (giữ "cho tôi xem", "xào tỏi")
+            or (
+                    token == "gia"
+                    and (
+                            nxt is None
+                            or nxt in {"bao", "nhieu", "tien", "nao", "sao"}  # khác "gia vị"
+                            or ("bao", "nhieu") in pairwise(plain)
+                    )
+            )  # "giá trà đào bao nhiêu"
+            or (token == "bao" and nxt == "nhieu")  # khác "bánh bao"
+            or (token == "nhieu" and i > 0 and plain[i - 1] == "bao")
+            or (token in {"con", "het"} and nxt == "hang")  # "còn/hết hàng"
+            or (token == "sao" and (nxt is None or plain[i - 1 : i] == ["gia"]))  # "giá sao"
+            or (
+                    token == "loai" and (nxt == "nao" or plain[i - 1 : i] in (["nhung"], ["cac"], ["may"]))
+            )  # "có những loại nào"
+            or (token == "tim" and i == 0)
     )  # "tìm ..." đầu câu, khác "tim heo"
 
 
@@ -218,18 +223,18 @@ def semantic_query(question: str) -> str:
         for comparator in _PRICE_COMPARATORS:
             n = len(comparator)
             if (
-                tuple(plain[i : i + n]) == comparator
-                and i + n < len(plain)
-                and _NUMBER_TOKEN.match(plain[i + n])
+                    tuple(plain[i : i + n]) == comparator
+                    and i + n < len(plain)
+                    and _NUMBER_TOKEN.match(plain[i + n])
             ):
                 drop.update(range(i, i + n + 1))
                 if i + n + 1 < len(plain) and plain[i + n + 1] in _PRICE_UNITS:
                     drop.add(i + n + 1)
     for i, token in enumerate(plain):
         if (
-            _NUMBER_TOKEN.match(token)
-            or _is_filler(plain, i)
-            or (token in _PRICE_UNITS and i - 1 in drop)
+                _NUMBER_TOKEN.match(token)
+                or _is_filler(plain, i)
+                or (token in _PRICE_UNITS and i - 1 in drop)
         ):
             drop.add(i)
     if plain[:2] == ["goi", "y"]:
@@ -300,9 +305,11 @@ def _extract_numbered_items(history: list[HistoryTurn]) -> dict[int, str]:
         if not m:
             continue
         idx = int(m.group(1))
-        raw = m.group(2).strip()
-        # Cắt phần giá/trạng thái phía sau dấu '-', '—', ':' hoặc '**' nếu có
-        name = re.split(r"\s+[—\-–]\s+|:\s+", raw, maxsplit=1)[0].strip(" *•`")
+        raw = re.sub(r"[*`]", "", m.group(2))
+        # Cắt phần giá/trạng thái phía sau dấu '-', '—', ':' hoặc "(giá ...", "(41.000đ)"
+        name = re.split(r"\s+[—\-–]\s+|:|\(\s*(?:giá\b|\d)", raw, maxsplit=1, flags=re.I)[0]
+        # LLM hay viết "Phở bò (phần lớn)" trong khi thực đơn ghi "Phở bò phần lớn"
+        name = " ".join(re.sub(r"[()]", " ", name).split()).strip(" •")
         if name and idx not in items:
             items[idx] = name
     return items
@@ -373,10 +380,10 @@ class QueryProcessor:
             if candidate and candidate != original:
                 standalone, rewritten = candidate, True
         elif (
-            self.llm is None
-            and history
-            and has_followup_cue(original)
-            and not has_phrase(strip_accents(original), GREETING + OFF_TOPIC)
+                self.llm is None
+                and history
+                and has_followup_cue(original)
+                and not has_phrase(strip_accents(original), GREETING + OFF_TOPIC)
         ):  # chào hỏi/lạc đề: không nối ngữ cảnh cũ
             # Không có LLM: dùng luật — nối câu hỏi gần nhất của khách vào đầu để truy
             # xuất/định tuyến có ngữ cảnh.
@@ -406,8 +413,8 @@ class QueryProcessor:
             {
                 "role": "user",
                 "content": "Lịch sử:\n"
-                + "\n".join(lines)
-                + f"\n\nCâu hỏi cuối của khách: {question}\nCâu hỏi độc lập:",
+                           + "\n".join(lines)
+                           + f"\n\nCâu hỏi cuối của khách: {question}\nCâu hỏi độc lập:",
             },
         ]
         try:
