@@ -1,5 +1,6 @@
 package com.api.chat.controller;
 
+import jakarta.validation.Valid;
 import com.api.contract.common.ApiResponse;
 import com.api.chat.dto.request.UserCreationRequest;
 import com.api.chat.dto.request.UserUpdateRequest;
@@ -21,7 +22,7 @@ public class UserController {
     UserService userService;
 
     @PostMapping("/create")
-    ApiResponse<UserResponse> createUser(@RequestBody UserCreationRequest request) {
+    ApiResponse<UserResponse> createUser(@Valid @RequestBody UserCreationRequest request) {
         return ApiResponse.<UserResponse>builder()
                 .results(userService.createUser(request))
                 .build();

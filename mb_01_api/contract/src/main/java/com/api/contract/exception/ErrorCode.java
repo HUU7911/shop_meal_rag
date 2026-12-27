@@ -34,7 +34,8 @@ public enum ErrorCode {
     INGESTION_RUNNING(1017, "Ingestion is already running", HttpStatus.CONFLICT),
     FAQ_NOT_FOUND(1018, "FAQ not found", HttpStatus.NOT_FOUND),
     USER_LOCKED(1019, "Account is locked", HttpStatus.FORBIDDEN),
-    CANNOT_MODIFY_SELF(1020, "Cannot do this to your own account or a system role", HttpStatus.BAD_REQUEST)
+    CANNOT_MODIFY_SELF(1020, "Cannot do this to your own account or a system role", HttpStatus.BAD_REQUEST),
+    REGISTRATION_VALIDATION_FAILED(1021, "Thông tin đăng ký không hợp lệ.", HttpStatus.BAD_REQUEST)
     ;
 
     int code;
