@@ -1,7 +1,11 @@
+import pytest
+
 from mb_02_embedding.app.rag.query_processor import (
     QueryProcessor,
     extract_filters,
     looks_like_followup,
+    menu_budget,
+    semantic_query,
     to_vnd,
 )
 from mb_02_embedding.app.rag.types import HistoryTurn
@@ -85,8 +89,8 @@ async def test_without_llm_no_concatenation_for_greetings_or_standalone_question
         pq = await qp.process(question, HIST)
         assert pq.standalone == question and not pq.rewritten, question
     assert (
-        await qp.process("Còn món nào rẻ hơn?", [])
-    ).standalone == "Còn món nào rẻ hơn?"  # không có lịch sử
+               await qp.process("Còn món nào rẻ hơn?", [])
+           ).standalone == "Còn món nào rẻ hơn?"  # không có lịch sử
 
 
 async def test_carried_over_is_reported_only_when_a_previous_question_was_concatenated():
@@ -151,8 +155,6 @@ def test_semantic_query_drops_price_and_filler_but_keeps_dish_words():
         "cho mình xem món ăn vặt từ 30k đến 50k": "món ăn vặt",
         "Món cay tối đa 40.000đ": "Món cay",
         "Có món gì không": "món",
-        "Phở bò có những loại nào, giá sao?": "Phở bò",
-        "các loại trà đào giá sao": "trà đào",
         "tôi có 60k và muốn ăn thịt với cơm có những món gi": "ăn thịt cơm món",
     }
     for question, expected in cases.items():
@@ -196,3 +198,74 @@ def test_semantic_query_never_damages_any_real_product_name():
         assert semantic_query(name) == name, name
         assert semantic_query(f"Có {name} nào dưới 50 nghìn không?") == name, name
         assert semantic_query(f"{name} còn hàng không") == name, name
+
+
+# --- Ngân sách: cách nói thường gặp và giọng nói ---
+
+
+@pytest.mark.parametrize(
+    ("question", "maximum", "dish"),
+    [
+        ("dưới 50.000", 49_999, ""),
+        ("50.000 thôi", 50_000, ""),
+        ("khoảng 50 nghìn ăn gì", 50_000, ""),
+        ("Với mức giá dưới 50.000đ", 49_999, ""),
+        ("tầm giá 50k", 50_000, ""),
+        ("50k mua được gì", 50_000, ""),
+        ("cơm dưới 50 nghìn", 49_999, "com"),
+    ],
+)
+async def test_standalone_budget_uses_menu_search(question, maximum, dish):
+    pq = await QueryProcessor(None).process(question, HIST)
+    assert pq.filters == {"max_price": maximum}
+    assert pq.budget_dish == dish and not pq.rewritten
+
+
+@pytest.mark.parametrize("question", ["50", "phí giao hàng 30k", "giảm giá 50k", "đơn 50000"])
+def test_non_budget_is_not_menu_budget(question):
+    assert menu_budget(question) is None
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("cơm dưới năm mươi nghìn", {"max_price": 49_999}),
+        ("tầm ba lăm ngàn", {"max_price": 35_000}),
+        ("từ hai mươi đến năm mươi nghìn", {"min_price": 20_000, "max_price": 50_000}),
+        ("dưới năm chục", {"max_price": 49_999}),
+    ],
+)
+async def test_spoken_prices_become_filters(question, expected):
+    assert (await QueryProcessor(None).process(question, [])).filters == expected
+
+
+@pytest.mark.parametrize("question", ["cơm ba chỉ", "chè ba màu", "cho mình hai phần"])
+async def test_number_words_in_dish_names_are_kept(question):
+    pq = await QueryProcessor(None).process(question, [])
+    assert pq.original == question and pq.filters == {}
+
+
+# --- Từ đệm và chọn món trong danh sách ---
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [("phở bò giá sao", "phở bò"), ("trà sữa có những loại nào", "trà sữa")],
+)
+def test_semantic_query_drops_price_and_variant_questions(question, expected):
+    assert semantic_query(question) == expected
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "1. **Phở bò** (phần lớn): 60.000đ",
+        "1. Phở bò phần lớn (giá 60.000đ)",
+        "1. `Phở bò phần lớn` (60.000đ)",
+        "1) Phở bò phần lớn — 60.000đ — Còn hàng",
+    ],
+)
+async def test_selection_reads_name_from_different_list_formats(line):
+    hist = [HistoryTurn("user", "Gợi ý phở"), HistoryTurn("assistant", line)]
+    pq = await QueryProcessor(None).process("chọn 1", hist)
+    assert pq.selected_name == "Phở bò phần lớn"
