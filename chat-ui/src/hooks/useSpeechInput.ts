@@ -34,15 +34,19 @@ const ERRORS: Record<string, string> = {
     network: 'Lỗi mạng khi nhận diện giọng nói.',
 }
 
-export function useSpeechInput(onText: (text: string) => void) {
+export function useSpeechInput(onText: (text: string) => void, onDone: (text: string) => void) {
     const [listening, setListening] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const ref = useRef<Recognition | null>(null)
-    const onTextRef = useRef(onText)
-    onTextRef.current = onText
+    const holding = useRef(false)
+    const timer = useRef<number | undefined>(undefined)
+    const handlers = useRef({ onText, onDone })
+    handlers.current = { onText, onDone }
 
-    // Huỷ hẳn: bỏ luôn kết quả đến muộn, để chữ không rơi sang tin nhắn/cuộc trò chuyện khác.
+    // Huỷ hẳn: bỏ luôn kết quả đến muộn, không gửi gì.
     const cancel = useCallback(() => {
+        holding.current = false
+        window.clearTimeout(timer.current)
         const rec = ref.current
         ref.current = null
         if (rec) {
@@ -55,40 +59,61 @@ export function useSpeechInput(onText: (text: string) => void) {
 
     useEffect(() => cancel, [cancel])
 
-    const start = () => {
+    const finish = (spoken: string) => {
+        cancel()
+        if (spoken) handlers.current.onDone(spoken)
+    }
+
+    // Trình duyệt tự ngắt khi người nói ngừng lâu; còn giữ nút thì mở phiên mới và nối tiếp.
+    const listen = (before: string) => {
         const Ctor = getRecognition()
         if (!Ctor) return
-        cancel()
         const rec = new Ctor()
+        let heard = before
         rec.lang = 'vi-VN'
         rec.interimResults = true
         rec.continuous = false
         rec.onresult = (e) => {
             const transcript = Array.from(e.results, (r) => r[0].transcript).join(' ')
-            onTextRef.current(normalizeSpokenPrices(transcript))
+            heard = normalizeSpokenPrices(`${before} ${transcript}`)
+            handlers.current.onText(heard)
         }
         rec.onerror = (e) => {
+            if (e.error === 'no-speech' && (holding.current || heard)) return // onend xử lý tiếp
+            cancel()
             if (e.error !== 'aborted') setError(ERRORS[e.error] ?? 'Không nhận diện được giọng nói, bạn thử lại nhé.')
         }
         rec.onend = () => {
             ref.current = null
-            setListening(false)
+            if (holding.current) listen(heard)
+            else finish(heard)
         }
         try {
             rec.start()
             ref.current = rec
             setListening(true)
         } catch {
+            cancel()
             setError('Không khởi động được micro, bạn thử lại nhé.')
         }
     }
 
-    return {
-        supported: Boolean(getRecognition()),
-        listening,
-        error,
-        start,
-        stop: () => ref.current?.stop(),
-        cancel,
+    const start = () => {
+        cancel()
+        holding.current = true
+        listen('')
     }
+
+    // Thả nút: chờ trình duyệt trả kết quả cuối rồi mới gửi.
+    const release = () => {
+        if (!holding.current) return
+        holding.current = false
+        const rec = ref.current
+        if (!rec) return
+        rec.stop()
+        // Phòng trường hợp trình duyệt không phát sự kiện kết thúc: huỷ, chữ vẫn nằm trong ô nhập.
+        timer.current = window.setTimeout(cancel, 4000)
+    }
+
+    return { supported: Boolean(getRecognition()), listening, error, start, release, cancel }
 }

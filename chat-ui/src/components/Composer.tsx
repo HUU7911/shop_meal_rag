@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Button, Chip, TextArea } from '@heroui/react'
-import { ArrowUp, Mic, Square } from 'lucide-react'
+import { ArrowUp, Mic } from 'lucide-react'
 import { useSpeechInput } from '../hooks/useSpeechInput'
 
-const MAX_LENGTH = 1_000
+const MAX_LENGTH = 1_000 // khớp MESSAGE_MAX_LENGTH của FastAPI
+const MIN_HOLD_MS = 400 // ngắn hơn coi như chạm nhầm
+const CANCEL_DISTANCE = 60 // kéo lên quá mức này rồi thả thì huỷ
 
 interface Props {
   disabled: boolean
@@ -15,8 +17,18 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
   const [text, setText] = useState('')
   const ref = useRef<HTMLTextAreaElement>(null)
   const baseRef = useRef('') // phần đã gõ trước khi bấm micro
-  const speech = useSpeechInput((spoken) =>
-      setText([baseRef.current, spoken].filter(Boolean).join(' ').slice(0, MAX_LENGTH)),
+  const [hint, setHint] = useState<string | null>(null)
+  const pressRef = useRef<{ at: number; y: number } | null>(null)
+  const withBase = (spoken: string) =>
+      [baseRef.current, spoken].filter(Boolean).join(' ').slice(0, MAX_LENGTH)
+  const speech = useSpeechInput(
+      (spoken) => setText(withBase(spoken)),
+      (spoken) => {
+        // Đang chờ câu trả lời thì giữ chữ trong ô, không gửi.
+        if (disabled) return setText(withBase(spoken))
+        onSend(withBase(spoken))
+        setText('')
+      },
   )
   const { cancel } = speech
 
@@ -32,10 +44,31 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
     return cancel // đổi cuộc trò chuyện thì tắt micro
   }, [focusKey, cancel])
 
-  const toggleMic = () => {
-    if (speech.listening) return speech.stop()
+  const startHold = (y: number) => {
+    if (disabled || pressRef.current) return
+    pressRef.current = { at: Date.now(), y }
     baseRef.current = text.trim()
+    setHint(null)
     speech.start()
+  }
+
+  const endHold = (y?: number) => {
+    const press = pressRef.current
+    if (!press) return
+    pressRef.current = null
+    if (y !== undefined && press.y - y > CANCEL_DISTANCE) return cancel()
+    if (Date.now() - press.at < MIN_HOLD_MS) {
+      cancel()
+      return setHint('Nhấn giữ nút micro để nói, thả ra để gửi.')
+    }
+    speech.release()
+  }
+
+  const onMicDown = (e: PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId) // ngón tay lệch khỏi nút vẫn nhận sự kiện thả
+    startHold(e.clientY)
   }
 
   const submit = () => {
@@ -72,18 +105,38 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
                 onKeyDown={onKeyDown}
             />
             {speech.supported && (
-                <Button
-                    isIconOnly
-                    variant={speech.listening ? 'danger' : 'secondary'}
-                    size="md"
-                    isDisabled={disabled && !speech.listening}
-                    aria-label={speech.listening ? 'Dừng ghi âm' : 'Nói để chọn món'}
+                // Dùng <button> thường để nhận đủ sự kiện nhấn giữ trên cả chuột và cảm ứng.
+                <button
+                    type="button"
+                    disabled={disabled && !speech.listening}
+                    aria-label="Nhấn giữ để nói, thả ra để gửi"
                     aria-pressed={speech.listening}
-                    className="shrink-0 self-end rounded-xl"
-                    onPress={toggleMic}
+                    title="Nhấn giữ để nói"
+                    className={`flex h-10 w-10 shrink-0 touch-none select-none items-center justify-center self-end rounded-xl disabled:opacity-50 ${
+                        speech.listening
+                            ? 'animate-pulse bg-[var(--danger)] text-white'
+                            : 'bg-[var(--default)] text-[var(--accent)]'
+                    }`}
+                    style={{ WebkitTouchCallout: 'none' }}
+                    onPointerDown={onMicDown}
+                    onPointerUp={(e) => endHold(e.clientY)}
+                    onPointerCancel={() => {
+                      pressRef.current = null
+                      cancel()
+                    }}
+                    onContextMenu={(e) => e.preventDefault()}
+                    onKeyDown={(e) => {
+                      if (e.key !== ' ' && e.key !== 'Enter') return
+                      e.preventDefault()
+                      if (!e.repeat) startHold(0)
+                    }}
+                    onKeyUp={(e) => {
+                      if (e.key === ' ' || e.key === 'Enter') endHold()
+                    }}
+                    onBlur={() => endHold()}
                 >
-                  {speech.listening ? <Square className="h-4 w-4 animate-pulse" /> : <Mic className="h-4 w-4" />}
-                </Button>
+                  <Mic className="h-4 w-4" />
+                </button>
             )}
             <Button
                 isIconOnly
@@ -98,13 +151,15 @@ export function Composer({ disabled, focusKey, onSend }: Props) {
             </Button>
           </div>
 
-          {(speech.listening || speech.error) && (
+          {(speech.listening || speech.error || hint) && (
               <p
                   role="status"
                   className={`mt-1.5 px-1 text-xs ${speech.error ? 'text-[var(--danger)]' : 'text-[var(--muted)]'}`}
               >
                 {speech.error ??
-                    'Đang nghe… ví dụ “Có món cơm nào dưới năm mươi nghìn?”. Giọng nói do dịch vụ của trình duyệt xử lý.'}
+                    (speech.listening
+                        ? 'Đang nghe… thả tay để gửi, kéo lên rồi thả để huỷ. Giọng nói do dịch vụ của trình duyệt xử lý.'
+                        : hint)}
               </p>
           )}
 
