@@ -40,6 +40,7 @@ from mb_02_embedding.app.rag.query_processor import (
 )
 from mb_02_embedding.app.rag.tools.budget_plan import budget_plan_answer, parse_budget_plan
 from mb_02_embedding.app.rag.tools.common import format_price
+from mb_02_embedding.app.rag.tools.dessert_search import dessert_answer, wants_dessert
 from mb_02_embedding.app.rag.tools.meal_plan import meal_plan_answer, parse_plan
 from mb_02_embedding.app.rag.tools.nutrition_search import nutrition_answer, parse_need
 from mb_02_embedding.app.rag.tools.order_status import order_status
@@ -196,7 +197,9 @@ class DefaultRAGEngine:
 
         plan = parse_plan(question, request.history)
         money = None if plan else parse_budget_plan(question, request.history)
-        if plan or money or parse_need(question):
+        sweet = not (plan or money) and wants_dessert(question)
+        need = parse_need(question)
+        if plan or money or sweet or need:
             prep.intent = Intent.PRODUCT_SEARCH
             answer = allergy_answer(question, request.history, contact, product_turn=True)
             if not answer:
@@ -209,8 +212,12 @@ class DefaultRAGEngine:
                         answer = await budget_plan_answer(
                             self.product_client, question, request.history
                         )
+                    elif sweet and not need:
+                        answer = await dessert_answer(self.product_client, question)
                     else:
-                        answer = await nutrition_answer(self.product_client, question)
+                        # "đồ ngọt ít calo": lọc dinh dưỡng nhưng chỉ trong món tráng miệng
+                        asked = f"{question} tráng miệng" if sweet else question
+                        answer = await nutrition_answer(self.product_client, asked)
                 except UpstreamUnavailableError:
                     prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
                     return prep
