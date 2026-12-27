@@ -193,15 +193,18 @@ class DefaultRAGEngine:
             prep.result = self._done(prep, notice, None)
             return prep
 
-        plan = parse_plan(question)
+        plan = parse_plan(question, request.history)
         if plan or parse_need(question):
             prep.intent = Intent.PRODUCT_SEARCH
             answer = allergy_answer(question, request.history, contact, product_turn=True)
             if not answer:
                 try:
-                    answer = await (meal_plan_answer if plan else nutrition_answer)(
-                        self.product_client, question
-                    )
+                    if plan:
+                        answer = await meal_plan_answer(
+                            self.product_client, question, request.history
+                        )
+                    else:
+                        answer = await nutrition_answer(self.product_client, question)
                 except UpstreamUnavailableError:
                     prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
                     return prep
