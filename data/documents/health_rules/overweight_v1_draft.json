@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "version": 1,
+  "document_type": "nutrition_rule",
+  "language": "vi",
+  "health_condition": "overweight",
+  "display_name": "Thừa cân, béo phì",
+  "status": "draft",
+  "enabled_for_production": false,
+  "created_at": "2026-12-28",
+  "review": {
+	"reviewed_by": null,
+	"reviewed_at": null
+  },
+  "triggers": {
+	"keywords": [
+	  "thừa cân",
+	  "béo phì",
+	  "giảm cân",
+	  "giảm béo"
+	]
+  },
+  "sources": [
+	{
+	  "id": "qd2892",
+	  "name": "Bộ Y tế",
+	  "title": "QĐ 2892/QĐ-BYT - Chẩn đoán và điều trị bệnh béo phì",
+	  "url": "https://syt.hue.gov.vn/Root/OldData/00.18.H57/UploadFiles/TinTuc/2025/3/4/huong_dan_chan_doan_va_dieu_tri_beo_phi_byt_2022.pdf",
+	  "year": 2022,
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	}
+  ],
+  "daily_targets": [
+	{
+	  "nutrient": "fat_energy_percent",
+	  "max_exclusive": 30,
+	  "source": [
+		"qd2892"
+	  ]
+	},
+	{
+	  "nutrient": "protein_energy_percent",
+	  "min": 15,
+	  "max_exclusive": 20,
+	  "source": [
+		"qd2892"
+	  ]
+	},
+	{
+	  "nutrient": "carb_energy_percent",
+	  "min": 50,
+	  "max": 55,
+	  "source": [
+		"qd2892"
+	  ]
+	},
+	{
+	  "nutrient": "salt_g",
+	  "max_exclusive": 5,
+	  "source": [
+		"qd2892"
+	  ]
+	},
+	{
+	  "nutrient": "fiber_g",
+	  "min": 20,
+	  "max": 30,
+	  "source": [
+		"qd2892"
+	  ]
+	}
+  ],
+  "dish_rules": {
+	"assumption": "Ngưỡng theo món là do hệ thống đặt",
+	"only_available": true,
+	"max_results": 5,
+	"level_precedence": [
+	  "tranh",
+	  "han_che",
+	  "chua_du_du_lieu",
+	  "phu_hop"
+	],
+	"multiple_conditions": "Lấy mức chặt nhất",
+	"variant_policy": "Một món gốc lấy mức chặt nhất trong các khẩu phần",
+	"required_fields": {
+	  "fields": [
+		"che_bien"
+	  ],
+	  "except_categories": [
+		"Đồ uống",
+		"Tráng miệng"
+	  ]
+	},
+	"on_missing": "chua_du_du_lieu",
+	"rules": [
+	  {
+		"id": "very_high_kcal",
+		"level": "tranh",
+		"formula": "calories_kcal",
+		"operator": ">",
+		"value": 800,
+		"origin": "system_derived",
+		"source_ids": [],
+		"reason_vi": "Năng lượng rất cao",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "high_kcal",
+		"level": "han_che",
+		"formula": "calories_kcal",
+		"operator": ">",
+		"value": 600,
+		"origin": "system_derived",
+		"source_ids": [],
+		"reason_vi": "Năng lượng cao",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sweet_high",
+		"level": "tranh",
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 30,
+		"categories": [
+		  "Đồ uống",
+		  "Tráng miệng"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2892"
+		],
+		"reason_vi": "Đồ ngọt nhiều đường bột",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sweet",
+		"level": "han_che",
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 10,
+		"categories": [
+		  "Đồ uống",
+		  "Tráng miệng"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2892"
+		],
+		"reason_vi": "Đồ ngọt",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "fat_ratio",
+		"level": "han_che",
+		"formula": "fat_ratio",
+		"operator": ">",
+		"value": 0.3,
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2892"
+		],
+		"reason_vi": "Tỷ lệ béo cao",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "fried",
+		"level": "han_che",
+		"field": "che_bien",
+		"contains_any": [
+		  "chiên/rán"
+		],
+		"fields": [
+		  "mon_goc"
+		],
+		"whole_words": [
+		  "chả giò",
+		  "nem rán",
+		  "chiên"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2892"
+		],
+		"reason_vi": "Món chiên/rán",
+		"reviewed_by": null
+	  }
+	],
+	"warnings": [],
+	"ranking": [
+	  {
+		"field": "calories_kcal",
+		"order": "asc"
+	  },
+	  {
+		"field": "fiber_g_estimate",
+		"order": "desc"
+	  }
+	]
+  },
+  "data_gaps": [
+	"Khẩu phần là giả định",
+	"Không có đường thêm, chất béo bão hòa"
+  ],
+  "out_of_scope": [
+	"Phụ nữ mang thai, cho con bú",
+	"Trẻ em và thanh thiếu niên",
+	"Người có dấu hiệu rối loạn ăn uống"
+  ],
+  "safety": {
+	"disclaimer": "Gợi ý tham khảo, không thay cho tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.",
+	"eating_disorder_keywords": [
+	  "nhịn ăn",
+	  "móc họng",
+	  "nôn sau ăn",
+	  "thuốc xổ để giảm cân"
+	],
+	"eating_disorder_message": "Không gợi ý món giảm cân. Hỏi thăm nhẹ nhàng và khuyên gặp bác sĩ."
+  }
+}

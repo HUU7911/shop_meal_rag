@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "version": 1,
+  "document_type": "nutrition_rule",
+  "language": "vi",
+  "health_condition": "gout",
+  "display_name": "Gút",
+  "status": "draft",
+  "enabled_for_production": false,
+  "created_at": "2026-12-28",
+  "review": {
+	"reviewed_by": null,
+	"reviewed_at": null
+  },
+  "triggers": {
+	"keywords": [
+	  "gút",
+	  "gout",
+	  "acid uric",
+	  "axit uric"
+	]
+  },
+  "sources": [
+	{
+	  "id": "qd2879",
+	  "name": "Bộ Y tế",
+	  "title": "QĐ 2879/QĐ-BYT - Hướng dẫn chế độ ăn bệnh viện",
+	  "url": "https://viendinhduongtphcm.org/Media/Tai_lieu_chuyen_mon/Van_ban_chuyen_mon/15.%20Huong%20dan%20che%20do%20an%20benh%20vien%20-%20BYT-%C4%91%C3%A3%20chuy%E1%BB%83n%20%C4%91%E1%BB%95i.pdf",
+	  "year": 2006,
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	},
+	{
+	  "id": "vfa",
+	  "name": "Bộ Y tế",
+	  "title": "Chế độ ăn phòng ngừa bệnh gút (Cục An toàn thực phẩm)",
+	  "url": "https://vfa.gov.vn/dinh-duong-phong-benh/che-do-an-phong-ngua-benh-gut.html",
+	  "year": 2018,
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	}
+  ],
+  "daily_targets": [
+	{
+	  "nutrient": "purine_group2_g",
+	  "max_exclusive": 150,
+	  "source": [
+		"qd2879"
+	  ]
+	},
+	{
+	  "nutrient": "water_l",
+	  "min_exclusive": 1.5,
+	  "source": [
+		"qd2879"
+	  ]
+	},
+	{
+	  "nutrient": "fat_energy_percent",
+	  "min": 20,
+	  "max": 25,
+	  "source": [
+		"qd2879"
+	  ]
+	}
+  ],
+  "dish_rules": {
+	"assumption": "Ngưỡng theo món là do hệ thống đặt",
+	"only_available": true,
+	"max_results": 5,
+	"level_precedence": [
+	  "tranh",
+	  "han_che",
+	  "chua_du_du_lieu",
+	  "phu_hop"
+	],
+	"multiple_conditions": "Lấy mức chặt nhất",
+	"variant_policy": "Một món gốc lấy mức chặt nhất trong các khẩu phần",
+	"required_fields": {
+	  "fields": [
+		"che_bien"
+	  ],
+	  "except_categories": [
+		"Đồ uống",
+		"Tráng miệng"
+	  ]
+	},
+	"on_missing": "chua_du_du_lieu",
+	"rules": [
+	  {
+		"id": "purine_high",
+		"level": "tranh",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "nội tạng",
+		  "gan",
+		  "tim",
+		  "óc",
+		  "bầu dục",
+		  "pate",
+		  "lòng heo",
+		  "lòng bò"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "qd2879",
+		  "vfa"
+		],
+		"reason_vi": "Nội tạng, rất nhiều purin",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "trigger_drinks",
+		"level": "tranh",
+		"fields": [
+		  "mon_goc"
+		],
+		"whole_words": [
+		  "cà phê",
+		  "trà",
+		  "chè",
+		  "rượu",
+		  "bia"
+		],
+		"categories": [
+		  "Đồ uống"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "qd2879"
+		],
+		"reason_vi": "Đồ uống nguồn khuyên tránh",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "high_fat",
+		"level": "han_che",
+		"formula": "fat_ratio",
+		"operator": ">",
+		"value": 0.35,
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2879"
+		],
+		"reason_vi": "Nhiều chất béo",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "broth",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "nước dùng",
+		  "nước lèo"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "vfa"
+		],
+		"reason_vi": "Nước dùng nhiều purin, không nên uống",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "mushroom_asparagus",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "nấm",
+		  "măng tây"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "vfa"
+		],
+		"reason_vi": "Có purin",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "purine_medium",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "thịt",
+		  "bò",
+		  "heo",
+		  "gà",
+		  "vịt",
+		  "sườn",
+		  "giò",
+		  "cá",
+		  "tôm",
+		  "cua",
+		  "mực",
+		  "hải sản",
+		  "đậu",
+		  "đậu phụ",
+		  "đậu hũ",
+		  "xíu mại",
+		  "chả"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "qd2879",
+		  "vfa"
+		],
+		"reason_vi": "Đạm có purin mức vừa, ăn có chừng",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sweet",
+		"level": "han_che",
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 10,
+		"categories": [
+		  "Đồ uống",
+		  "Tráng miệng"
+		],
+		"origin": "system_derived",
+		"source_ids": [],
+		"reason_vi": "Đồ ngọt",
+		"reviewed_by": null
+	  }
+	],
+	"warnings": [],
+	"ranking": []
+  },
+  "data_gaps": [
+	"Không có hàm lượng purin",
+	"Không biết lượng thịt, cá trong món"
+  ],
+  "out_of_scope": [
+	"Đang có cơn gút cấp",
+	"Có bệnh thận"
+  ],
+  "safety": {
+	"disclaimer": "Gợi ý tham khảo, không thay cho tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.",
+	"urgent_keywords": [
+	  "khớp sưng nóng đỏ",
+	  "sốt",
+	  "đau dữ dội"
+	],
+	"urgent_message": "Nên đi khám sớm, nhất là khi khớp sưng đau kèm sốt."
+  },
+  "open_questions": [
+	"Nguồn năm 2006 và 2018 khuyên tránh cà phê, chè: cần chuyên gia đối chiếu khuyến cáo mới",
+	"Nấm, măng tây: vfa xếp nhóm purin cao, có tài liệu khác xếp mức vừa"
+  ]
+}

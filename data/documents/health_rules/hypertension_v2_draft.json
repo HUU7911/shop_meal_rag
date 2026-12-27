@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "version": 1,
+  "document_type": "nutrition_rule",
+  "language": "vi",
+  "health_condition": "hypertension",
+  "display_name": "Tăng huyết áp",
+  "status": "draft",
+  "enabled_for_production": false,
+  "created_at": "2026-12-28",
+  "review": {
+	"reviewed_by": null,
+	"reviewed_at": null
+  },
+  "triggers": {
+	"keywords": [
+	  "tăng huyết áp",
+	  "cao huyết áp",
+	  "huyết áp cao"
+	]
+  },
+  "sources": [
+	{
+	  "id": "qd2879",
+	  "name": "Bộ Y tế",
+	  "title": "QĐ 2879/QĐ-BYT - Hướng dẫn chế độ ăn bệnh viện",
+	  "url": "https://viendinhduongtphcm.org/Media/Tai_lieu_chuyen_mon/Van_ban_chuyen_mon/15.%20Huong%20dan%20che%20do%20an%20benh%20vien%20-%20BYT-%C4%91%C3%A3%20chuy%E1%BB%83n%20%C4%91%E1%BB%95i.pdf",
+	  "year": 2006,
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	},
+	{
+	  "id": "qd3192",
+	  "name": "Bộ Y tế",
+	  "title": "QĐ 3192/QĐ-BYT - Chẩn đoán và điều trị tăng huyết áp",
+	  "url": "https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-3192-QD-BYT-Huong-dan-chan-doan-dieu-tri-tang-huyet-ap-112471.aspx",
+	  "year": 2010,
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	}
+  ],
+  "daily_targets": [
+	{
+	  "nutrient": "sodium_mg",
+	  "max": 2000,
+	  "source": [
+		"qd2879"
+	  ]
+	},
+	{
+	  "nutrient": "salt_g",
+	  "max_exclusive": 6,
+	  "source": [
+		"qd3192"
+	  ]
+	},
+	{
+	  "nutrient": "potassium_mg",
+	  "min": 4000,
+	  "max": 5000,
+	  "note": "Không áp dụng khi có bệnh thận",
+	  "source": [
+		"qd2879"
+	  ]
+	},
+	{
+	  "nutrient": "fiber_g",
+	  "min": 20,
+	  "max": 25,
+	  "source": [
+		"qd2879"
+	  ]
+	},
+	{
+	  "nutrient": "fat_energy_percent",
+	  "min": 15,
+	  "max": 20,
+	  "source": [
+		"qd2879"
+	  ]
+	}
+  ],
+  "dish_rules": {
+	"assumption": "Ngưỡng theo món là do hệ thống đặt",
+	"only_available": true,
+	"max_results": 5,
+	"level_precedence": [
+	  "tranh",
+	  "han_che",
+	  "chua_du_du_lieu",
+	  "phu_hop"
+	],
+	"multiple_conditions": "Lấy mức chặt nhất",
+	"variant_policy": "Một món gốc lấy mức chặt nhất trong các khẩu phần",
+	"required_fields": {
+	  "fields": [
+		"che_bien"
+	  ],
+	  "except_categories": [
+		"Đồ uống",
+		"Tráng miệng"
+	  ]
+	},
+	"on_missing": "chua_du_du_lieu",
+	"rules": [
+	  {
+		"id": "very_salty",
+		"level": "tranh",
+		"formula": "sodium_mg",
+		"operator": ">",
+		"value": 1200,
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2879"
+		],
+		"reason_vi": "Rất nhiều muối",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "salty",
+		"level": "han_che",
+		"formula": "sodium_mg",
+		"operator": ">",
+		"value": 667,
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd2879"
+		],
+		"reason_vi": "Nhiều muối",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "fried",
+		"level": "han_che",
+		"field": "che_bien",
+		"contains_any": [
+		  "chiên/rán"
+		],
+		"fields": [
+		  "mon_goc"
+		],
+		"whole_words": [
+		  "chả giò",
+		  "nem rán",
+		  "chiên"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd3192"
+		],
+		"reason_vi": "Món chiên/rán",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sat_fat",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "mỡ",
+		  "giò heo",
+		  "bì",
+		  "pate",
+		  "phô mai",
+		  "nội tạng"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "qd3192"
+		],
+		"reason_vi": "Có thể nhiều cholesterol, chất béo no",
+		"reviewed_by": null
+	  }
+	],
+	"warnings": [],
+	"ranking": [
+	  {
+		"field": "sodium_mg",
+		"order": "asc"
+	  },
+	  {
+		"field": "fiber_g_estimate",
+		"order": "desc"
+	  }
+	]
+  },
+  "data_gaps": [
+	"Không có kali",
+	"Natri là ước tính, chưa tính nước chấm thêm"
+  ],
+  "out_of_scope": [
+	"Phụ nữ mang thai",
+	"Trẻ em",
+	"Có bệnh thận hoặc suy tim"
+  ],
+  "safety": {
+	"disclaimer": "Gợi ý tham khảo, không thay cho tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.",
+	"emergency_keywords": [
+	  "đau ngực",
+	  "khó thở",
+	  "đau đầu dữ dội",
+	  "yếu liệt",
+	  "nói khó",
+	  "nhìn mờ đột ngột",
+	  "ngất"
+	],
+	"emergency_message": "Gọi 115 hoặc đến cơ sở y tế gần nhất ngay."
+  }
+}

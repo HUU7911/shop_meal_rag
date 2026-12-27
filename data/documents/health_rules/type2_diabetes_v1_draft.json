@@ -1,0 +1,354 @@
+{
+  "schema_version": 2,
+  "version": 1,
+  "topic": "type2_diabetes_nutrition",
+  "document_type": "nutrition_rule",
+  "language": "vi",
+  "health_condition": "type2_diabetes",
+  "display_name": "Đái tháo đường típ 2",
+  "status": "draft",
+  "enabled_for_production": false,
+  "created_at": "2026-12-28",
+  "review": {
+	"reviewed_by": null,
+	"reviewer_title": null,
+	"reviewed_at": null,
+	"note": "Chưa có chuyên gia duyệt"
+  },
+  "triggers": {
+	"keywords": [
+	  "tiểu đường",
+	  "đái tháo đường",
+	  "đường huyết cao",
+	  "ĐTĐ típ 2"
+	]
+  },
+  "sources": [
+	{
+	  "id": "byt2026",
+	  "priority": 1,
+	  "name": "Bộ Y tế",
+	  "title": "Hướng dẫn chẩn đoán và điều trị đái tháo đường típ 2 (2026), mục 4.2",
+	  "decision_number": "4031/QĐ-BYT (theo nguồn thứ cấp, cần đối chiếu)",
+	  "published_at": "2026-12-25",
+	  "url": "https://kcb.vn/upload/2005611/20261225/QD__Ban_hanh_Huong_dan_CD__va_DT_DTD_tip2_2026.12.22_final.signed_8290c.pdf",
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	},
+	{
+	  "id": "longchau",
+	  "priority": 2,
+	  "name": "Nhà thuốc Long Châu",
+	  "title": "Cách xây dựng chế độ ăn cho người tiểu đường",
+	  "published_at": "2026-12-24",
+	  "url": "https://nhathuoclongchau.com.vn/bai-viet/cach-xay-dung-che-do-an-cho-nguoi-tieu-duong.html",
+	  "retrieved_at": "2026-12-28",
+	  "source_verified": false
+	}
+  ],
+  "daily_targets": [
+	{
+	  "nutrient": "fiber_g",
+	  "min": 20,
+	  "max": 30,
+	  "source": [
+		"byt2026",
+		"longchau"
+	  ]
+	},
+	{
+	  "nutrient": "sodium_mg",
+	  "max_exclusive": 2000,
+	  "source": [
+		"byt2026",
+		"longchau"
+	  ]
+	},
+	{
+	  "nutrient": "snack_energy_percent",
+	  "min": 10,
+	  "max": 15,
+	  "source": [
+		"byt2026",
+		"longchau"
+	  ]
+	}
+  ],
+  "not_adopted": [
+	{
+	  "claim": "Glucid 50-60% năng lượng, tối thiểu 130 g/ngày",
+	  "from": "longchau",
+	  "why": "Bộ Y tế 2026: chưa có lượng tối ưu; chất lượng quan trọng hơn số lượng"
+	},
+	{
+	  "claim": "Chất béo 20-25% năng lượng",
+	  "from": "longchau",
+	  "why": "Bộ Y tế 2026: không có tỷ lệ tối ưu cho mọi người bệnh"
+	}
+  ],
+  "dish_rules": {
+	"assumption": "Ngưỡng theo món là do hệ thống đặt",
+	"skip_categories": [],
+	"only_available": true,
+	"max_results": 5,
+	"level_precedence": [
+	  "tranh",
+	  "han_che",
+	  "chua_du_du_lieu",
+	  "phu_hop"
+	],
+	"variant_policy": "Một món gốc lấy mức chặt nhất trong các khẩu phần",
+	"required_fields": {
+	  "fields": [
+		"che_bien"
+	  ],
+	  "except_categories": [
+		"Đồ uống",
+		"Tráng miệng"
+	  ]
+	},
+	"on_missing": "chua_du_du_lieu",
+	"rules": [
+	  {
+		"id": "fried",
+		"level": "tranh",
+		"field": "che_bien",
+		"contains_any": [
+		  "chiên/rán"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Món chiên/rán",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "fried_by_name",
+		"level": "tranh",
+		"fields": [
+		  "mon_goc"
+		],
+		"whole_words": [
+		  "chả giò",
+		  "nem rán",
+		  "chiên"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Món chiên/rán",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "organ_fat",
+		"level": "tranh",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "nội tạng",
+		  "gan",
+		  "tim",
+		  "óc",
+		  "thịt mỡ"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Nội tạng hoặc thịt mỡ",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sweet_high_carb",
+		"level": "tranh",
+		"categories": [
+		  "Đồ uống",
+		  "Tráng miệng"
+		],
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 30,
+		"origin": "system_derived",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Đồ ngọt nhiều tinh bột đường",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sweet",
+		"level": "han_che",
+		"categories": [
+		  "Đồ uống",
+		  "Tráng miệng"
+		],
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 10,
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Đồ uống, món ngọt có đường",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "juice",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc"
+		],
+		"whole_words": [
+		  "nước ép",
+		  "sinh tố"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Nước ép, sinh tố: đường hấp thu nhanh hơn trái cây nguyên",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "refined_fast",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "bánh mì",
+		  "mật ong"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Thực phẩm làm tăng đường huyết nhanh",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "sat_fat",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "giò heo",
+		  "bì",
+		  "pate",
+		  "mỡ",
+		  "nước cốt dừa",
+		  "phô mai"
+		],
+		"origin": "system_derived",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Có thể nhiều chất béo bão hòa",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "high_gi_suspect",
+		"level": "han_che",
+		"fields": [
+		  "mon_goc",
+		  "mo_ta_nguon"
+		],
+		"whole_words": [
+		  "cháo",
+		  "bbq"
+		],
+		"origin": "system_derived",
+		"source_ids": [],
+		"reason_vi": "Cháo hoặc sốt ngọt, có thể làm đường huyết tăng nhanh",
+		"reviewed_by": null
+	  },
+	  {
+		"id": "carb_per_meal",
+		"level": "han_che",
+		"formula": "carbohydrates_g",
+		"operator": ">",
+		"value": 75,
+		"origin": "system_derived",
+		"source_ids": [],
+		"reason_vi": "Nhiều tinh bột đường",
+		"reviewed_by": null
+	  }
+	],
+	"warnings": [
+	  {
+		"id": "sodium",
+		"formula": "sodium_mg",
+		"operator": ">",
+		"value": 667,
+		"origin": "system_derived",
+		"reason_vi": "Nhiều muối"
+	  },
+	  {
+		"id": "red_meat",
+		"field": "thit",
+		"contains_any": [
+		  "bò",
+		  "heo"
+		],
+		"origin": "source",
+		"source_ids": [
+		  "byt2026"
+		],
+		"reason_vi": "Có thịt đỏ, nên hạn chế"
+	  }
+	],
+	"ranking": [
+	  {
+		"id": "fiber",
+		"field": "fiber_g_estimate",
+		"order": "desc"
+	  },
+	  {
+		"id": "less_carb",
+		"field": "carbohydrates_g",
+		"order": "asc"
+	  },
+	  {
+		"id": "less_sodium",
+		"field": "sodium_mg",
+		"order": "asc"
+	  }
+	]
+  },
+  "data_gaps": [
+	"Không có đường tổng, đường thêm, chỉ số đường huyết",
+	"Không biết loại tinh bột (gạo trắng hay gạo lứt)",
+	"Số dinh dưỡng là ước tính, bếp chưa xác nhận"
+  ],
+  "out_of_scope": [
+	"Đái tháo đường thai kỳ và phụ nữ mang thai",
+	"Đái tháo đường típ 1, người đang tiêm insulin",
+	"Có bệnh thận hoặc bệnh gan",
+	"Trẻ em"
+  ],
+  "safety": {
+	"disclaimer": "Đây là gợi ý tham khảo, không thay cho tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.",
+	"hypoglycemia_keywords": [
+	  "hạ đường huyết",
+	  "tụt đường",
+	  "run tay",
+	  "vã mồ hôi"
+	],
+	"hypoglycemia_message": "Nếu còn tỉnh và tự uống được: uống ngay 15-20 g đường glucose pha nước, hoặc đồ ăn, đồ uống có đường. Đo lại đường huyết sau 15 phút, nếu vẫn thấp thì dùng thêm. Đừng chờ đặt món.",
+	"emergency_keywords": [
+	  "lơ mơ",
+	  "mất ý thức",
+	  "ngất",
+	  "co giật",
+	  "lú lẫn"
+	],
+	"emergency_message": "Gọi 115 ngay. Không đổ thức ăn hay nước uống vào miệng người không tỉnh táo."
+  }
+}
