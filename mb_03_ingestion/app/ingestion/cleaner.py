@@ -69,11 +69,13 @@ def clean_record(record: dict) -> dict | None:
         cleaned["category"] = str(cleaned.get("category") or "GENERAL").strip().upper()
         cleaned["enabled"] = _parse_bool(cleaned.get("enabled"), True)
 
-        raw_keywords = cleaned.get("keywords") or []
-        if isinstance(raw_keywords, list):
-            cleaned["keywords"] = [clean_text(k) for k in raw_keywords if clean_text(k)]
-        else:
-            cleaned["keywords"] = []
+        for field in ("keywords", "aliases"):
+            values = cleaned.get(field)
+            cleaned[field] = (
+                [value for item in values if isinstance(item, str) and (value := clean_text(item))]
+                if isinstance(values, list)
+                else []
+            )
 
         return cleaned
 

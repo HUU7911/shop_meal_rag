@@ -3,6 +3,12 @@
     "id": "faq-menu-001",
     "category": "MENU",
     "question": "Làm thế nào để xem thực đơn hôm nay và danh sách các món ăn?",
+    "aliases": [
+      "xem menu ở đâu",
+      "coi thực đơn ở đâu",
+      "xem thực đơn hôm nay ở đâu",
+      "xem menu chỗ nào"
+    ],
     "keywords": [
       "xem menu",
       "thực đơn hôm nay",

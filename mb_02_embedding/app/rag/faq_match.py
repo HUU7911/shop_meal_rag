@@ -31,6 +31,10 @@ def exact_faq(query: str, hits: list[Hit]) -> Hit | None:
         if hit.content_type != "FAQ" or not hit.text.strip():
             continue
         title = _question(hit.title)
-        if title == question or (guide and _ORDER_GUIDE.fullmatch(title)):
+        aliases = hit.payload.get("faq_aliases") or []
+        alias_match = isinstance(aliases, list) and any(
+            isinstance(alias, str) and _question(alias) == question for alias in aliases
+        )
+        if title == question or alias_match or (guide and _ORDER_GUIDE.fullmatch(title)):
             matches.append(hit)
     return replace(matches[0], exact_faq_match=True) if len(matches) == 1 else None

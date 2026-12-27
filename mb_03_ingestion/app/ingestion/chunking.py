@@ -20,7 +20,8 @@ def chunk_faq(item: dict) -> list[ChunkPayload]:
     keywords = item.get("keywords") or []
 
     text = f"Câu hỏi: {question}\nTrả lời: {answer}"
-    embed_text = f"{question} {' '.join(keywords)}".strip()
+    aliases = item.get("aliases") or []
+    embed_text = " ".join([question, *keywords, *aliases]).strip()
 
     payload = ChunkPayload(
         chunk_id=point_id(ContentType.FAQ, faq_id, 0),
@@ -33,6 +34,7 @@ def chunk_faq(item: dict) -> list[ChunkPayload]:
         updated_at=now_iso(),
         enabled=item.get("enabled", True),
         category=item.get("category"),
+        faq_aliases=aliases or None,
         embed_text=embed_text,
     )
     return [payload]

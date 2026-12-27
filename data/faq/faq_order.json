@@ -1,5 +1,26 @@
 [
   {
+    "id": "faq-delivery-fee-001",
+    "category": "DELIVERY",
+    "question": "Shop Meal tính phí giao hàng theo khoảng cách như thế nào?",
+    "aliases": [
+      "phí ship tính thế nào",
+      "ship tính tiền sao",
+      "phí ship tính như thế nào",
+      "tính tiền ship thế nào",
+      "cách tính phí vận chuyển"
+    ],
+    "keywords": [
+      "phí giao hàng",
+      "biểu phí giao hàng",
+      "phí ship theo km",
+      "chi nhánh gần nhất",
+      "phí vận chuyển"
+    ],
+    "answer": "Theo chính sách giao hàng của Shop Meal, khoảng cách giao được tính từ chi nhánh gần nhất. Dưới 3 km, phí giao tiêu chuẩn là 15.000đ. Từ 3 đến 5 km, phí là 25.000đ. Trên 5 km đến tối đa 10 km, phí tăng thêm 5.000đ cho mỗi km tiếp theo. Ưu đãi miễn phí giao hàng phụ thuộc điều kiện của chương trình đang áp dụng.",
+    "enabled": true
+  },
+  {
     "id": "faq-order-001",
     "category": "ORDER",
     "question": "Làm thế nào để đặt món ăn trực tuyến trên Shop Meal?",

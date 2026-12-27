@@ -2,7 +2,7 @@ import pytest
 
 from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_01_api.app.schemas.chat_schema import Intent
-from mb_02_embedding.app.rag.query_processor import extract_filters
+from mb_02_embedding.app.rag.query_processor import QueryProcessor, extract_filters
 from mb_02_embedding.app.rag.types import HistoryTurn
 from tests.unit.fakes import FakeLLM, FakeProductClient, FakeRetriever, product, product_hit
 from tests.unit.test_rag_engine import build, req
@@ -21,13 +21,19 @@ from tests.unit.test_rag_engine import build, req
         "50k đổ lại",
         "không có cơm 50k à",
         "cơm 50k có không",
+        "tôi còn 50k mà đói wa",
+        "mình chỉ còn 50k, đói quá",
+        "đói quá, còn đúng 50k",
+        "mình còn 50k đói ghê",
     ],
 )
 def test_spoken_budget(q):
     assert extract_filters(q) == {"max_price": 50000}
 
 
-@pytest.mark.parametrize("q", ["đơn 50", "còn 50 phần", "phí ship 50k à", "mã giảm 50k"])
+@pytest.mark.parametrize(
+    "q", ["đơn 50", "còn 50 phần", "phí ship 50k à", "mã giảm 50k", "đói quá, phí ship 50k"]
+)
 def test_not_a_menu_budget(q):
     assert "max_price" not in extract_filters(q)
 
@@ -87,3 +93,60 @@ async def test_budget_checks_later_pages_and_prioritizes_main_dishes():
     engine, _ = build(products=Menu())
     result = await engine.invoke(req("50k ăn được gì?"))
     assert result.sources[0].id == "rice"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "menu hôm nay là gì",
+        "MENU HOM NAY LA GI?",
+        "Thực đơn hôm nay có những món gì?",
+        "menu nay có gi",
+        "thực đơn nay có gì",
+        "menu bữa nay có món gì",
+        "hôm nay còn món gì",
+    ],
+)
+async def test_menu_after_greeting_lists_only_available_items(question):
+    products = FakeProductClient(
+        [
+            product("rice", "Cơm gà", 45_000),
+            product("porridge", "Cháo gà", 28_000, "IN_STOCK"),
+            product("soldout", "Cơm bò", 35_000, "OUT_OF_STOCK"),
+            product("hidden", "Cơm cá", 30_000, "HIDDEN"),
+        ],
+    )
+    retriever = FakeRetriever()
+    engine, llm = build(retriever, FakeLLM(), products)
+    history = [HistoryTurn("user", "hi"), HistoryTurn("assistant", "Xin chào!")]
+
+    result = await engine.invoke(req(question, history=history))
+
+    assert result.intent == Intent.PRODUCT_SEARCH and result.fallback_reason is None
+    assert [(source.id, source.title) for source in result.sources] == [
+        ("porridge", "Cháo gà"),
+        ("rice", "Cơm gà"),
+    ]
+    assert "1. **Cháo gà** — 28.000đ" in result.answer
+    assert "2. **Cơm gà** — 45.000đ" in result.answer
+    assert "Cơm bò" not in result.answer and "Cơm cá" not in result.answer
+    assert not llm.calls and not retriever.calls
+
+
+async def test_menu_reports_when_everything_is_sold_out():
+    engine, _ = build(products=FakeProductClient([product(status="OUT_OF_STOCK")]))
+
+    result = await engine.invoke(req("menu hôm nay là gì"))
+
+    assert result.fallback_reason == "NO_CONTEXT" and not result.sources
+    assert "chưa tìm thấy món nào đang còn hàng" in result.answer
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["Xem thực đơn hôm nay ở đâu?", "Menu hôm nay có món chay không?", "Cơm gà dưới 50k"],
+)
+async def test_menu_listing_does_not_capture_specific_questions(question):
+    parsed = await QueryProcessor().process(question, [])
+
+    assert not parsed.menu_listing

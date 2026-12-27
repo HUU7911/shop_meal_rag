@@ -58,6 +58,24 @@ def test_no_fabricated_or_ambiguous_faq():
     assert exact_faq(q, [hit]) is None
 
 
+def test_indexed_faq_alias_matches_only_the_complete_question():
+    chunk = chunk_faq(
+        {
+            "id": "faq-delivery-fee-001",
+            "question": "Shop Meal tính phí giao hàng theo khoảng cách như thế nào?",
+            "answer": "Dưới 3 km, phí giao tiêu chuẩn là 15.000đ.",
+            "aliases": ["ship tính tiền sao"],
+        }
+    )[0]
+    hit = Hit(chunk.chunk_id, chunk.document_id, "FAQ", chunk.title, chunk.text, 0.2,
+              "rrf", payload=chunk.to_dict())
+
+    assert "ship tính tiền sao" in chunk.embed_text
+    assert exact_faq("SHIP TINH TIEN SAO?", [hit]).document_id == chunk.document_id
+    assert exact_faq("ship tính tiền sao nếu có mã giảm giá", [hit]) is None
+    assert exact_faq("ship tính tiền sao", [hit, hit]) is None
+
+
 def test_sweep_distinguishes_direct_faq_from_unscored_results():
     hit = ordering()
     match = exact_faq("dat mon online kieu gi", [hit])

@@ -5,6 +5,7 @@ Giá và trạng thái lấy từ nguồn sản phẩm. Món tạm ẩn chỉ đ
 
 import asyncio
 import logging
+import math
 import re
 
 from mb_01_api.app.core.errors import UpstreamUnavailableError
@@ -55,7 +56,9 @@ def _dish_keyword(keyword: str) -> str:
     return keyword
 
 
-async def budget_search(client, dish: str, maximum: int, size: int = 5) -> list[ToolResult]:
+async def available_menu_search(
+    client, *, dish: str = "", maximum: int | None = None, size: int = 5
+) -> list[ToolResult]:
     """Lọc trước khi lấy top món, kể cả khi trang đầu chỉ có đồ uống hoặc món hết."""
     found = {}
     seen = set()
@@ -66,7 +69,9 @@ async def budget_search(client, dish: str, maximum: int, size: int = 5) -> list[
             seen.add(item.product_id)
             if item.status.strip().upper() not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}:
                 continue
-            if not 0 < item.price <= maximum:
+            if not math.isfinite(item.price) or item.price <= 0:
+                continue
+            if maximum is not None and item.price > maximum:
                 continue
             category = strip_accents(item.category or "")
             if (

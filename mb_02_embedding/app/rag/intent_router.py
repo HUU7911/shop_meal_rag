@@ -66,6 +66,8 @@ POLICY = [
     "dieu khoan",
     "bao mat",
     "phi ship",
+    "ship tinh tien",
+    "tinh tien ship",
     "phi giao",
     "phi van chuyen",
     "thoi gian giao",
@@ -76,6 +78,10 @@ POLICY = [
     "ho tro",
     "lien he",
 ]
+
+_MENU_NAVIGATION = re.compile(
+    r"\b(?:xem|coi)\s+(?:menu|thuc don)(?:\s+(?:hom nay|bua nay|nay))?\s+(?:o dau|cho nao)\b"
+)
 
 PRODUCT_WORDS = [
     "mon",
@@ -241,10 +247,12 @@ class IntentRouter:
                 and not has_phrase(q, ["don", "ship"])
         ):
             return rule
-        if has_phrase(q, ["gio mo cua", "mo cua luc", "gio dong cua", "xem don hang o dau",
-                          "cach xem don", "huong dan dat hang", "huy don", "phi ship",
-                          "dat mon online", "quy trinh bao hanh", "hinh thuc thanh toan",
-                          "phuong thuc thanh toan"]):
+        if _MENU_NAVIGATION.search(q) or has_phrase(q, [
+                "gio mo cua", "mo cua luc", "gio dong cua", "xem don hang o dau",
+                "cach xem don", "huong dan dat hang", "huy don", "phi ship",
+                "ship tinh tien", "tinh tien ship", "dat mon online", "quy trinh bao hanh",
+                "hinh thuc thanh toan", "phuong thuc thanh toan",
+        ]):
             return Intent.FAQ_POLICY
         if rule is Intent.OUT_OF_SCOPE:
             return rule
@@ -280,7 +288,7 @@ class IntentRouter:
             and has_phrase(q, ORDER_STATUS_MARKERS)
         ):
             return Intent.ORDER_STATUS
-        if has_phrase(q, POLICY):
+        if _MENU_NAVIGATION.search(q) or has_phrase(q, POLICY):
             return Intent.FAQ_POLICY
 
         # Chủ đề không liên quan đứng TRƯỚC nhánh sản phẩm: "giá bitcoin" chứa "giá" nhưng

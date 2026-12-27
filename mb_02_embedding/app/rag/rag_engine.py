@@ -48,7 +48,7 @@ from mb_02_embedding.app.rag.tools.product_detail import (
     resolve_detail,
     resolve_retrieved_detail,
 )
-from mb_02_embedding.app.rag.tools.product_search import budget_search, product_search
+from mb_02_embedding.app.rag.tools.product_search import available_menu_search, product_search
 from mb_02_embedding.app.rag.types import (
     Hit,
     RAGEvent,
@@ -231,11 +231,13 @@ class DefaultRAGEngine:
         with timed(trace, "rewrite"):
             pq = await self.qp.process(question, request.history)
         trace.standalone_question, trace.filters = pq.standalone, pq.filters
+        menu_lookup = pq.menu_listing or pq.budget_dish is not None
+        maximum = pq.filters.get("max_price")
 
         with timed(trace, "route"):
             intent = (
                 Intent.PRODUCT_SEARCH
-                if pq.budget_dish is not None
+                if menu_lookup
                 else self.router.route(pq.standalone, pq.filters)
             )
             if pq.selected_name or pq.product_reference:
@@ -283,18 +285,21 @@ class DefaultRAGEngine:
         tool_results: list[ToolResult] = []
         retrieval_failed = False
 
-        if pq.budget_dish is not None:
-            maximum = pq.filters["max_price"]
+        if menu_lookup:
             with timed(trace, "tools"):
                 trace.tools_called.append("product_search")
                 try:
-                    tool_results = await budget_search(self.product_client, pq.budget_dish, maximum)
+                    tool_results = await available_menu_search(
+                        self.product_client, dish=pq.budget_dish or "", maximum=maximum
+                    )
                 except UpstreamUnavailableError:
                     prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
                     return prep
             if not tool_results:
                 answer = (
-                    f"Mình chưa tìm thấy món phù hợp còn hàng với {format_price(maximum)}. "
+                    "Mình chưa tìm thấy món nào đang còn hàng trong thực đơn."
+                    if maximum is None
+                    else f"Mình chưa tìm thấy món phù hợp còn hàng với {format_price(maximum)}. "
                     "Bạn muốn thử món khác hoặc đổi mức giá không?"
                 )
                 prep.result = self._done(prep, answer, "NO_CONTEXT")
@@ -358,19 +363,18 @@ class DefaultRAGEngine:
                 prep.result = self._done(prep, msg.no_info(contact), "NO_CONTEXT")
             return prep
 
-        if pq.budget_dish is not None:
+        if menu_lookup:
             # Giá và tên hiển thị phải khớp dữ liệu đã lọc, kể cả khi bật Gemini.
-            maximum = pq.filters["max_price"]
-            # "dưới 50k" được lọc bằng 49.999 nên hiển thị lại là "dưới 50.000đ".
-            label = (
-                f"dưới {format_price(maximum + 1)}"
-                if maximum % 1000 == 999
-                else format_price(maximum)
-            )
-            lines = [
-                f"Với mức giá {label}, bạn có thể chọn các món sau (đều còn hàng).",
-                "",
-            ]
+            heading = "Một số món đang còn hàng trong thực đơn Shop Meal:"
+            if maximum is not None:
+                # "dưới 50k" được lọc bằng 49.999 nên hiển thị lại là "dưới 50.000đ".
+                label = (
+                    f"dưới {format_price(maximum + 1)}"
+                    if maximum % 1000 == 999
+                    else format_price(maximum)
+                )
+                heading = f"Với mức giá {label}, bạn có thể chọn các món sau (đều còn hàng)."
+            lines = [heading, ""]
             for index, item in enumerate(tool_results, 1):
                 lines.append(f"{index}. **{item.title}** — {format_price(item.data['price'])}")
             lines.extend(["", "Giá món chưa bao gồm phí giao hàng."])

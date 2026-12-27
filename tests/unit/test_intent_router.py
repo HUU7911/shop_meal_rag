@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from unittest.mock import Mock
 
 from mb_01_api.app.schemas.chat_schema import Intent
 from mb_02_embedding.app.rag.guardrails import Guardrails
@@ -37,6 +38,17 @@ def test_product_intents():
 def test_policy_words_not_confused_with_product():
     assert route("phí giao hàng bao nhiêu") is Intent.FAQ_POLICY  # 'giao' không khớp 'gia'
     assert route("thanh toan khi nhan hang duoc ko") is Intent.FAQ_POLICY
+
+
+def test_menu_navigation_and_shipping_fee_are_faqs_even_if_model_disagrees():
+    classifier = IntentRouter()
+    classifier.model = Mock()
+    classifier.model.predict.return_value = ("PRODUCT_SEARCH", 0.99)
+
+    assert classifier.route("coi thực đơn ở đâu") is Intent.FAQ_POLICY
+    assert classifier.route("ship tính tiền sao") is Intent.FAQ_POLICY
+    assert route("menu có món gì") is Intent.PRODUCT_SEARCH
+    classifier.model.predict.assert_not_called()
 
 
 def test_generic_word_san_pham_does_not_hijack_policy_questions():

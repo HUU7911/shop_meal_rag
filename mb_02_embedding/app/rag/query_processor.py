@@ -46,7 +46,9 @@ _BUDGET = re.compile(
 )
 
 # Chỉ áp dụng cho câu ngân sách độc lập. Không nhận số đơn, phí ship hay mã giảm giá.
+_HUNGRY = r"(?:dang )?doi(?: bung)?(?: qua| wa| ghe| roi)?"
 _MENU_BUDGET = re.compile(
+    rf"(?:{_HUNGRY},? )?"
     r"(?:(?:toi|minh|em|vi|vi toi|vi minh) )?(?:chi )?"
     r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam |khoang |"
     r"(?:voi )?(?:muc |tam )?gia )?(?:dung )?"
@@ -56,12 +58,22 @@ _MENU_BUDGET = re.compile(
     rf"(?:(?P<unit>{_BUDGET_UNIT})|(?<=\.\d{{3}}))"  # "50.000" không cần đơn vị
     r"(?: (?:thoi|do lai|tro xuong|a|ha|nhi|nhe|co khong|khong|thi|voi|"
     r"(?:co |mua |an )(?:duoc )?(?:mon )?(?:gi|nao)(?: khong)?|mon (?:gi|nao)(?: khong)?))*"
+    rf"(?:(?:, ?| )(?:ma )?{_HUNGRY})?"
 )
 
 
 def menu_budget(question: str) -> re.Match | None:
     text = " ".join(strip_accents(question).strip(" ?!.,").split())
     return _MENU_BUDGET.fullmatch(text)
+
+
+_MENU_LISTING = re.compile(
+    r"(?:(?:(?:cho (?:toi|minh|em) )?xem )?"
+    r"(?:menu|thuc don)(?: (?:hom nay|bua nay|nay|hien tai))?"
+    r"(?: (?:la gi|(?:co|con|gom) (?:nhung )?(?:mon )?(?:gi|nao)))?"
+    r"|(?:hom nay|bua nay) (?:quan |shop meal )?(?:co|con) (?:nhung )?mon (?:gi|nao))"
+    r"(?: (?:voi|nhe|a|nhi|ha))?"
+)
 
 
 _FOLLOWUP_START = ("con", "vay", "the", "thi", "va", "nhung", "roi", "ma")
@@ -85,6 +97,7 @@ class ProcessedQuery:
     selected_name: str | None = None
     product_reference: str | None = None  # câu hỏi gốc khi khách hỏi giá/tồn kho của "món này"
     budget_dish: str | None = None  # "" tìm toàn thực đơn, None dùng luồng thông thường
+    menu_listing: bool = False
 
 
 def to_vnd(number: str, unit: str | None) -> int:
@@ -360,10 +373,12 @@ class QueryProcessor:
             return ProcessedQuery(
                 original, original, extract_filters(original), budget_dish=budget["dish"] or ""
             )
+        plain = " ".join(re.findall(r"\w+", strip_accents(original)))
+        if _MENU_LISTING.fullmatch(plain):
+            return ProcessedQuery(original, original, menu_listing=True)
         standalone, rewritten, carried_over = original, False, None
         selected = _resolve_selection(original, history)
         reference = None
-        plain = " ".join(re.findall(r"\w+", strip_accents(original)))
         if selected:
             standalone = f"{selected} có mô tả gì, giá bao nhiêu và còn hàng không?"
             rewritten = True
