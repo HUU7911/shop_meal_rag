@@ -98,6 +98,7 @@ class Settings(BaseSettings):
     product_source: Literal["file", "service"] = "file"
     product_data_file: str = "data/products/food.json"
     kafka_bootstrap_servers: str = ""
+    health_rules_allow_draft: bool = False
 
     @property
     def mysql_url(self) -> URL:

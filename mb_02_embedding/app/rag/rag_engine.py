@@ -61,6 +61,7 @@ from mb_02_embedding.app.rag.types import (
     ToolResult,
 )
 from mb_02_embedding.app.rag.utils import apply_score_threshold, strip_accents, timed
+from mb_02_embedding.app.rag.tools.health_advice import health_answer
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)
@@ -193,6 +194,26 @@ class DefaultRAGEngine:
         if notice:
             prep.intent = Intent.PRODUCT_DETAIL
             prep.result = self._done(prep, notice, None)
+            return prep
+        # Sức khỏe đứng trước mọi công cụ gợi ý món khác; không qua LLM.
+        try:
+            advice = await health_answer(
+                self.product_client,
+                question,
+                request.history,
+                allow_draft=getattr(self.s, "health_rules_allow_draft", False),
+            )
+        except UpstreamUnavailableError:
+            prep.intent = Intent.PRODUCT_SEARCH
+            prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
+            return prep
+        if advice:
+            prep.intent = Intent.PRODUCT_SEARCH
+            # Chỉ danh sách/đánh giá món mới nhường cho lưu ý dị ứng; cảnh báo cấp cứu giữ nguyên.
+            caution = None
+            if advice.startswith(("Gợi ý cho", "Với ")):
+                caution = allergy_answer(question, request.history, contact, product_turn=True)
+            prep.result = self._done(prep, caution or advice, None)
             return prep
 
         plan = parse_plan(question, request.history)
