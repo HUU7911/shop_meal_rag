@@ -27,6 +27,8 @@ Thông tin cá nhân của quý khách chỉ được sử dụng cho các mục
 - Mọi dữ liệu truyền tải giữa thiết bị của quý khách và hệ thống Shop Meal đều được mã hóa bằng giao thức SSL/TLS tiêu chuẩn.
 - Dữ liệu lịch sử trò chuyện được lưu trữ an toàn trong thời hạn quy định (mặc định 90 ngày) và tự động ẩn/che các thông tin nhạy cảm (như số điện thoại, số tài khoản) trong nhật ký hệ thống.
 - Shop Meal cam kết không chia sẻ, bán hoặc trao đổi thông tin cá nhân của quý khách cho bất kỳ bên thứ ba nào vì mục đích thương mại ngoài các đối tác vận chuyển và cổng thanh toán trực tiếp phục vụ đơn hàng.
+- Am thanh có thể được gửi tới dịch vụ của trình duyệt.
+- Xác nhận số calo và đạm với bếp trước khi cho khách thật dùng.
 
 ## 4. Quyền của khách hàng đối với dữ liệu
 Quý khách có toàn quyền kiểm tra, cập nhật, điều chỉnh hoặc yêu cầu xóa bỏ thông tin cá nhân và lịch sử trò chuyện của mình bất cứ lúc nào bằng cách truy cập trang quản lý tài khoản hoặc gửi yêu cầu trực tiếp đến bộ phận Chăm sóc khách hàng của Shop Meal.

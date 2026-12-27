@@ -38,7 +38,10 @@ from mb_02_embedding.app.rag.query_processor import (
     to_vnd,
     total_indices,
 )
+from mb_02_embedding.app.rag.tools.budget_plan import budget_plan_answer, parse_budget_plan
 from mb_02_embedding.app.rag.tools.common import format_price
+from mb_02_embedding.app.rag.tools.meal_plan import meal_plan_answer, parse_plan
+from mb_02_embedding.app.rag.tools.nutrition_search import nutrition_answer, parse_need
 from mb_02_embedding.app.rag.tools.order_status import order_status
 from mb_02_embedding.app.rag.tools.product_detail import (
     product_detail,
@@ -57,8 +60,6 @@ from mb_02_embedding.app.rag.types import (
     ToolResult,
 )
 from mb_02_embedding.app.rag.utils import apply_score_threshold, strip_accents, timed
-from mb_02_embedding.app.rag.tools.nutrition_search import nutrition_answer, parse_need
-from mb_02_embedding.app.rag.tools.meal_plan import meal_plan_answer, parse_plan
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)
@@ -80,20 +81,20 @@ class _Prepared:
 
 class DefaultRAGEngine:
     def __init__(
-        self,
-        *,
-        settings,
-        retriever,
-        reranker,
-        query_processor,
-        router,
-        guardrails,
-        context_builder,
-        prompt_builder,
-        llm,
-        product_client,
-        order_client,
-        answer_generator=None,
+            self,
+            *,
+            settings,
+            retriever,
+            reranker,
+            query_processor,
+            router,
+            guardrails,
+            context_builder,
+            prompt_builder,
+            llm,
+            product_client,
+            order_client,
+            answer_generator=None,
     ):
         """llm=None  => chế độ KHÔNG dùng LLM: câu trả lời do `answer_generator` (trích xuất +
         mẫu câu) tạo ra."""
@@ -141,7 +142,7 @@ class DefaultRAGEngine:
         started = time.perf_counter()
         try:
             async for chunk in self.llm.stream(
-                prep.messages, max_tokens=self.s.llm_max_output_tokens
+                    prep.messages, max_tokens=self.s.llm_max_output_tokens
             ):
                 if chunk.text:
                     parts.append(chunk.text)
@@ -194,13 +195,18 @@ class DefaultRAGEngine:
             return prep
 
         plan = parse_plan(question, request.history)
-        if plan or parse_need(question):
+        money = None if plan else parse_budget_plan(question, request.history)
+        if plan or money or parse_need(question):
             prep.intent = Intent.PRODUCT_SEARCH
             answer = allergy_answer(question, request.history, contact, product_turn=True)
             if not answer:
                 try:
                     if plan:
                         answer = await meal_plan_answer(
+                            self.product_client, question, request.history
+                        )
+                    elif money:
+                        answer = await budget_plan_answer(
                             self.product_client, question, request.history
                         )
                     else:
@@ -260,9 +266,9 @@ class DefaultRAGEngine:
             return prep
 
         if (
-            self.llm is None
-            and intent in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL)
-            and asks_ingredients(question)
+                self.llm is None
+                and intent in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL)
+                and asks_ingredients(question)
         ):
             # Hỏi thành phần/dị ứng: không có dữ liệu để khẳng định. Không dùng ngưỡng truy
             # xuất để quyết định, vì mô tả
@@ -345,7 +351,7 @@ class DefaultRAGEngine:
             if retrieval_failed or tools_down:
                 prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
             elif (
-                tool_results
+                    tool_results
             ):  # tool chạy ổn nhưng không có dữ liệu (vd. không thấy đơn): nói thẳng
                 prep.result = self._done(prep, tool_results[0].text, "NO_CONTEXT")
             else:
@@ -417,10 +423,10 @@ class DefaultRAGEngine:
             if not item.ok:
                 return self._done(prep, msg.upstream_down(self.s.support_contact), "UPSTREAM_DOWN")
             if (
-                not item.found
-                or item.data["status"] not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}
-                or not item.data["price"] > 0
-                or strip_accents(item.title) != strip_accents(name)
+                    not item.found
+                    or item.data["status"] not in {"AVAILABLE", "IN_STOCK", "ACTIVE"}
+                    or not item.data["price"] > 0
+                    or strip_accents(item.title) != strip_accents(name)
             ):
                 return self._done(
                     prep,
@@ -451,7 +457,7 @@ class DefaultRAGEngine:
 
     # ================= các bước con =================
     async def _retrieve(
-        self, pq, content_types: list[str], trace: RAGTrace
+            self, pq, content_types: list[str], trace: RAGTrace
     ) -> tuple[list[Hit], bool]:
         is_product = content_types == ["PRODUCT"]
         filters = (
