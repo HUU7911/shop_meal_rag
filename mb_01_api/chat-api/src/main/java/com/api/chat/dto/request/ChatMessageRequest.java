@@ -16,6 +16,6 @@ public class ChatMessageRequest {
     String conversationId;
 
     @NotBlank
-    @Size(max = 10000)
+    @Size(max = 1000)
     String message;
 }

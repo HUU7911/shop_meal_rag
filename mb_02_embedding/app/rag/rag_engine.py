@@ -347,9 +347,15 @@ class DefaultRAGEngine:
 
         if pq.budget_dish is not None:
             # Giá và tên hiển thị phải khớp dữ liệu đã lọc, kể cả khi bật Gemini.
+            maximum = pq.filters["max_price"]
+            # "dưới 50k" được lọc bằng 49.999 nên hiển thị lại là "dưới 50.000đ".
+            label = (
+                f"dưới {format_price(maximum + 1)}"
+                if maximum % 1000 == 999
+                else format_price(maximum)
+            )
             lines = [
-                f"Với {format_price(pq.filters['max_price'])}, bạn có thể chọn các món sau "
-                "(đều còn hàng).",
+                f"Với mức giá {label}, bạn có thể chọn các món sau (đều còn hàng).",
                 "",
             ]
             for index, item in enumerate(tool_results, 1):

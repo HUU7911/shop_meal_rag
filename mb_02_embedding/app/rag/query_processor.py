@@ -24,6 +24,7 @@ from mb_02_embedding.app.embedding.text_normalizer import normalize_text
 from mb_02_embedding.app.rag.intent_router import GREETING, OFF_TOPIC
 from mb_02_embedding.app.rag.types import HistoryTurn
 from mb_02_embedding.app.rag.utils import extract_order_id, has_phrase, strip_accents
+from mb_02_embedding.app.rag.spoken_numbers import normalize_spoken_prices
 
 log = logging.getLogger("app.rag.query")
 
@@ -40,17 +41,18 @@ _STRICT = {"duoi", "nho hon", "re hon", "it hon", "<", "tren", "lon hon", ">"}
 _RANGE = re.compile(rf"(?<!\w)tu\s*{_NUM}\s*(?:den|toi|-)\s*{_NUM}")
 _BUDGET_UNIT = r"(?:k|nghin|ngan|tr|trieu|d|vnd|dong)"
 _BUDGET = re.compile(
-    rf"(?<!\w)(?:co|ngan sach|trong tam|tam gia|tam)\s*"
+    rf"(?<!\w)(?:co|ngan sach|trong tam|tam gia|tam|khoang)\s*"
     rf"(?:(\d{{1,3}}(?:\.\d{{3}})+)\s*({_BUDGET_UNIT})?|(\d+(?:[.,]\d+)?)\s*({_BUDGET_UNIT}))(?=\W|$)"
 )
 
 # Chỉ áp dụng cho câu ngân sách độc lập. Không nhận số đơn, phí ship hay mã giảm giá.
 _MENU_BUDGET = re.compile(
     r"(?:(?:toi|minh|em|vi|vi toi|vi minh) )?(?:chi )?"
-    r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam )?(?:dung )?"
+    r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam |khoang |(?:voi )?(?:muc |tam )?gia )?(?:dung )?"
     r"(?:(?:mon )?(?P<dish>com(?: ga| bo| tam)?|bun|pho|chao|banh mi|tra sua|do uong) )?"
+    r"(?P<strict>duoi )?"
     r"(?P<number>\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*"
-    rf"(?P<unit>{_BUDGET_UNIT})"
+    rf"(?:(?P<unit>{_BUDGET_UNIT})|(?<=\.\d{{3}}))"
     r"(?: (?:thoi|do lai|tro xuong|a|ha|nhi|nhe|co khong|khong|thi|voi|"
     r"an (?:duoc )?gi|(?:co |mua |an )?mon (?:gi|nao)(?: khong)?))*"
 )
@@ -102,7 +104,8 @@ def to_vnd(number: str, unit: str | None) -> int:
 
 def extract_filters(question: str) -> dict:
     if budget := menu_budget(question):
-        return {"max_price": to_vnd(budget["number"], budget["unit"])}
+        strict = 1 if budget["strict"] else 0  # "dưới 50k" không tính mốc 50.000
+        return {"max_price": to_vnd(budget["number"], budget["unit"]) - strict}
     q = strip_accents(question)
     filters: dict = {}
     if m := _RANGE.search(q):
@@ -345,7 +348,7 @@ class QueryProcessor:
         self.llm = llm  # LLMLike; None => không rewrite (chỉ chuẩn hóa + trích bộ lọc)
 
     async def process(self, question: str, history: list[HistoryTurn]) -> ProcessedQuery:
-        original = normalize_text(question)
+        original = normalize_spoken_prices(normalize_text(question))
         if budget := menu_budget(original):
             return ProcessedQuery(
                 original, original, extract_filters(original), budget_dish=budget["dish"] or ""

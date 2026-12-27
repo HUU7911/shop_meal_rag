@@ -14,7 +14,8 @@ Factory bật V3 cho các câu không có tín hiệu nghiệp vụ rõ ràng.
 """
 
 import logging
-
+import re
+import unicodedata
 from mb_01_api.app.schemas.chat_schema import Intent
 from mb_02_embedding.app.rag.utils import extract_order_id, has_phrase, strip_accents
 
@@ -200,6 +201,16 @@ OFF_TOPIC = [
     "choi game",
 ]
 
+# Bỏ dấu thì "cháo" và "chào" giống nhau: nhận món cháo bằng chữ có dấu,
+# câu gõ không dấu chỉ nhận khi đi kèm tên loại cháo.
+_PORRIDGE = re.compile(r"(?<!\w)cháo(?!\w)")
+_PORRIDGE_PLAIN = re.compile(r"(?<!\w)chao (?:ga|long|suon|vit|tom)(?!\w)")
+
+
+def is_porridge(question: str) -> bool:
+    text = unicodedata.normalize("NFC", question).lower()
+    return bool(_PORRIDGE.search(text) or _PORRIDGE_PLAIN.search(text))
+
 
 class IntentRouter:
     def __init__(self, enabled=False):
@@ -220,6 +231,16 @@ class IntentRouter:
         if self.model is None or rule is Intent.ORDER_STATUS:
             return rule
         q = strip_accents(question)
+        product = rule in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL)
+        # Đã có khoảng giá kèm từ chỉ món: tìm món luôn, không để mô hình hỏi lại.
+        priced = any(k in (filters or {}) for k in ("max_price", "min_price"))
+        if (
+                product
+                and priced
+                and has_phrase(q, PRODUCT_WORDS + SUGGEST_FOOD_PHRASES)
+                and not has_phrase(q, ["don", "ship"])
+        ):
+            return rule
         if has_phrase(q, ["gio mo cua", "mo cua luc", "gio dong cua", "xem don hang o dau",
                           "cach xem don", "huong dan dat hang", "huy don", "phi ship",
                           "dat mon online", "quy trinh bao hanh", "hinh thuc thanh toan",
@@ -231,6 +252,10 @@ class IntentRouter:
             return rule
         try:
             label, score = self.model.predict(question)
+            # Mô hình dễ nhầm "cháo" thành lời chào.
+            if product and is_porridge(question):
+                if score < self.model.threshold or label == Intent.SMALLTALK.value:
+                    return rule
             if score < .85 and rule in (Intent.PRODUCT_SEARCH, Intent.PRODUCT_DETAIL):
                 if has_phrase(q, ["gia bao nhieu", "con hang", "goi y mon", "mon nao"]):
                     return rule
@@ -274,11 +299,12 @@ class IntentRouter:
             or has_phrase(q, PRICE_WORDS)
             or has_phrase(q, STOCK_WORDS)
             or has_phrase(q, SUGGEST_FOOD_PHRASES)
+            or is_porridge(question)
         ):
             if (
-                has_phrase(q, DETAIL_MARKERS)
-                and not has_phrase(q, LISTING_MARKERS)
-                and not has_filters
+                    has_phrase(q, DETAIL_MARKERS)
+                    and not has_phrase(q, LISTING_MARKERS)
+                    and not has_filters
             ):
                 return Intent.PRODUCT_DETAIL
             return Intent.PRODUCT_SEARCH

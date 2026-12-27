@@ -3,7 +3,7 @@ import { Button, Chip, TextArea } from '@heroui/react'
 import { ArrowUp, Mic, Square } from 'lucide-react'
 import { useSpeechInput } from '../hooks/useSpeechInput'
 
-const MAX_LENGTH = 10_000
+const MAX_LENGTH = 1_000
 
 interface Props {
   disabled: boolean
