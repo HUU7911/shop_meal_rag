@@ -1,76 +1,102 @@
-"""Luật chọn món theo sức khỏe, chạy trên dữ liệu thật trong data/."""
+import re
 
-import asyncio
+import pytest
 
-from mb_01_api.app.integrations.file_product_client import FileProductClient
-from mb_02_embedding.app.rag.tools.health_advice import evaluate, health_answer, load_rules
-from mb_02_embedding.app.rag.tools.nutrition_search import _knowledge
+from mb_01_api.app.integrations.json_product_client import JsonProductClient
+from mb_02_embedding.app.rag.tools import health_advice as health
 from mb_02_embedding.app.rag.types import HistoryTurn
 
-
-def ask(question, allow_draft=True):
-    return asyncio.run(health_answer(FileProductClient(), question, [], allow_draft=allow_draft))
+CONDITIONS = ["dyslipidemia", "gout", "hypertension", "overweight", "type2_diabetes"]
 
 
-def test_unrelated_question_passes_through():
-    assert ask("Phí giao hàng bao nhiêu?") is None
+@pytest.fixture(autouse=True)
+def allow_draft(monkeypatch):
+    monkeypatch.setenv("HEALTH_ADVICE_ALLOW_DRAFT", "true")
 
 
-def test_draft_rules_are_blocked_by_default():
-    assert "chờ chuyên gia duyệt" in ask("Tôi bị tiểu đường nên ăn gì?", allow_draft=False)
+async def ask(question, history=()):
+    request = health.health_request(question, history)
+    return await health.health_answer(JsonProductClient("data/products/food.json"), request)
 
 
-def test_suggests_only_suitable_dishes():
-    answer = ask("Tôi bị tiểu đường nên ăn gì?")
-    names = [d["mon_goc"] for d in _knowledge().values() if f"**{d['ten']}**" in answer]
-    assert names
+def said(*questions):
+    return [t for q in questions for t in (HistoryTurn("user", q), HistoryTurn("assistant", "..."))]
+
+
+@pytest.mark.parametrize("condition", CONDITIONS)
+def test_every_rule_runs_on_every_dish(condition):
+    levels = {health.evaluate(i, condition)[0] for i in health._knowledge().values()}
+    assert levels <= set(health.LEVELS)
+
+
+@pytest.mark.parametrize(
+    ("question", "condition"),
+    [
+        ("tôi bị mỡ máu nên ăn gì", "dyslipidemia"),
+        ("toi bi tieu duong an gi", "type2_diabetes"),
+        ("người cao huyết áp ăn gì", "hypertension"),
+        ("bị gút thì ăn món nào", "gout"),
+        ("tôi thừa cân, gợi ý món", "overweight"),
+    ],
+)
+async def test_recommends_only_dishes_the_rules_accept(question, condition):
+    answer = await ask(question)
+    names = re.findall(r"^\d\. \*\*(.+?)\*\*", answer, re.M)
+    assert names and "bản nháp" in answer
+    dishes = list(health._knowledge().values())
+    by_name = {i["ten"]: i for i in dishes}
+    level = "han_che" if "ăn hạn chế:" in answer else "phu_hop"
     for name in names:
-        for d in _knowledge().values():
-            if d["mon_goc"] == name:
-                assert evaluate(d, ["type2_diabetes"])[0] == "phu_hop"
+        # Một món gốc lấy mức chặt nhất trong mọi khẩu phần.
+        group = [i for i in dishes if i["mon_goc"] == by_name[name]["mon_goc"]]
+        levels = [health.evaluate(i, condition)[0] for i in group]
+        assert min(levels, key=health.LEVELS.index) == level
 
 
-def test_no_diacritics():
-    assert "đái tháo đường" in ask("toi bi tieu duong nen an gi").lower()
+async def test_sweets_to_avoid_are_named_not_recommended():
+    answer = await ask("tôi bị tiểu đường, có đồ ngọt không")
+    assert "**" not in answer and "nên tránh" in answer
 
 
-def test_kidney_never_recommends():
-    assert "chưa thể chọn món" in ask("Tôi suy thận, gợi ý món giúp mình")
+async def test_draft_rules_are_off_by_default(monkeypatch):
+    monkeypatch.delenv("HEALTH_ADVICE_ALLOW_DRAFT")
+    answer = await ask("tôi bị tiểu đường ăn gì")
+    assert "chờ chuyên gia duyệt" in answer and "**" not in answer
 
 
-def test_pregnancy_out_of_scope():
-    assert "ngoài phạm vi" in ask("Mình mang thai và bị tiểu đường, ăn gì?")
+@pytest.mark.parametrize(
+    "question",
+    ["tôi bị suy thận nên ăn gì", "tôi bị tiểu đường và đang mang thai, ăn gì",
+     "con tôi bị béo phì ăn gì"],
+)
+async def test_unsafe_cases_get_no_dishes(question):
+    assert "**" not in await ask(question)
 
 
-def test_emergency_first_even_when_draft_blocked():
-    assert "115" in ask("Tôi cao huyết áp đang đau ngực", allow_draft=False)
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [("tôi bị đau ngực và khó thở", "115"), ("tôi bị tụt đường, run tay", "glucose"),
+     ("tôi nhịn ăn để giảm cân", "không gợi ý món giảm cân")],
+)
+async def test_urgent_messages_work_even_without_draft(monkeypatch, question, expected):
+    monkeypatch.delenv("HEALTH_ADVICE_ALLOW_DRAFT")
+    assert expected in await ask(question)
 
 
-def test_hypoglycemia_and_eating_disorder():
-    assert "glucose" in ask("mình đang tụt đường quá")
-    assert "chưa gợi ý món giảm cân" in ask("Mình nhịn ăn 2 ngày rồi, gợi ý món giảm cân")
+@pytest.mark.parametrize(
+    "question",
+    ["cơm gà sốt me giá bao nhiêu", "món này ngon ngất ngây không", "tôi không bị tiểu đường",
+     "cơm dưới 50k"],
+)
+def test_ordinary_questions_are_not_captured(question):
+    assert health.health_request(question) is None
 
 
-def test_follow_up_keeps_condition_but_not_for_price():
-    history = [HistoryTurn("user", "Tôi bị tiểu đường")]
-
-    def follow(q):
-        return asyncio.run(health_answer(FileProductClient(), q, history, allow_draft=True))
-
-    assert "đái tháo đường" in follow("gợi ý món đi").lower()
-    assert follow("món này giá bao nhiêu?") is None
+def test_condition_is_remembered_for_later_suggestions():
+    history = said("tôi bị tiểu đường")
+    assert health.health_request("shop có đồ ngọt không", history).conditions == ["type2_diabetes"]
+    assert health.health_request("phí giao hàng bao nhiêu", history) is None
 
 
-def test_only_one_condition_drops_earlier_ones():
-    history = [HistoryTurn("user", "Tôi bị tiểu đường")]
-    answer = asyncio.run(health_answer(
-        FileProductClient(), "tôi chỉ bị mỡ máu, gợi ý món", history, allow_draft=True
-    ))
-    assert "đái tháo đường" not in answer.lower()
-
-
-def test_every_rule_file_evaluates_every_dish():
-    for name, rule in load_rules().items():
-        if "dish_rules" in rule:
-            for dish in _knowledge().values():
-                evaluate(dish, [name])
+async def test_named_dish_is_judged():
+    assert "Phở bò" in await ask("tôi bị cao huyết áp, ăn phở bò được không")

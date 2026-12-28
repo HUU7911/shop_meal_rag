@@ -41,6 +41,7 @@ from mb_02_embedding.app.rag.query_processor import (
 from mb_02_embedding.app.rag.tools.budget_plan import budget_plan_answer, parse_budget_plan
 from mb_02_embedding.app.rag.tools.common import format_price
 from mb_02_embedding.app.rag.tools.dessert_search import dessert_answer, wants_dessert
+from mb_02_embedding.app.rag.tools.health_advice import health_answer, health_request
 from mb_02_embedding.app.rag.tools.meal_plan import meal_plan_answer, parse_plan
 from mb_02_embedding.app.rag.tools.nutrition_search import nutrition_answer, parse_need
 from mb_02_embedding.app.rag.tools.order_status import order_status
@@ -61,7 +62,6 @@ from mb_02_embedding.app.rag.types import (
     ToolResult,
 )
 from mb_02_embedding.app.rag.utils import apply_score_threshold, strip_accents, timed
-from mb_02_embedding.app.rag.tools.health_advice import health_answer
 
 log = logging.getLogger("app.rag.engine")
 _RETRIEVAL_ERRORS = (EmbeddingError, VectorDatabaseError, RetrievalError)
@@ -190,30 +190,29 @@ class DefaultRAGEngine:
             return prep
         prep.question = question
 
+        # Đứng trước mọi công cụ gợi ý món: triệu chứng nguy hiểm và bệnh đã khai phải thắng.
+        health = health_request(question, request.history)
+        if health and health.urgent:
+            prep.intent = Intent.PRODUCT_DETAIL
+            prep.result = self._done(prep, health.urgent, None)
+            return prep
+
         notice = allergy_answer(question, request.history, contact)
         if notice:
             prep.intent = Intent.PRODUCT_DETAIL
             prep.result = self._done(prep, notice, None)
             return prep
-        # Sức khỏe đứng trước mọi công cụ gợi ý món khác; không qua LLM.
-        try:
-            advice = await health_answer(
-                self.product_client,
-                question,
-                request.history,
-                allow_draft=getattr(self.s, "health_rules_allow_draft", False),
-            )
-        except UpstreamUnavailableError:
+
+        if health:
             prep.intent = Intent.PRODUCT_SEARCH
-            prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
-            return prep
-        if advice:
-            prep.intent = Intent.PRODUCT_SEARCH
-            # Chỉ danh sách/đánh giá món mới nhường cho lưu ý dị ứng; cảnh báo cấp cứu giữ nguyên.
-            caution = None
-            if advice.startswith(("Gợi ý cho", "Với ")):
-                caution = allergy_answer(question, request.history, contact, product_turn=True)
-            prep.result = self._done(prep, caution or advice, None)
+            answer = allergy_answer(question, request.history, contact, product_turn=True)
+            if not answer:
+                try:
+                    answer = await health_answer(self.product_client, health)
+                except UpstreamUnavailableError:
+                    prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
+                    return prep
+            prep.result = self._done(prep, answer, None)
             return prep
 
         plan = parse_plan(question, request.history)
@@ -328,7 +327,7 @@ class DefaultRAGEngine:
                     "Mình chưa tìm thấy món nào đang còn hàng trong thực đơn."
                     if maximum is None
                     else f"Mình chưa tìm thấy món phù hợp còn hàng với {format_price(maximum)}. "
-                    "Bạn muốn thử món khác hoặc đổi mức giá không?"
+                         "Bạn muốn thử món khác hoặc đổi mức giá không?"
                 )
                 prep.result = self._done(prep, answer, "NO_CONTEXT")
                 return prep
