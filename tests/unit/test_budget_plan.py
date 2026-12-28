@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from mb_01_api.app.integrations.json_product_client import JsonProductClient
+from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_02_embedding.app.rag.tools.budget_plan import budget_plan_answer, parse_budget_plan
 from mb_02_embedding.app.rag.types import HistoryTurn
 
@@ -10,7 +10,7 @@ DINNER = "400k cho 4 người ăn tối"
 
 
 def client():
-    return JsonProductClient("data/products/food.json")
+    return FileProductClient("data/products/food.json")
 
 
 def said(*questions):

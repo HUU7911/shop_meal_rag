@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from mb_01_api.app.integrations.json_product_client import JsonProductClient
+from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_02_embedding.app.rag.tools import health_advice as health
 from mb_02_embedding.app.rag.types import HistoryTurn
 
@@ -16,7 +16,7 @@ def allow_draft(monkeypatch):
 
 async def ask(question, history=()):
     request = health.health_request(question, history)
-    return await health.health_answer(JsonProductClient("data/products/food.json"), request)
+    return await health.health_answer(FileProductClient("data/products/food.json"), request)
 
 
 def said(*questions):

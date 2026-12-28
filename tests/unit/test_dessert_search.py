@@ -1,11 +1,11 @@
 import pytest
 
-from mb_01_api.app.integrations.json_product_client import JsonProductClient
+from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_02_embedding.app.rag.tools.dessert_search import dessert_answer, wants_dessert
 
 
 def client():
-    return JsonProductClient("data/products/food.json")
+    return FileProductClient("data/products/food.json")
 
 
 @pytest.mark.parametrize(

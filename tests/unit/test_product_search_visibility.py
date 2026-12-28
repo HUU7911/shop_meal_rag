@@ -4,14 +4,12 @@ from unittest.mock import AsyncMock
 import pytest
 
 from mb_01_api.app.integrations.file_product_client import FileProductClient
-from mb_01_api.app.integrations.json_product_client import JsonProductClient
 from mb_01_api.app.integrations.product_client import ProductInfo
 from mb_02_embedding.app.rag.tools.product_detail import product_detail
 from mb_02_embedding.app.rag.tools.product_search import product_search
 
 
-@pytest.mark.parametrize("client_type", [FileProductClient, JsonProductClient])
-async def test_filter_before_pagination_preserves_detail_and_ingestion(tmp_path, client_type):
+async def test_filter_before_pagination_preserves_detail_and_ingestion(tmp_path):
     path = tmp_path / "menu.json"
     rows = [
         {"product_id": "a", "name": "Trà đào", "status": "HIDDEN", "price": 30000},
@@ -19,7 +17,7 @@ async def test_filter_before_pagination_preserves_detail_and_ingestion(tmp_path,
         {"product_id": "c", "name": "Trà gừng", "status": "OUT_OF_STOCK", "price": 40000},
     ]
     path.write_text(json.dumps(rows), encoding="utf-8")
-    client = client_type(path)
+    client = FileProductClient(path)
     page, total = await client.search(keyword="tra", size=1)
     assert total == 2
     assert [item.product_id for item in page] == ["b"]

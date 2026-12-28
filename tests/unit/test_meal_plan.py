@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from mb_01_api.app.integrations.json_product_client import JsonProductClient
+from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_02_embedding.app.rag.tools.meal_plan import meal_plan_answer, parse_plan
 from mb_02_embedding.app.rag.types import HistoryTurn
 
@@ -10,7 +10,7 @@ GYM = "tôi là một gymer hãy chọn cho tôi 5 món ăn có tổng lượng 
 
 
 def client():
-    return JsonProductClient("data/products/food.json")
+    return FileProductClient("data/products/food.json")
 
 
 def total(answer):

@@ -1,10 +1,11 @@
 """Cross-check every bundled evaluation set against the actual ingestion sources."""
 
+import asyncio
 from pathlib import Path
 
 import pytest
 
-from mb_01_api.app.integrations.json_product_client import load_products
+from mb_01_api.app.integrations.file_product_client import FileProductClient
 from mb_02_embedding.eval.run_eval import load_golden
 from mb_03_ingestion.app.ingestion.loaders.document_loader import DocumentLoader
 from mb_03_ingestion.app.ingestion.loaders.faq_loader import FAQLoader
@@ -13,6 +14,13 @@ from mb_03_ingestion.app.ingestion.loaders.policy_loader import PolicyLoader
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 EVAL = ROOT / "mb_02_embedding" / "eval"
+
+
+def load_products(path):
+    async def read():
+        return [product async for product in FileProductClient(path).iter_all()]
+
+    return asyncio.run(read())
 
 
 @pytest.mark.parametrize("path", sorted(EVAL.glob("golden*.jsonl")), ids=lambda path: path.name)
@@ -51,8 +59,8 @@ def test_product_labels_respect_variants_and_previous_price():
             p.product_id
             for p in products
             if p.name.startswith(name)
-            and p.status != "HIDDEN"
-            and (price is None or p.price == price)
+               and p.status != "HIDDEN"
+               and (price is None or p.price == price)
         }
         assert variants and set(rows[key]["expected_doc_ids"]) == variants, key
     assert not any("cơm sườn nướng" in p.name.lower() for p in products)

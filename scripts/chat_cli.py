@@ -43,28 +43,28 @@ def render(result: RAGResult, *, debug: bool, show_answer: bool = True) -> str:
             f"câu hỏi độc lập: {t.standalone_question}   bộ lọc: {t.filters}",
             "chunk: "
             + (
-                ", ".join(
-                    f"{r.document_id}(score={r.score:.3f}"
-                    + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
-                    + ")"
-                    for r in t.retrieved
-                )
-                or "-"
+                    ", ".join(
+                        f"{r.document_id}(score={r.score:.3f}"
+                        + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
+                        + ")"
+                        for r in t.retrieved
+                    )
+                    or "-"
             ),
             "bị loại (dưới ngưỡng): "
             + (
-                ", ".join(
-                    f"{r.document_id}(score={r.score:.3f}"
-                    + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
-                    + ")"
-                    for r in t.dropped
-                )
-                or "-"
+                    ", ".join(
+                        f"{r.document_id}(score={r.score:.3f}"
+                        + (f", rerank={r.rerank_score:.3f}" if r.rerank_score is not None else "")
+                        + ")"
+                        for r in t.dropped
+                    )
+                    or "-"
             ),
             f"tools: {t.tools_called or '-'}   model: {t.model}   prompt: {t.prompt_version}",
             f"thời gian (ms): {t.latency_ms}   token: vào={t.usage.prompt_tokens} "
             f"ra={t.usage.completion_tokens}",
-        ]
+            ]
     return "\n".join(lines)
 
 
@@ -85,9 +85,10 @@ async def run(args) -> int:
                 "(Đang dùng 4 sản phẩm GIẢ từ scripts/demo_data.py; đơn hàng cũng là dữ liệu giả)"
             )
         else:
-            from mb_01_api.app.integrations.json_product_client import JsonProductClient
+            from mb_01_api.app.integrations.file_product_client import FileProductClient
 
-            products = await asyncio.to_thread(JsonProductClient, args.products_file)
+            products = FileProductClient(args.products_file)
+            await asyncio.to_thread(products.count)  # file lỗi thì báo ngay lúc khởi động
             print(
                 f"(Sản phẩm đọc từ {args.products_file}; "
                 "đơn hàng là dữ liệu GIẢ từ scripts/demo_data.py)"
