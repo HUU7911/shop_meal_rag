@@ -105,6 +105,13 @@ async def test_budget_checks_later_pages_and_prioritizes_main_dishes():
         "thực đơn nay có gì",
         "menu bữa nay có món gì",
         "hôm nay còn món gì",
+        "hôm nay có gì",
+        "Hôm nay quán có gì?",
+        "bữa nay còn gì",
+        "món ăn hôm nay có gì",
+        "Gợi ý cho mình vài món ăn ngon ở Shop Meal",
+        "hôm nay quán bán những món nào?",
+        "tôi muốn xem menu",
     ],
 )
 async def test_menu_after_greeting_lists_only_available_items(question):
@@ -142,9 +149,60 @@ async def test_menu_reports_when_everything_is_sold_out():
     assert "chưa tìm thấy món nào đang còn hàng" in result.answer
 
 
+async def test_noodle_question_lists_available_noodles_with_prices():
+    products = FakeProductClient([
+        product("noodles", "Mì xào bò", 40000),
+        product("bread", "Bánh mì thịt", 25000),
+        product("sold", "Mì Ý", 45000, "OUT_OF_STOCK"),
+    ])
+    engine, llm = build(products=products)
+    result = await engine.invoke(req("quán có món mì không và giá bao nhiêu"))
+    assert [(source.id, source.title) for source in result.sources] == [("noodles", "Mì xào bò")]
+    assert "40.000đ" in result.answer and "Bánh mì" not in result.answer
+    assert not llm.calls
+
+
+async def test_generic_price_limit_excludes_sold_out_items():
+    products = FakeProductClient([
+        product("available", "Cơm gà", 35000),
+        product("sold", "Cơm bò", 30000, "OUT_OF_STOCK"),
+        product("expensive", "Cơm cá", 40000),
+    ])
+    engine, _ = build(products=products)
+    result = await engine.invoke(req("món nào dưới 40k?"))
+    assert [source.id for source in result.sources] == ["available"]
+    assert "Cơm bò" not in result.answer and "Cơm cá" not in result.answer
+
+
+async def test_menu_question_under_budget_lists_multiple_dishes():
+    engine, _ = build(products=FakeProductClient([
+        product("a", "Cháo gà", 27000), product("b", "Cháo sườn", 29000),
+        product("c", "Cơm gà", 30000),
+    ]))
+    result = await engine.invoke(req("thực đơn còn món nào dưới 30k?"))
+    assert [s.id for s in result.sources] == ["a", "b"]
+    assert result.trace.tools_called == ["product_search"]
+
+
+@pytest.mark.parametrize(
+    "question", ["quán có những loại đồ uống nào?", "có nước uống nào dưới 30k?"]
+)
+async def test_drink_lists_are_filtered_by_category_stock_and_price(question):
+    drink = product("drink", "Trà đào", 25000)
+    drink.category = "Đồ uống"
+    unavailable = product("sold", "Nước cam", 20000, "OUT_OF_STOCK")
+    unavailable.category = "Đồ uống"
+    items = [drink, unavailable, product("food", "Cơm gà", 22000)]
+    engine, _ = build(products=FakeProductClient(items))
+    result = await engine.invoke(req(question))
+    assert [source.id for source in result.sources] == ["drink"]
+    assert "Cơm gà" not in result.answer and "Nước cam" not in result.answer
+
+
 @pytest.mark.parametrize(
     "question",
-    ["Xem thực đơn hôm nay ở đâu?", "Menu hôm nay có món chay không?", "Cơm gà dưới 50k"],
+    ["Xem thực đơn hôm nay ở đâu?", "Menu hôm nay có món chay không?",
+     "Cơm gà dưới 50k", "Hôm nay có khuyến mãi gì?"],
 )
 async def test_menu_listing_does_not_capture_specific_questions(question):
     parsed = await QueryProcessor().process(question, [])

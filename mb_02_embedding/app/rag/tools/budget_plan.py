@@ -7,8 +7,10 @@ cho phí giao hàng. Dị ứng không xử lý ở đây: allergy_answer trong 
 import re
 from dataclasses import dataclass, replace
 
+from mb_02_embedding.app.rag.query_processor import extract_filters
 from mb_02_embedding.app.rag.spoken_numbers import normalize_spoken_prices
 from mb_02_embedding.app.rag.tools.common import format_price
+from mb_02_embedding.app.rag.tools.dessert_search import wants_dessert, wants_drinks
 from mb_02_embedding.app.rag.tools.nutrition_search import AVAILABLE, _knowledge
 from mb_02_embedding.app.rag.utils import strip_accents
 
@@ -90,6 +92,9 @@ def _full_plan(question: str) -> BudgetPlan | None:
     if not amount or re.search(r"\b(?:ship|phi|giam gia|ma giam|don hang|calo|kcal)\b", q):
         return None
     people, count = _people(q), _COUNT.search(q)
+    if (not people and not count and re.search(r"\bmon (?:gi|nao)\b", q)
+            and extract_filters(question).get("max_price") is not None):
+        return None
     combo = re.search(r"\b(?:tong|combo|thuc don|mam com)\b", q)
     meal = "bua" in q.split() and amount >= 150_000
     if not (people or combo or meal):
@@ -100,8 +105,8 @@ def _full_plan(question: str) -> BudgetPlan | None:
         count=int(count[1]) if count else None,
         per_person=bool(_EACH.search(q)),
         vegetarian=bool(re.search(r"(?<!khong )\b(?:an chay|mon chay|do chay)\b", q)),
-        drinks=bool(re.search(r"\b(?:do uong|thuc uong|nuoc uong)\b", q)),
-        dessert="trang mieng" in q,
+        drinks=wants_drinks(question),
+        dessert=wants_dessert(question),
         meal=_meal_time(q),
     )
 
@@ -134,17 +139,19 @@ def parse_budget_plan(question: str, history=()) -> BudgetPlan | None:
     return _follow_up(question, previous) if previous else None
 
 
-def _best(groups: list[list], mains: int, sides: int, limit: int) -> tuple | None:
+def _best(
+    groups: list[list], mains: int, sides: int, limit: int, required: int = 0
+) -> tuple | None:
     """Quy hoạch động: đúng số món chính/món kèm, không vượt `limit`.
 
     Ưu tiên nhiều món đúng bữa nhất, sau đó mới đến tổng tiền cao nhất.
     """
-    states: dict[tuple[int, int], dict[int, tuple]] = {(0, 0): {0: (0, ())}}
+    states: dict[tuple[int, int, int], dict[int, tuple]] = {(0, 0, 0): {0: (0, ())}}
     for group in groups:  # các phiên bản của một món: chọn tối đa một
         added: list = []
-        for (m, s), totals in states.items():
-            for item, is_main, preferred in group:
-                key = (m + is_main, s + (not is_main))
+        for (m, s, mask), totals in states.items():
+            for item, is_main, preferred, kind in group:
+                key = (m + is_main, s + (not is_main), mask | kind)
                 if key[0] > mains or key[1] > sides:
                     continue
                 for cost, (score, chosen) in totals.items():
@@ -155,7 +162,12 @@ def _best(groups: list[list], mains: int, sides: int, limit: int) -> tuple | Non
             totals = states.setdefault(key, {})
             if cost not in totals or value[0] > totals[cost][0]:
                 totals[cost] = value
-    totals = states.get((mains, sides))
+    totals = {}
+    for (m, s, mask), values in states.items():
+        if m == mains and s == sides and (mask & required) == required:
+            for cost, value in values.items():
+                if cost not in totals or value[0] > totals[cost][0]:
+                    totals[cost] = value
     if not totals:
         return None
     cost = max(totals, key=lambda c: (totals[c][0], c))
@@ -192,7 +204,8 @@ async def budget_plan_answer(client, question: str, history=()) -> str | None:
                 continue
         is_main = plan.vegetarian or category in mains_of_meal
         preferred = plan.meal == "sang" and category == "Ăn sáng"
-        groups.setdefault(info["mon_goc"], []).append((item, is_main, preferred))
+        kind = (1 if category == "Tráng miệng" else 0) | (2 if category == "Đồ uống" else 0)
+        groups.setdefault(info["mon_goc"], []).append((item, is_main, preferred, kind))
     pool = list(groups.values())
 
     people = plan.people or 1
@@ -202,18 +215,23 @@ async def budget_plan_answer(client, question: str, history=()) -> str | None:
     elif plan.vegetarian:
         options = [(n, 0) for n in range(max(people, 2), 0, -1)]
     else:
-        most = 1 if people == 1 else 2
+        most = max(1 if people == 1 else 2, int(plan.dessert) + int(plan.drinks))
         options = [(people, s) for s in range(most, -1, -1)]
 
     # Thử chừa tiền giao hàng trước; ngân sách quá sít thì mới dùng hết.
     limits = [int(plan.total * (1 - RESERVE)), plan.total]
     attempts = ((mains, sides, limit) for limit in limits for mains, sides in options)
     for mains, sides, limit in attempts:
-        if found := _best(pool, mains, sides, limit):
+        if found := _best(pool, mains, sides, limit, int(plan.dessert) | (int(plan.drinks) << 1)):
             cost, chosen = found
             break
     else:
-        cheapest = sorted(min(i.price for i, *_ in g) for g in pool if any(m for _, m, _ in g))
+        if plan.dessert or plan.drinks:
+            return (
+                "Mình chưa ghép được bữa ăn đủ các loại món bạn yêu cầu trong ngân sách. "
+                "Bạn thử tăng ngân sách hoặc điều chỉnh yêu cầu nhé."
+            )
+        cheapest = sorted(min(i.price for i, *_ in g) for g in pool if any(m for _, m, _, _ in g))
         need = plan.count or people
         if len(cheapest) < need:
             return "Mình chưa có đủ món còn hàng cho yêu cầu này. Bạn thử giảm số món nhé."

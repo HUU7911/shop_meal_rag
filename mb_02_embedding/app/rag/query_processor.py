@@ -50,6 +50,7 @@ _HUNGRY = r"(?:dang )?doi(?: bung)?(?: qua| wa| ghe| roi)?"
 _MENU_BUDGET = re.compile(
     rf"(?:{_HUNGRY},? )?"
     r"(?:(?:toi|minh|em|vi|vi toi|vi minh) )?(?:chi )?"
+    r"(?:(?:thuc don )?(?:con )?mon (?:gi|nao) )?"
     r"(?:(?:khong )?co |con |ngan sach (?:la )?|toi da |tam |khoang |"
     r"(?:voi )?(?:muc |tam )?gia )?(?:dung )?"
     r"(?:(?:mon )?(?P<dish>com(?: ga| bo| tam)?|bun|pho|chao|banh mi|tra sua|do uong) )?"
@@ -68,11 +69,26 @@ def menu_budget(question: str) -> re.Match | None:
 
 
 _MENU_LISTING = re.compile(
-    r"(?:(?:(?:cho (?:toi|minh|em) )?xem )?"
+    r"(?:(?:(?:(?:cho (?:toi|minh|em)|toi muon|minh muon) )?xem )?"
     r"(?:menu|thuc don)(?: (?:hom nay|bua nay|nay|hien tai))?"
     r"(?: (?:la gi|(?:co|con|gom) (?:nhung )?(?:mon )?(?:gi|nao)))?"
-    r"|(?:hom nay|bua nay) (?:quan |shop meal )?(?:co|con) (?:nhung )?mon (?:gi|nao))"
+    r"|(?:hom nay|bua nay) (?:quan |shop meal )?(?:co|con) (?:nhung )?(?:mon )?(?:gi|nao)"
+    r"|(?:hom nay|bua nay) (?:quan |shop meal )?(?:ban|phuc vu) (?:nhung )?mon (?:gi|nao)"
+    r"|mon an (?:hom nay|bua nay) (?:co|con) (?:gi|nao)"
+    r"|goi y (?:cho (?:minh|toi|em) )?(?:vai |mot vai |mot so )?"
+    r"mon (?:an )?(?:ngon )?(?:o shop meal)?)"
     r"(?: (?:voi|nhe|a|nhi|ha))?"
+)
+
+_DISH_LIST_WITH_PRICE = re.compile(
+    r"(?:quan |shop meal )?(?:co|con) (?:mon )?(?P<dish>mi|bun|pho|chao|com) "
+    r"(?:khong )?(?:va )?gia bao nhieu"
+)
+_DRINK_LIST = re.compile(
+    r"(?:quan |shop |shop meal )?(?:co |con |xem |cho (?:toi|minh|em) xem )?"
+    r"(?:nhung |cac )?(?:loai )?(?:do uong|nuoc uong|thuc uong)"
+    r"(?: (?:nao|gi))?(?: (?:duoi|toi da|khong qua) \d+(?:[.,]\d+)? ?(?:k|nghin|ngan|dong|d))?"
+    r"(?: khong)?"
 )
 
 
@@ -98,6 +114,7 @@ class ProcessedQuery:
     product_reference: str | None = None  # câu hỏi gốc khi khách hỏi giá/tồn kho của "món này"
     budget_dish: str | None = None  # "" tìm toàn thực đơn, None dùng luồng thông thường
     menu_listing: bool = False
+    missing_selection: bool = False
 
 
 def to_vnd(number: str, unit: str | None) -> int:
@@ -195,6 +212,8 @@ def _is_filler(plain: list[str], i: int) -> bool:
     if token in _FILLER:
         return True
     return (
+            (token == "quan" and i == 0 and nxt in {"co", "con", "ban"})
+            or
             (token == "khong" and nxt is None)  # "...không?" cuối câu, khác "món không cay"
             or (
                     token == "toi" and nxt in {"co", "muon", "can", "thich"}
@@ -212,7 +231,8 @@ def _is_filler(plain: list[str], i: int) -> bool:
             or (token in {"con", "het"} and nxt == "hang")  # "còn/hết hàng"
             or (token == "sao" and (nxt is None or plain[i - 1 : i] == ["gia"]))  # "giá sao"
             or (
-                    token == "loai" and (nxt == "nao" or plain[i - 1 : i] in (["nhung"], ["cac"], ["may"]))
+                    token == "loai"
+                    and (nxt == "nao" or plain[i - 1 : i] in (["nhung"], ["cac"], ["may"]))
             )  # "có những loại nào"
             or (token == "tim" and i == 0)
     )  # "tìm ..." đầu câu, khác "tim heo"
@@ -299,6 +319,12 @@ def has_followup_cue(question: str) -> bool:
 _SELECTION_RE = re.compile(
     r"^(?:chon|lay|dat|xem|mua|them|so|mon|cai|muc|lua\s+chon)?\s*(?:mon|cai|so|thu)?\s*#?(\d{1,2})\s*[.!?]*$"
 )
+_SELECTION_DETAIL_RE = re.compile(
+    r"^(?:mon|san pham)\s+(?:so\s+|thu\s+)?#?(\d{1,2})\s+"
+    r"(?:co (?:nhung )?gi|gom (?:nhung )?gi|co (?:nhung )?thanh phan gi|"
+    r"gia bao nhieu|bao nhieu tien|con hang khong|het hang chua)"
+    r"(?:\s+(?:vay|nhi|a|ha|nhe))?\s*[.!?]*$"
+)
 _NUMBERED_ITEM_RE = re.compile(r"^\s*(\d{1,2})[.)]\s*(.+?)\s*$")
 _DETAIL_FOLLOWUP = re.compile(
     r"(?:(?:vay|the|con) )?(?:(?:mon|san pham|phan|suat) (?:nay|do|ay|kia)|no)?\s*"
@@ -353,7 +379,7 @@ def _resolve_selection(question: str, history: list[HistoryTurn]) -> str | None:
         return None
     plain = strip_accents(question).strip(" .!?")
     items = _extract_numbered_items(history)
-    if m := _SELECTION_RE.match(plain):
+    if m := _SELECTION_RE.fullmatch(plain) or _SELECTION_DETAIL_RE.fullmatch(plain):
         return items.get(int(m.group(1)))
     if items and history[-1].content.startswith("Bạn muốn hỏi phiên bản nào?"):
         suffix = re.sub(r"^(?:(?:minh|toi) )?(?:chon|lay) ", "", plain)
@@ -376,11 +402,26 @@ class QueryProcessor:
         plain = " ".join(re.findall(r"\w+", strip_accents(original)))
         if _MENU_LISTING.fullmatch(plain):
             return ProcessedQuery(original, original, menu_listing=True)
+        if _DRINK_LIST.fullmatch(plain):
+            return ProcessedQuery(
+                original, original, extract_filters(original), budget_dish="do uong"
+            )
+        if match := _DISH_LIST_WITH_PRICE.fullmatch(plain):
+            return ProcessedQuery(original, original, budget_dish=match["dish"])
         standalone, rewritten, carried_over = original, False, None
         selected = _resolve_selection(original, history)
+        selection_requested = bool(
+            _SELECTION_RE.fullmatch(strip_accents(original).strip(" .!?"))
+            or _SELECTION_DETAIL_RE.fullmatch(strip_accents(original).strip(" .!?"))
+        )
+        if selection_requested and not selected:
+            return ProcessedQuery(original, original, missing_selection=True)
         reference = None
         if selected:
-            standalone = f"{selected} có mô tả gì, giá bao nhiêu và còn hàng không?"
+            if _SELECTION_DETAIL_RE.fullmatch(strip_accents(original).strip(" .!?")):
+                standalone = f"{selected}: {original}"
+            else:
+                standalone = f"{selected} có mô tả gì, giá bao nhiêu và còn hàng không?"
             rewritten = True
         elif history and _DETAIL_FOLLOWUP.fullmatch(plain):
             # Không cho LLM tự bổ sung tên phiên bản. Phân giải bằng dữ liệu sản phẩm thật.
@@ -417,6 +458,7 @@ class QueryProcessor:
             carried_over=carried_over,
             selected_name=selected,
             product_reference=reference,
+            missing_selection=selection_requested and not selected,
         )
 
     async def _rewrite(self, question: str, history: list[HistoryTurn]) -> str | None:

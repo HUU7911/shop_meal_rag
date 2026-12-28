@@ -50,6 +50,20 @@ async def test_feasible_plan_has_requested_count_and_calories():
     assert 1800 <= total(answer) <= 2200
 
 
+async def test_required_dessert_and_drink_are_in_calorie_plan():
+    from tests.unit.test_budget_plan import chosen
+
+    answer = await meal_plan_answer(client(), "3 món tổng 800 calo có tráng miệng và đồ uống")
+    categories = chosen(answer)
+    assert "Tráng miệng" in categories and "Đồ uống" in categories
+    assert 720 <= total(answer) <= 880
+
+
+def test_negated_dessert_and_drinks_are_not_included():
+    plan = parse_plan("3 món tổng 800 calo, không ăn tráng miệng, không muốn đồ uống")
+    assert plan is not None and not plan.dessert and not plan.drinks
+
+
 async def test_upper_limit_is_respected():
     assert total(await meal_plan_answer(client(), "3 món dưới 900 calo")) <= 900
 

@@ -104,17 +104,27 @@ class HealthRequest:
     question: str
     conditions: list[str]
     urgent: str | None = None
+    explicit_type2: bool = False
 
 
 def health_request(question: str, history=()) -> HealthRequest | None:
     current = conditions_in(question)
     earlier = [c for t in history if t.role == "user" for c in conditions_in(t.content)]
     conditions = list(dict.fromkeys(current + earlier))
+    type2_pattern = re.compile(
+        r"\b(?:tieu duong|dai thao duong|dtd)\s*(?:tip|typ|type|loai)\s*2\b"
+    )
+    statements = [question, *(t.content for t in history if t.role == "user")]
+    explicit_type2 = any(
+        match and not re.search(_NEGATED, strip_accents(text)[:match.start()])
+        for text in statements
+        if (match := type2_pattern.search(strip_accents(text)))
+    )
     if urgent := _urgent(question, conditions):
-        return HealthRequest(question, conditions, urgent)
+        return HealthRequest(question, conditions, urgent, explicit_type2)
     # Đã khai bệnh trước đó thì mọi lần xin gợi ý sau đều phải theo bệnh đó.
     if current or (earlier and _ASKS_FOOD.search(strip_accents(question))):
-        return HealthRequest(question, conditions)
+        return HealthRequest(question, conditions, explicit_type2=explicit_type2)
     return None
 
 
@@ -209,6 +219,13 @@ async def health_answer(client, request: HealthRequest) -> str:
         return (
             f"Phần tư vấn món cho {names} đang chờ chuyên gia duyệt nên mình chưa gợi ý được. "
             "Bạn hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng."
+        )
+
+    if "type2_diabetes" in request.conditions and not request.explicit_type2:
+        return (
+            "Bạn chưa nói rõ loại tiểu đường. Mình chưa thể áp dụng quy tắc dành cho típ 2 "
+            "khi chưa xác định được loại bệnh. Bạn hãy trao đổi với bác sĩ hoặc chuyên gia "
+            "dinh dưỡng để chọn món phù hợp."
         )
 
     variants: dict[str, list] = {}

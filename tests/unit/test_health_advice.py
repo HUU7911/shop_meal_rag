@@ -33,7 +33,7 @@ def test_every_rule_runs_on_every_dish(condition):
     ("question", "condition"),
     [
         ("tôi bị mỡ máu nên ăn gì", "dyslipidemia"),
-        ("toi bi tieu duong an gi", "type2_diabetes"),
+        ("toi bi tieu duong type 2 an gi", "type2_diabetes"),
         ("người cao huyết áp ăn gì", "hypertension"),
         ("bị gút thì ăn món nào", "gout"),
         ("tôi thừa cân, gợi ý món", "overweight"),
@@ -54,7 +54,7 @@ async def test_recommends_only_dishes_the_rules_accept(question, condition):
 
 
 async def test_sweets_to_avoid_are_named_not_recommended():
-    answer = await ask("tôi bị tiểu đường, có đồ ngọt không")
+    answer = await ask("tôi bị tiểu đường típ 2, có đồ ngọt không")
     assert "**" not in answer and "nên tránh" in answer
 
 
@@ -100,3 +100,18 @@ def test_condition_is_remembered_for_later_suggestions():
 
 async def test_named_dish_is_judged():
     assert "Phở bò" in await ask("tôi bị cao huyết áp, ăn phở bò được không")
+
+
+async def test_unspecified_diabetes_is_not_assumed_to_be_type_two():
+    answer = await ask("tôi bị tiểu đường ăn gì?")
+    assert "chưa nói rõ loại" in answer and "**" not in answer
+
+
+async def test_type_two_can_be_stated_in_prior_turn():
+    answer = await ask("shop có món nào?", said("tôi bị tiểu đường típ 2"))
+    assert "típ 2" in answer and "chưa nói rõ loại" not in answer
+
+
+async def test_negated_type_two_is_not_used_as_confirmation():
+    answer = await ask("tôi bị tiểu đường", said("tôi không bị tiểu đường típ 2"))
+    assert "chưa nói rõ loại" in answer

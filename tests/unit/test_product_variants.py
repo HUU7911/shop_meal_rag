@@ -72,3 +72,24 @@ async def test_unique_price_resolves_variant_without_using_historical_stock():
     result = await engine.invoke(req("mon nay con hang khong", history=history("37.000đ")))
     assert [s.id for s in result.sources] == ["SM-0404"]
     assert "đã hết hàng" in result.answer
+
+
+@pytest.mark.parametrize("question", ["món số 1 có những gì", "món 1 giá bao nhiêu?"])
+async def test_numbered_detail_resolves_the_item_in_the_last_menu(question):
+    items = FakeProductClient([product("first", "Cháo sườn phần lớn", 27000),
+                               product("other", "Đậu hũ sốt cà cay vừa", 42000)])
+    engine, _ = build(products=items)
+    hist = [HistoryTurn("assistant", "1. **Cháo sườn phần lớn** — 27.000đ\n"
+                                     "2. **Đậu hũ sốt cà cay vừa** — 42.000đ")]
+    result = await engine.invoke(req(question, history=hist))
+    assert [source.id for source in result.sources] == ["first"]
+    assert "Cháo sườn phần lớn" in result.trace.standalone_question
+    assert question in result.trace.standalone_question
+
+
+@pytest.mark.parametrize("hist", [[], [HistoryTurn("assistant", "1. Cháo gà — 28.000đ")]])
+async def test_unknown_number_asks_for_clarification_without_guessing(hist):
+    engine, llm = build(products=FileProductClient())
+    result = await engine.invoke(req("món số 3 có những gì", history=hist))
+    assert result.fallback_reason == "CLARIFY" and not result.sources
+    assert "tên món" in result.answer and not llm.calls

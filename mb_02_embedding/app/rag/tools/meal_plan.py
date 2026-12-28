@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 
 from mb_02_embedding.app.rag.spoken_numbers import _WORDS, _parse
 from mb_02_embedding.app.rag.tools.common import format_price
+from mb_02_embedding.app.rag.tools.dessert_search import wants_dessert, wants_drinks
 from mb_02_embedding.app.rag.tools.nutrition_search import AVAILABLE, _knowledge
 from mb_02_embedding.app.rag.utils import strip_accents
 
@@ -89,8 +90,8 @@ def _full_plan(question: str) -> Plan | None:
         protein_first=bool(re.search(r"\b(?:gym\w*|tang co|protein|dam|tap ta)\b", q)),
         vegetarian=bool(re.search(r"(?<!khong )\b(?:an chay|mon chay|do chay)\b", q)),
         count_given=bool(count),
-        drinks=bool(re.search(r"\b(?:do uong|thuc uong)\b", q)),
-        dessert="trang mieng" in q,
+        drinks=wants_drinks(question),
+        dessert=wants_dessert(question),
     )
 
 
@@ -127,19 +128,27 @@ def parse_plan(question: str, history=()) -> Plan | None:
     return _follow_up(question, previous) if previous else None
 
 
-def _combos(groups: list[list], count: int) -> dict[int, tuple]:
+def _combos(groups: list[list], count: int, required: int = 0) -> dict[int, tuple]:
     """Quy hoạch động: với đúng `count` món khác nhau, mỗi tổng calo giữ tổ hợp nhiều đạm nhất."""
-    best: list[dict[int, tuple]] = [{0: (0, ())}] + [{} for _ in range(count)]
+    best: list[dict[tuple[int, int], tuple]] = [{(0, 0): (0, ())}] + [{} for _ in range(count)]
     for group in groups:  # mỗi nhóm là các phiên bản của một món, chỉ chọn tối đa một
         for size in range(count - 1, -1, -1):
-            for kcal, (protein, chosen) in list(best[size].items()):
+            for (kcal, mask), (protein, chosen) in list(best[size].items()):
                 for item, info in group:
                     n = info["dinh_duong_uoc_tinh"]
                     total = kcal + n["calories_kcal"]
                     value = protein + n["protein_g"]
-                    if total not in best[size + 1] or value > best[size + 1][total][0]:
-                        best[size + 1][total] = (value, (*chosen, (item, info)))
-    return best[count]
+                    category = info["danh_muc"]
+                    kind = ((1 if category == "Tráng miệng" else 0)
+                            | (2 if category == "Đồ uống" else 0))
+                    key = (total, mask | kind)
+                    if key not in best[size + 1] or value > best[size + 1][key][0]:
+                        best[size + 1][key] = (value, (*chosen, (item, info)))
+    results = {}
+    for (kcal, mask), value in best[count].items():
+        if (mask & required) == required and (kcal not in results or value[0] > results[kcal][0]):
+            results[kcal] = value
+    return results
 
 
 def _pick(combos: dict, plan: Plan) -> tuple | None:
@@ -187,7 +196,8 @@ async def meal_plan_answer(client, question: str, history=()) -> str | None:
 
     pool = list(groups.values())
     note = "Số dinh dưỡng là ước tính theo khẩu phần giả định, không thay cho tư vấn chuyên môn."
-    combos = _combos(pool, plan.count)
+    required = int(plan.dessert) | (int(plan.drinks) << 1)
+    combos = _combos(pool, plan.count, required)
     if picked := _pick(combos, plan):
         head = f"Gợi ý {plan.count} món (đều còn hàng)"
         if not plan.count_given:
@@ -203,7 +213,7 @@ async def meal_plan_answer(client, question: str, history=()) -> str | None:
     ]
     # Đề xuất số món gần nhất với yêu cầu mà vẫn đạt mức calo.
     for count in sorted(range(1, MAX_COUNT + 1), key=lambda c: abs(c - plan.count)):
-        if count != plan.count and (other := _pick(_combos(pool, count), plan)):
+        if count != plan.count and (other := _pick(_combos(pool, count, required), plan)):
             lines += ["", f"Nếu chọn {count} món thì đạt được mức bạn muốn:", "", *_render(other)]
             break
     lines += ["", f"Nếu vẫn muốn {plan.count} món, bạn cần tổng từ khoảng {lowest} kcal.", "", note]

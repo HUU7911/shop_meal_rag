@@ -13,6 +13,7 @@ Mọi thay đổi chất lượng phải kèm kết quả `make eval`.
 
 import asyncio
 import logging
+import re
 import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
@@ -208,11 +209,38 @@ class DefaultRAGEngine:
             answer = allergy_answer(question, request.history, contact, product_turn=True)
             if not answer:
                 try:
+                    trace.tools_called.append("health_advice")
                     answer = await health_answer(self.product_client, health)
                 except UpstreamUnavailableError:
                     prep.result = self._done(prep, msg.upstream_down(contact), "UPSTREAM_DOWN")
                     return prep
             prep.result = self._done(prep, answer, None)
+            return prep
+
+        plain_question = " ".join(strip_accents(question).split())
+        if (re.search(r"\bnau\b", plain_question)
+                and re.search(r"\b(?:bua (?:an|com)|mam com)\b", plain_question)
+                and re.search(r"\b\d+(?:[.,]\d+)?\s*(?:k|nghin|ngan|dong)\b", plain_question)):
+            prep.intent = Intent.PRODUCT_SEARCH
+            prep.result = self._done(
+                prep,
+                "Mình có thể gợi ý các món bán sẵn trong thực đơn, nhưng chưa có giá nguyên liệu "
+                "để tính chi phí nấu ăn. Bạn muốn mình gợi ý bữa ăn từ các món bán sẵn không?",
+                "CLARIFY",
+            )
+            return prep
+
+        if re.fullmatch(
+            r"(?:co |quan co |shop co )?(?:nhung )?mon (?:gi|nao) khong cay(?: khong)?[?.! ]*",
+            plain_question,
+        ):
+            prep.intent = Intent.PRODUCT_SEARCH
+            prep.result = self._done(
+                prep,
+                "Mình chưa có thông tin đủ chắc chắn để xác nhận món nào hoàn toàn không cay. "
+                "Bạn vui lòng hỏi cửa hàng về thành phần và ghi chú không cay khi đặt món nhé.",
+                "CLARIFY",
+            )
             return prep
 
         plan = parse_plan(question, request.history)
@@ -225,16 +253,20 @@ class DefaultRAGEngine:
             if not answer:
                 try:
                     if plan:
+                        trace.tools_called.append("meal_plan")
                         answer = await meal_plan_answer(
                             self.product_client, question, request.history
                         )
                     elif money:
+                        trace.tools_called.append("budget_plan")
                         answer = await budget_plan_answer(
                             self.product_client, question, request.history
                         )
                     elif sweet and not need:
+                        trace.tools_called.append("dessert_search")
                         answer = await dessert_answer(self.product_client, question)
                     else:
+                        trace.tools_called.append("nutrition_search")
                         # "đồ ngọt ít calo": lọc dinh dưỡng nhưng chỉ trong món tráng miệng
                         asked = f"{question} tráng miệng" if sweet else question
                         answer = await nutrition_answer(self.product_client, asked)
@@ -258,6 +290,14 @@ class DefaultRAGEngine:
         with timed(trace, "rewrite"):
             pq = await self.qp.process(question, request.history)
         trace.standalone_question, trace.filters = pq.standalone, pq.filters
+        if pq.missing_selection:
+            prep.result = self._done(
+                prep,
+                "Mình chưa xác định được món theo số bạn chọn. "
+                "Bạn cho mình tên món hoặc xem lại danh sách nhé.",
+                "CLARIFY",
+            )
+            return prep
         menu_lookup = pq.menu_listing or pq.budget_dish is not None
         maximum = pq.filters.get("max_price")
 
@@ -392,7 +432,9 @@ class DefaultRAGEngine:
 
         if menu_lookup:
             # Giá và tên hiển thị phải khớp dữ liệu đã lọc, kể cả khi bật Gemini.
-            heading = "Một số món đang còn hàng trong thực đơn Shop Meal:"
+            heading = ("Một số đồ uống đang còn hàng trong thực đơn Shop Meal:"
+                       if pq.budget_dish == "do uong"
+                       else "Một số món đang còn hàng trong thực đơn Shop Meal:")
             if maximum is not None:
                 # "dưới 50k" được lọc bằng 49.999 nên hiển thị lại là "dưới 50.000đ".
                 label = (

@@ -74,6 +74,8 @@ async def available_menu_search(
             if maximum is not None and item.price > maximum:
                 continue
             category = strip_accents(item.category or "")
+            if dish == "mi" and not re.match(r"^mi(?:\s|$)", strip_accents(item.name)):
+                continue
             if (
                     dish
                     and dish != category

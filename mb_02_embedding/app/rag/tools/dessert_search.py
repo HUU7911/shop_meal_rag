@@ -20,6 +20,13 @@ def wants_dessert(question: str) -> bool:
     return bool(_SWEET.search(q)) and not _AVOID.search(q)
 
 
+def wants_drinks(question: str) -> bool:
+    q = " ".join(strip_accents(question).split())
+    drinks = r"(?:do uong|thuc uong|nuoc uong)"
+    avoid = rf"\b(?:khong (?:uong|muon|can|dung|lay)|tranh|bo) (?:\w+ )?{drinks}\b"
+    return bool(re.search(rf"\b{drinks}\b", q)) and not re.search(avoid, q)
+
+
 async def dessert_answer(client, question: str) -> str:
     filters = extract_filters(question)
     high, low = filters.get("max_price"), filters.get("min_price", 0)
