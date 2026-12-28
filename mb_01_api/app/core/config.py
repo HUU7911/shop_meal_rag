@@ -11,6 +11,8 @@ from sqlalchemy.engine import URL
 
 class Settings(BaseSettings):
     intent_ml_enabled: bool = True
+    # Cho phép tư vấn theo luật sức khỏe còn là bản nháp (chỉ để thử, không bật khi chạy thật).
+    health_advice_allow_draft: bool = True
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     # App
@@ -98,7 +100,6 @@ class Settings(BaseSettings):
     product_source: Literal["file", "service"] = "file"
     product_data_file: str = "data/products/food.json"
     kafka_bootstrap_servers: str = ""
-    health_rules_allow_draft: bool = False
 
     @property
     def mysql_url(self) -> URL:

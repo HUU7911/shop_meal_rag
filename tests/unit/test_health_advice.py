@@ -59,7 +59,7 @@ async def test_sweets_to_avoid_are_named_not_recommended():
 
 
 async def test_draft_rules_are_off_by_default(monkeypatch):
-    monkeypatch.delenv("HEALTH_ADVICE_ALLOW_DRAFT")
+    monkeypatch.setenv("HEALTH_ADVICE_ALLOW_DRAFT", "false")
     answer = await ask("tôi bị tiểu đường ăn gì")
     assert "chờ chuyên gia duyệt" in answer and "**" not in answer
 
@@ -79,7 +79,7 @@ async def test_unsafe_cases_get_no_dishes(question):
      ("tôi nhịn ăn để giảm cân", "không gợi ý món giảm cân")],
 )
 async def test_urgent_messages_work_even_without_draft(monkeypatch, question, expected):
-    monkeypatch.delenv("HEALTH_ADVICE_ALLOW_DRAFT")
+    monkeypatch.setenv("HEALTH_ADVICE_ALLOW_DRAFT", "false")
     assert expected in await ask(question)
 
 

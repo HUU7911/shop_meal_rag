@@ -6,13 +6,13 @@ chạy khi đặt biến môi trường HEALTH_ADVICE_ALLOW_DRAFT=true; câu c�
 
 import json
 import operator
-import os
 import re
 import unicodedata
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from mb_01_api.app.core.config import Settings
 from mb_02_embedding.app.rag.query_processor import extract_filters
 from mb_02_embedding.app.rag.tools.common import format_price
 from mb_02_embedding.app.rag.tools.nutrition_search import AVAILABLE, _knowledge
@@ -204,7 +204,8 @@ async def health_answer(client, request: HealthRequest) -> str:
             "Bạn hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng."
         )
     draft = not all(r.get("enabled_for_production") for r in found)
-    if draft and os.getenv("HEALTH_ADVICE_ALLOW_DRAFT", "").lower() != "true":
+    # Settings đọc cả biến môi trường lẫn file .env.
+    if draft and not Settings().health_advice_allow_draft:
         return (
             f"Phần tư vấn món cho {names} đang chờ chuyên gia duyệt nên mình chưa gợi ý được. "
             "Bạn hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng."
